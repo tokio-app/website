@@ -22,7 +22,7 @@ Crea tus propios overlays con texto, imágenes, cámaras, regalos y los overlays
 
 Los cambios se guardan mientras los haces y llegan a tu stream al instante. Todos los perfiles comparten los mismos overlays, pero las alertas, el temporizador y el overlay de juegos que [pones dentro](#overlays-dentro-de-otro) de un overlay siguen al perfil activo.
 
-Los overlays nuevos son **Vertical**, de 1080 × 1920. Para **Horizontal**, haz clic en un espacio vacío y cambia el **Lienzo** en **Configuración del overlay**. Tu app de streaming ajusta el lienzo a su tamaño.
+Los overlays nuevos son **Vertical**, de 1080 × 1920. Para **Horizontal**, haz clic en un espacio vacío y cambia el **Lienzo** en **Configuración del overlay**. Tu app de streaming ajusta el lienzo a su tamaño. Para usar los dos, elige **Ambos**: mira [Vertical y horizontal](#vertical-y-horizontal).
 
 <Screenshot
   name="studio-editor"
@@ -40,6 +40,7 @@ Un overlay se arma con elementos, lo que se ve:
 | **Texto**                 | Tu texto, con números en vivo y los valores del evento. Mira [Texto](#texto).                                                                                    |
 | **Imagen o video**        | Un archivo de la biblioteca multimedia que usas en las [alertas](/es/docs/features/alerts/#imágenes-y-videos). Un video se reproduce con su sonido.              |
 | **Cámara**                | Una cámara de esta computadora, en vivo. Mira [Cámaras](#cámaras).                                                                                               |
+| **Sonido**                | Un sonido de tu biblioteca, o un mensaje hablado. No se ve nada. Mira [Sonidos](#sonidos).                                                                       |
 | **Regalo**                | La imagen del regalo que envía un espectador, o un regalo de TikTok que eliges. Solo con TikTok y YouTube.                                                       |
 | **Emote**                 | El emote que envía un espectador en el chat, o uno que eliges entre los que usaron tus espectadores.                                                             |
 | **Forma**                 | Un rectángulo, una elipse, un polígono, una estrella, una flecha, un corazón o un globo de diálogo, con **Relleno**, **Borde** o los dos.                        |
@@ -50,7 +51,7 @@ Un overlay se arma con elementos, lo que se ve:
 
 Para ordenar, bloquear, ocultar y mover elementos juntos, ponlos en un grupo. La página [Editor de Overlay Studio](/es/docs/features/overlay-studio-editor/) explica los grupos, cómo ubicar y recortar, y los atajos de teclado.
 
-Una fuente que no está instalada en la computadora donde corre tu app de streaming se ve en Archivo, y una pestaña del navegador reproduce el sonido de un video solo después de un clic en ella. Mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
+Una fuente que no está instalada en la computadora donde corre tu app de streaming se ve en Archivo, y una pestaña del navegador reproduce el sonido de un video o de un elemento Sonido solo después de un clic en ella. Mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
 
 Cada elemento también tiene **Sombra** y **Desenfoque**. Con **X** e **Y** en 0, la sombra es un brillo.
 
@@ -163,6 +164,21 @@ Las listas están vacías mientras no estás en LIVE y empiezan de nuevo al cone
 
 </details>
 
+## Sonidos
+
+Un elemento **Sonido** suena en la página del overlay, donde sea que tu app de streaming la muestre. No se ve nada en el stream, y el lienzo lo marca con un altavoz de líneas punteadas.
+
+Elige **Sonido o mensaje**. Un sonido viene de la biblioteca que usas en las [alertas](/es/docs/features/alerts/#sonidos): sube uno, busca entre tus archivos o en MyInstants. Tiene el mismo [**Fragmento**](/es/docs/features/overlay-studio-editor/#videos), **Repetir** y **Volumen** que un video.
+
+Un mensaje hablado usa texto a voz con una voz, **Velocidad**, **Tono** y los valores del evento, como `¡Gracias {username}!`. Mira [Mensajes hablados](/es/docs/features/alerts/#mensajes-hablados). Suena solo con su propio evento.
+
+| Cuándo                  | Qué hace                                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Siempre suena**       | Suena mientras el overlay está activo. Con **Repetir**, es música de fondo. Dentro de un grupo que aparece con un evento, suena cada vez que entra el grupo. |
+| **Suena con un evento** | Suena cuando llega su **Activador**, después de su **Espera (s)**.                                                                                           |
+
+En una pestaña del navegador, el sonido suena solo después de un clic en la página. En OBS, activa **Controlar audio vía OBS** en las propiedades de la fuente de navegador para que su sonido tenga un control en el **Mezclador de audio**. Dos fuentes de navegador del mismo overlay reproducen sus sonidos, así que silencia una de ellas ahí.
+
 ## Cámaras
 
 Un elemento **Cámara** muestra una cámara de esta computadora, en vivo. Elígela en **Cámara**; una que no está conectada aparece como **(no conectada)**.
@@ -203,7 +219,7 @@ Otras computadoras de tu red no pueden abrir tu cámara: solo los overlays que s
 
 ## Overlays dentro de otro
 
-Un elemento **Overlay** muestra otro overlay dentro de este: elígelo en **Overlay**. La lista tiene tus overlays instalados, el **Temporizador**, el **Overlay de juegos** y las alertas del perfil activo que muestran una imagen o un video.
+Un elemento **Overlay** muestra otro overlay dentro de este: elígelo en **Overlay**. Recórtalo y redondea sus esquinas como una imagen. Si cambias el tamaño de uno recortado, su página se acomoda de nuevo al tamaño nuevo, sin ampliarse. La lista tiene tus overlays instalados, el **Temporizador**, el **Overlay de juegos** y las alertas del perfil activo que muestran una imagen o un video.
 
 Si tu overlay de juegos tiene más de una columna, cada columna también está en la lista (**Overlay de juegos, columna 2**, u **Overlay de juegos, fila 2** si es horizontal), para que puedas ponerlas por separado. **Overlay de juegos** las muestra todas en un solo recuadro.
 
@@ -211,9 +227,33 @@ En tu stream, cada uno es el overlay real en su propia dirección, en vivo. Una 
 
 Si quitas un overlay oficial que pusiste en un elemento, ese elemento no muestra nada hasta que lo instales de nuevo.
 
+## Vertical y horizontal
+
+Con el **Lienzo** en **Ambos**, un overlay tiene una vista vertical (1080 × 1920) y una horizontal (1920 × 1080). Cada elemento y cada grupo tiene su propia posición, tamaño, rotación, volteo y visibilidad en cada vista. Todo lo demás se comparte: los elementos, los activadores, los contadores y los sonidos.
+
+La segunda vista se arma a partir de la primera:
+
+- Los tamaños se mantienen, salvo que uno tenga que encogerse para caber.
+- Un elemento en el primer o el último tercio conserva su distancia a ese borde.
+- Uno en el tercio del medio conserva su centro en la misma proporción.
+
+Cada fuente de navegador elige su vista con `?view=portrait` o `?view=landscape` después de la URL del overlay:
+
+```
+http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
+```
+
+La URL sin nada sigue mostrando la primera vista, así que tus fuentes actuales no cambian. La **Configuración del overlay** tiene una URL por vista, y la fila del overlay tiene un botón de copiar para cada una. Mira [el editor](/es/docs/features/overlay-studio-editor/#vertical-y-horizontal) para cambiar de vista.
+
+:::note
+Un Tokio más antiguo muestra la primera vista, y su próximo guardado del overlay borra la segunda.
+:::
+
 ## Probar
 
 El botón de la estrella fugaz, **Probar los elementos y grupos que reaccionan a eventos**, reproduce una vez cada elemento y grupo que reacciona, con valores de ejemplo, en el editor y en tu stream. Está desactivado mientras nada reacciona a eventos.
+
+**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo se reproduce con los elementos que reaccionan dentro de él. Un elemento de un grupo que aparece con un evento entra con la entrada del grupo. Está desactivado para un elemento que no espera ningún evento, salvo un sonido de la biblioteca, que suena sea cual sea su **Cuándo**.
 
 Los ejemplos vienen de las plataformas del perfil, así que los elementos de un mismo evento muestran al mismo espectador, y las filas de un top son de su plataforma. Los overlays que pusiste dentro no los reciben.
 

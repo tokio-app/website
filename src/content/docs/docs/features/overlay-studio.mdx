@@ -22,7 +22,7 @@ Build your own overlays from text, images, cameras, gifts and the overlays you a
 
 Changes save as you make them and reach your stream right away. Every profile shares the same overlays, but what you [embed](#embedding-overlays) from alerts, the countdown and the games overlay follows the active profile.
 
-New overlays are **Portrait**, 1080 × 1920. For **Landscape**, click an empty spot and change **Canvas** in **Overlay settings**. Your streaming app scales the canvas to fit.
+New overlays are **Portrait**, 1080 × 1920. For **Landscape**, click an empty spot and change **Canvas** in **Overlay settings**. Your streaming app scales the canvas to fit. To use both, pick **Both**: see [Portrait and landscape](#portrait-and-landscape).
 
 <Screenshot
   name="studio-editor"
@@ -40,6 +40,7 @@ An overlay is made of elements, the things that show:
 | **Text**             | Your text, with live numbers and the event's values. See [Text](#text).                                                      |
 | **Image or video**   | A file from the media library you use for [alerts](/docs/features/alerts/#images-and-videos). A video plays with its sound.  |
 | **Camera**           | A camera on this computer, live. See [Cameras](#cameras).                                                                    |
+| **Sound**            | A sound from your library, or a spoken message. Nothing shows. See [Sounds](#sounds).                                        |
 | **Gift**             | The picture of the gift a viewer sends, or a TikTok gift you pick. TikTok and YouTube only.                                  |
 | **Emote**            | The emote a viewer sends in chat, or one you pick from those your viewers have used.                                         |
 | **Shape**            | A rectangle, ellipse, polygon, star, arrow, heart or speech bubble, with a **Fill**, a **Border** or both.                   |
@@ -50,7 +51,7 @@ An overlay is made of elements, the things that show:
 
 To order, lock, hide and move elements together, put them in a group. The [Overlay Studio editor](/docs/features/overlay-studio-editor/) page covers groups, placing, cropping and the keyboard shortcuts.
 
-A font that isn't installed on the computer that runs your streaming app shows as Archivo, and a browser tab plays a video's sound only after a click on it. See [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
+A font that isn't installed on the computer that runs your streaming app shows as Archivo, and a browser tab plays a video's or a Sound element's sound only after a click on it. See [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
 
 Every element also has a **Shadow** and a **Blur**. With **X** and **Y** at 0, the shadow is a glow.
 
@@ -163,6 +164,21 @@ Lists are empty while you're not LIVE and start over when you connect.
 
 </details>
 
+## Sounds
+
+A **Sound** element plays in the overlay page, wherever your streaming app shows it. Nothing shows on stream, and the canvas marks it with a dashed speaker.
+
+Pick **Sound or message**. A sound comes from the library you use for [alerts](/docs/features/alerts/#sounds): upload one, browse your files or search MyInstants. It has the same [**Cut**](/docs/features/overlay-studio-editor/#videos), **Loop** and **Volume** as a video.
+
+A spoken message uses text-to-speech with a voice, **Speed**, **Pitch** and the event's values, like `Thanks {username}!`. See [Spoken messages](/docs/features/alerts/#spoken-messages). It plays only on its own event.
+
+| When                  | What it does                                                                                                                                       |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Always plays**      | Plays while the overlay is on. With **Loop**, it's background music. Inside a group that shows on an event, it plays each time the group comes in. |
+| **Plays on an event** | Plays when its **Trigger** fires, after its **Delay (s)**.                                                                                         |
+
+In a browser tab, a sound plays only after a click on the page. In OBS, turn on **Control audio via OBS** in the browser source's properties to give its sound a slider in the **Audio Mixer**. Two browser sources of one overlay both play its sounds, so mute one of them there.
+
 ## Cameras
 
 A **Camera** element shows a camera on this computer, live. Pick it in **Camera**; one that isn't plugged in shows as **(not connected)**.
@@ -203,7 +219,7 @@ Other computers on your network can't open your camera: only the overlays Tokio 
 
 ## Embedding overlays
 
-An **Overlay** element shows another overlay inside this one: pick it in **Overlay**. The list has your installed overlays, the **Countdown**, the **Games overlay**, and the alerts of the active profile that show an image or video.
+An **Overlay** element shows another overlay inside this one: pick it in **Overlay**. Crop it and round its corners like a picture. Resizing a cropped one lays its page out again at the new size, without zooming it. The list has your installed overlays, the **Countdown**, the **Games overlay**, and the alerts of the active profile that show an image or video.
 
 If your games overlay has more than one column, each column is in the list too (**Games overlay, column 2**, or **Games overlay, row 2** when it's horizontal), so you can place them apart. **Games overlay** shows all of them in one box.
 
@@ -211,9 +227,33 @@ On your stream, each one is the real overlay at its own address, live. An alert 
 
 If you remove an official overlay you embedded, its element shows nothing until you install it again.
 
+## Portrait and landscape
+
+With **Canvas** on **Both**, one overlay has a portrait view (1080 × 1920) and a landscape one (1920 × 1080). Each element and group has its own position, size, rotation, flip and hiding per view. Everything else is shared: the elements, triggers, counters and sounds.
+
+The second view is laid out from the first:
+
+- Sizes stay the same, unless one has to shrink to fit.
+- An element in the first or last third keeps its gap to that edge.
+- One in the middle third keeps its center at the same share.
+
+Each browser source picks its view with `?view=portrait` or `?view=landscape` after the overlay's URL:
+
+```
+http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
+```
+
+The plain URL keeps showing the first view, so your existing sources don't change. **Overlay settings** has a URL per view, and the overlay's row has a copy button for each. See [the editor](/docs/features/overlay-studio-editor/#portrait-and-landscape) for switching views.
+
+:::note
+An older Tokio shows the first view, and its next save of the overlay drops the second.
+:::
+
 ## Test
 
 The shooting-star button, **Test the elements and groups that react to events**, plays every element and group that reacts once, with sample values, in the editor and on your stream. It's off while nothing reacts to events.
+
+**Test** on an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react. An element in a group that shows on an event plays with the group's entrance. It's off for an element that waits for no event, except a library sound, which plays whatever its **When**.
 
 The samples come from the profile's platforms, so one event's elements show the same viewer, and a top's rows are its platform's. Embedded overlays don't get them.
 
