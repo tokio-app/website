@@ -17,7 +17,7 @@ Suscríbete con `tokio.on(TOKIO_EVENTS.<NAME>, callback)`. Con un WebSocket dire
 | `ENVELOPE`       | `tokio:event:envelope`     | Alguien envía un cofre o una Caja de Super Fan              |
 | `SUPER_FAN`      | `tokio:event:superfan`     | Un espectador se hace Super Fan                             |
 | `SUPER_FAN_BOX`  | `tokio:event:superfanbox`  | Alguien envía una Caja de Super Fan, antes de su `ENVELOPE` |
-| `SUPER_FAN_JOIN` | `tokio:event:superfanjoin` | Un Super Fan entra al LIVE                                  |
+| `SUPER_FAN_JOIN` | `tokio:event:superfanjoin` | Un Super Fan que Tokio conoce entra al LIVE                 |
 | `MEMBER_JOIN`    | `tokio:event:memberjoin`   | Un espectador entra al LIVE                                 |
 | `ROOM_USER`      | `tokio:event:roomuser`     | Cambian el número de espectadores y el ranking              |
 | `SUBSCRIBE`      | `tokio:event:subscribe`    | Un espectador se suscribe, renueva o se hace miembro        |
