@@ -177,7 +177,7 @@ Un mensaje hablado usa texto a voz con una voz, **Velocidad**, **Tono** y los va
 | **Siempre suena**       | Suena mientras el overlay está activo. Con **Repetir**, es música de fondo. Dentro de un grupo que aparece con un evento, suena cada vez que entra el grupo. |
 | **Suena con un evento** | Suena cuando llega su **Activador**, después de su **Espera (s)**.                                                                                           |
 
-En una pestaña del navegador, el sonido suena solo después de un clic en la página. En OBS, activa **Controlar audio mediante OBS** en las propiedades de la fuente de navegador para que el sonido llegue a la mezcla de tu stream. Dos fuentes de navegador del mismo overlay reproducen cada una sus sonidos.
+En una pestaña del navegador, el sonido suena solo después de un clic en la página. En OBS, activa **Controlar audio vía OBS** en las propiedades de la fuente de navegador para que su sonido tenga un control en el **Mezclador de audio**. Dos fuentes de navegador del mismo overlay reproducen sus sonidos, así que silencia una de ellas ahí.
 
 ## Cámaras
 
@@ -229,7 +229,7 @@ Si quitas un overlay oficial que pusiste en un elemento, ese elemento no muestra
 
 ## Vertical y horizontal
 
-Con el **Lienzo** en **Ambos**, un overlay tiene una vista vertical (1080 × 1920) y una horizontal (1920 × 1080). Cada elemento y cada grupo tiene su propia posición, tamaño, giro y si se oculta en cada vista. Todo lo demás se comparte: los elementos, los activadores, los contadores y los sonidos.
+Con el **Lienzo** en **Ambos**, un overlay tiene una vista vertical (1080 × 1920) y una horizontal (1920 × 1080). Cada elemento y cada grupo tiene su propia posición, tamaño, rotación, volteo y visibilidad en cada vista. Todo lo demás se comparte: los elementos, los activadores, los contadores y los sonidos.
 
 La segunda vista se arma a partir de la primera:
 
@@ -253,7 +253,7 @@ Un Tokio más antiguo muestra la primera vista, y su próximo guardado del overl
 
 El botón de la estrella fugaz, **Probar los elementos y grupos que reaccionan a eventos**, reproduce una vez cada elemento y grupo que reacciona, con valores de ejemplo, en el editor y en tu stream. Está desactivado mientras nada reacciona a eventos.
 
-**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo suena con los elementos que reaccionan dentro de él. Un elemento de un grupo que aparece con un evento entra con la entrada del grupo. Está desactivado para un elemento que no espera ningún evento.
+**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo se reproduce con los elementos que reaccionan dentro de él. Un elemento de un grupo que aparece con un evento entra con la entrada del grupo. Está desactivado para un elemento que no espera ningún evento, salvo un sonido de la biblioteca, que suena sea cual sea su **Cuándo**.
 
 Los ejemplos vienen de las plataformas del perfil, así que los elementos de un mismo evento muestran al mismo espectador, y las filas de un top son de su plataforma. Los overlays que pusiste dentro no los reciben.
 

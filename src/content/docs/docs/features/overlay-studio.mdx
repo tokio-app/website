@@ -177,7 +177,7 @@ A spoken message uses text-to-speech with a voice, **Speed**, **Pitch** and the 
 | **Always plays**      | Plays while the overlay is on. With **Loop**, it's background music. Inside a group that shows on an event, it plays each time the group comes in. |
 | **Plays on an event** | Plays when its **Trigger** fires, after its **Delay (s)**.                                                                                         |
 
-In a browser tab, a sound plays only after a click on the page. In OBS, turn on **Control audio via OBS** in the browser source's properties so the sound reaches your stream's mix. Two browser sources of one overlay each play its sounds.
+In a browser tab, a sound plays only after a click on the page. In OBS, turn on **Control audio via OBS** in the browser source's properties to give its sound a slider in the **Audio Mixer**. Two browser sources of one overlay both play its sounds, so mute one of them there.
 
 ## Cameras
 
@@ -229,7 +229,7 @@ If you remove an official overlay you embedded, its element shows nothing until 
 
 ## Portrait and landscape
 
-With **Canvas** on **Both**, one overlay has a portrait view (1080 × 1920) and a landscape one (1920 × 1080). Each element and group has its own place, size, turn and hiding per view. Everything else is shared: the elements, triggers, counters and sounds.
+With **Canvas** on **Both**, one overlay has a portrait view (1080 × 1920) and a landscape one (1920 × 1080). Each element and group has its own position, size, rotation, flip and hiding per view. Everything else is shared: the elements, triggers, counters and sounds.
 
 The second view is laid out from the first:
 
@@ -253,7 +253,7 @@ An older Tokio shows the first view, and its next save of the overlay drops the 
 
 The shooting-star button, **Test the elements and groups that react to events**, plays every element and group that reacts once, with sample values, in the editor and on your stream. It's off while nothing reacts to events.
 
-**Test** on an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react. An element in a group that shows on an event plays with the group's entrance. It's off for an element that waits for no event.
+**Test** on an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react. An element in a group that shows on an event plays with the group's entrance. It's off for an element that waits for no event, except a library sound, which plays whatever its **When**.
 
 The samples come from the profile's platforms, so one event's elements show the same viewer, and a top's rows are its platform's. Embedded overlays don't get them.
 
