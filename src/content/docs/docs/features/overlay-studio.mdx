@@ -71,7 +71,7 @@ Each element's and group's **When** sets how it reacts:
   alt="The follow message's When: Shows on an event, on Follow, with Pop as its entrance, Slide down as its exit, 5 seconds on screen and no delay"
 />
 
-A group reacts as one, while its elements keep their own **When**: an element can bounce on each gift while its group floats.
+A group reacts as one, while its elements keep their own **When**: an element can bounce on each gift while its group floats. An embedded alert has no trigger of its own: it follows its alert (see [Embedding overlays](#embedding-overlays)).
 
 The **Trigger** picker has the same events, filters and [minimums](/docs/features/alerts/#minimums) as [alerts](/docs/features/alerts/#triggers), without **From**. On **Like**, the element reacts every time your viewers send another 100 likes in total; change that number in the field next to the trigger.
 
@@ -225,6 +225,13 @@ If your games overlay has more than one column, each column is in the list too (
 
 On your stream, each one is the real overlay at its own address, live. An alert from another profile shows nothing, and the editor calls it **Deleted alert**.
 
+An embedded alert shows the alert's image or video each time the alert plays, whether or not you also use the alert's own overlay. The alert's sound or spoken message plays as always, not from this overlay; to play sounds in it, add a [sound](#sounds). Its **When** is one of two:
+
+- **Always on screen**: the image or video shows and goes inside a box that stays put.
+- **Shows when the alert plays**: the box stays hidden until the image or video shows, comes in with its **Entrance** and leaves with its **Exit** once it's over.
+
+It has no trigger or delay of its own, since the alert decides when and for how long. If you set one to move before, it now stays on screen.
+
 If you remove an official overlay you embedded, its element shows nothing until you install it again.
 
 ## Portrait and landscape
@@ -251,9 +258,9 @@ An older Tokio shows the first view, and its next save of the overlay drops the 
 
 ## Test
 
-The shooting-star button, **Test the elements and groups that react to events**, plays every element and group that reacts once, with sample values, in the editor and on your stream. It's off while nothing reacts to events.
+The shooting-star button, **Test the elements and groups that react to events**, plays every element and group that reacts once, with sample values, in the editor and on your stream. It also shows each embedded alert's image or video, in this overlay only and without the alert's sound. It's off while nothing reacts to events and there's no embedded alert.
 
-**Test** on an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react. An element in a group that shows on an event plays with the group's entrance. It's off for an element that waits for no event, except a library sound, which plays whatever its **When**.
+**Test** on an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react. An element in a group that shows on an event plays with the group's entrance. It's off for an element that waits for no event, except a library sound or an embedded alert, which play whatever their **When**.
 
 The samples come from the profile's platforms, so one event's elements show the same viewer, and a top's rows are its platform's. Embedded overlays don't get them.
 
@@ -285,7 +292,7 @@ The editor offers only what the active profile's platforms send: the triggers, t
 - LIVE numbers, counters, lists and goal bars show samples: each counter reads 12, and every bar shows 60% full.
 - An installed overlay shows its own sample data.
 - The countdown and the games overlay show the previews from their own pages, scaled to the element's box. They're close, not exact: check them in your streaming app.
-- An alert's overlay is a box with the alert's name, since it only shows its image or video while the alert plays.
+- An alert's overlay is a box with the alert's name, since it only shows its image or video while the alert plays. On **Test**, the box shows the image or video, a video heard only with **Canvas sound** on.
 
 </details>
 
