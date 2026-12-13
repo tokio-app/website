@@ -17,7 +17,7 @@ Subscribe with `tokio.on(TOKIO_EVENTS.<NAME>, callback)`. Over a raw WebSocket, 
 | `ENVELOPE`       | `tokio:event:envelope`     | A treasure envelope or a Super Fan box is sent  |
 | `SUPER_FAN`      | `tokio:event:superfan`     | A viewer becomes a Super Fan                    |
 | `SUPER_FAN_BOX`  | `tokio:event:superfanbox`  | A Super Fan box is sent, before its `ENVELOPE`  |
-| `SUPER_FAN_JOIN` | `tokio:event:superfanjoin` | A Super Fan Tokio knows joins the LIVE          |
+| `SUPER_FAN_JOIN` | `tokio:event:superfanjoin` | A Super Fan joins the LIVE                      |
 | `MEMBER_JOIN`    | `tokio:event:memberjoin`   | A viewer joins the LIVE                         |
 | `ROOM_USER`      | `tokio:event:roomuser`     | The viewer count and top viewers change         |
 | `SUBSCRIBE`      | `tokio:event:subscribe`    | A viewer subscribes, renews or becomes a member |
