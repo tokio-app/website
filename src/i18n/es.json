@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tokio: haz que tu Live Stream reaccione",
-    "description": "Haz que tu Live Stream reaccione a tus espectadores: texto a voz, pedidos de canciones, alertas, acciones en Minecraft, un temporizador y overlays."
+    "description": "Haz que tu Live Stream reaccione a tus espectadores: texto a voz, pedidos de canciones, alertas, acciones en Minecraft, un temporizador, encuestas y overlays."
   },
   "header": {
     "nav": "Principal",
@@ -175,6 +175,10 @@
           "title": "Temporizador",
           "text": "Un reloj al que los espectadores le suman tiempo: 1 segundo por moneda, Bit o Kick."
         },
+        "polls": {
+          "title": "Encuestas",
+          "text": "Tus espectadores votan escribiendo un número, o con regalos, Bits, Super Chats y Kicks."
+        },
         "studio": {
           "title": "Overlay Studio",
           "text": "Tus propios overlays, con texto, imágenes, cámaras y otros overlays."
@@ -277,7 +281,7 @@
     "title": "Acerca de y licencia",
     "description": "Quién hace Tokio, su licencia, los servicios en línea que usa y qué pasa con tus datos.",
     "heading": "Acerca de Tokio",
-    "intro": "Tokio es una app de escritorio gratis y de código abierto que se conecta a tu stream en vivo y reacciona con texto a voz, pedidos de canciones, alertas, acciones en Minecraft, un temporizador y overlays, incluidos los que creas tú. La hacen Italo Alfaro y colaboradores, y se desarrolla abiertamente en <a href=\"{repo}\">GitHub</a>.",
+    "intro": "Tokio es una app de escritorio gratis y de código abierto que se conecta a tu stream en vivo y reacciona con texto a voz, pedidos de canciones, alertas, acciones en Minecraft, un temporizador, encuestas y overlays, incluidos los que creas tú. La hacen Italo Alfaro y colaboradores, y se desarrolla abiertamente en <a href=\"{repo}\">GitHub</a>.",
     "copyright": "© 2026 Italo Alfaro y colaboradores.",
     "licenseTitle": "Licencia",
     "license": [

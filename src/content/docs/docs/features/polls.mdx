@@ -1,0 +1,124 @@
+---
+title: Polls
+description: Polls on your stream that viewers vote in by typing an option's number, or with gifts, Bits, Super Chats and Kicks.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../components/Screenshot.astro";
+
+A poll on your stream: viewers vote by typing an option's number, or by sending gifts, Bits, Super Chats or Kicks.
+
+<Screenshot
+  name="polls-running"
+  alt="A poll running in Tools → Polls and giveaways: Which game next? with Minecraft, Roblox and Fortnite, each with its gift, the time left and the controls"
+/>
+
+<Steps>
+
+1. In **Tools**, open **Polls and giveaways**.
+2. Under **Setup**, write the **Question** and the **Options**.
+3. Under **How viewers vote**, pick how viewers on each platform vote.
+4. Add the polls overlay to your streaming app (see [Adding an overlay](/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Press **Start poll**.
+
+</Steps>
+
+## Controls
+
+| Button         | What it does                                                                  |
+| -------------- | ----------------------------------------------------------------------------- |
+| **Start poll** | Starts the poll set up under **Setup**, in place of one that runs.            |
+| **End now**    | Ends it before its time, and shows the result for as long as **Result** says. |
+| **Cancel**     | Takes the poll off at once. Once it ends, it's called **Hide**.               |
+
+The poll keeps running when you leave its page. Votes count only while it runs.
+
+## Setup
+
+<Screenshot
+  name="polls-setup"
+  alt="Setup: three options, A color each, Leader on top, the time and how long the result shows"
+/>
+
+- **Options** take 2 to 6, and a blank one is left out when the poll starts. Viewers type an option's number to vote.
+- **A color each** draws each option in its own color, for team battles. **Leader on top** moves the options by their votes as they come in, and each keeps its number.
+- **Time** is how long the poll runs, or check **Until I end it**. **Result** is how long the result stays after it ends, or check **Until I hide it**.
+- **Instructions** is the line that tells viewers how to vote. Leave it empty for Tokio's, which follows how they vote, write your own, or check **Hide them**. Who won shows at the end either way.
+
+## How viewers vote
+
+Each of your profile's [platforms](/docs/connect/#several-platforms-together) has a tab, with its own way to vote:
+
+| Way                    | What counts                                                                                         | Platforms |
+| ---------------------- | --------------------------------------------------------------------------------------------------- | --------- |
+| **Typing its number**  | A message that's only an option's number, like `2`. One vote per viewer, and their last one counts. | All       |
+| **Typing and sending** | Typing, plus what viewers send, which adds votes for the option they typed                          | All       |
+| **Sending only**       | Each option's gifts, which vote for it whatever was typed. Typing doesn't count.                    | TikTok    |
+
+<Screenshot
+  name="polls-twitch"
+  alt="How viewers vote on Twitch: Typing and sending, every 100 Bits worth 1 vote"
+/>
+
+With **Typing and sending**, a rate sets what a payment is worth, like **Every 100 Bits are worth 1 vote**. Each starts at about a cent a vote:
+
+| Platform | What viewers send | Starts at            |
+| -------- | ----------------- | -------------------- |
+| TikTok   | Coins             | 1 vote per coin      |
+| Twitch   | Bits              | 1 vote per Bit       |
+| YouTube  | Super Chats       | 100 votes per dollar |
+| Kick     | Kicks             | 1 vote per Kick      |
+
+- A cheer, Super Chat or Kicks votes for the first option number in its message, so `go 2!` votes for option 2. Without one, it votes for the option the viewer typed, and without that, for nothing.
+- Payments can add fractions of a vote, and the total shows whole. A Super Chat whose amount Tokio can't read adds nothing.
+
+### TikTok's gifts
+
+On **Typing and sending**, **What counts** picks which gifts add votes for the number the viewer typed:
+
+- **Coins**: any gift, by its coins, at the rate.
+- **Chosen gifts**: only the gifts you pick, each worth the votes you set, 1 to start.
+
+On **Sending only**, each option gets one or more gifts, each worth the votes you set: say a Rose for Minecraft, and a Lion worth 100 votes for Roblox.
+
+<Screenshot
+  name="polls-tiktok"
+  alt="How viewers vote on TikTok: Sending only, with a Rose and a Finger Heart worth 5 votes for Minecraft, a Lion worth 100 votes for Roblox and an Ice Cream Cone for Fortnite"
+/>
+
+**Start poll** says what's missing when an option has no gift, a gift is on two options, or no gift is chosen. A streak of gifts counts each gift once.
+
+## On stream
+
+The overlay shows the poll while it runs and its result. An option's gifts show one at a time, and when only gifts count (TikTok alone, on **Sending only**), they take the place of its number.
+
+To show it inside an overlay of your own, pick **Polls and giveaways** in an [Overlay element](/docs/features/overlay-studio/#embedding-overlays) of Overlay Studio.
+
+Set the rest in **Look**, under a preview that stays in view:
+
+<Screenshot
+  name="polls-look"
+  alt="Look: the poll's preview, and the colors of the card, text, accent, bars, bar background and border"
+/>
+
+| Setting               | What it changes                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Colors**            | The card, text, accent, bars, bar background and border. Each can be see-through.                                                         |
+| **Roundness**         | The corners: 0 is square, 50 as Tokio draws them, 100 twice as round.                                                                     |
+| **Border width**      | 0 for none, up to 10.                                                                                                                     |
+| **Bar thickness**     | The bars' height, 50 to 300%.                                                                                                             |
+| **Spacing**           | **Compact**, **Normal** or **Roomy** rows.                                                                                                |
+| **Shows**             | The question, the time left and the total votes.                                                                                          |
+| **Each option shows** | **Its percent**, **Its votes** or **Both**.                                                                                               |
+| **Size**              | The cards' size, 50 to 200%.                                                                                                              |
+| **Font**              | A font on your computer. For a streaming app on another computer, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound). |
+| **Cards grow from**   | **The top** or **The bottom** of the browser source.                                                                                      |
+
+## Profiles and restarts
+
+Each profile has its own setup and look. A running poll lives only in Tokio, so switching profiles or closing Tokio ends it without a result. **Pause everything** doesn't stop it.

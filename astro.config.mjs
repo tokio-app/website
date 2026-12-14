@@ -123,6 +123,7 @@ export default defineConfig({
           translations: { es: "Herramientas" },
           items: [
             "docs/features/countdown-timer",
+            "docs/features/polls",
             "docs/features/overlay-studio",
             // Under Overlay Studio, its own name is enough, in every language
             {
