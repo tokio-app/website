@@ -124,6 +124,8 @@ export default defineConfig({
           items: [
             "docs/features/countdown-timer",
             "docs/features/polls",
+            "docs/features/giveaways",
+            "docs/features/wheel",
             "docs/features/overlay-studio",
             // Under Overlay Studio, its own name is enough, in every language
             {

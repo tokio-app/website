@@ -1,0 +1,83 @@
+---
+title: Ruleta
+description: Una ruleta en tu stream que giran tú y tus espectadores, con un comando del chat, regalos, Bits, Super Chats, Kicks o puntos del canal.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Una ruleta en tu stream, para retos, recompensas o para elegir quién sigue. La giras desde Tokio, y tus espectadores también: con un comando del chat, regalos, Bits, Super Chats, Kicks o una recompensa de puntos del canal de Twitch.
+
+<Screenshot
+  name="wheel-running"
+  alt="La ruleta en el stream en Herramientas → Encuestas y sorteos: una ruleta de retos que cayó en Habla con acento, girada por Maya con un Doughnut, dos giros en espera y los últimos resultados"
+/>
+
+<Steps>
+
+1. En **Herramientas**, abre **Encuestas y sorteos** y luego **Ruleta**.
+2. En **Segmentos**, escribe dónde puede caer.
+3. En **Giros**, elige qué más la gira además del botón **Girar**.
+4. Agrega el overlay de encuestas a tu app de streaming, si todavía no está (mira [cómo agregar un overlay](/es/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Presiona **Mostrar ruleta**.
+
+</Steps>
+
+## Controles
+
+| Botón              | Qué hace                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| **Mostrar ruleta** | Pone en el stream la ruleta configurada abajo, en lugar de la que se muestre. Los giros cuentan solo mientras se muestra. |
+| **Girar**          | La gira una vez.                                                                                                          |
+| **Ocultar**        | La quita, con los giros que esperan.                                                                                      |
+
+Los giros esperan su turno, hasta 50, y cada uno cae en un segmento según su probabilidad. **Últimos resultados** muestra los 20 más recientes desde que mostraste la ruleta, con quién la giró y cómo.
+
+## Configuración
+
+- **Título** se muestra sobre la ruleta. Déjalo vacío para no mostrar ninguno.
+- **Duración del giro** es cuánto gira, de 3 a 30 segundos. **Resultado** es cuánto se muestra su resultado antes del siguiente giro, de 1 a 60 segundos.
+- **Instrucciones** es la línea que dice cómo girarla. Déjala vacía para usar la de Tokio, que nombra las formas que activaste, escribe la tuya o marca **Ocultarlas**.
+- **Solo en pantalla mientras gira** saca la ruleta del overlay entre giros: aparece cuando empieza un giro y se va cuando se mostró su resultado.
+
+## Segmentos
+
+<Screenshot
+  name="wheel-segments"
+  alt="Segmentos: seis retos, cada uno con su probabilidad y su color, Habla con acento con una probabilidad de 2 y Reto sorpresa con 0.3"
+/>
+
+- Una ruleta tiene de 2 a 24 segmentos, cada uno con su texto, su probabilidad y su color. Uno en blanco se muestra como "Segmento 2".
+- Una **probabilidad** de 2 cae el doble que una de 1, y el tamaño de cada segmento en la ruleta sigue su probabilidad.
+- **Quitar cada resultado** saca de la ruleta el segmento en el que cae un giro, cuando se mostró su resultado, así cada uno sale una sola vez. El último siempre queda, y **Mostrar ruleta** los trae todos de vuelta.
+
+## Giros
+
+<Screenshot
+  name="wheel-spins"
+  alt="Giros: Girar con un comando del chat, !spin con una espera de 300 segundos por espectador, quién puede girarla, una Rose de 1 giro y un Doughnut de 3 en TikTok, y los puntos del canal de Twitch"
+/>
+
+| Qué la gira                   | Cómo                                                                                                                                                                                                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Un comando del chat**       | Marca **Girar con un comando del chat**. Tus espectadores escriben solo el **Comando**, `!spin` si no lo cambias, en mayúsculas o minúsculas. **Espera por espectador** es cuánto tarda en volver a contar el comando del mismo espectador, y **Quién puede girarla** lo limita a algunos roles. |
+| **Regalos de TikTok**         | En **Lo que envían**, elige los regalos y cuántos giros vale cada uno.                                                                                                                                                                                                                           |
+| **Bits, Super Chats y Kicks** | En la pestaña de su plataforma, actívalos y pon una tarifa, como **Cada 100 Bits la giran 1 vez**. Lo que sobra espera al próximo pago del espectador.                                                                                                                                           |
+| **Puntos del canal**          | En un perfil con Twitch, escribe el título de una recompensa en **Puntos del canal de Twitch**: cada vez que un espectador la canjea, la ruleta gira una vez.                                                                                                                                    |
+
+:::caution
+Si la giran con regalos o pagos, deja sus segmentos para retos y diversión, no para premios: un premio que se gana con un giro pagado cuenta como lotería.
+:::
+
+## En el stream
+
+La ruleta se muestra en el overlay de encuestas, junto a una encuesta y un sorteo cuando están en curso. Después de un giro, su resultado se muestra debajo de la ruleta con quién la giró, y cuántos giros esperan se muestra junto a las instrucciones. **Aspecto** define sus colores, su tamaño y si se muestra su título: mira [En el stream](/es/docs/features/polls/#en-el-stream) en Encuestas.
+
+## Perfiles y reinicios
+
+Cada perfil tiene su propia configuración. La ruleta y sus últimos resultados viven solo en Tokio, así que cambiar de perfil o cerrar Tokio los quita. **Pausar todo** no la detiene.

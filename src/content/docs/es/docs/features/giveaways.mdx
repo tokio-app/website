@@ -1,0 +1,86 @@
+---
+title: Sorteos
+description: Sorteos en tu stream en los que tus espectadores participan escribiendo una palabra en el chat, con nombres que pasan, una ruleta o eliminaciones.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Un sorteo en tu stream: tus espectadores participan escribiendo una palabra en el chat, y Tokio sortea a los ganadores en el overlay.
+
+<Screenshot
+  name="giveaways-running"
+  alt="Un sorteo en curso en Herramientas → Encuestas y sorteos: eliminaciones por una camiseta firmada con 11 participantes que quedan, los controles y los dos ganadores"
+/>
+
+<Steps>
+
+1. En **Herramientas**, abre **Encuestas y sorteos** y luego **Sorteo**.
+2. En **Configuración**, escribe el **Premio**. Tus espectadores participan escribiendo la **Palabra para participar**, `!join` si no la cambias.
+3. En **El sorteo**, elige cómo se sortean los ganadores en el stream.
+4. Agrega el overlay de encuestas a tu app de streaming, si todavía no está (mira [cómo agregar un overlay](/es/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Presiona **Abrir inscripciones** y, cuando quieras, **Sortear ganadores**.
+
+</Steps>
+
+Participar siempre es gratis: los regalos y los pagos nunca suman participaciones, porque pagar por una oportunidad de ganar un premio cuenta como lotería.
+
+## Controles
+
+| Botón                    | Qué hace                                                                                                    |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| **Abrir inscripciones**  | Abre el sorteo de **Configuración**, en lugar del que esté en curso.                                        |
+| **Cerrar inscripciones** | Deja de aceptar participantes.                                                                              |
+| **Sortear ganadores**    | Cierra las inscripciones si están abiertas, elige a los ganadores al azar y muestra el sorteo en el stream. |
+| **Cancelar**             | Quita el sorteo. Cuando ya se sorteó, se llama **Ocultar**.                                                 |
+| **Volver a sortear**     | Junto a cada ganador, ya sorteado: lo reemplaza por alguien que no ganó este sorteo, también en el stream.  |
+
+Una participación es la palabra sola en un mensaje, en mayúsculas o minúsculas, y cuenta una vez por espectador mientras las inscripciones están abiertas. Si participaron menos personas que ganadores, ganan todos los que participaron.
+
+## Configuración
+
+<Screenshot
+  name="giveaways-setup"
+  alt="Configuración: el premio, la palabra para participar, quién puede participar, Los ganadores anteriores no participan, el tiempo para inscribirse, Sortear al acabar el tiempo, dos ganadores, las instrucciones y Mostrar quién participa"
+/>
+
+- **Quién puede participar** acepta solo a los espectadores con alguno de los roles que marques. Sin marcar ninguno, puede participar cualquiera.
+- **Los ganadores anteriores no participan** deja fuera a todos los de [Ganadores anteriores](#ganadores-anteriores).
+- **Tiempo para inscribirse** es cuánto quedan abiertas las inscripciones, o marca **Hasta que las cierre**. Con un tiempo, **Sortear al acabar el tiempo** sortea apenas se acaba.
+- **Ganadores** va de 1 a 10.
+- **Instrucciones** es lo que se muestra junto a la palabra. Déjala vacía para "para participar", escribe la tuya o marca **Ocultarlas**.
+- **Mostrar quién participa** muestra a los tres últimos participantes debajo de la palabra. Tokio no puede responder en el chat, así que así ven tus espectadores que su participación contó.
+
+## El sorteo
+
+<Screenshot
+  name="giveaways-draw"
+  alt="El sorteo: Nombres que pasan, Una ruleta con los participantes o Eliminaciones, la duración del sorteo y el resultado"
+/>
+
+| Estilo                               | Lo que ven tus espectadores                                                                                                                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nombres que pasan**                | Los nombres pasan en el lugar de cada ganador, van más lento y se detienen en el ganador.                                                                                                               |
+| **Una ruleta con los participantes** | Una ruleta con los participantes gira y cae en un ganador, y luego se muestran todos los ganadores.                                                                                                     |
+| **Eliminaciones**                    | Los participantes se tachan uno por uno, rápido al principio y más lento al final, hasta que solo quedan los ganadores. Los nombres tachados quedan en su lugar, así cada espectador encuentra el suyo. |
+
+- Un sorteo muestra hasta 24 participantes. Si participaron más, las eliminaciones primero cuentan hacia atrás cuántos quedan, hasta 24.
+- **Duración del sorteo** es cuánto dura el sorteo, de 3 a 60 segundos.
+- **Resultado** es cuánto quedan los ganadores en el stream después del sorteo, o marca **Hasta que lo oculte**.
+
+## Ganadores anteriores
+
+Cada ganador queda en **Ganadores anteriores** con el premio y cuándo ganó, del más reciente al más antiguo, hasta 500 por perfil. Si vuelves a sortear, el nuevo ganador también toma ahí el lugar del anterior. **Borrar ganadores**, el botón de la papelera, los borra todos después de preguntar.
+
+## En el stream
+
+El sorteo se muestra en el overlay de encuestas, junto a una encuesta y la ruleta cuando están en curso. Su tarjeta muestra el premio, la palabra, el tiempo que queda para inscribirse y cuántos participan, y luego el sorteo y quién ganó. **Aspecto** define sus colores, su tamaño y qué muestra: mira [En el stream](/es/docs/features/polls/#en-el-stream) en Encuestas.
+
+## Perfiles y reinicios
+
+Cada perfil tiene su propia configuración y sus ganadores anteriores. Un sorteo en curso vive solo en Tokio, así que cambiar de perfil o cerrar Tokio lo quita; los ganadores ya sorteados quedan en **Ganadores anteriores**. **Pausar todo** no lo detiene.
