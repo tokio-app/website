@@ -1,0 +1,86 @@
+---
+title: Giveaways
+description: Giveaways on your stream that viewers join by typing a keyword in chat, drawn with rolling names, a wheel or eliminations.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../components/Screenshot.astro";
+
+A giveaway on your stream: viewers join by typing a keyword in chat, and Tokio draws the winners on the overlay.
+
+<Screenshot
+  name="giveaways-running"
+  alt="A giveaway drawing in Tools → Polls and giveaways: an elimination for a signed jersey with 11 entrants left, the controls and the two winners"
+/>
+
+<Steps>
+
+1. In **Tools**, open **Polls and giveaways**, then **Giveaway**.
+2. Under **Setup**, write the **Prize**. Viewers join by typing the **Keyword to join**, `!join` unless you change it.
+3. Under **The draw**, pick how the winners are drawn on stream.
+4. Add the polls overlay to your streaming app, if it isn't there yet (see [Adding an overlay](/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Press **Open entries**, then **Draw winners** when you're ready.
+
+</Steps>
+
+Joining is always free: gifts and payments never add entries, since a paid chance at a prize counts as a lottery.
+
+## Controls
+
+| Button            | What it does                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| **Open entries**  | Opens the giveaway set up under **Setup**, in place of one that runs.                                   |
+| **Close entries** | Stops taking entries.                                                                                   |
+| **Draw winners**  | Closes entries if they're open, picks the winners at random and plays the draw on stream.               |
+| **Cancel**        | Takes the giveaway off. Once it's drawn, it's called **Hide**.                                          |
+| **Redraw**        | Next to each winner once drawn: replaces them with someone who hasn't won this giveaway, on stream too. |
+
+An entry is the keyword alone in a message, in any case, and counts once per viewer while entries are open. When fewer people entered than there are winners, everyone who entered wins.
+
+## Setup
+
+<Screenshot
+  name="giveaways-setup"
+  alt="Setup: the prize, the keyword to join, who can join, Past winners can't join, the entry time, Draw when time's up, two winners, the instructions and Show who joins"
+/>
+
+- **Who can join** takes entries only from viewers with one of the roles you check. With none checked, anyone can join.
+- **Past winners can't join** keeps out everyone in [Past winners](#past-winners).
+- **Entry time** is how long entries stay open, or check **Until I close them**. With a time, **Draw when time's up** draws as soon as it runs out.
+- **Winners** takes 1 to 10.
+- **Instructions** is what shows beside the keyword. Leave it empty for "to enter", write your own, or check **Hide them**.
+- **Show who joins** shows the newest three entrants under the keyword. Tokio can't reply in chat, so this is how viewers see that their entry counted.
+
+## The draw
+
+<Screenshot
+  name="giveaways-draw"
+  alt="The draw: Names roll, A wheel of entrants or Eliminations, the draw time and the result"
+/>
+
+| Style                   | What viewers see                                                                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Names roll**          | Names roll in each winner's place, slow down and stop on the winner.                                                                                                    |
+| **A wheel of entrants** | A wheel of the entrants spins and lands on a winner, then every winner shows.                                                                                           |
+| **Eliminations**        | Entrants are struck out one by one, quickly at first and slower at the end, until only the winners are left. Struck names stay in place, so viewers can find their own. |
+
+- A draw shows up to 24 entrants. When more people entered, an elimination first counts down how many are left to 24.
+- **Draw time** is how long the draw plays, 3 to 60 seconds.
+- **Result** is how long the winners stay on stream after the draw, or check **Until I hide it**.
+
+## Past winners
+
+Every winner is kept in **Past winners** with the prize and when they won, newest first, up to 500 per profile. When you redraw, the new winner takes the old one's place there too. **Clear winners**, the trash button, deletes them all after asking.
+
+## On stream
+
+The giveaway shows on the polls overlay, with a poll and the wheel when they run. Its card shows the prize, the keyword, the time left to join and how many entered, then the draw and who won. **Look** sets its colors, size and what it shows: see [On stream](/docs/features/polls/#on-stream) in Polls.
+
+## Profiles and restarts
+
+Each profile has its own setup and past winners. A running giveaway lives only in Tokio, so switching profiles or closing Tokio takes it off; winners already drawn stay in **Past winners**. **Pause everything** doesn't stop it.

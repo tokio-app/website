@@ -6,7 +6,7 @@ description: Polls on your stream that viewers vote in by typing an option's num
 import { Steps } from "@astrojs/starlight/components";
 import Screenshot from "../../../../components/Screenshot.astro";
 
-A poll on your stream: viewers vote by typing an option's number, or by sending gifts, Bits, Super Chats or Kicks.
+A poll on your stream: viewers vote by typing an option's number, or by sending gifts, Bits, Super Chats or Kicks. The same tool runs [giveaways](/docs/features/giveaways/) and a [wheel](/docs/features/wheel/), on the same overlay.
 
 <Screenshot
   name="polls-running"
@@ -95,29 +95,29 @@ On **Sending only**, each option gets one or more gifts, each worth the votes yo
 
 ## On stream
 
-The overlay shows the poll while it runs and its result. An option's gifts show one at a time, and when only gifts count (TikTok alone, on **Sending only**), they take the place of its number.
+The overlay shows the poll while it runs and its result, with a [giveaway](/docs/features/giveaways/) and the [wheel](/docs/features/wheel/) under it when they run. An option's gifts show one at a time, and when only gifts count (TikTok alone, on **Sending only**), they take the place of its number.
 
 To show it inside an overlay of your own, pick **Polls and giveaways** in an [Overlay element](/docs/features/overlay-studio/#embedding-overlays) of Overlay Studio.
 
-Set the rest in **Look**, under a preview that stays in view:
+**Look** sets how every card looks, the poll's, the giveaway's and the wheel's, under a preview with a tab for each that stays in view:
 
 <Screenshot
   name="polls-look"
-  alt="Look: the poll's preview, and the colors of the card, text, accent, bars, bar background and border"
+  alt="Look: tabs for the poll, the giveaway and the wheel over the poll's preview, and the colors of the card, text, accent, bars, bar background and border"
 />
 
-| Setting               | What it changes                                                                                                                           |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Colors**            | The card, text, accent, bars, bar background and border. Each can be see-through.                                                         |
-| **Roundness**         | The corners: 0 is square, 50 as Tokio draws them, 100 twice as round.                                                                     |
-| **Border width**      | 0 for none, up to 10.                                                                                                                     |
-| **Bar thickness**     | The bars' height, 50 to 300%.                                                                                                             |
-| **Spacing**           | **Compact**, **Normal** or **Roomy** rows.                                                                                                |
-| **Shows**             | The question, the time left and the total votes.                                                                                          |
-| **Each option shows** | **Its percent**, **Its votes** or **Both**.                                                                                               |
-| **Size**              | The cards' size, 50 to 200%.                                                                                                              |
-| **Font**              | A font on your computer. For a streaming app on another computer, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound). |
-| **Cards grow from**   | **The top** or **The bottom** of the browser source.                                                                                      |
+| Setting               | What it changes                                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Colors**            | The card, text, accent, bars, bar background and border. Each can be see-through.                                                          |
+| **Roundness**         | The corners: 0 is square, 50 as Tokio draws them, 100 twice as round.                                                                      |
+| **Border width**      | 0 for none, up to 10.                                                                                                                      |
+| **Bar thickness**     | A poll's bars' height, 50 to 300%.                                                                                                         |
+| **Spacing**           | **Compact**, **Normal** or **Roomy** rows.                                                                                                 |
+| **Shows**             | Every card's title (the question, the prize, the wheel's title), the time left (a poll's, a giveaway's entries) and the votes and entries. |
+| **Each option shows** | In a poll: **Its percent**, **Its votes** or **Both**.                                                                                     |
+| **Size**              | The cards' size, 50 to 200%.                                                                                                               |
+| **Font**              | A font on your computer. For a streaming app on another computer, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).  |
+| **Cards grow from**   | **The top** or **The bottom** of the browser source.                                                                                       |
 
 ## Profiles and restarts
 

@@ -6,7 +6,7 @@ description: Encuestas en tu stream en las que tus espectadores votan escribiend
 import { Steps } from "@astrojs/starlight/components";
 import Screenshot from "../../../../../components/Screenshot.astro";
 
-Una encuesta en tu stream: tus espectadores votan escribiendo el número de una opción, o enviando regalos, Bits, Super Chats o Kicks.
+Una encuesta en tu stream: tus espectadores votan escribiendo el número de una opción, o enviando regalos, Bits, Super Chats o Kicks. La misma herramienta hace [sorteos](/es/docs/features/giveaways/) y una [ruleta](/es/docs/features/wheel/), en el mismo overlay.
 
 <Screenshot
   name="polls-running"
@@ -95,29 +95,29 @@ En **Solo enviando**, cada opción recibe uno o más regalos, cada uno con los v
 
 ## En el stream
 
-El overlay muestra la encuesta mientras está en curso y su resultado. Los regalos de una opción se muestran de a uno, y cuando solo cuentan los regalos (TikTok sola, en **Solo enviando**), ocupan el lugar de su número.
+El overlay muestra la encuesta mientras está en curso y su resultado, con un [sorteo](/es/docs/features/giveaways/) y la [ruleta](/es/docs/features/wheel/) debajo cuando están en curso. Los regalos de una opción se muestran de a uno, y cuando solo cuentan los regalos (TikTok sola, en **Solo enviando**), ocupan el lugar de su número.
 
 Para mostrarla dentro de un overlay tuyo, elige **Encuestas y sorteos** en un [elemento Overlay](/es/docs/features/overlay-studio/#overlays-dentro-de-otro) de Overlay Studio.
 
-Ajusta lo demás en **Aspecto**, debajo de una vista previa que siempre queda a la vista:
+**Aspecto** define cómo se ve cada tarjeta, la de la encuesta, la del sorteo y la de la ruleta, debajo de una vista previa con una pestaña para cada una que siempre queda a la vista:
 
 <Screenshot
   name="polls-look"
-  alt="Aspecto: la vista previa de la encuesta y los colores de la tarjeta, el texto, el acento, las barras, el fondo de las barras y el borde"
+  alt="Aspecto: pestañas para la encuesta, el sorteo y la ruleta sobre la vista previa de la encuesta, y los colores de la tarjeta, el texto, el acento, las barras, el fondo de las barras y el borde"
 />
 
-| Ajuste                        | Qué cambia                                                                                                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Colores**                   | La tarjeta, el texto, el acento, las barras, su fondo y el borde. Cada uno puede ser transparente.                                                           |
-| **Redondez**                  | Las esquinas: 0 es cuadrada, 50 como las dibuja Tokio, 100 el doble de redonda.                                                                              |
-| **Grosor del borde**          | 0 para ninguno, hasta 10.                                                                                                                                    |
-| **Grosor de las barras**      | La altura de las barras, de 50 a 300%.                                                                                                                       |
-| **Espaciado**                 | Filas **Compacto**, **Normal** o **Amplio**.                                                                                                                 |
-| **Muestra**                   | La pregunta, el tiempo restante y el total de votos.                                                                                                         |
-| **Cada opción muestra**       | **Su porcentaje**, **Sus votos** o **Ambos**.                                                                                                                |
-| **Tamaño**                    | El tamaño de las tarjetas, de 50 a 200%.                                                                                                                     |
-| **Fuente**                    | Una fuente de tu computadora. Si tu app de streaming está en otra computadora, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido). |
-| **Las tarjetas crecen desde** | **Arriba** o **Abajo** de la fuente de navegador.                                                                                                            |
+| Ajuste                        | Qué cambia                                                                                                                                                                             |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Colores**                   | La tarjeta, el texto, el acento, las barras, su fondo y el borde. Cada uno puede ser transparente.                                                                                     |
+| **Redondez**                  | Las esquinas: 0 es cuadrada, 50 como las dibuja Tokio, 100 el doble de redonda.                                                                                                        |
+| **Grosor del borde**          | 0 para ninguno, hasta 10.                                                                                                                                                              |
+| **Grosor de las barras**      | La altura de las barras de una encuesta, de 50 a 300%.                                                                                                                                 |
+| **Espaciado**                 | Filas **Compacto**, **Normal** o **Amplio**.                                                                                                                                           |
+| **Muestra**                   | El título de cada tarjeta (la pregunta, el premio, el título de la ruleta), el tiempo restante (el de una encuesta, el de las inscripciones de un sorteo) y los votos y participantes. |
+| **Cada opción muestra**       | En una encuesta: **Su porcentaje**, **Sus votos** o **Ambos**.                                                                                                                         |
+| **Tamaño**                    | El tamaño de las tarjetas, de 50 a 200%.                                                                                                                                               |
+| **Fuente**                    | Una fuente de tu computadora. Si tu app de streaming está en otra computadora, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).                           |
+| **Las tarjetas crecen desde** | **Arriba** o **Abajo** de la fuente de navegador.                                                                                                                                      |
 
 ## Perfiles y reinicios
 

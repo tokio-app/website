@@ -1,0 +1,83 @@
+---
+title: Wheel
+description: A wheel on your stream that you and your viewers spin, with a chat command, gifts, Bits, Super Chats, Kicks or channel points.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../components/Screenshot.astro";
+
+A wheel on your stream, for dares, rewards or picking who goes next. You spin it from Tokio, and viewers can too: with a chat command, gifts, Bits, Super Chats, Kicks or a Twitch channel points reward.
+
+<Screenshot
+  name="wheel-running"
+  alt="The wheel on stream in Tools → Polls and giveaways: a dare wheel that landed on Talk in an accent, spun by Maya with a Doughnut, two spins waiting and the last results"
+/>
+
+<Steps>
+
+1. In **Tools**, open **Polls and giveaways**, then **Wheel**.
+2. Under **Segments**, write where it can land.
+3. Under **Spins**, pick what else spins it besides the **Spin** button.
+4. Add the polls overlay to your streaming app, if it isn't there yet (see [Adding an overlay](/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Press **Show wheel**.
+
+</Steps>
+
+## Controls
+
+| Button         | What it does                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------- |
+| **Show wheel** | Puts the wheel set up below on stream, in place of one that's shown. Spins count only while it's shown. |
+| **Spin**       | Spins it once.                                                                                          |
+| **Hide**       | Takes it off, with the spins still waiting.                                                             |
+
+Spins wait their turn, up to 50, and each lands on a segment by its chance. **Last results** lists the newest 20 since you showed the wheel, with who spun it and how.
+
+## Setup
+
+- **Title** shows over the wheel. Leave it empty for none.
+- **Spin time** is how long a spin turns, 3 to 30 seconds. **Result** is how long its result shows before the next spin, 1 to 60 seconds.
+- **Instructions** is the line that says how to spin it. Leave it empty for Tokio's, which names the ways you turned on, write your own, or check **Hide them**.
+- **Only on screen while it spins** keeps the wheel off the overlay between spins: it comes in when a spin starts and leaves once its result showed.
+
+## Segments
+
+<Screenshot
+  name="wheel-segments"
+  alt="Segments: six dares, each with its chance and color, Talk in an accent with a chance of 2 and Jackpot dare with 0.3"
+/>
+
+- A wheel takes 2 to 24 segments, each with its text, chance and color. A blank one shows as "Segment 2".
+- A **chance** of 2 lands twice as often as 1, and each segment's size on the wheel follows its chance.
+- **Remove each result** takes the segment a spin lands on off the wheel once its result showed, so each comes up once. The last one always stays, and **Show wheel** brings them all back.
+
+## Spins
+
+<Screenshot
+  name="wheel-spins"
+  alt="Spins: Spin with a chat command, !spin with a 300-second wait per viewer, who can spin, a Rose worth 1 spin and a Doughnut worth 3 on TikTok, and the Twitch channel points reward"
+/>
+
+| What spins it                   | How                                                                                                                                                                                                                                             |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A chat command**              | Check **Spin with a chat command**. Viewers type the **Command** alone, `!spin` unless you change it, in any case. **Wait per viewer** is how long before the same viewer's command counts again, and **Who can spin** limits it to some roles. |
+| **TikTok gifts**                | Under **What viewers send**, pick the gifts and how many spins each is worth.                                                                                                                                                                   |
+| **Bits, Super Chats and Kicks** | On their platform's tab, turn them on and set a rate, like **Every 100 Bits spin it 1 time**. What's left over waits for the viewer's next payment.                                                                                             |
+| **Channel points**              | On a profile with Twitch, write a reward's title under **Twitch channel points**: each time a viewer redeems it, the wheel spins once.                                                                                                          |
+
+:::caution
+When gifts or payments spin it, keep its segments to dares and fun, not prizes: a prize won with a paid spin counts as a lottery.
+:::
+
+## On stream
+
+The wheel shows on the polls overlay, with a poll and a giveaway when they run. After a spin, its result shows under the wheel with who spun it, and how many spins wait shows beside the instructions. **Look** sets its colors, size and whether its title shows: see [On stream](/docs/features/polls/#on-stream) in Polls.
+
+## Profiles and restarts
+
+Each profile has its own setup. The wheel and its last results live only in Tokio, so switching profiles or closing Tokio takes them off. **Pause everything** doesn't stop it.
