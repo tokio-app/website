@@ -71,7 +71,7 @@ El **Cuándo** de cada elemento y de cada grupo define cómo reacciona:
   alt="El Cuándo del mensaje de seguimiento: Aparece con un evento, con Seguir, Aparición como entrada, Deslizar hacia abajo como salida, 5 segundos en pantalla y sin espera"
 />
 
-Un grupo reacciona como un todo, y sus elementos conservan su propio **Cuándo**: un elemento puede rebotar con cada regalo mientras su grupo flota.
+Un grupo reacciona como un todo, y sus elementos conservan su propio **Cuándo**: un elemento puede rebotar con cada regalo mientras su grupo flota. Una alerta dentro de un overlay no tiene activador propio: sigue a su alerta (mira [Overlays dentro de otro](#overlays-dentro-de-otro)).
 
 El selector de **Activador** tiene los mismos eventos, filtros y [mínimos](/es/docs/features/alerts/#mínimos) que las [alertas](/es/docs/features/alerts/#activadores), sin **De**. Con **Me gusta**, el elemento reacciona cada vez que tus espectadores suman otros 100 Me gusta entre todos; cambia ese número en el campo junto al activador.
 
@@ -225,6 +225,13 @@ Si tu overlay de juegos tiene más de una columna, cada columna también está e
 
 En tu stream, cada uno es el overlay real en su propia dirección, en vivo. Una alerta de otro perfil no muestra nada, y el editor la llama **Alerta eliminada**.
 
+Una alerta dentro de un overlay muestra la imagen o el video de la alerta cada vez que suena, uses o no el overlay propio de la alerta. El sonido o el mensaje hablado de la alerta suena como siempre, no desde este overlay; para que suenen sonidos en él, agrega un [sonido](#sonidos). Su **Cuándo** es uno de dos:
+
+- **Siempre en pantalla**: la imagen o el video aparece y se va dentro de un recuadro que no se mueve.
+- **Aparece con la alerta**: el recuadro queda oculto hasta que aparece la imagen o el video, entra con su **Entrada** y sale con su **Salida** cuando termina.
+
+No tiene activador ni espera propios, porque la alerta decide cuándo y por cuánto tiempo. Si antes la pusiste a moverse, se queda en pantalla.
+
 Si quitas un overlay oficial que pusiste en un elemento, ese elemento no muestra nada hasta que lo instales de nuevo.
 
 ## Vertical y horizontal
@@ -251,9 +258,9 @@ Un Tokio más antiguo muestra la primera vista, y su próximo guardado del overl
 
 ## Probar
 
-El botón de la estrella fugaz, **Probar los elementos y grupos que reaccionan a eventos**, reproduce una vez cada elemento y grupo que reacciona, con valores de ejemplo, en el editor y en tu stream. Está desactivado mientras nada reacciona a eventos.
+El botón de la estrella fugaz, **Probar los elementos y grupos que reaccionan a eventos**, reproduce una vez cada elemento y grupo que reacciona, con valores de ejemplo, en el editor y en tu stream. También muestra la imagen o el video de cada alerta que pusiste dentro, solo en este overlay y sin el sonido de la alerta. Está desactivado mientras nada reacciona a eventos y no hay ninguna alerta dentro.
 
-**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo se reproduce con los elementos que reaccionan dentro de él. Un elemento de un grupo que aparece con un evento entra con la entrada del grupo. Está desactivado para un elemento que no espera ningún evento, salvo un sonido de la biblioteca, que suena sea cual sea su **Cuándo**.
+**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo se reproduce con los elementos que reaccionan dentro de él. Un elemento de un grupo que aparece con un evento entra con la entrada del grupo. Está desactivado para un elemento que no espera ningún evento, salvo un sonido de la biblioteca o una alerta dentro, que se reproducen sea cual sea su **Cuándo**.
 
 Los ejemplos vienen de las plataformas del perfil, así que los elementos de un mismo evento muestran al mismo espectador, y las filas de un top son de su plataforma. Los overlays que pusiste dentro no los reciben.
 
@@ -285,7 +292,7 @@ El editor ofrece solo lo que envían las plataformas del perfil activo: los acti
 - Los números del LIVE, los contadores, las listas y las barras de meta muestran ejemplos: cada contador marca 12 y toda barra se ve llena al 60 %.
 - Un overlay instalado muestra sus propios datos de ejemplo.
 - El temporizador y el overlay de juegos muestran las vistas previas de sus propias páginas, ajustadas al recuadro del elemento. Son aproximadas: revísalos en tu app de streaming.
-- El overlay de una alerta es un recuadro con el nombre de la alerta, porque solo muestra su imagen o video mientras la alerta suena.
+- El overlay de una alerta es un recuadro con el nombre de la alerta, porque solo muestra su imagen o video mientras la alerta suena. Con **Probar**, el recuadro muestra la imagen o el video, y un video se oye solo con **Sonido en el lienzo** activado.
 
 </details>
 
