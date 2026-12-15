@@ -35,19 +35,19 @@ Each overlay's row has **Duplicate overlay**, for a copy with its own URL, and *
 
 An overlay is made of elements, the things that show:
 
-| Element              | What it shows                                                                                                                                   |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Text**             | Your text, with live numbers and the event's values. See [Text](#text).                                                                         |
-| **Image or video**   | A file from the media library you use for [alerts](/docs/features/alerts/#images-and-videos). A video plays with its sound.                     |
-| **Camera**           | A camera on this computer, live. See [Cameras](#cameras).                                                                                       |
-| **Sound**            | A sound from your library, or a spoken message. Nothing shows. See [Sounds](#sounds).                                                           |
-| **Gift**             | The picture of the gift a viewer sends, or a TikTok gift you pick. TikTok and YouTube only.                                                     |
-| **Emote**            | The emote a viewer sends in chat, or one you pick from those your viewers have used.                                                            |
-| **Shape**            | A rectangle, ellipse, polygon, star, arrow, heart or speech bubble, with a **Fill**, a **Border** or both.                                      |
-| **Viewer's picture** | The profile picture of the viewer who set it off, or their initial.                                                                             |
-| **Goal bar**         | A bar that fills as a LIVE number or a [counter](#counters) comes to its goal. See [Goal bars](#goal-bars).                                     |
-| **List**             | Rows of this LIVE's top gifters or top gifted subs, or its newest followers, gifts or chat messages. See [Lists](#lists).                       |
-| **Overlay**          | An installed overlay, the countdown, the polls overlay, the games overlay or an alert's overlay. See [Embedding overlays](#embedding-overlays). |
+| Element              | What it shows                                                                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Text**             | Your text, with live numbers and the event's values. See [Text](#text).                                                                                     |
+| **Image or video**   | A file from the media library you use for [alerts](/docs/features/alerts/#images-and-videos). A video plays with its sound.                                 |
+| **Camera**           | A camera on this computer, live. See [Cameras](#cameras).                                                                                                   |
+| **Sound**            | A sound from your library, or a spoken message. Nothing shows. See [Sounds](#sounds).                                                                       |
+| **Gift**             | The picture of the gift a viewer sends, or a TikTok gift you pick. TikTok and YouTube only.                                                                 |
+| **Emote**            | The emote a viewer sends in chat, or one you pick from those your viewers have used.                                                                        |
+| **Shape**            | A rectangle, ellipse, polygon, star, arrow, heart or speech bubble, with a **Fill**, a **Border** or both.                                                  |
+| **Viewer's picture** | The profile picture of the viewer who set it off, or their initial.                                                                                         |
+| **Goal bar**         | A bar that fills as a LIVE number or a [counter](#counters) comes to its goal. See [Goal bars](#goal-bars).                                                 |
+| **List**             | Rows of this LIVE's top gifters or top gifted subs, or its newest followers, gifts or chat messages. See [Lists](#lists).                                   |
+| **Overlay**          | An installed overlay, the countdown, the polls overlay, the games overlay, an alert's overlay or a web page. See [Embedding overlays](#embedding-overlays). |
 
 To order, lock, hide and move elements together, put them in a group. The [Overlay Studio editor](/docs/features/overlay-studio-editor/) page covers groups, placing, cropping and the keyboard shortcuts.
 
@@ -219,7 +219,7 @@ Other computers on your network can't open your camera: only the overlays Tokio 
 
 ## Embedding overlays
 
-An **Overlay** element shows another overlay inside this one: pick it in **Overlay**. Crop it and round its corners like a picture. Resizing a cropped one lays its page out again at the new size, without zooming it. The list has your installed overlays, the **Countdown**, **Polls and giveaways**, the **Games overlay**, and the alerts of the active profile that show an image or video.
+An **Overlay** element shows another overlay inside this one: pick it in **Overlay**. Crop it and round its corners like a picture. Resizing a cropped one lays its page out again at the new size, without zooming it. The list has your installed overlays, the **Countdown**, **Polls and giveaways**, the **Games overlay**, **Web page**, and the alerts of the active profile that show an image or video.
 
 If your games overlay has more than one column, each column is in the list too (**Games overlay, column 2**, or **Games overlay, row 2** when it's horizontal), so you can place them apart. **Games overlay** shows all of them in one box.
 
@@ -233,6 +233,16 @@ An embedded alert shows the alert's image or video each time the alert plays, wh
 It has no trigger or delay of its own, since the alert decides when and for how long. If you set one to move before, it now stays on screen.
 
 If you remove an official overlay you embedded, its element shows nothing until you install it again.
+
+### Web pages
+
+**Web page** shows a page from the internet in your overlay, such as a widget from another service. Type its address in **Page URL**, and it shows live in the editor and on your stream.
+
+The page runs in a sandbox. It can run its own scripts and play sound, but it can't open windows, leave your overlay, send forms, download files or use your camera or microphone, and it can't reach Tokio.
+
+The address starts with `http://` or `https://`. Tokio's own pages don't go here: pick them from the list.
+
+Many sites don't let other pages show them. Then **This site doesn't let other pages show it.** shows under **Page URL**, and the page stays blank, on your stream too: add it to your streaming app as a browser source of its own instead.
 
 ## Portrait and landscape
 
@@ -294,6 +304,7 @@ The editor offers only what the active profile's platforms send: the triggers, t
 - The countdown and the games overlay show the previews from their own pages, scaled to the element's box. They're close, not exact: check them in your streaming app.
 - **Polls and giveaways** shows a sample of the poll you set up, drawn as on stream.
 - An alert's overlay is a box with the alert's name, since it only shows its image or video while the alert plays. On **Test**, the box shows the image or video, a video heard only with **Canvas sound** on.
+- A web page shows live, signed out of every site, and plays its own sound even with **Canvas sound** off. A few sites show on your stream but stay blank here.
 
 </details>
 
