@@ -160,7 +160,7 @@ Haz clic en una variable para agregar los datos del evento. El editor solo ofrec
 
 El botón de reproducir las completa con un espectador de muestra.
 
-También se aplican los reemplazos, **Quitar emojis**, las palabras prohibidas, el tiempo de espera y el largo de la cola de la [página TTS](/es/docs/features/text-to-speech/). Una palabra prohibida en un nombre o un comentario omite toda la alerta, con su imagen o video. Con un espectador en la lista de bloqueados, solo se omite el mensaje.
+También se aplican los reemplazos, **Quitar emojis**, las palabras prohibidas, el tiempo de espera y el largo de la cola de la [página TTS](/es/docs/features/text-to-speech/), y el **Largo máximo del mensaje** para `{comment}` y `{translation}`. Una palabra prohibida en un nombre o un comentario omite toda la alerta, con su imagen o video. Con un espectador en la lista de bloqueados, solo se omite el mensaje.
 
 ## Imágenes y videos
 
@@ -199,7 +199,7 @@ Copia la URL desde la fila de la alerta, [agrégala a tu app de streaming](/es/d
   alt="La pestaña Sonidos de la Biblioteca con cuatro sonidos y su duración, junto a la pestaña Imágenes y videos"
 />
 
-En **Imágenes y videos**, el botón del enlace, **Agregar desde URL**, descarga una imagen o un video desde un enlace: un png, jpg, gif, webp, mp4 o webm de hasta 50 MB, con el nombre del enlace. Tokio revisa el archivo en sí, así que rechaza un enlace a cualquier otra cosa y muestra el motivo debajo del campo.
+En **Imágenes y videos**, el botón del enlace, **Agregar desde URL**, descarga una imagen o un video desde un enlace: un png, jpg, gif, webp, mp4 o webm de hasta 50 MB, con el nombre del enlace. Tokio revisa el archivo en sí, así que rechaza un enlace a cualquier otra cosa, como una foto AVIF o HEIC o un M4A, y muestra el motivo debajo del campo. También rechaza un enlace al propio servidor de Tokio.
 
 Si eliminas un archivo, se quita de todas las alertas, después de que confirmes, y se vacían los elementos de Overlay Studio que lo mostraban.
 

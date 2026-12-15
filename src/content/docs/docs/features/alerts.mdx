@@ -160,7 +160,7 @@ Click a variable to add the event's details. The editor offers only the ones you
 
 The play button fills them with a sample viewer.
 
-The [TTS page's](/docs/features/text-to-speech/) replacements, **Remove emojis**, banned words, cooldown and queue length apply too. A banned word in a name or comment skips the whole alert, image or video included. For a viewer on the block list, only the message is left out.
+The [TTS page's](/docs/features/text-to-speech/) replacements, **Remove emojis**, banned words, cooldown and queue length apply too, and so does **Max message length** to `{comment}` and `{translation}`. A banned word in a name or comment skips the whole alert, image or video included. For a viewer on the block list, only the message is left out.
 
 ## Images and videos
 
@@ -199,7 +199,7 @@ Copy it from the alert's row, [add it to your streaming app](/docs/guides/adding
   alt="The Library's Sounds tab with four sounds and their lengths, next to the Images and videos tab"
 />
 
-On **Images and videos**, the link button, **Add from URL**, downloads an image or video from a link: a png, jpg, gif, webp, mp4 or webm up to 50 MB, named after the link. Tokio checks the file itself, so a link to anything else is refused, with the reason under the field.
+On **Images and videos**, the link button, **Add from URL**, downloads an image or video from a link: a png, jpg, gif, webp, mp4 or webm up to 50 MB, named after the link. Tokio checks the file itself, so a link to anything else, like an AVIF or HEIC photo or an M4A, is refused, with the reason under the field. So is a link to Tokio's own server.
 
 Deleting a file removes it from every alert, after you confirm, and empties the Overlay Studio elements that showed it.
 
