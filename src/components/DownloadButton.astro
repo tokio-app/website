@@ -31,10 +31,13 @@ const direct = Object.fromEntries(
   data-linux={direct.linux}
   data-label-for={t.labelFor}
 >
-  <Icon name="download" size={size === "lg" ? 20 : 18} />
   <span class="label">
-    <span data-label>{t.label}</span>
+    <span>
+      <Icon name="download" size={size === "lg" ? 20 : 18} />
+      <span data-label>{t.label}</span>
+    </span>
     <span class="longest" aria-hidden="true">
+      <Icon name="download" size={size === "lg" ? 20 : 18} />
       {fill(t.labelFor, { os: OS_LABELS.windows })}
     </span>
   </span>
@@ -60,7 +63,8 @@ const direct = Object.fromEntries(
 
 <style>
   /* As wide as its longest label from the start, so naming the system after
-     load moves nothing around it */
+     load moves nothing around it. The icon is in both, so a shorter label
+     (Download, on phones) stays beside it. */
   .label {
     display: grid;
     justify-items: center;
@@ -68,6 +72,9 @@ const direct = Object.fromEntries(
 
   .label > * {
     grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
   }
 
   .longest {
