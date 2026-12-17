@@ -81,6 +81,8 @@ El selector de **Activador** tiene los mismos eventos, filtros y [mínimos](/es/
 
 Con **Espera (s)**, un elemento o grupo que aparece o se mueve con un evento espera hasta 10 segundos después de su activador, por ejemplo hasta que termine una alerta.
 
+Si un elemento o grupo que aparece con un evento sigue en pantalla cuando su activador llega otra vez, el evento nuevo espera su turno. **Largo máximo de la cola** descarta los que sobran; con 0, el valor predeterminado, solo se descartan las reacciones a Me gusta cuando ya esperan 10.
+
 ## Texto
 
 Un texto puede mostrar números en vivo de tu LIVE, escritos entre llaves:
@@ -289,7 +291,7 @@ El editor ofrece solo lo que envían las plataformas del perfil activo: los acti
 <summary>Cuándo una reacción espera o empieza de nuevo</summary>
 
 - Otro activador durante la **Espera** de un elemento cambia el evento que muestra, pero no reinicia la espera.
-- Si su activador llega otra vez mientras se muestra o sale, empieza de nuevo con los valores del evento más reciente.
+- Si su activador llega otra vez mientras se muestra o sale, el evento nuevo espera su turno y entra con sus propios valores cuando el que está en pantalla haya salido.
 - Con **Me gusta**, la cuenta vuelve a empezar cuando te desconectas.
 - Si cambias la meta de **Meta alcanzada**, puede reaccionar otra vez en el mismo LIVE.
 - Con **Probar**, un elemento que aparece con un evento hace su entrada, sus segundos en pantalla y su salida, después de su espera, y luego vuelve al lienzo.

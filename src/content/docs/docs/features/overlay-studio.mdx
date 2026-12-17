@@ -81,6 +81,8 @@ The **Trigger** picker has the same events, filters and [minimums](/docs/feature
 
 **Delay (s)** makes an element or group that shows or moves on an event wait up to 10 seconds after its trigger, for example until an alert is over.
 
+If an element or group that shows on an event is still on screen when its trigger fires again, the new event waits its turn. **Max queue length** drops the extras; at 0, the default, only Like reactions past 10 waiting are dropped.
+
 ## Text
 
 A text element can show live numbers from your LIVE, written in braces:
@@ -289,7 +291,7 @@ The editor offers only what the active profile's platforms send: the triggers, t
 <summary>When a reaction waits or starts over</summary>
 
 - Another trigger during an element's **Delay** changes the event it shows, but doesn't restart the wait.
-- If its trigger fires again while it shows or leaves, it starts over with the newest event's values.
+- If its trigger fires again while it shows or leaves, the new event waits its turn and comes in with its own values once the one on screen has left.
 - On **Like**, the count starts over when you disconnect.
 - If you change the goal of **Goal reached**, it can react again in the same LIVE.
 - An element that shows on an event plays its entrance, its seconds on screen and its exit on **Test**, after its delay, then comes back to the canvas.
