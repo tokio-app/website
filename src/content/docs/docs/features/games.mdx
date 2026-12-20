@@ -1,13 +1,13 @@
 ---
 title: Games
-description: Let your LIVE spawn mobs, give items and run commands in Minecraft.
+description: Let your LIVE spawn mobs, give items and run commands in Minecraft, or rain balls and set the creature on you in Playrooms.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 import ModDownload from "../../../../components/ModDownload.astro";
 import Screenshot from "../../../../components/Screenshot.astro";
 
-Gifts, follows and chat set things off in your Minecraft world, and an overlay shows viewers what each one does.
+Gifts, follows and chat set things off in your Minecraft world or your [Playrooms](#playrooms) shift, and an overlay shows viewers what each one does.
 
 <Screenshot
   name="games-preview"
@@ -275,3 +275,107 @@ The play button on **Overlay** lights up the next action, in the preview and on 
 - **Tokio couldn't listen for Minecraft. Port 37892 may be in use.**: the port was in use when Tokio started.
 
 </details>
+
+## Playrooms
+
+In [Playrooms](https://store.steampowered.com/app/5037510/), gifts and chat drop balls on your shift, play with the clock and set the creature on you. The game connects through the Tokio mod for Playrooms, on Windows only.
+
+The mod has none of the game's code. Playrooms' developers didn't make it, approve it or support it.
+
+### Install the Playrooms mod
+
+<Steps>
+
+1. Download `version.dll` from the [latest release](https://github.com/tokio-app/game-mods/releases).
+2. Put it in the game's folder, next to `Playrooms.exe`. In Steam, right-click the game, then **Manage → Browse local files**.
+
+</Steps>
+
+There's nothing else to install. To uninstall, delete `version.dll`. Replace it only while the game is closed, since Windows keeps the file in use while the game runs.
+
+### Connect Playrooms
+
+<Steps>
+
+1. On **Games**, pick **Playrooms** and turn on its switch, **Listen for Playrooms**. The status reads **Waiting for Playrooms**.
+2. Start the game. The mod connects by itself, and tries again every 5 seconds while Tokio isn't there.
+
+</Steps>
+
+Actions run during a shift. At the main menu they don't.
+
+### Tokio on another PC
+
+The mod connects to Tokio on the same PC. When Tokio runs on another one, open `TokioPlayrooms.ini` next to `Playrooms.exe`, set `Address` to that PC's IP address, then restart the game:
+
+```ini
+[Tokio]
+Address=192.168.1.20
+```
+
+The file is there after the first start with the mod. The mod writes what it does to `TokioPlayrooms.log`, in the same folder.
+
+### Playrooms actions
+
+Playrooms' page has its own **Actions**, with the same [triggers](#actions) as Minecraft's. Each step is one of the game's actions, with an amount for those that take one.
+
+| Balls                                             | What it does                     |
+| ------------------------------------------------- | -------------------------------- |
+| **Rain balls**                                    | Drops balls where you're looking |
+| **Rain balls all around**                         | Drops balls all around you       |
+| **Rain rainbow balls**                            | Drops rainbow balls              |
+| **Ball burst**                                    | Balls burst out from you         |
+| **Clean up balls**, **Clean up balls all around** | Sends balls into the pits        |
+
+| The clock           | What it does                                                         |
+| ------------------- | -------------------------------------------------------------------- |
+| **Add time**        | Adds up to 100,000 seconds to the day or night                       |
+| **Remove time**     | Takes up to 100,000 seconds off, but never leaves the day under 10 s |
+| **Sunrise**         | Ends the night                                                       |
+| **Blackout**        | Turns the lights off                                                 |
+| **Restart the day** | Starts the day over                                                  |
+
+Night still comes when the day's clock runs out. No action makes it fall sooner.
+
+| The creature                      | What it does                                                            |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| **Creature turns harmless**       | Until **Creature turns dangerous** or the shift ends                    |
+| **Creature turns dangerous**      | Ends **Creature turns harmless**                                        |
+| **Creature leaves for the night** | Sends the creature away for the night                                   |
+| **Creature jumpscare**            | The creature's scare without the death, about 5 seconds                 |
+| **Creature kills you**            | The game's real death. In Hardcore it ends the run and deletes the save |
+
+| Foods                                                               | What it does                     |
+| ------------------------------------------------------------------- | -------------------------------- |
+| **Drink coffee**                                                    | The coffee machine's boost, 60 s |
+| **Eat an apple**, **Eat a banana**, **Eat a lemon**, **Eat a pear** | A fruit's boost, 90 s            |
+
+The game also has effects of its own for its Twitch integration. Each shows the game's notice with the viewer's name and what they sent, and the game caps their amounts:
+
+| The game's effects             | Amount                                                                                          |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| **Give money**, **Take money** | Up to 100,000 €                                                                                 |
+| **Robot vacuums**              | Up to 3, named after the viewer. They need a robot station placed, or they appear and sit still |
+| **Robot strike**               | Up to 120 seconds                                                                               |
+| **Hole in the bag**            | Up to 100 %                                                                                     |
+| **Lights out**                 | Up to 60 seconds                                                                                |
+| **Vent scare**                 | None                                                                                            |
+
+Some actions work only during the game's holiday event, and the step picker marks them **(holiday event)**: **Rain golden balls**, **Balls turn gold**, **Fake closing time**, **Noise**, **Cage**, **Gingerbread swarm**, **Gift drop**, **Elves** and **Elf scare**.
+
+The play button sends each step once and lists the game's answers. While the game is busy, it says **The game is busy. Try again in a moment.**
+
+Its **Overlay** works as in [Show your actions on stream](#show-your-actions-on-stream), at `http://tokio-app.local:37891/games/playrooms/`.
+
+### When the game is busy
+
+Every gift counts: when the game can't take an action yet, the action waits its turn and runs as soon as the game can, however long that takes. The game is busy while:
+
+- a jumpscare plays
+- you're dying
+- the next shift loads
+- the day's banner shows or the day changes
+
+Each action has its own queue, so a flood of one gift doesn't hold up another gift's action, and several jumpscares play one after another. A kill sent while you're dying waits, and kills you again after you respawn.
+
+[Pausing](/docs/features/live-controls/#pause) Tokio, turning **Playrooms** off in Tokio or closing the game empties the queues. At the main menu, actions don't run.

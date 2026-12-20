@@ -1,13 +1,13 @@
 ---
 title: Juegos
-description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft.
+description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft, o tire pelotas y te mande a la criatura en Playrooms.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 import ModDownload from "../../../../../components/ModDownload.astro";
 import Screenshot from "../../../../../components/Screenshot.astro";
 
-Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft, y un overlay les muestra a los espectadores qué hace cada uno.
+Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft o en tu turno de [Playrooms](#playrooms), y un overlay les muestra a los espectadores qué hace cada uno.
 
 <Screenshot
   name="games-preview"
@@ -275,3 +275,107 @@ El botón de reproducir de **Overlay** ilumina la siguiente acción, en la vista
 - **Tokio no pudo esperar conexiones de Minecraft. Puede que el puerto 37892 esté en uso.**: el puerto estaba en uso cuando Tokio se inició.
 
 </details>
+
+## Playrooms
+
+En [Playrooms](https://store.steampowered.com/app/5037510/), los regalos y el chat te tiran pelotas en tu turno, juegan con el reloj y te mandan a la criatura. El juego se conecta con el mod de Tokio para Playrooms, solo en Windows.
+
+El mod no tiene nada del código del juego. Los desarrolladores de Playrooms no lo hicieron, no lo aprobaron y no le dan soporte.
+
+### Instala el mod de Playrooms
+
+<Steps>
+
+1. Descarga `version.dll` de la [última versión](https://github.com/tokio-app/game-mods/releases).
+2. Ponlo en la carpeta del juego, junto a `Playrooms.exe`. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
+
+</Steps>
+
+No hay que instalar nada más. Para desinstalarlo, elimina `version.dll`. Reemplázalo solo con el juego cerrado, porque Windows mantiene el archivo en uso mientras el juego está abierto.
+
+### Conecta Playrooms
+
+<Steps>
+
+1. En **Juegos**, elige **Playrooms** y activa su interruptor, **Esperar a Playrooms**. El estado dirá **Esperando a Playrooms**.
+2. Abre el juego. El mod se conecta solo, y vuelve a intentarlo cada 5 segundos mientras Tokio no está.
+
+</Steps>
+
+Las acciones se ejecutan durante un turno. En el menú principal no se ejecutan.
+
+### Tokio en otra computadora
+
+El mod se conecta a Tokio en la misma computadora. Si Tokio está en otra, abre `TokioPlayrooms.ini` junto a `Playrooms.exe`, cambia `Address` a la dirección IP de esa computadora y vuelve a abrir el juego:
+
+```ini
+[Tokio]
+Address=192.168.1.20
+```
+
+El archivo aparece después de abrir el juego por primera vez con el mod. El mod anota lo que hace en `TokioPlayrooms.log`, en la misma carpeta.
+
+### Acciones de Playrooms
+
+La página de Playrooms tiene sus propias **Acciones**, con los mismos [activadores](#acciones) que las de Minecraft. Cada paso es una de las acciones del juego, con una cantidad en las que la usan.
+
+| Pelotas                                                  | Qué hace                              |
+| -------------------------------------------------------- | ------------------------------------- |
+| **Lluvia de pelotas**                                    | Tira pelotas donde estás mirando      |
+| **Lluvia de pelotas por todos lados**                    | Tira pelotas a tu alrededor           |
+| **Lluvia de pelotas arcoíris**                           | Tira pelotas arcoíris                 |
+| **Estallido de pelotas**                                 | Las pelotas salen disparadas desde ti |
+| **Recoger pelotas**, **Recoger pelotas por todos lados** | Manda pelotas a los fosos             |
+
+| El reloj             | Qué hace                                                               |
+| -------------------- | ---------------------------------------------------------------------- |
+| **Agregar tiempo**   | Agrega hasta 100,000 segundos al día o a la noche                      |
+| **Quitar tiempo**    | Quita hasta 100,000 segundos, pero nunca deja el día con menos de 10 s |
+| **Amanecer**         | Termina la noche                                                       |
+| **Apagón**           | Apaga las luces                                                        |
+| **Reiniciar el día** | Empieza el día de nuevo                                                |
+
+La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adelanta.
+
+| La criatura                          | Qué hace                                                                     |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| **La criatura se vuelve inofensiva** | Hasta **La criatura se vuelve peligrosa** o hasta que termina el turno       |
+| **La criatura se vuelve peligrosa**  | Termina **La criatura se vuelve inofensiva**                                 |
+| **La criatura se va por esta noche** | Saca a la criatura por el resto de la noche                                  |
+| **Susto de la criatura**             | El susto de la criatura sin la muerte, unos 5 segundos                       |
+| **La criatura te mata**              | La muerte real del juego. En Hardcore termina la partida y borra el guardado |
+
+| Comidas                                                                             | Qué hace                        |
+| ----------------------------------------------------------------------------------- | ------------------------------- |
+| **Tomar café**                                                                      | El impulso de la cafetera, 60 s |
+| **Comer una manzana**, **Comer un plátano**, **Comer un limón**, **Comer una pera** | El impulso de una fruta, 90 s   |
+
+El juego también tiene efectos propios para su integración con Twitch. Cada uno muestra el aviso del juego con el nombre del espectador y lo que envió, y el juego limita sus cantidades:
+
+| Efectos del juego                 | Cantidad                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Dar dinero**, **Quitar dinero** | Hasta 100,000 €                                                                                                         |
+| **Robots aspiradora**             | Hasta 3, con el nombre del espectador. Necesitan una estación de robots colocada; sin ella aparecen y se quedan quietos |
+| **Huelga de robots**              | Hasta 120 segundos                                                                                                      |
+| **Agujero en la bolsa**           | Hasta 100 %                                                                                                             |
+| **Se apagan las luces**           | Hasta 60 segundos                                                                                                       |
+| **Susto en la ventilación**       | Ninguna                                                                                                                 |
+
+Algunas acciones solo funcionan durante el evento festivo del juego, y el selector de pasos las marca con **(evento festivo)**: **Lluvia de pelotas doradas**, **Las pelotas se vuelven de oro**, **Cierre falso**, **Ruido**, **Jaula**, **Enjambre de galletas**, **Caída de regalo**, **Duendes** y **Susto de duendes**.
+
+El botón de reproducir envía cada paso una vez y muestra las respuestas del juego. Si el juego está ocupado, dice **El juego está ocupado. Vuelve a intentarlo en un momento.**
+
+Su **Overlay** funciona como en [Muestra tus acciones en el stream](#muestra-tus-acciones-en-el-stream), en `http://tokio-app.local:37891/games/playrooms/`.
+
+### Cuando el juego está ocupado
+
+Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. El juego está ocupado mientras:
+
+- se reproduce un susto
+- te estás muriendo
+- carga el siguiente turno
+- aparece el anuncio del día o cambia el día
+
+Cada acción tiene su propia cola, así que una avalancha de un regalo no retrasa la acción de otro regalo, y varios sustos se reproducen uno tras otro. Una muerte enviada mientras te estás muriendo espera, y te vuelve a matar después de reaparecer.
+
+[Pausar](/es/docs/features/live-controls/#pausa) Tokio, desactivar **Playrooms** en Tokio o cerrar el juego vacía las colas. En el menú principal, las acciones no se ejecutan.
