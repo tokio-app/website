@@ -5,9 +5,14 @@ export const REPO_URL = `https://github.com/${REPO}`;
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;
 
-// The Tokio mod for Minecraft Java Edition
-const MOD_REPO = "tokio-app/minecraft-mod";
-const MOD_RELEASE_URL = `https://github.com/${MOD_REPO}/releases/latest`;
+// Tokio's game mods: Minecraft's jar and each mod game's zip, each game
+// released on its own as <game>-v<version>
+const MODS_REPO = "tokio-app/game-mods";
+// shortcut: the Minecraft mod's old repo, for its jar until game-mods has a
+// minecraft release; drop it once that's out
+const OLD_MINECRAFT_REPO = "tokio-app/minecraft-mod";
+
+export type ModGame = "minecraft" | "playrooms";
 
 export type OS = "windows" | "mac" | "linux";
 
@@ -63,6 +68,8 @@ interface GitHubRelease {
   tag_name: string;
   html_url: string;
   published_at: string;
+  draft?: boolean;
+  prerelease?: boolean;
   assets: GitHubAsset[];
 }
 
@@ -77,7 +84,7 @@ export function getLatestRelease(): Promise<Release | null> {
   return cached;
 }
 
-async function fetchLatest(repo: string): Promise<GitHubRelease> {
+async function fetchGitHub<T>(path: string): Promise<T> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "tokio-website",
@@ -85,13 +92,16 @@ async function fetchLatest(repo: string): Promise<GitHubRelease> {
   const token = process.env.GITHUB_TOKEN;
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const res = await fetch(
-    `https://api.github.com/repos/${repo}/releases/latest`,
-    { headers, signal: AbortSignal.timeout(10_000) },
-  );
+  const res = await fetch(`https://api.github.com/repos/${path}`, {
+    headers,
+    signal: AbortSignal.timeout(10_000),
+  });
   if (!res.ok) throw new Error(`GitHub responded ${res.status}`);
-  return (await res.json()) as GitHubRelease;
+  return (await res.json()) as T;
 }
+
+const fetchLatest = (repo: string) =>
+  fetchGitHub<GitHubRelease>(`${repo}/releases/latest`);
 
 export interface ModDownload {
   /** Unknown when GitHub can't be reached. */
@@ -99,29 +109,81 @@ export interface ModDownload {
   url: string;
 }
 
-let cachedMod: Promise<ModDownload> | undefined;
+let modReleases: Promise<GitHubRelease[]> | undefined;
+const cachedMods = new Map<ModGame, Promise<ModDownload>>();
+
+// The game's file in a release: Minecraft's jar (not the -sources one), or
+// a mod game's zip
+const modFile = (game: ModGame, release: GitHubRelease | undefined) =>
+  release?.assets.find((a) =>
+    game === "minecraft"
+      ? a.name.endsWith(".jar") && !a.name.endsWith("-sources.jar")
+      : a.name.endsWith(".zip"),
+  );
+
+// Compares dotted version numbers, so 0.10.0 comes after 0.9.1
+const newer = (a: string, b: string) => {
+  const [x, y] = [a, b].map((v) => v.split(".").map(Number));
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0);
+  }
+  return false;
+};
+
+// The game's newest published release: GitHub's "latest" is the whole
+// repo's, whichever game released last
+const newestOf = (releases: GitHubRelease[], game: ModGame) =>
+  releases
+    .filter(
+      (r) => !r.draft && !r.prerelease && r.tag_name.startsWith(`${game}-v`),
+    )
+    .reduce<GitHubRelease | undefined>(
+      (best, r) =>
+        !best ||
+        newer(
+          r.tag_name.slice(game.length + 2),
+          best.tag_name.slice(game.length + 2),
+        )
+          ? r
+          : best,
+      undefined,
+    );
 
 /**
- * The jar of the Tokio mod's latest release, downloaded straight from the
- * docs. Its name carries the version, so without the GitHub API it links to
- * the release's page instead. Fetched once per build.
+ * The file of a Tokio game mod's newest release, downloaded straight from the
+ * docs: Minecraft's jar, or a mod game's zip. Its name carries the version, so
+ * without the GitHub API it links to the game's releases instead. Fetched
+ * once per build.
  */
-export function getModDownload(): Promise<ModDownload> {
-  cachedMod ??= fetchLatest(MOD_REPO)
-    .then((data) => {
-      const jar = data.assets.find(
-        (a) => a.name.endsWith(".jar") && !a.name.endsWith("-sources.jar"),
-      );
-      if (!jar) throw new Error("no jar in the latest release");
-      return { file: jar.name, url: jar.browser_download_url };
-    })
-    .catch((error: Error) => {
-      console.warn(
-        `[release] Linking the mod's release page: ${error.message}`,
-      );
-      return { url: MOD_RELEASE_URL };
-    });
-  return cachedMod;
+export function getModDownload(
+  game: ModGame = "minecraft",
+): Promise<ModDownload> {
+  let mod = cachedMods.get(game);
+  if (!mod) {
+    // A failed list counts as no release, so Minecraft's old repo still gives its jar
+    mod = (modReleases ??= fetchGitHub<GitHubRelease[]>(
+      `${MODS_REPO}/releases?per_page=100`,
+    ).catch((error: Error) => {
+      console.warn(`[release] No releases from ${MODS_REPO}: ${error.message}`);
+      return [];
+    }))
+      .then(async (releases) => {
+        let file = modFile(game, newestOf(releases, game));
+        if (!file && game === "minecraft") {
+          file = modFile(game, await fetchLatest(OLD_MINECRAFT_REPO));
+        }
+        if (!file) throw new Error(`no ${game} file in ${MODS_REPO}`);
+        return { file: file.name, url: file.browser_download_url };
+      })
+      .catch((error: Error) => {
+        console.warn(`[release] Linking ${game}'s releases: ${error.message}`);
+        return {
+          url: `https://github.com/${MODS_REPO}/releases?q=${game}&expanded=true`,
+        };
+      });
+    cachedMods.set(game, mod);
+  }
+  return mod;
 }
 
 async function fetchLatestRelease(): Promise<Release | null> {

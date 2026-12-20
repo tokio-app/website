@@ -1,12 +1,16 @@
 ---
-// The Tokio mod's jar for the Java Edition install steps: a direct download,
-// with the file's name. Without release data it links to the mod's latest
-// release instead.
+// A Tokio game mod's file for its install steps: Minecraft's jar, or a mod
+// game's zip, as a direct download with the file's name. Without release data
+// it links to the game's releases instead.
 import { langOf, textOf } from "../i18n";
-import { getModDownload } from "../lib/release";
+import { getModDownload, type ModGame } from "../lib/release";
+
+interface Props {
+  game?: ModGame;
+}
 
 const t = textOf(langOf(Astro.currentLocale)).modDownload;
-const mod = await getModDownload();
+const mod = await getModDownload(Astro.props.game);
 ---
 
 <a href={mod.url}>
