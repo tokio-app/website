@@ -297,7 +297,7 @@ No hay que instalar nada más. Para desinstalarlo, elimina `version.dll`. Reempl
 
 <Steps>
 
-1. En **Juegos**, elige **Playrooms** y activa su interruptor, **Esperar a Playrooms**. El estado dirá **Esperando a Playrooms**.
+1. En **Juegos**, elige **Playrooms** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Playrooms**.
 2. Abre el juego. El mod se conecta solo, y vuelve a intentarlo cada 5 segundos mientras Tokio no está.
 
 </Steps>
@@ -369,13 +369,12 @@ Su **Overlay** funciona como en [Muestra tus acciones en el stream](#muestra-tus
 
 ### Cuando el juego está ocupado
 
-Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. El juego está ocupado mientras:
+Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. Todas las acciones esperan mientras:
 
-- se reproduce un susto
 - te estás muriendo
 - carga el siguiente turno
 - aparece el anuncio del día o cambia el día
 
-Cada acción tiene su propia cola, así que una avalancha de un regalo no retrasa la acción de otro regalo, y varios sustos se reproducen uno tras otro. Una muerte enviada mientras te estás muriendo espera, y te vuelve a matar después de reaparecer.
+Un susto o una muerte también espera a que termine el susto que se está reproduciendo, así que varios sustos se reproducen uno tras otro. Cada acción tiene su propia cola, así que una avalancha de un regalo no retrasa la acción de otro regalo. Una muerte enviada mientras te estás muriendo espera, y te vuelve a matar después de reaparecer.
 
 [Pausar](/es/docs/features/live-controls/#pausa) Tokio, desactivar **Playrooms** en Tokio o cerrar el juego vacía las colas. En el menú principal, las acciones no se ejecutan.
