@@ -1,13 +1,13 @@
 ---
 title: Games
-description: Let your LIVE spawn mobs, give items and run commands in Minecraft, or rain balls and set the creature on you in Playrooms.
+description: Let your LIVE spawn mobs, give items and run commands in Minecraft, rain balls and set the creature on you in Playrooms, or bury your yard in balls in Ball Picker.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 import ModDownload from "../../../../components/ModDownload.astro";
 import Screenshot from "../../../../components/Screenshot.astro";
 
-Gifts, follows and chat set things off in your Minecraft world or your [Playrooms](#playrooms) shift, and an overlay shows viewers what each one does.
+Gifts, follows and chat set things off in your Minecraft world, your [Playrooms](#playrooms) shift or your [Ball Picker](#ball-picker) yard, and an overlay shows viewers what each one does.
 
 <Screenshot
   name="games-preview"
@@ -286,12 +286,14 @@ The mod has none of the game's code. Playrooms' developers didn't make it, appro
 
 <Steps>
 
-1. Download <ModDownload game="playrooms" /> and unzip `version.dll` from it.
-2. Put it in the game's folder, next to `Playrooms.exe`. In Steam, right-click the game, then **Manage → Browse local files**.
+1. Close the game.
+2. On **Games**, pick **Playrooms** and select **Install**. Tokio finds the game's folder through Steam. If it can't, select **Choose folder** and pick the one with `Playrooms.exe`.
 
 </Steps>
 
-There's nothing else to install. To uninstall, delete `version.dll`. Replace it only while the game is closed, since Windows keeps the file in use while the game runs.
+There's nothing else to install. Tokio updates the mod by itself while the game is closed, unless you turn that off in **Settings → Updates**. To uninstall, select **Remove**.
+
+To install it by hand, download <ModDownload game="playrooms" />, unzip `version.dll` from it and put it next to `Playrooms.exe`. In Steam, right-click the game, then **Manage → Browse local files**.
 
 ### Connect Playrooms
 
@@ -378,3 +380,57 @@ Every gift counts: when the game can't take an action yet, the action waits its 
 A jumpscare or a kill also waits for a jumpscare that's playing, so several jumpscares play one after another. Each action has its own queue, so a flood of one gift doesn't hold up another gift's action. A kill sent while you're dying waits, and kills you again after you respawn.
 
 [Pausing](/docs/features/live-controls/#pause) Tokio, turning **Playrooms** off in Tokio or closing the game empties the queues. At the main menu, actions don't run.
+
+## Ball Picker
+
+In [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), gifts and chat bury your yard in balls, shrink your bag and throw you out of the cart. The game connects through the Tokio mod for Ball Picker, on Windows only.
+
+The mod has none of the game's code. Ball Picker's developers didn't make it, approve it or support it.
+
+### Install and connect Ball Picker
+
+<Steps>
+
+1. With the game closed, open **Games**, pick **Ball Picker** and select **Install**.
+2. Turn on the switch at the top. The status next to it reads **Waiting for Ball Picker**.
+3. Start the game. The mod connects by itself.
+
+</Steps>
+
+Updates, removing it and choosing the folder work as in [Playrooms](#install-the-playrooms-mod). To install it by hand, download <ModDownload game="ballpicker" />, unzip `version.dll` from it and put it next to `BallPicker.exe`.
+
+When Tokio runs on [another PC](#tokio-on-another-pc), set its address in `TokioBallPicker.ini`.
+
+### Ball Picker actions
+
+| Balls and money                | What it does                                                           |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| **Rain balls**                 | Drops balls around you, to pick up and get paid for                    |
+| **Empty the bag**              | You lose the balls in your bag, unpaid                                 |
+| **Super pickup**               | You pick up more balls, faster and from farther away, for some seconds |
+| **Tiny bag**                   | Your bag holds a tenth for some seconds                                |
+| **Give money**, **Take money** | An amount in dollars. **Take money** leaves you at $0 if you have less |
+
+| You and the cart                 | What it does                                              |
+| -------------------------------- | --------------------------------------------------------- |
+| **Shake the camera**             | For some seconds                                          |
+| **Spin around**                  | One full turn                                             |
+| **Fly**                          | You fly for some seconds, through walls too               |
+| **Walk faster**, **Walk slower** | Twice as fast, or at 40 % of your speed, for some seconds |
+| **Back to the start**            | Takes you and the cart back to where you start            |
+| **Out of the cart**              | Works while you're driving                                |
+| **Send the cart back**           | Sends the cart to where it starts, while you're out of it |
+
+The same timed action sent again adds its seconds. **Walk faster** and **Walk slower** replace each other. The two cart actions need the cart, which you get by cleaning the yard.
+
+Actions wait while the game is paused or plays its ending, and run after it. Money doesn't wait.
+
+Its **Overlay** is at `http://tokio-app.local:37891/games/ballpicker/`.
+
+### Where the balls come from
+
+**Rain balls** moves real balls from your farthest yards. When those run out, it brings back balls you already picked up, which pay again.
+
+- They stay in your save. The yard they land in takes longer to clean, but a yard you finished stays finished.
+- Golden and mossy balls and sand piles don't move.
+- There's no limit but the yard's own balls, about 246,000. A few thousand at once run fine. The whole yard at once slows the game to a crawl on a modest graphics card.

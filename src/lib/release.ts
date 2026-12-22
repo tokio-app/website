@@ -12,7 +12,7 @@ const MODS_REPO = "tokio-app/game-mods";
 // minecraft release; drop it once that's out
 const OLD_MINECRAFT_REPO = "tokio-app/minecraft-mod";
 
-export type ModGame = "minecraft" | "playrooms";
+export type ModGame = "minecraft" | "playrooms" | "ballpicker";
 
 export type OS = "windows" | "mac" | "linux";
 

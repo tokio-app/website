@@ -1,13 +1,13 @@
 ---
 title: Juegos
-description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft, o tire pelotas y te mande a la criatura en Playrooms.
+description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft, tire pelotas y te mande a la criatura en Playrooms, o te llene el campo de pelotas en Ball Picker.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 import ModDownload from "../../../../../components/ModDownload.astro";
 import Screenshot from "../../../../../components/Screenshot.astro";
 
-Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft o en tu turno de [Playrooms](#playrooms), y un overlay les muestra a los espectadores qué hace cada uno.
+Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft, en tu turno de [Playrooms](#playrooms) o en tu campo de [Ball Picker](#ball-picker), y un overlay les muestra a los espectadores qué hace cada uno.
 
 <Screenshot
   name="games-preview"
@@ -286,12 +286,14 @@ El mod no tiene nada del código del juego. Los desarrolladores de Playrooms no 
 
 <Steps>
 
-1. Descarga <ModDownload game="playrooms" /> y descomprime `version.dll`.
-2. Ponlo en la carpeta del juego, junto a `Playrooms.exe`. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
+1. Cierra el juego.
+2. En **Juegos**, elige **Playrooms** y selecciona **Instalar**. Tokio encuentra la carpeta del juego por Steam. Si no la encuentra, selecciona **Elegir carpeta** y elige la que tiene `Playrooms.exe`.
 
 </Steps>
 
-No hay que instalar nada más. Para desinstalarlo, elimina `version.dll`. Reemplázalo solo con el juego cerrado, porque Windows mantiene el archivo en uso mientras el juego está abierto.
+No hay que instalar nada más. Tokio actualiza el mod solo mientras el juego está cerrado, a menos que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar**.
+
+Para instalarlo a mano, descarga <ModDownload game="playrooms" />, descomprime `version.dll` y ponlo junto a `Playrooms.exe`. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
 
 ### Conecta Playrooms
 
@@ -378,3 +380,57 @@ Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acció
 Un susto o una muerte también espera a que termine el susto que se está reproduciendo, así que varios sustos se reproducen uno tras otro. Cada acción tiene su propia cola, así que una avalancha de un regalo no retrasa la acción de otro regalo. Una muerte enviada mientras te estás muriendo espera, y te vuelve a matar después de reaparecer.
 
 [Pausar](/es/docs/features/live-controls/#pausa) Tokio, desactivar **Playrooms** en Tokio o cerrar el juego vacía las colas. En el menú principal, las acciones no se ejecutan.
+
+## Ball Picker
+
+En [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), los regalos y el chat te llenan el campo de pelotas, te achican la bolsa y te sacan del carrito. El juego se conecta con el mod de Tokio para Ball Picker, solo en Windows.
+
+El mod no tiene nada del código del juego. Los desarrolladores de Ball Picker no lo hicieron, no lo aprobaron y no le dan soporte.
+
+### Instala y conecta Ball Picker
+
+<Steps>
+
+1. Con el juego cerrado, abre **Juegos**, elige **Ball Picker** y selecciona **Instalar**.
+2. Activa el interruptor de arriba. El estado a su lado dirá **Esperando a Ball Picker**.
+3. Abre el juego. El mod se conecta solo.
+
+</Steps>
+
+Actualizarlo, quitarlo y elegir la carpeta funciona como en [Playrooms](#instala-el-mod-de-playrooms). Para instalarlo a mano, descarga <ModDownload game="ballpicker" />, descomprime `version.dll` y ponlo junto a `BallPicker.exe`.
+
+Si Tokio está en [otra computadora](#tokio-en-otra-computadora), pon su dirección en `TokioBallPicker.ini`.
+
+### Acciones de Ball Picker
+
+| Pelotas y dinero                  | Qué hace                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas                 |
+| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas                           |
+| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos, por unos segundos     |
+| **Bolsa diminuta**                | En tu bolsa cabe una décima parte por unos segundos                      |
+| **Dar dinero**, **Quitar dinero** | Una cantidad en dólares. **Quitar dinero** te deja en $0 si tienes menos |
+
+| Tú y el carrito                               | Qué hace                                                  |
+| --------------------------------------------- | --------------------------------------------------------- |
+| **Sacudir la cámara**                         | Por unos segundos                                         |
+| **Dar una vuelta**                            | Un giro completo                                          |
+| **Volar**                                     | Vuelas por unos segundos, también a través de las paredes |
+| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad, por unos segundos     |
+| **Volver al inicio**                          | Te lleva a ti y al carrito a donde empiezas               |
+| **Fuera del carrito**                         | Funciona mientras manejas                                 |
+| **Devolver el carrito**                       | Manda el carrito a donde empieza, si no estás en él       |
+
+La misma acción con tiempo, enviada otra vez, suma sus segundos. **Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. Las dos acciones del carrito necesitan el carrito, que consigues al limpiar el campo.
+
+Las acciones esperan mientras el juego está en pausa o muestra su final, y se ejecutan después. El dinero no espera.
+
+Su **Overlay** está en `http://tokio-app.local:37891/games/ballpicker/`.
+
+### De dónde salen las pelotas
+
+**Lluvia de pelotas** mueve pelotas reales de las zonas más lejanas de tu campo. Cuando se acaban, trae de vuelta pelotas que ya recogiste, y las cobras otra vez.
+
+- Se quedan en tu partida guardada. La zona donde caen tarda más en limpiarse, pero una zona terminada sigue terminada.
+- Las pelotas doradas, las que tienen musgo y los montones de arena no se mueven.
+- No hay más límite que las pelotas del campo, unas 246,000. Unos miles a la vez van bien. Todo el campo a la vez deja el juego casi detenido con una tarjeta gráfica modesta.
