@@ -8,9 +8,6 @@ export const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;
 // Tokio's game mods: Minecraft's jar and each mod game's zip, each game
 // released on its own as <game>-v<version>
 const MODS_REPO = "tokio-app/game-mods";
-// shortcut: the Minecraft mod's old repo, for its jar until game-mods has a
-// minecraft release; drop it once that's out
-const OLD_MINECRAFT_REPO = "tokio-app/minecraft-mod";
 
 export type ModGame = "minecraft" | "playrooms" | "ballpicker";
 
@@ -100,9 +97,6 @@ async function fetchGitHub<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-const fetchLatest = (repo: string) =>
-  fetchGitHub<GitHubRelease>(`${repo}/releases/latest`);
-
 export interface ModDownload {
   /** Unknown when GitHub can't be reached. */
   file?: string;
@@ -160,18 +154,14 @@ export function getModDownload(
 ): Promise<ModDownload> {
   let mod = cachedMods.get(game);
   if (!mod) {
-    // A failed list counts as no release, so Minecraft's old repo still gives its jar
     mod = (modReleases ??= fetchGitHub<GitHubRelease[]>(
       `${MODS_REPO}/releases?per_page=100`,
     ).catch((error: Error) => {
       console.warn(`[release] No releases from ${MODS_REPO}: ${error.message}`);
       return [];
     }))
-      .then(async (releases) => {
-        let file = modFile(game, newestOf(releases, game));
-        if (!file && game === "minecraft") {
-          file = modFile(game, await fetchLatest(OLD_MINECRAFT_REPO));
-        }
+      .then((releases) => {
+        const file = modFile(game, newestOf(releases, game));
         if (!file) throw new Error(`no ${game} file in ${MODS_REPO}`);
         return { file: file.name, url: file.browser_download_url };
       })
@@ -188,7 +178,7 @@ export function getModDownload(
 
 async function fetchLatestRelease(): Promise<Release | null> {
   try {
-    const data = await fetchLatest(REPO);
+    const data = await fetchGitHub<GitHubRelease>(`${REPO}/releases/latest`);
 
     // A file missing from the release keeps its fallback link.
     const downloads = DOWNLOADS.map(({ pattern, ...source }, i) => {

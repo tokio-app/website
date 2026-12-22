@@ -362,7 +362,7 @@
       },
       {
         "name": "GitHub",
-        "note": "La búsqueda y descarga de actualizaciones, desde las versiones de Tokio, y los overlays oficiales (su lista, vistas previas y descargas), desde las versiones de tokio-app/overlays."
+        "note": "La búsqueda y descarga de actualizaciones, desde las versiones de Tokio, y los overlays oficiales (su lista, vistas previas y descargas), desde las versiones de tokio-app/overlays, y los mods de juegos (su lista y descargas), desde las versiones de tokio-app/game-mods."
       },
       {
         "name": "MyInstants",
@@ -383,7 +383,7 @@
       "Spotify y YouTube suenan en la ventana de música de Tokio como sus propios sitios web. Si inicias sesión en ellos ahí, tu sesión se queda en tu computadora, como en un navegador, y solo se envía a ellos.",
       "Una cámara que agregas en Overlay Studio solo llega a los overlays que sirve Tokio, en una dirección que cambia cada vez que se inicia el servidor de overlays. Tokio no guarda su video.",
       "Tokio guarda registros en tu computadora para ayudar a encontrar problemas. Con Registros detallados activado, también anotan quién envió cada evento del LIVE y qué regalos, pero nunca lo que alguien escribe en el chat. Solo salen de tu computadora cuando los exportas.",
-      "Tokio solo envía solicitudes a los servicios de arriba, cuando usas las funciones que los necesitan, y busca en GitHub versiones nuevas de sí mismo y de los overlays oficiales.",
+      "Tokio solo envía solicitudes a los servicios de arriba, cuando usas las funciones que los necesitan, y busca en GitHub versiones nuevas de sí mismo, de los overlays oficiales y de los mods de juegos.",
       "Este sitio web es estático y está alojado en GitHub Pages. No usa cookies ni analíticas; solo recuerda el idioma que eliges, en tu navegador. GitHub puede registrar datos técnicos, como tu dirección IP, cuando lo visitas o descargas un archivo; consulta la declaración de privacidad de GitHub."
     ],
     "trademarksTitle": "Marcas comerciales",
