@@ -16,7 +16,7 @@ Each profile has its own TTS, music, alerts, game actions, countdown, [LIVE hist
   alt="The profile menu in the title bar, with two profiles"
 />
 
-All profiles share the installed overlays, Overlay Studio's overlays, the [Library](/docs/features/alerts/#library), the test overlays, Home's **Active features** and **Activity feed**, and the Minecraft connection.
+All profiles share the installed overlays, Overlay Studio's overlays, the [Library](/docs/features/alerts/#library), the test overlays, Home's **Active features** and **Activity feed**, and each game's connection.
 
 In **Settings → Profiles**, **New** creates a blank profile, **Clone** copies one without its LIVE history or fans, and **Rename** changes the active one's name. Names need 3 or more characters and must be unique. Point at a button to see its name.
 
@@ -33,25 +33,25 @@ In **Settings → Profiles**, **New** creates a blank profile, **Clone** copies 
 
 **TikTok LIVE** and **Chat translation** show only on a profile with TikTok, and **Twitch** on one with Twitch.
 
-| Section              | What it's for                                                                                                                                                                                   |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TikTok LIVE**      | Your [Euler Stream](https://www.eulerstream.com) API key, which Tokio needs to connect. [Sign up](https://www.eulerstream.com/register) for free.                                               |
-| **Twitch**           | [Sign in to Twitch](/docs/connect/#sign-in-to-twitch), once for every profile.                                                                                                                  |
-| **Profiles**         | [Your profiles](#profiles): make, rename, delete, import and export them.                                                                                                                       |
-| **Voice engines**    | Your TikTok session ID and your keys for [other voices](/docs/features/text-to-speech/#voices). Removing a key puts the default voice back where that service's voices were picked.             |
-| **Overlay server**   | The server for overlays, and your network address for a streaming app on [another computer](/docs/guides/adding-an-overlay/#on-another-computer).                                               |
-| **Remote control**   | The [live controls](/docs/features/live-controls/#from-your-phone-or-another-computer) on your phone, and the key for the [Control API](/docs/developers/control-api/). Off until you check it. |
-| **AI assistants**    | The setup to [connect an AI assistant](/docs/developers/mcp/). It uses **Remote control**'s switch and key.                                                                                     |
-| **Shortcuts**        | Keys for the [live controls](/docs/features/live-controls/#shortcuts), in any app.                                                                                                              |
-| **Chat translation** | Translates chat into your language. See [Chat translation](/docs/features/chat-translation/).                                                                                                   |
-| **Language**         | English or Spanish for Tokio and the text it writes on overlays. **System language** follows your computer's. Voices don't change.                                                              |
-| **Updates**          | Checks for new versions of Tokio on startup and every 6 hours, and updates [official overlays](/docs/features/overlays/#install-an-official-overlay). Uncheck either one to turn it off.        |
-| **Tray**             | Keeps Tokio in the tray (the menu bar on macOS) when you close it. Click its icon to bring it back.                                                                                             |
-| **Logs**             | **Export logs** for a [bug report](#your-files). **Detailed logs** also writes every LIVE event to them: turn it off once you've sent them.                                                     |
+| Section              | What it's for                                                                                                                                                                                                                    |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TikTok LIVE**      | Your [Euler Stream](https://www.eulerstream.com) API key, which Tokio needs to connect. [Sign up](https://www.eulerstream.com/register) for free.                                                                                |
+| **Twitch**           | [Sign in to Twitch](/docs/connect/#sign-in-to-twitch), once for every profile.                                                                                                                                                   |
+| **Profiles**         | [Your profiles](#profiles): make, rename, delete, import and export them.                                                                                                                                                        |
+| **Voice engines**    | Your TikTok session ID and your keys for [other voices](/docs/features/text-to-speech/#voices). Removing a key puts the default voice back where that service's voices were picked.                                              |
+| **Overlay server**   | The server for overlays, and your network address for a streaming app on [another computer](/docs/guides/adding-an-overlay/#on-another-computer).                                                                                |
+| **Remote control**   | The [live controls](/docs/features/live-controls/#from-your-phone-or-another-computer) on your phone, and the key for the [Control API](/docs/developers/control-api/). Off until you check it.                                  |
+| **AI assistants**    | The setup to [connect an AI assistant](/docs/developers/mcp/). It uses **Remote control**'s switch and key.                                                                                                                      |
+| **Shortcuts**        | Keys for the [live controls](/docs/features/live-controls/#shortcuts), in any app.                                                                                                                                               |
+| **Chat translation** | Translates chat into your language. See [Chat translation](/docs/features/chat-translation/).                                                                                                                                    |
+| **Language**         | English or Spanish for Tokio and the text it writes on overlays. **System language** follows your computer's. Voices don't change.                                                                                               |
+| **Updates**          | Checks for new versions of Tokio on startup and every 6 hours, and updates [official overlays](/docs/features/overlays/#install-an-official-overlay) and [game mods](/docs/features/games/). Uncheck any of them to turn it off. |
+| **Tray**             | Keeps Tokio in the tray (the menu bar on macOS) when you close it. Click its icon to bring it back.                                                                                                                              |
+| **Logs**             | **Export logs** for a [bug report](#your-files). **Detailed logs** also writes every LIVE event to them: turn it off once you've sent them.                                                                                      |
 
 <Screenshot
   name="settings"
-  alt="Settings: the Euler Stream API key, the overlay server with its network address, the language, chat translation and updates"
+  alt="Settings: the Euler Stream API key, profiles, voice engines, the overlay server with its network address, and remote control"
 />
 
 **About**, in the sidebar, has Tokio's version, its licenses, **Check for updates** and **Take the tour**.
@@ -82,9 +82,10 @@ Tokio keeps your settings and files in the `.tokio` folder in your user folder: 
 | `profiles`        | Each profile's settings                                                                   |
 | `sounds`, `media` | The Library's sounds, images and videos                                                   |
 | `overlays`        | The overlays you installed or imported                                                    |
-| `games/minecraft` | The Minecraft pictures                                                                    |
+| `games/minecraft` | The games overlays' pictures                                                              |
 | `fans`            | Each profile's fans                                                                       |
 | `history`         | Each profile's past LIVEs, for LIVE history                                               |
+| `winners`         | Each profile's past giveaway winners                                                      |
 | `extra`           | TikTok's gift list, the gifts viewers sent that aren't on it, and Block ads' filter lists |
 | `logs`            | What Tokio did, for bug reports                                                           |
 

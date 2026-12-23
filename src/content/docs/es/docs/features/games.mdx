@@ -1,24 +1,31 @@
 ---
 title: Juegos
-description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft.
+description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft, tire pelotas y te mande a la criatura en Playrooms, o te llene el campo de pelotas en Ball Picker.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
 import ModDownload from "../../../../../components/ModDownload.astro";
 import Screenshot from "../../../../../components/Screenshot.astro";
 
-Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft, y un overlay les muestra a los espectadores qué hace cada uno.
+Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft, en tu turno de [Playrooms](#playrooms) o en tu campo de [Ball Picker](#ball-picker), y un overlay les muestra a los espectadores qué hace cada uno.
 
 <Screenshot
   name="games-preview"
   alt="El overlay de juegos sobre un cielo de Minecraft: el ícono de seguir, una flecha y una cabeza de zombi, y luego una Rose, una flecha y un bloque de TNT"
 />
 
+Cada juego tiene su propia página en **Juegos**, con su conexión, sus acciones y su overlay:
+
+<Screenshot
+  name="games-cards"
+  alt="La página Juegos: una tarjeta para Minecraft, otra para Playrooms y otra para Ball Picker, con lo que los espectadores provocan ahí y si el juego está conectado"
+/>
+
 ## Conecta Minecraft
 
 Tokio funciona con Bedrock Edition por sí solo, y con Java Edition a través del mod de Tokio. Los dos se conectan desde el chat del juego, un juego a la vez.
 
-En **Juegos**, activa **Minecraft** y el estado dirá **Esperando a Minecraft**. Tokio solo escucha mientras está activado, y el interruptor es el mismo en todos los perfiles.
+En **Juegos**, elige **Minecraft** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Minecraft**. Tokio solo escucha mientras está activado, y el interruptor es el mismo en todos los perfiles.
 
 ## Bedrock Edition
 
@@ -59,10 +66,14 @@ Esto se hace una sola vez, para Minecraft Java **26.3**.
 
 1. Instala [Fabric Loader](https://fabricmc.net/use/installer/) para 26.3.
 2. Pon [Fabric API](https://modrinth.com/mod/fabric-api) para 26.3 en la carpeta `mods` de Minecraft.
-3. Descarga <ModDownload /> y ponlo en la misma carpeta.
+3. En **Juegos**, elige **Minecraft**, selecciona **Elegir carpeta mods**, elige esa carpeta y selecciona **Instalar**.
 4. Abre Minecraft con el perfil de Fabric.
 
 </Steps>
+
+Tokio actualiza el mod solo mientras el juego está cerrado, a menos que la versión nueva sea para otra versión de Minecraft o que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
+
+Para instalarlo a mano, descarga <ModDownload /> y ponlo en la carpeta `mods`.
 
 ### Conéctate
 
@@ -275,3 +286,179 @@ El botón de reproducir de **Overlay** ilumina la siguiente acción, en la vista
 - **Tokio no pudo esperar conexiones de Minecraft. Puede que el puerto 37892 esté en uso.**: el puerto estaba en uso cuando Tokio se inició.
 
 </details>
+
+## Playrooms
+
+En [Playrooms](https://store.steampowered.com/app/5037510/), los regalos y el chat te tiran pelotas en tu turno, juegan con el reloj y te mandan a la criatura. El juego se conecta con el mod de Tokio para Playrooms, solo en Windows.
+
+El mod no tiene nada del código del juego. Los desarrolladores de Playrooms no lo hicieron, no lo aprobaron y no le dan soporte.
+
+### Instala el mod de Playrooms
+
+<Steps>
+
+1. Cierra el juego.
+2. En **Juegos**, elige **Playrooms** y selecciona **Instalar**. Tokio encuentra la carpeta del juego por Steam. Si no la encuentra, selecciona **Elegir carpeta** y elige la que tiene `Playrooms.exe`.
+
+</Steps>
+
+<Screenshot
+  name="games-mod"
+  alt="La página de Playrooms antes de instalar su mod: el interruptor, todavía apagado, y al lado el botón Instalar y el que cambia la carpeta"
+/>
+
+No hay que instalar nada más. Tokio actualiza el mod solo mientras el juego está cerrado, a menos que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
+
+Para instalarlo a mano, descarga <ModDownload game="playrooms" />, descomprime `version.dll` y ponlo junto a `Playrooms.exe`. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
+
+### Conecta Playrooms
+
+<Steps>
+
+1. En **Juegos**, elige **Playrooms** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Playrooms**.
+2. Abre el juego. El mod se conecta solo, y vuelve a intentarlo cada 5 segundos mientras Tokio no está.
+
+</Steps>
+
+Las acciones se ejecutan durante un turno. En el menú principal no se ejecutan.
+
+### Tokio en otra computadora
+
+El mod se conecta a Tokio en la misma computadora. Si Tokio está en otra, abre `TokioPlayrooms.ini` junto a `Playrooms.exe`, cambia `Address` a la dirección IP de esa computadora y vuelve a abrir el juego:
+
+```ini
+[Tokio]
+Address=192.168.1.20
+```
+
+El archivo aparece después de abrir el juego por primera vez con el mod. El mod anota lo que hace en `TokioPlayrooms.log`, en la misma carpeta.
+
+### Acciones de Playrooms
+
+La página de Playrooms tiene sus propias **Acciones**, con los mismos [activadores](#acciones) que las de Minecraft. Cada paso es una de las acciones del juego, con una cantidad en las que la usan.
+
+<Screenshot
+  name="playrooms-actions"
+  alt="Las acciones de Playrooms: un seguidor que hace llover 50 pelotas, y una Galaxy que provoca el susto de la criatura"
+/>
+
+| Pelotas                                                  | Qué hace                              |
+| -------------------------------------------------------- | ------------------------------------- |
+| **Lluvia de pelotas**                                    | Tira pelotas donde estás mirando      |
+| **Lluvia de pelotas por todos lados**                    | Tira pelotas a tu alrededor           |
+| **Lluvia de pelotas arcoíris**                           | Tira pelotas arcoíris                 |
+| **Estallido de pelotas**                                 | Las pelotas salen disparadas desde ti |
+| **Recoger pelotas**, **Recoger pelotas por todos lados** | Manda pelotas a los fosos             |
+
+| El reloj             | Qué hace                                                               |
+| -------------------- | ---------------------------------------------------------------------- |
+| **Agregar tiempo**   | Agrega hasta 100,000 segundos al día o a la noche                      |
+| **Quitar tiempo**    | Quita hasta 100,000 segundos, pero nunca deja el día con menos de 10 s |
+| **Amanecer**         | Termina la noche                                                       |
+| **Apagón**           | Apaga las luces                                                        |
+| **Reiniciar el día** | Empieza el día de nuevo                                                |
+
+La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adelanta.
+
+| La criatura                          | Qué hace                                                                     |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| **La criatura se vuelve inofensiva** | Hasta **La criatura se vuelve peligrosa** o hasta que termina el turno       |
+| **La criatura se vuelve peligrosa**  | Termina **La criatura se vuelve inofensiva**                                 |
+| **La criatura se va por esta noche** | Saca a la criatura por el resto de la noche                                  |
+| **Susto de la criatura**             | El susto de la criatura sin la muerte, unos 5 segundos                       |
+| **La criatura te mata**              | La muerte real del juego. En Hardcore termina la partida y borra el guardado |
+
+| Comidas                                                                             | Qué hace                        |
+| ----------------------------------------------------------------------------------- | ------------------------------- |
+| **Tomar café**                                                                      | El impulso de la cafetera, 60 s |
+| **Comer una manzana**, **Comer un plátano**, **Comer un limón**, **Comer una pera** | El impulso de una fruta, 90 s   |
+
+El juego también tiene efectos propios para su integración con Twitch. Cada uno muestra el aviso del juego con el nombre del espectador y lo que envió, y el juego limita sus cantidades:
+
+| Efectos del juego                 | Cantidad                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Dar dinero**, **Quitar dinero** | Hasta 100,000 €                                                                                                         |
+| **Robots aspiradora**             | Hasta 3, con el nombre del espectador. Necesitan una estación de robots colocada; sin ella aparecen y se quedan quietos |
+| **Huelga de robots**              | Hasta 120 segundos                                                                                                      |
+| **Agujero en la bolsa**           | Hasta 100 %                                                                                                             |
+| **Se apagan las luces**           | Hasta 60 segundos                                                                                                       |
+| **Susto en la ventilación**       | Ninguna                                                                                                                 |
+
+Algunas acciones solo funcionan durante el evento festivo del juego, y el selector de pasos las marca con **(evento festivo)**: **Lluvia de pelotas doradas**, **Las pelotas se vuelven de oro**, **Cierre falso**, **Ruido**, **Jaula**, **Enjambre de galletas**, **Caída de regalo**, **Duendes** y **Susto de duendes**.
+
+El botón de reproducir envía cada paso una vez y muestra las respuestas del juego. Si el juego está ocupado, dice **El juego está ocupado. Vuelve a intentarlo en un momento.**
+
+Su **Overlay** funciona como en [Muestra tus acciones en el stream](#muestra-tus-acciones-en-el-stream), en `http://tokio-app.local:37891/games/playrooms/`.
+
+### Cuando el juego está ocupado
+
+Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. Todas las acciones esperan mientras:
+
+- te estás muriendo
+- carga el siguiente turno
+- aparece el anuncio del día o cambia el día
+
+Un susto o una muerte también espera a que termine el susto que se está reproduciendo, así que varios sustos se reproducen uno tras otro. Cada acción tiene su propia cola, así que una avalancha de un regalo no retrasa la acción de otro regalo. Una muerte enviada mientras te estás muriendo espera, y te vuelve a matar después de reaparecer.
+
+[Pausar](/es/docs/features/live-controls/#pausa) Tokio, desactivar **Playrooms** en Tokio o cerrar el juego vacía las colas. En el menú principal, las acciones no se ejecutan.
+
+## Ball Picker
+
+En [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), los regalos y el chat te llenan el campo de pelotas, te achican la bolsa y te sacan del carrito. El juego se conecta con el mod de Tokio para Ball Picker, solo en Windows.
+
+El mod no tiene nada del código del juego. Los desarrolladores de Ball Picker no lo hicieron, no lo aprobaron y no le dan soporte.
+
+### Instala y conecta Ball Picker
+
+<Steps>
+
+1. Con el juego cerrado, abre **Juegos**, elige **Ball Picker** y selecciona **Instalar**.
+2. Activa el interruptor de arriba. El estado a su lado dirá **Esperando a Ball Picker**.
+3. Abre el juego. El mod se conecta solo.
+
+</Steps>
+
+Actualizarlo, quitarlo y elegir la carpeta funciona como en [Playrooms](#instala-el-mod-de-playrooms). Para instalarlo a mano, descarga <ModDownload game="ballpicker" />, descomprime `version.dll` y ponlo junto a `BallPicker.exe`.
+
+Si Tokio está en [otra computadora](#tokio-en-otra-computadora), pon su dirección en `TokioBallPicker.ini`.
+
+### Acciones de Ball Picker
+
+La página de Ball Picker también tiene sus **Acciones**:
+
+<Screenshot
+  name="ballpicker-actions"
+  alt="Las acciones de Ball Picker: un seguidor que sacude la cámara por 10 segundos, y una Rose que hace llover 1,000 pelotas"
+/>
+
+| Pelotas y dinero                  | Qué hace                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas                 |
+| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas                           |
+| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos, por unos segundos     |
+| **Bolsa diminuta**                | En tu bolsa cabe una décima parte por unos segundos                      |
+| **Dar dinero**, **Quitar dinero** | Una cantidad en dólares. **Quitar dinero** te deja en $0 si tienes menos |
+
+| Tú y el carrito                               | Qué hace                                                  |
+| --------------------------------------------- | --------------------------------------------------------- |
+| **Sacudir la cámara**                         | Por unos segundos                                         |
+| **Dar una vuelta**                            | Un giro completo                                          |
+| **Volar**                                     | Vuelas por unos segundos, también a través de las paredes |
+| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad, por unos segundos     |
+| **Volver al inicio**                          | Te lleva a ti y al carrito a donde empiezas               |
+| **Fuera del carrito**                         | Funciona mientras manejas                                 |
+| **Devolver el carrito**                       | Manda el carrito a donde empieza, si no estás en él       |
+
+La misma acción con tiempo, enviada otra vez, suma sus segundos. **Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. Las dos acciones del carrito necesitan el carrito, que consigues al limpiar el campo.
+
+Las acciones esperan mientras el juego está en pausa o muestra su final, y se ejecutan después. El dinero no espera.
+
+Su **Overlay** está en `http://tokio-app.local:37891/games/ballpicker/`.
+
+### De dónde salen las pelotas
+
+**Lluvia de pelotas** mueve pelotas reales de las zonas más lejanas de tu campo. Cuando se acaban, trae de vuelta pelotas que ya recogiste, y las cobras otra vez.
+
+- Se quedan en tu partida guardada. La zona donde caen tarda más en limpiarse, pero una zona terminada sigue terminada.
+- Las pelotas doradas, las que tienen musgo y los montones de arena no se mueven.
+- No hay más límite que las pelotas del campo, unas 246,000. Unos miles a la vez van bien. Todo el campo a la vez deja el juego casi detenido con una tarjeta gráfica modesta.

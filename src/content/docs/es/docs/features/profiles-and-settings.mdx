@@ -16,7 +16,7 @@ Cada perfil tiene su propio TTS, música, alertas, acciones de juego, temporizad
   alt="El menú de perfiles en la barra de título, con dos perfiles"
 />
 
-Todos los perfiles comparten los overlays instalados, los overlays de Overlay Studio, la [Biblioteca](/es/docs/features/alerts/#biblioteca), los overlays de prueba, las **Funciones activas** y el **Feed de actividad** de Inicio, y la conexión con Minecraft.
+Todos los perfiles comparten los overlays instalados, los overlays de Overlay Studio, la [Biblioteca](/es/docs/features/alerts/#biblioteca), los overlays de prueba, las **Funciones activas** y el **Feed de actividad** de Inicio, y la conexión con cada juego.
 
 En **Configuración → Perfiles**, **Nuevo** crea un perfil en blanco, **Clonar** copia uno sin su historial de LIVEs ni sus fans, y **Renombrar** cambia el nombre del perfil activo. Los nombres necesitan 3 caracteres o más y no se pueden repetir. Pasa el puntero sobre un botón para ver su nombre.
 
@@ -33,25 +33,25 @@ En **Configuración → Perfiles**, **Nuevo** crea un perfil en blanco, **Clonar
 
 **TikTok LIVE** y **Traducción del chat** aparecen solo en un perfil con TikTok, y **Twitch** en uno con Twitch.
 
-| Sección                  | Para qué sirve                                                                                                                                                                                                       |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TikTok LIVE**          | Tu clave de API de [Euler Stream](https://www.eulerstream.com), que Tokio necesita para conectarse. [Regístrate](https://www.eulerstream.com/register) gratis.                                                       |
-| **Twitch**               | [Inicia sesión en Twitch](/es/docs/connect/#inicia-sesión-en-twitch), una vez para todos los perfiles.                                                                                                               |
-| **Perfiles**             | [Tus perfiles](#perfiles): créalos, renómbralos, elimínalos, impórtalos y expórtalos.                                                                                                                                |
-| **Motores de voz**       | Tu ID de sesión de TikTok y tus claves para [otras voces](/es/docs/features/text-to-speech/#voces). Al quitar una clave, vuelve la voz predeterminada donde se habían elegido las voces de ese servicio.             |
-| **Servidor de overlays** | El servidor de los overlays, y tu dirección de red para una app de streaming en [otra computadora](/es/docs/guides/adding-an-overlay/#en-otra-computadora).                                                          |
-| **Control remoto**       | Los [controles del LIVE](/es/docs/features/live-controls/#desde-tu-celular-u-otra-computadora) en tu celular, y la clave de la [API de control](/es/docs/developers/control-api/). Desactivado hasta que lo marques. |
-| **Asistentes de IA**     | La configuración para [conectar un asistente de IA](/es/docs/developers/mcp/). Usa el interruptor y la clave de **Control remoto**.                                                                                  |
-| **Atajos de teclado**    | Teclas para los [controles del LIVE](/es/docs/features/live-controls/#atajos-de-teclado), en cualquier app.                                                                                                          |
-| **Traducción del chat**  | Traduce el chat a tu idioma. Mira [Traducción del chat](/es/docs/features/chat-translation/).                                                                                                                        |
-| **Idioma**               | Inglés o español para Tokio y el texto que escribe en los overlays. **Idioma del sistema** sigue el de tu computadora. Las voces no cambian.                                                                         |
-| **Actualizaciones**      | Busca versiones nuevas de Tokio al iniciar y cada 6 horas, y actualiza los [overlays oficiales](/es/docs/features/overlays/#instala-un-overlay-oficial). Desmarca cualquiera de las dos para desactivarla.           |
-| **Bandeja del sistema**  | Deja Tokio en la bandeja del sistema (la barra de menús en macOS) cuando lo cierras. Haz clic en su ícono para volver a abrirlo.                                                                                     |
-| **Registros**            | **Exportar registros** para un [reporte de error](#tus-archivos). **Registros detallados** también les agrega cada evento del LIVE: desactívalo cuando ya los hayas enviado.                                         |
+| Sección                  | Para qué sirve                                                                                                                                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **TikTok LIVE**          | Tu clave de API de [Euler Stream](https://www.eulerstream.com), que Tokio necesita para conectarse. [Regístrate](https://www.eulerstream.com/register) gratis.                                                                                   |
+| **Twitch**               | [Inicia sesión en Twitch](/es/docs/connect/#inicia-sesión-en-twitch), una vez para todos los perfiles.                                                                                                                                           |
+| **Perfiles**             | [Tus perfiles](#perfiles): créalos, renómbralos, elimínalos, impórtalos y expórtalos.                                                                                                                                                            |
+| **Motores de voz**       | Tu ID de sesión de TikTok y tus claves para [otras voces](/es/docs/features/text-to-speech/#voces). Al quitar una clave, vuelve la voz predeterminada donde se habían elegido las voces de ese servicio.                                         |
+| **Servidor de overlays** | El servidor de los overlays, y tu dirección de red para una app de streaming en [otra computadora](/es/docs/guides/adding-an-overlay/#en-otra-computadora).                                                                                      |
+| **Control remoto**       | Los [controles del LIVE](/es/docs/features/live-controls/#desde-tu-celular-u-otra-computadora) en tu celular, y la clave de la [API de control](/es/docs/developers/control-api/). Desactivado hasta que lo marques.                             |
+| **Asistentes de IA**     | La configuración para [conectar un asistente de IA](/es/docs/developers/mcp/). Usa el interruptor y la clave de **Control remoto**.                                                                                                              |
+| **Atajos de teclado**    | Teclas para los [controles del LIVE](/es/docs/features/live-controls/#atajos-de-teclado), en cualquier app.                                                                                                                                      |
+| **Traducción del chat**  | Traduce el chat a tu idioma. Mira [Traducción del chat](/es/docs/features/chat-translation/).                                                                                                                                                    |
+| **Idioma**               | Inglés o español para Tokio y el texto que escribe en los overlays. **Idioma del sistema** sigue el de tu computadora. Las voces no cambian.                                                                                                     |
+| **Actualizaciones**      | Busca versiones nuevas de Tokio al iniciar y cada 6 horas, y actualiza los [overlays oficiales](/es/docs/features/overlays/#instala-un-overlay-oficial) y los [mods de juegos](/es/docs/features/games/). Desmarca cualquiera para desactivarla. |
+| **Bandeja del sistema**  | Deja Tokio en la bandeja del sistema (la barra de menús en macOS) cuando lo cierras. Haz clic en su ícono para volver a abrirlo.                                                                                                                 |
+| **Registros**            | **Exportar registros** para un [reporte de error](#tus-archivos). **Registros detallados** también les agrega cada evento del LIVE: desactívalo cuando ya los hayas enviado.                                                                     |
 
 <Screenshot
   name="settings"
-  alt="Configuración: la clave de API de Euler Stream, el servidor de overlays con su dirección de red, el idioma, la traducción del chat y las actualizaciones"
+  alt="Configuración: la clave de API de Euler Stream, los perfiles, los motores de voz, el servidor de overlays con su dirección de red y el control remoto"
 />
 
 **Acerca de**, en la barra lateral, tiene la versión de Tokio, sus licencias, **Buscar actualizaciones** y **Hacer el recorrido**.
@@ -82,9 +82,10 @@ Tokio guarda tu configuración y tus archivos en la carpeta `.tokio` de tu carpe
 | `profiles`        | La configuración de cada perfil                                                                                                           |
 | `sounds`, `media` | Los sonidos, imágenes y videos de la Biblioteca                                                                                           |
 | `overlays`        | Los overlays que instalaste o importaste                                                                                                  |
-| `games/minecraft` | Las imágenes de Minecraft                                                                                                                 |
+| `games/minecraft` | Las imágenes de los overlays de juegos                                                                                                    |
 | `fans`            | Los fans de cada perfil                                                                                                                   |
 | `history`         | Los LIVE anteriores de cada perfil, para el **Historial de LIVEs**                                                                        |
+| `winners`         | Los ganadores de sorteos anteriores de cada perfil                                                                                        |
 | `extra`           | La lista de regalos de TikTok, los regalos que enviaron los espectadores y no están en ella, y las listas de filtros de Bloquear anuncios |
 | `logs`            | Lo que hizo Tokio, para reportar errores                                                                                                  |
 

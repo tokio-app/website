@@ -41,7 +41,7 @@ export default defineConfig({
     starlight({
       title: "Tokio",
       description:
-        "Make your live stream react to your viewers: text-to-speech, music requests, alerts, Minecraft actions, a countdown and overlays.",
+        "Make your live stream react to your viewers: text-to-speech, music requests, alerts, overlays, actions in Minecraft and other games, polls, giveaways and a countdown.",
       // 56 px for the 28 px header on 2x screens, and no alt: the title beside
       // it already says Tokio
       logo: { src: "./src/assets/logo.png", alt: "" },
