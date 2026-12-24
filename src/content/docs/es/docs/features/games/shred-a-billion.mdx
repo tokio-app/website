@@ -1,0 +1,154 @@
+---
+title: Shred a Billion
+description: Conecta Shred a Billion para que los regalos, los seguidores y el chat hagan llover dinero en tu bóveda, lo manden a la trituradora y activen o desactiven tus herramientas.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [SHRED A BILLION](https://store.steampowered.com/app/5472080/), los regalos y el chat hacen llover dinero en tu bóveda, lo mandan a la trituradora y activan o desactivan tus herramientas.
+
+<Screenshot
+  name="shredabillion-actions"
+  alt="Las acciones de Shred a Billion: un seguidor que hace llover 100,000 billetes, y una Galaxy que traba tus herramientas por 10 segundos"
+/>
+
+## Instala y conecta
+
+Shred a Billion se conecta con su mod de Tokio, solo en Windows. No necesitas el modo de TikTok del juego.
+
+<Setup
+  game="shredabillion"
+  name="Shred a Billion"
+  exe="ShredABillion.exe"
+  file="TokioShredABillion"
+/>
+
+:::tip
+Los regalos cambian tu partida, y el juego la guarda. Transmite en un espacio de guardado aparte.
+:::
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+
+El juego dice quién lo envió y con qué, como **Ana: Rose**.
+
+### Dinero
+
+| Acción                               | Qué hace                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------- |
+| **Dinero a la trituradora**          | Manda esa cantidad de billetes desde la pila, y te los paga             |
+| **Dinero de vuelta a la pila**       | La trituradora devuelve esa cantidad de billetes                        |
+| **Lluvia de dinero**                 | Esa cantidad de billetes cae del techo sobre la pila                    |
+| **Avalancha**                        | La del juego, con esa cantidad de billetes                              |
+| **Llenar la bolsa**                  | Con dinero de la pila                                                   |
+| **Reventar la bolsa**                | Su dinero vuelve a la pila, y tus herramientas se traban por 2 segundos |
+| **Bono de dinero**, **Robar dinero** | Un porcentaje de los dólares que tienes, de más o de menos              |
+| **Puntos de habilidad**, **Niveles** | Los que elijas. Cada nivel también da puntos                            |
+
+### Herramientas
+
+Los espectadores pueden quitarte una herramienta o darte una que no has comprado: **Activar el balde** y **Desactivar el balde**, y lo mismo con la pala, la aspiradora, el jetpack y los drones.
+
+Dura hasta que la bóveda se vuelve a cargar. Después tienes lo que compraste.
+
+### Ventajas
+
+Duran los segundos que elijas, menos **Billete potenciador**.
+
+| Acción                  | Qué hace                                                                  |
+| ----------------------- | ------------------------------------------------------------------------- |
+| **Dinero doble**        | La trituradora paga el doble                                              |
+| **Velocidad doble**     | Recoges y te mueves el doble de rápido                                    |
+| **Toque dorado**        | El dinero vale una fortuna                                                |
+| **Distorsión temporal** | La trituradora y la bomba automática van más rápido                       |
+| **Frenesí**             | Todo al mismo tiempo, y más fuerte                                        |
+| **Billete potenciador** | Aparece uno cerca, para que lo atrapes                                    |
+| **Superrecolección**    | Cinco veces más dinero cada vez, y más rápido, con todas las herramientas |
+| **Bolsa más grande**    | Cinco veces la bolsa. Lo que pase de su tamaño se queda en ella después   |
+| **Volar**               | Sin jetpack                                                               |
+| **Saltar más alto**     | Cinco veces más alto                                                      |
+| **Poca gravedad**       | Caes despacio                                                             |
+
+### Eventos de la bóveda
+
+Son los del juego, y van de uno en uno.
+
+| Acción                         | Qué hace                                                          |
+| ------------------------------ | ----------------------------------------------------------------- |
+| **Trituradora a toda máquina** | Todo lo que trituras vale más, por unos segundos                  |
+| **Minuto dorado**              | Cada billete que recoges paga el doble, por unos segundos         |
+| **Oferta relámpago**           | Las mejoras cuestan menos, por unos segundos                      |
+| **Pallet dorado**              | Aparece uno cerca, para que lo agarres                            |
+| **Caja del premio mayor**      | Aparece una cerca. Llévala a la trituradora antes de que se hunda |
+
+### Complicaciones
+
+Todas menos **Herramienta al azar** duran los segundos que elijas.
+
+| Acción                                         | Qué hace                                                           |
+| ---------------------------------------------- | ------------------------------------------------------------------ |
+| **Atascar la trituradora**                     | No recibe nada                                                     |
+| **Trabar las herramientas**                    | No puedes recoger nada                                             |
+| **Solo con las manos**                         | Te quita la herramienta y te la devuelve al final                  |
+| **Herramienta al azar**                        | Te pone en las manos otra de tus herramientas                      |
+| **Bolsa diminuta**                             | Una décima parte de la bolsa. Su dinero se queda, pero no cabe más |
+| **Caminar más lento**                          | Al 40 % de tu velocidad                                            |
+| **Controles invertidos**, **Mirada invertida** | Caminas, o miras, hacia el lado contrario                          |
+| **Congelar**                                   | No puedes caminar ni saltar                                        |
+| **Piso resbaloso**                             | Como hielo                                                         |
+| **Saltar sin parar**                           | Saltas una y otra vez                                              |
+| **Derribar**                                   | Te quedas en el suelo                                              |
+
+### Tú y la vista
+
+| Acción                                                                | Qué hace                                                       |
+| --------------------------------------------------------------------- | -------------------------------------------------------------- |
+| **Lanzar por los aires**, **Empujar**                                 | Hacia arriba, o hacia un lado al azar                          |
+| **Dar una vuelta**                                                    | Un giro completo                                               |
+| **Teletransportar**                                                   | A otro lugar sobre el dinero                                   |
+| **Volver al inicio**                                                  | A la plataforma                                                |
+| **Vista de cabeza**, **Visión de túnel**, **Marearse**, **Terremoto** | Por unos segundos                                              |
+| **Apagón**                                                            | Niebla negra: no ves nada a más de 5 metros, por unos segundos |
+
+</div>
+
+## A dónde va el dinero
+
+La bóveda tiene mil millones de billetes, y el mod solo los mueve.
+
+- No hay límite de cantidad. Cuando se acaba un nivel, se abre el siguiente piso y el resto sale de ahí.
+- Una bóveda llena no recibe más: solo puede volver lo que se sacó. La lluvia cae igual.
+- La lluvia dura de 4 a 20 segundos y nunca cae en la plataforma.
+
+## Clasificación
+
+La primera acción que ayuda saca tu partida de la clasificación del juego para siempre. Son **Dinero a la trituradora**, **Llenar la bolsa**, **Bono de dinero**, **Puntos de habilidad**, **Niveles**, todas las [ventajas](#ventajas), los [eventos de la bóveda](#eventos-de-la-bóveda) y activar una herramienta.
+
+Las demás no, y ninguna toca tus logros.
+
+## En cooperativo
+
+Solo el juego del anfitrión tiene la bóveda. Si entras a la partida de alguien más, las acciones no pueden mover su dinero ni empezar sus eventos.
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras:
+
+- el juego está en pausa, o muestra un menú o una escena
+- hay otro evento de la bóveda, para los eventos
+- hay un billete potenciador sin atrapar, para **Billete potenciador**
+- tu bolsa está vacía, para **Reventar la bolsa**, o llena a más de la mitad, para **Llenar la bolsa**
+
+En la pantalla de título y mientras carga una bóveda, las acciones no se ejecutan. El juego no se pausa cuando sales de su ventana.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Shred a Billion está en:
+
+```
+http://tokio-app.local:37891/games/shredabillion/
+```

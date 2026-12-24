@@ -1,0 +1,49 @@
+{/* Cómo se conecta cada juego con un mod de Tokio, en la página de cada uno. `file` es el nombre de los archivos propios del mod. */}
+
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../../components/Screenshot.astro";
+
+<Steps>
+
+1. Cierra el juego.
+2. En **Juegos**, elige **{props.name}** y selecciona **Instalar**. Tokio encuentra la carpeta del juego por Steam. Si no la encuentra, selecciona **Elegir carpeta** y elige la que tiene <code>{props.exe}</code>.
+3. Activa el interruptor. El estado a su lado dirá **Esperando a {props.name}**.
+4. Abre el juego. El mod se conecta solo.
+
+</Steps>
+
+<Screenshot
+  name={`${props.game}-setup`}
+  alt={`La página de ${props.name} antes de instalar su mod: el interruptor, todavía apagado, y al lado el botón Instalar y el que cambia la carpeta`}
+/>
+
+Tokio actualiza el mod solo mientras el juego está cerrado, a menos que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
+
+Para instalarlo a mano, descarga <ModDownload game={props.game} />, descomprime `version.dll` y ponlo junto a <code>{props.exe}</code>. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
+
+<details>
+<summary>Si no se conecta</summary>
+
+- El mod busca a Tokio cada 5 segundos: dale un momento después de abrir cualquiera de los dos.
+- **El puerto 37893 está en uso**: otro programa ocupa el puerto. Ciérralo y luego apaga y vuelve a encender el interruptor.
+- **En esta carpeta hay un version.dll de otro mod**: selecciona **Reemplazar** para usar el de Tokio. El otro mod deja de cargarse.
+- El mod anota lo que hace en <code>{props.file}.log</code>, junto a <code>{props.exe}</code>.
+
+</details>
+
+<details>
+<summary>Tokio en otra computadora</summary>
+
+El mod busca a Tokio en su misma computadora. Si está en otra, abre <code>{props.file}.ini</code> junto a <code>{props.exe}</code>, cambia `Address` a la dirección IP de esa computadora y vuelve a abrir el juego:
+
+```ini
+[Tokio]
+Address=192.168.1.20
+```
+
+El archivo aparece después de abrir el juego por primera vez con el mod.
+
+</details>
+
+El mod no tiene nada del código del juego. Los desarrolladores del juego no lo hicieron, no lo aprobaron y no le dan soporte.

@@ -1,0 +1,49 @@
+{/* How every game with a Tokio mod connects, on each one's page. `file` is the name of the mod's own files. */}
+
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+<Steps>
+
+1. Close the game.
+2. On **Games**, pick **{props.name}** and select **Install**. Tokio finds the game's folder through Steam. If it can't, select **Choose folder** and pick the one with <code>{props.exe}</code>.
+3. Turn on the switch. The status next to it reads **Waiting for {props.name}**.
+4. Start the game. The mod connects by itself.
+
+</Steps>
+
+<Screenshot
+  name={`${props.game}-setup`}
+  alt={`${props.name}'s page before its mod is installed: the switch, still off, and beside it the Install button and the button that changes the folder`}
+/>
+
+Tokio updates the mod by itself while the game is closed, unless you turn that off in **Settings → Updates**. To uninstall, select **Remove the mod**.
+
+To install it by hand, download <ModDownload game={props.game} />, unzip `version.dll` from it and put it next to <code>{props.exe}</code>. In Steam, right-click the game, then **Manage → Browse local files**.
+
+<details>
+<summary>If it doesn't connect</summary>
+
+- The mod looks for Tokio every 5 seconds: give it a moment after you start either one.
+- **Port 37893 is in use**: another program holds the port. Close it, then turn the switch off and on.
+- **Another mod's version.dll is in this folder**: select **Replace** to use Tokio's. The other mod stops loading.
+- The mod writes what it does to <code>{props.file}.log</code>, next to <code>{props.exe}</code>.
+
+</details>
+
+<details>
+<summary>Tokio on another PC</summary>
+
+The mod looks for Tokio on its own PC. To use one on another PC, open <code>{props.file}.ini</code> next to <code>{props.exe}</code>, set `Address` to that PC's IP address and restart the game:
+
+```ini
+[Tokio]
+Address=192.168.1.20
+```
+
+The file is there after the first start with the mod.
+
+</details>
+
+The mod has none of the game's code. The game's developers didn't make it, approve it or support it.

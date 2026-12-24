@@ -109,10 +109,18 @@ export default defineConfig({
             "docs/features/alerts",
             "docs/features/music-requests",
             "docs/features/games",
-            {
-              slug: "docs/features/minecraft-steps",
+            ...[
+              "games/minecraft",
+              "minecraft-steps",
+              "games/playrooms",
+              "games/ball-picker",
+              "games/peak",
+              "games/one-million-coins",
+              "games/shred-a-billion",
+            ].map((page) => ({
+              slug: `docs/features/${page}`,
               attrs: { class: "child" },
-            },
+            })),
             "docs/features/chat-commands",
             "docs/features/chat-translation",
             "docs/features/live-controls",

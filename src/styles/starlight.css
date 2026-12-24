@@ -190,6 +190,28 @@ site-search button[data-open-modal]:hover {
   }
 }
 
+/* A game's actions are one table after another, so their columns line up. The
+   first fits the longest name in every language, or wraps it when narrow. */
+.actions {
+  container: actions / inline-size;
+}
+
+.sl-markdown-content .actions table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.sl-markdown-content .actions th:first-child {
+  width: 42%;
+}
+
+@container actions (max-width: 38rem) {
+  .sl-markdown-content .actions td:first-child strong {
+    white-space: normal;
+  }
+}
+
 /* The app's screenshots share the page's Ink, so a hairline frames them */
 .sl-markdown-content img:not(:where(.not-content *)) {
   border: 1px solid var(--sl-color-gray-5);

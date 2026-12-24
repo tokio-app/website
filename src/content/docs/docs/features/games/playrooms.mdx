@@ -1,0 +1,105 @@
+---
+title: Playrooms
+description: Connect Playrooms, so gifts, follows and chat drop balls on your shift, play with the clock and set the creature on you.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+In [Playrooms](https://store.steampowered.com/app/5037510/), gifts and chat drop balls on your shift, play with the clock and set the creature on you.
+
+<Screenshot
+  name="playrooms-actions"
+  alt="Playrooms' actions: a follow that rains 50 balls, and a Galaxy that sets off the creature's jumpscare"
+/>
+
+## Install and connect
+
+Playrooms connects through its Tokio mod, on Windows only.
+
+<Setup
+  game="playrooms"
+  name="Playrooms"
+  exe="Playrooms.exe"
+  file="TokioPlayrooms"
+/>
+
+## Actions
+
+<div class="actions">
+
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. They run during a shift, not at the main menu.
+
+### Balls
+
+| Action                                            | What it does                     |
+| ------------------------------------------------- | -------------------------------- |
+| **Rain balls**                                    | Drops balls where you're looking |
+| **Rain balls all around**                         | Drops balls all around you       |
+| **Rain rainbow balls**                            | Drops rainbow balls              |
+| **Ball burst**                                    | Balls burst out from you         |
+| **Clean up balls**, **Clean up balls all around** | Sends balls into the pits        |
+
+### The clock
+
+| Action              | What it does                                                         |
+| ------------------- | -------------------------------------------------------------------- |
+| **Add time**        | Adds up to 100,000 seconds to the day or night                       |
+| **Remove time**     | Takes up to 100,000 seconds off, but never leaves the day under 10 s |
+| **Sunrise**         | Ends the night                                                       |
+| **Blackout**        | Turns the lights off                                                 |
+| **Restart the day** | Starts the day over                                                  |
+
+Night still comes when the day's clock runs out. No action makes it fall sooner.
+
+### The creature
+
+| Action                            | What it does                                                            |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| **Creature turns harmless**       | Until **Creature turns dangerous** or the shift ends                    |
+| **Creature turns dangerous**      | Ends **Creature turns harmless**                                        |
+| **Creature leaves for the night** | Sends the creature away for the night                                   |
+| **Creature jumpscare**            | The creature's scare without the death, about 5 seconds                 |
+| **Creature kills you**            | The game's real death. In Hardcore it ends the run and deletes the save |
+
+### Foods
+
+| Action                                                              | What it does                     |
+| ------------------------------------------------------------------- | -------------------------------- |
+| **Drink coffee**                                                    | The coffee machine's boost, 60 s |
+| **Eat an apple**, **Eat a banana**, **Eat a lemon**, **Eat a pear** | A fruit's boost, 90 s            |
+
+### The game's own effects
+
+Playrooms made these for its Twitch integration. Each shows the game's notice with the viewer's name and what they sent, and the game caps their amounts:
+
+| Action                         | Amount                                                                                          |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| **Give money**, **Take money** | Up to 100,000 €                                                                                 |
+| **Robot vacuums**              | Up to 3, named after the viewer. They need a robot station placed, or they appear and sit still |
+| **Robot strike**               | Up to 120 seconds                                                                               |
+| **Hole in the bag**            | Up to 100 %                                                                                     |
+| **Lights out**                 | Up to 60 seconds                                                                                |
+| **Vent scare**                 | None                                                                                            |
+
+Some work only during the game's holiday event, and the step picker marks them **(holiday event)**: **Rain golden balls**, **Balls turn gold**, **Fake closing time**, **Noise**, **Cage**, **Gingerbread swarm**, **Gift drop**, **Elves** and **Elf scare**.
+
+</div>
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while:
+
+- you're dying
+- the next shift loads
+- the day's banner shows or the day changes
+
+A jumpscare or a kill also waits for a jumpscare that's playing, so several play one after another. A kill sent while you're dying kills you again after you respawn.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Playrooms' overlay is at:
+
+```
+http://tokio-app.local:37891/games/playrooms/
+```

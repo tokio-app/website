@@ -1,0 +1,138 @@
+---
+title: PEAK
+description: Conecta PEAK para que los regalos, los seguidores y el chat envenenen a tu explorador, te manden abejas y un tornado o te den una mochila propulsora.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [PEAK](https://store.steampowered.com/app/3527290/), los regalos y el chat envenenan a tu explorador, te mandan abejas y un tornado, o te dan una mochila propulsora en plena escalada.
+
+<Screenshot
+  name="peak-actions"
+  alt="Las acciones de PEAK: un seguidor que te envenena el 10 % de la barra de resistencia, y una Galaxy que manda un tornado"
+/>
+
+## Instala y conecta
+
+PEAK se conecta con su mod de Tokio, solo en Windows. Funciona junto a BepInEx, y con cualquiera de las opciones de inicio del juego.
+
+<Setup game="peak" name="PEAK" exe="PEAK.exe" file="TokioPeak" />
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos. Algunos llevan una cantidad: un número, segundos o un porcentaje de la barra de resistencia llena.
+
+Si uno que dura unos segundos llega otra vez, su tiempo se suma. El registro de mensajes del juego dice quién envió cada uno y con qué, como **Ana: Rose**, y solo tú lo ves.
+
+### Tu explorador
+
+| Acción                                                                                 | Qué hace                                                                      |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Tropezar**                                                                           | Te caes por un momento                                                        |
+| **Lanzar por los aires**                                                               | Hacia arriba. La caída te quita como mucho el 30 % de la barra de resistencia |
+| **Globos**                                                                             | Te ata hasta 10 globos                                                        |
+| **Poca gravedad**                                                                      | Por unos segundos                                                             |
+| **Moverse más rápido**, **Moverse más lento**                                          | Al doble o a la mitad de tu velocidad, por unos segundos                      |
+| **Teclas invertidas**                                                                  | En tu teclado, adelante es atrás e izquierda es derecha, por unos segundos    |
+| **Vista de cabeza**, **Visión de túnel**, **Quedarse a ciegas**, **Sacudir la cámara** | Por unos segundos                                                             |
+| **Convertirse en esqueleto**                                                           | Por unos segundos, como con El Libro de Huesos                                |
+
+### Vida y resistencia
+
+| Acción                                   | Qué hace                                                                                      |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Curar**                                | Quita todos los estados menos **Maldición** y **Volverse de piedra**, y te saca las espinas   |
+| **Resistencia extra**                    | Hasta el 100 % de la barra                                                                    |
+| **Resistencia infinita**, **Invencible** | Por unos segundos                                                                             |
+| **Vida extra**                           | Planta una bandera de reaparición donde estás. Tu próxima muerte te trae de vuelta a ella     |
+| **Revivir**                              | Te despierta si te desmayaste. Si moriste, te trae de vuelta mientras un amigo siga escalando |
+| **Quitar la resistencia**                | La gasta toda, también la extra. Si estás escalando, te sueltas                               |
+| **Desmayarse**                           | Despiertas a los 3 segundos, a menos que tu barra esté llena                                  |
+| **Morir**                                | Si juegas sin nadie más, termina la escalada, a menos que tengas una **Vida extra**           |
+| **Volver al campamento**                 | Te lleva a la última fogata, o a la playa                                                     |
+| **Ir con un amigo**                      | Te lleva con uno al azar que siga con vida                                                    |
+
+### Estados
+
+| Acción                                                                           | Qué hace                                                                                    |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Veneno**, **Frío**, **Calor**, **Sueño**, **Hambre**, **Heridas**, **Esporas** | Cada uno llena hasta el 100 % de tu barra de resistencia. Con la barra llena, te desmayas   |
+| **Maldición**, **Volverse de piedra**                                            | Lo mismo, pero duran                                                                        |
+| **Espinas**                                                                      | Hasta 20, que tienes que sacarte                                                            |
+| **Telaraña**                                                                     | Tienes que forcejear para salir                                                             |
+| **Estados al azar**                                                              | Quita los tuyos y llena cerca de media barra con otros al azar, como la lonchera de Pandora |
+| **Ocultar la barra de resistencia**                                              | Por unos segundos                                                                           |
+
+### Objetos
+
+| Acción               | Qué hace                                       |
+| -------------------- | ---------------------------------------------- |
+| **Objeto al azar**   | Algo que puede salir en las maletas de la isla |
+| **Comida al azar**   | Una que se puede comer sin peligro             |
+| **Hongo misterioso** | La mitad de las veces es venenoso              |
+| **Maleta**           | Una cerrada, frente a ti                       |
+| **Soltar todo**      | También tu mochila                             |
+
+También hay una acción **Dar** para cada uno de estos: una bebida energética, una paleta grande, un kit de primeros auxilios, un curatodo, una cuerda, un cañón de cuerda, un frijol mágico, un cañón de exploradores, una mochila propulsora, un planeador, un paracaídas, una bandera de reaparición, un Bing Bong, una lonchera de Pandora y un cráneo maldito.
+
+Un objeto va a tus manos, o al suelo si no te queda espacio.
+
+### Criaturas y trampas
+
+| Acción                           | Qué hace                                          |
+| -------------------------------- | ------------------------------------------------- |
+| **Enjambres de abejas**          | Hasta 10. Se van cuando pierden de vista a todos  |
+| **Escorpiones**, **Escarabajos** | Hasta 10, detrás de ti                            |
+| **Zombis**                       | Hasta 10, detrás de ti durante dos minutos        |
+| **Plantas rodadoras**            | Hasta 10, lanzadas hacia ti                       |
+| **Tornado**                      | Te sigue durante dos minutos como mucho           |
+| **El jefe de tropa te persigue** | Por unos segundos, como cuando lo llama su clarín |
+| **Cáscaras de plátano**          | Hasta 10, justo delante de ti                     |
+| **Dinamita encendida**           | Hasta 10 cartuchos a tu alrededor                 |
+
+### La isla
+
+Solo funcionan si la partida es tuya, como cuando juegas sin nadie más.
+
+| Acción                         | Qué hace                                                        |
+| ------------------------------ | --------------------------------------------------------------- |
+| **Tormenta**                   | La de la zona, por unos segundos. No hace nada donde no las hay |
+| **Anochecer**, **Amanecer**    | Lleva la hora a justo después del anochecer o del amanecer      |
+| **Sube la niebla**             | De inmediato                                                    |
+| **Saltar a la siguiente zona** | Lleva a todos a la siguiente fogata, hasta El Horno             |
+
+</div>
+
+## Con amigos
+
+- Lo que le pasa a tu explorador te pasa solo a ti, sin importar de quién sea la partida.
+- Las criaturas, las trampas y las maletas están ahí para todos los que juegan.
+- Los desarrolladores de PEAK no dan soporte a los mods en partidas con jugadores de consola.
+
+## Cuando te desmayas
+
+Si no queda nadie más en pie, PEAK te da 10 segundos antes de morir. Con Tokio conectado tienes 60, para que el **Curar** o el **Revivir** de un espectador llegue a tiempo.
+
+Si mantienes presionada la tecla de interactuar, te rindes en el acto, como siempre.
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras:
+
+- te desmayaste. Solo **Curar** y **Revivir** te llegan entonces
+- moriste, hasta que un amigo te revive o termina la escalada
+- un amigo te carga, te están llevando a otro lugar o todavía despiertas en la playa
+- el juego está en pausa
+
+Los estados también esperan a que termine **Invencible**. En el menú principal, el aeropuerto y la pantalla final, las acciones no se ejecutan.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de PEAK está en:
+
+```
+http://tokio-app.local:37891/games/peak/
+```

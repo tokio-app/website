@@ -1,0 +1,77 @@
+---
+title: Ball Picker
+description: Conecta Ball Picker para que los regalos, los seguidores y el chat te llenen el campo de pelotas, te achiquen la bolsa y te saquen del carrito.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), los regalos y el chat te llenan el campo de pelotas, te achican la bolsa y te sacan del carrito.
+
+<Screenshot
+  name="ballpicker-actions"
+  alt="Las acciones de Ball Picker: un seguidor que sacude la cámara por 10 segundos, y una Rose que hace llover 1,000 pelotas"
+/>
+
+## Instala y conecta
+
+Ball Picker se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="ballpicker"
+  name="Ball Picker"
+  exe="BallPicker.exe"
+  file="TokioBallPicker"
+/>
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+
+### Pelotas y dinero
+
+| Acción                            | Qué hace                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas                 |
+| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas                           |
+| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos, por unos segundos     |
+| **Bolsa diminuta**                | En tu bolsa cabe una décima parte por unos segundos                      |
+| **Dar dinero**, **Quitar dinero** | Una cantidad en dólares. **Quitar dinero** te deja en $0 si tienes menos |
+
+### Tú y el carrito
+
+| Acción                                        | Qué hace                                                  |
+| --------------------------------------------- | --------------------------------------------------------- |
+| **Sacudir la cámara**                         | Por unos segundos                                         |
+| **Dar una vuelta**                            | Un giro completo                                          |
+| **Volar**                                     | Vuelas por unos segundos, también a través de las paredes |
+| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad, por unos segundos     |
+| **Volver al inicio**                          | Te lleva a ti y al carrito a donde empiezas               |
+| **Fuera del carrito**                         | Funciona mientras manejas                                 |
+| **Devolver el carrito**                       | Manda el carrito a donde empieza, si no estás en él       |
+
+**Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. Las dos acciones del carrito necesitan el carrito, que consigues al limpiar el campo.
+
+</div>
+
+## De dónde salen las pelotas
+
+**Lluvia de pelotas** mueve pelotas reales de las zonas más lejanas de tu campo. Cuando se acaban, trae de vuelta pelotas que ya recogiste, y las cobras otra vez.
+
+- Se quedan en tu partida guardada. La zona donde caen tarda más en limpiarse, pero una zona terminada sigue terminada.
+- Las pelotas doradas, las que tienen musgo y los montones de arena no se mueven.
+- No hay más límite que las pelotas del campo, unas 246,000. Unos miles a la vez van bien. Todo el campo a la vez deja el juego casi detenido con una tarjeta gráfica modesta.
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras el juego está en pausa o muestra su final. El dinero no espera.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Ball Picker está en:
+
+```
+http://tokio-app.local:37891/games/ballpicker/
+```

@@ -1,0 +1,127 @@
+---
+title: One Million Coins
+description: Conecta One Million Coins para que los regalos, los seguidores y el chat manden monedas al banco o las devuelvan, te revienten la bolsa y sacudan tu bóveda.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [One Million Coins](https://store.steampowered.com/app/5258340/), los regalos y el chat mandan monedas al banco o las devuelven a la pila, te revientan la bolsa y sacuden tu bóveda.
+
+<Screenshot
+  name="onemillioncoins-actions"
+  alt="Las acciones de One Million Coins: un seguidor que manda 500 monedas al banco, y una Rose que devuelve 1,000 a la pila"
+/>
+
+## Instala y conecta
+
+One Million Coins se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="onemillioncoins"
+  name="One Million Coins"
+  exe="One Million Coins.exe"
+  file="TokioOneMillionCoins"
+/>
+
+:::tip
+Los regalos cambian tu partida, y el juego la guarda. Transmite en un espacio de guardado aparte.
+:::
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+
+El juego dice quién lo envió y con qué, como **Ana: Rose**.
+
+### Monedas
+
+| Acción                          | Qué hace                                                                   |
+| ------------------------------- | -------------------------------------------------------------------------- |
+| **Monedas al banco**            | Manda esa cantidad desde la pila, donde estás mirando                      |
+| **Monedas de vuelta a la pila** | La máquina devuelve esa cantidad de monedas del banco, donde estás mirando |
+| **Esparcir monedas del banco**  | Saca esa cantidad del banco y la deja en el suelo, a tu alrededor          |
+| **Llenar la bolsa**             | Con monedas de la pila                                                     |
+| **Reventar la bolsa**           | Deja sus monedas en el suelo                                               |
+| **Puntos de habilidad**         | Para el árbol de habilidades, hasta lo que cuestan todas                   |
+
+Acércate a las monedas del suelo para volver a recogerlas.
+
+### Ventajas
+
+Duran los segundos que elijas.
+
+| Acción                 | Qué hace                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| **Superrecolección**   | Cinco veces más monedas cada vez, el doble de rápido, con todas las herramientas |
+| **Bolsa más grande**   | El triple de bolsa. Lo que pase de su tamaño se queda en ella después            |
+| **Caminar más rápido** | Al doble de velocidad                                                            |
+| **Saltar más alto**    | Cuatro veces más alto                                                            |
+| **Poca gravedad**      | Caes despacio                                                                    |
+
+### Complicaciones
+
+Todas menos **Herramienta al azar** duran los segundos que elijas.
+
+| Acción                      | Qué hace                                                               |
+| --------------------------- | ---------------------------------------------------------------------- |
+| **Caminar más lento**       | Al 40 % de tu velocidad                                                |
+| **Controles invertidos**    | Cada dirección es la contraria                                         |
+| **Congelar**                | Solo puedes mirar y cavar                                              |
+| **Piso resbaloso**          | Como hielo                                                             |
+| **Saltar sin parar**        | Saltas una y otra vez                                                  |
+| **Bolsa diminuta**          | Una quinta parte de la bolsa. Sus monedas se quedan, pero no caben más |
+| **Solo con las manos**      | Te quita la herramienta y te la devuelve al final                      |
+| **Trabar las herramientas** | No puedes sacar nada de la pila                                        |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas                          |
+
+### Tú y la vista
+
+| Acción                                                 | Qué hace                                                                     |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| **Lanzar por los aires**                               | Unos 8 metros hacia arriba                                                   |
+| **Empujar**                                            | Hacia un lado al azar                                                        |
+| **Dar una vuelta**                                     | Un giro completo                                                             |
+| **Teletransportar**                                    | A otro lugar del mismo piso                                                  |
+| **Volver al inicio**                                   | A donde empezó tu partida                                                    |
+| **Vista de cabeza**, **Visión de túnel**, **Marearse** | Por unos segundos                                                            |
+| **Apagón**                                             | Niebla negra: no ves nada a más de 5 metros, por unos segundos               |
+| **Terremoto**                                          | La vista tiembla y las monedas a tu alrededor se deslizan, por unos segundos |
+
+</div>
+
+## A dónde van las monedas
+
+La bóveda tiene exactamente un millón de monedas. El mod las mueve, y nunca crea ni pierde una.
+
+- El único límite es la pila, o el banco. Un regalo grande puede depositar todo menos la última moneda, que te toca entregar a ti.
+- La misma cantidad enviada en los dos sentidos a la vez deja el banco como estaba.
+- Una devolución grande cae en tandas de 10,000 y te levanta mientras crece la pila. Si las monedas te encierran debajo de un techo, vuelves al inicio.
+- Las habilidades que aprendiste se quedan, incluso con el banco vacío.
+
+## Clasificaciones
+
+Las acciones que ayudan sacan tu partida de las clasificaciones del juego para siempre:
+
+| Clasificación                     | Qué la saca                                                                                                                            |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Partidas más rápidas**          | La primera [ventaja](#ventajas), o el primer **Monedas al banco**, **Llenar la bolsa**, **Puntos de habilidad** o **Volver al inicio** |
+| **Monedas de todas tus partidas** | El primer **Monedas al banco** o **Llenar la bolsa**. Lo que depositaste antes sigue contando                                          |
+
+Las demás acciones no cambian ninguna de las dos, y ninguna toca tus logros.
+
+## Cuando el juego está ocupado
+
+One Million Coins se pausa cuando sales de su ventana, y las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) hasta que vuelves. Para que siga, activa **Permitir jugar en segundo plano** en los ajustes del juego.
+
+También esperan en sus menús, en el ascensor y durante el final. **Reventar la bolsa** espera a que haya monedas en tu bolsa, y **Llenar la bolsa** a que esté medio vacía. En el menú principal, las acciones no se ejecutan.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de One Million Coins está en:
+
+```
+http://tokio-app.local:37891/games/onemillioncoins/
+```
