@@ -15,7 +15,8 @@ export type ModGame =
   | "ballpicker"
   | "peak"
   | "onemillioncoins"
-  | "shredabillion";
+  | "shredabillion"
+  | "quadrillioncarrots";
 
 export type OS = "windows" | "mac" | "linux";
 

@@ -49,7 +49,8 @@
     "ballpicker": "Ball rain, a shaky camera and a tiny bag in your yard.",
     "peak": "Poison, bees and a tornado on your climb.",
     "onemillioncoins": "Coins, robberies and earthquakes in your vault.",
-    "shredabillion": "Money rain, thefts and jams in your vault."
+    "shredabillion": "Money rain, thefts and jams in your vault.",
+    "quadrillioncarrots": "Carrot rain, mandrakes and air strikes in your field."
   },
   "hero": {
     "label": "Example: Tokio's Home during a LIVE on four platforms, with each one's viewers, numbers and activity",
@@ -393,7 +394,7 @@
       "This website is static and hosted on GitHub Pages. It sets no cookies and uses no analytics; it only remembers the language you pick, in your browser. GitHub may log technical data such as your IP address when you visit or download a file; see GitHub's privacy statement."
     ],
     "trademarksTitle": "Trademarks",
-    "trademarks": "Tokio is not affiliated with or endorsed by TikTok, ByteDance, Twitch, YouTube, Google, Kick or the makers of the games it connects to. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins and Shred a Billion are trademarks of their respective owners.",
+    "trademarks": "Tokio is not affiliated with or endorsed by TikTok, ByteDance, Twitch, YouTube, Google, Kick or the makers of the games it connects to. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion and Quadrillion Carrots are trademarks of their respective owners.",
     "websiteTitle": "This website",
     "website": "The source of this website is MIT-licensed and available at <a href=\"https://github.com/tokio-app/website\">github.com/tokio-app/website</a>. Its typeface is <a href=\"https://github.com/Omnibus-Type/Archivo\">Archivo</a>, by the Archivo Project Authors, under the <a href=\"https://openfontlicense.org\">SIL Open Font License 1.1</a>. The platforms' logos on the home page are the ones the app uses: TikTok's, Twitch's and YouTube's from <a href=\"https://fontawesome.com\">Font Awesome Free</a>, under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, and Kick's from <a href=\"https://simpleicons.org\">Simple Icons</a>, under CC0. Each logo is its owner's trademark."
   }

@@ -49,7 +49,8 @@
     "ballpicker": "Lluvia de pelotas, cámara temblorosa y bolsa diminuta en tu campo.",
     "peak": "Veneno, abejas y un tornado en tu escalada.",
     "onemillioncoins": "Monedas, robos y terremotos en tu bóveda.",
-    "shredabillion": "Lluvias de dinero, robos y atascos en tu bóveda."
+    "shredabillion": "Lluvias de dinero, robos y atascos en tu bóveda.",
+    "quadrillioncarrots": "Lluvia de zanahorias, mandrágoras y ataques aéreos en tu campo."
   },
   "hero": {
     "label": "Ejemplo: la página Inicio de Tokio durante un LIVE en cuatro plataformas, con los espectadores, números y actividad de cada una",
@@ -399,7 +400,7 @@
       "Este sitio web es estático y está alojado en GitHub Pages. No usa cookies ni analíticas; solo recuerda el idioma que eliges, en tu navegador. GitHub puede registrar datos técnicos, como tu dirección IP, cuando lo visitas o descargas un archivo; consulta la declaración de privacidad de GitHub."
     ],
     "trademarksTitle": "Marcas comerciales",
-    "trademarks": "Tokio no está afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick ni a quienes hacen los juegos a los que se conecta, ni cuenta con su respaldo. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins y Shred a Billion son marcas comerciales de sus respectivos dueños.",
+    "trademarks": "Tokio no está afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick ni a quienes hacen los juegos a los que se conecta, ni cuenta con su respaldo. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion y Quadrillion Carrots son marcas comerciales de sus respectivos dueños.",
     "websiteTitle": "Este sitio web",
     "website": "El código de este sitio web tiene licencia MIT y está disponible en <a href=\"https://github.com/tokio-app/website\">github.com/tokio-app/website</a>. Su tipografía es <a href=\"https://github.com/Omnibus-Type/Archivo\">Archivo</a>, de The Archivo Project Authors, bajo la <a href=\"https://openfontlicense.org\">SIL Open Font License 1.1</a>. Los logos de las plataformas en la página de inicio son los que usa la app: los de TikTok, Twitch y YouTube vienen de <a href=\"https://fontawesome.com\">Font Awesome Free</a>, bajo la <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, y el de Kick de <a href=\"https://simpleicons.org\">Simple Icons</a>, bajo CC0. Cada logo es una marca de su dueño."
   }

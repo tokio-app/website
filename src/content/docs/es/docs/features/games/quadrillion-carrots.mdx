@@ -1,0 +1,129 @@
+---
+title: Quadrillion Carrots
+description: Conecta Quadrillion Carrots para que los regalos, los seguidores y el chat hagan llover zanahorias en tu campo, te manden mandrágoras y te den robots.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [Quadrillion Carrots](https://store.steampowered.com/app/5152560/), los regalos y el chat hacen llover zanahorias en tu campo, te mandan mandrágoras y te dan robots.
+
+<Screenshot
+  name="quadrillioncarrots-actions"
+  alt="Las acciones de Quadrillion Carrots: un seguidor que hace llover 50 zanahorias, y una Galaxy que despierta una mandrágora"
+/>
+
+## Instala y conecta
+
+Quadrillion Carrots se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="quadrillioncarrots"
+  name="Quadrillion Carrots"
+  exe="Quadrillion_Carrots.exe"
+  file="TokioQuadrillionCarrots"
+/>
+
+:::tip
+Los regalos cambian tu partida, y el juego solo tiene una. Para volver a ella después, copia esta carpeta antes de transmitir, con el juego cerrado: `%USERPROFILE%\AppData\LocalLow\OWN IT SOLUTIONS\Quadrillion Carrots`.
+:::
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+
+El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón 10 s**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda. Los nombres salen sin sus emojis, que el juego no puede dibujar.
+
+### Zanahorias
+
+| Acción                           | Qué hace                                                                                              |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Zanahorias al punto de venta** | Manda esa cantidad y te las paga: primero las que están sueltas, luego las del campo y después nuevas |
+| **Lluvia de zanahorias**         | Esa cantidad de zanahorias nuevas cae por todo tu campo                                               |
+| **Estallido de zanahorias**      | Esa cantidad de zanahorias nuevas sale disparada a tu alrededor                                       |
+| **Llenar el inventario**         | Con zanahorias de tu alrededor y del campo, o con nuevas                                              |
+| **Desparramar el inventario**    | Tus zanahorias caen a tu alrededor                                                                    |
+
+### Monedas
+
+| Acción                                     | Qué hace                        |
+| ------------------------------------------ | ------------------------------- |
+| **Dar monedas**, **Robar monedas**         | Las que elijas                  |
+| **Dar monedas (%)**, **Robar monedas (%)** | Un porcentaje de las que tienes |
+
+### Lo que los espectadores dan y quitan
+
+Dura hasta que tu partida se vuelve a cargar, o los segundos que elijas. Después tienes lo que compraste.
+
+| Hasta que cargas tu partida                                                                          | Por unos segundos                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **Activar la horca**, **Desactivar la horca**                                                        | **Prestar la horca**, **Confiscar la horca**                                               |
+| **Agregar espacio al inventario**, **Quitar espacio al inventario**, para esa cantidad de zanahorias | **Inventario enorme**, cinco veces el espacio, e **Inventario diminuto**, una décima parte |
+| **Dar robots**, los que elijas                                                                       | **Prestar un robot**                                                                       |
+
+El rastrillo, la aspiradora, el lanzagranadas, el bumerán, el ataque aéreo y la baliza tienen las mismas cuatro acciones que la horca.
+
+Los robots son nuevos y trabajan solos: uno saca zanahorias de la tierra, el siguiente guarda en cajas las que están sueltas y el tercero vende las cajas. El que te prestan guarda zanahorias, y trae dos nuevas por cada segundo, hasta 1,000. Tu baliza también los llama.
+
+### Complicaciones
+
+| Acción                      | Qué hace                                                                    |
+| --------------------------- | --------------------------------------------------------------------------- |
+| **Zanahoria explosiva**     | Esa cantidad te persigue y explota. Te lanzan junto con lo que llevas       |
+| **Ataque aéreo al jugador** | Esa cantidad de aviones bombardea el suelo donde estás, uno tras otro       |
+| **Mandrágora**              | Despierta cerca y te grita en la cara. Si la atrapas, cuenta como las demás |
+| **Trabar las herramientas** | Ninguna funciona, ni tus manos, por unos segundos                           |
+| **Solo con las manos**      | Te las quita todas por unos segundos, y te las devuelve al final            |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas                               |
+
+### Tú y la vista
+
+Todas duran los segundos que elijas, menos las que te mueven al momento.
+
+| Acción                                                                | Qué hace                                       |
+| --------------------------------------------------------------------- | ---------------------------------------------- |
+| **Caminar más rápido**, **Caminar más lento**                         | A 2.5 veces tu velocidad, o al 40 % de ella    |
+| **Saltar más alto**                                                   | Cinco veces más alto                           |
+| **Poca gravedad**                                                     | Saltas tres veces más alto y caes despacio     |
+| **Controles invertidos**, **Mirada invertida**                        | Caminas, o miras, hacia el lado contrario      |
+| **Congelar**                                                          | No puedes caminar ni saltar                    |
+| **Piso resbaloso**                                                    | Como hielo                                     |
+| **Saltar sin parar**                                                  | Saltas una y otra vez                          |
+| **Lanzar por los aires**, **Empujar**                                 | Hacia arriba, o hacia un lado al azar          |
+| **Pisar un rastrillo**                                                | El del juego, directo a la cara                |
+| **Dar una vuelta**                                                    | Un giro completo                               |
+| **Teletransportar**                                                   | A otro lugar del campo                         |
+| **Volver al inicio**                                                  | A donde empezaste                              |
+| **Vista de cabeza**, **Visión de túnel**, **Marearse**, **Terremoto** | Voltean, estrechan, mecen o sacuden lo que ves |
+| **Apagón**                                                            | Niebla negra: no ves nada a unos pocos metros  |
+
+</div>
+
+## A dónde van las zanahorias
+
+No hay límite de cantidad.
+
+- Un campo está terminado cuando se venden todas sus zanahorias, y las nuevas que traen los espectadores también cuentan.
+- Las zanahorias que llueven o estallan se quedan en el suelo, y en tu partida guardada, hasta que alguien las recoja. Miles de ellas pueden poner lento el juego: **Zanahorias al punto de venta** las limpia.
+- Las que caen en el punto de venta se venden.
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras:
+
+- el juego está en pausa, o muestra un menú o una escena
+- tu inventario está vacío, para **Desparramar el inventario**, o lleno a más de la mitad, para **Llenar el inventario**
+- hay un techo sobre ti, para **Ataque aéreo al jugador**
+- no hay espacio a tu alrededor, para un robot, una mandrágora o una zanahoria explosiva
+
+En el menú principal y mientras carga tu partida, las acciones no se ejecutan. El juego no se pausa cuando sales de su ventana.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Quadrillion Carrots está en:
+
+```
+http://tokio-app.local:37891/games/quadrillioncarrots/
+```

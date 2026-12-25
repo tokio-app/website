@@ -121,6 +121,7 @@ export default defineConfig({
               "peak",
               "one-million-coins",
               "shred-a-billion",
+              "quadrillion-carrots",
             ].map((game) => ({
               slug: `docs/features/games/${game}`,
               attrs: { class: "child" },
