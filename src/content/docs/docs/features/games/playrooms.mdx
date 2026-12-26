@@ -40,6 +40,8 @@ Each step of an [action](/docs/features/games/#actions) is one of these, with an
 | **Ball burst**                                    | Balls burst out from you         |
 | **Clean up balls**, **Clean up balls all around** | Sends balls into the pits        |
 
+A rain drops 200 balls a second, up to 10,000, and a burst has up to 1,000. At most 1,000 of them stay around: the oldest disappear as new ones fall. A rain ends early if you die, pause Tokio or turn off one of Playrooms' actions.
+
 ### The clock
 
 | Action              | What it does                                                         |
@@ -93,6 +95,8 @@ Actions [wait their turn](/docs/features/games/#when-actions-run) while:
 - you're dying
 - the next shift loads
 - the day's banner shows or the day changes
+
+A rain also waits while 10,000 balls are still to fall.
 
 A jumpscare or a kill also waits for a jumpscare that's playing, so several play one after another. A kill sent while you're dying kills you again after you respawn.
 
