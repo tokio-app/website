@@ -1,0 +1,129 @@
+---
+title: Quadrillion Carrots
+description: Connect Quadrillion Carrots, so gifts, follows and chat rain carrots on your field, send mandrakes after you and give you robots.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+In [Quadrillion Carrots](https://store.steampowered.com/app/5152560/), gifts and chat rain carrots on your field, send mandrakes after you and give you robots.
+
+<Screenshot
+  name="quadrillioncarrots-actions"
+  alt="Quadrillion Carrots' actions: a follow that rains 50 carrots, and a Galaxy that wakes a mandrake"
+/>
+
+## Install and connect
+
+Quadrillion Carrots connects through its Tokio mod, on Windows only.
+
+<Setup
+  game="quadrillioncarrots"
+  name="Quadrillion Carrots"
+  exe="Quadrillion_Carrots.exe"
+  file="TokioQuadrillionCarrots"
+/>
+
+:::tip
+Gifts change your save, and the game has only one. To go back to it later, copy this folder before you stream, with the game closed: `%USERPROFILE%\AppData\LocalLow\OWN IT SOLUTIONS\Quadrillion Carrots`.
+:::
+
+## Actions
+
+<div class="actions">
+
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+
+The game says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**. Anything timed also has a line on the right of the screen, with the seconds it has left. Names show without their emoji, which the game can't draw.
+
+### Carrots
+
+| Action                        | What it does                                                                                       |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Carrots to the sell point** | Sends that many, and pays you for them: the ones lying around, then the field's own, then new ones |
+| **Carrot rain**               | That many new ones fall all over your field                                                        |
+| **Carrot burst**              | That many new ones burst out around you                                                            |
+| **Fill the inventory**        | With carrots from around you and from the field, or with new ones                                  |
+| **Spill the inventory**       | Your carrots land all around you                                                                   |
+
+### Coins
+
+| Action                                  | What it does                      |
+| --------------------------------------- | --------------------------------- |
+| **Give coins**, **Steal coins**         | As many as you set                |
+| **Give coins (%)**, **Steal coins (%)** | A percentage of the ones you have |
+
+### What viewers give and take
+
+It lasts until your save loads again, or for the seconds you set. Then you have what you bought.
+
+| Until your save loads again                                                | For some seconds                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Enable the pitchfork**, **Disable the pitchfork**                        | **Lend the pitchfork**, **Confiscate the pitchfork**                      |
+| **Add inventory space**, **Remove inventory space**, for that many carrots | **Huge inventory**, five times the space, and **Tiny inventory**, a tenth |
+| **Give robots**, as many as you set                                        | **Lend a robot**                                                          |
+
+The rake, the vacuum, the grenade launcher, the boomerang, the air strike and the beacon have the same four actions as the pitchfork.
+
+The robots are new ones, and work by themselves: one pulls carrots out of the ground, the next packs the loose ones into boxes, and the third sells the boxes. A lent one packs carrots, and brings two new ones for each of its seconds, up to 1,000. Your beacon calls them too.
+
+### Trouble
+
+| Action                       | What it does                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| **Exploding carrot**         | That many run after you, and blow up. They throw you and what you carry              |
+| **Air strike on the player** | That many planes bomb the ground you stand on, one after the other                   |
+| **Mandrake**                 | Wakes up nearby and screams in your face. If you catch it, it counts like the others |
+| **Jam the tools**            | None of them works, nor do your hands, for some seconds                              |
+| **Bare hands**               | Takes them all away for some seconds, and gives them back at the end                 |
+| **Random tool**              | Puts another of your tools in your hands                                             |
+
+### You and the view
+
+All of them last the seconds you set, but the ones that move you at once.
+
+| Action                                                                 | What it does                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------- |
+| **Walk faster**, **Walk slower**                                       | At 2.5 times your speed, or at 40 % of it     |
+| **Jump higher**                                                        | Five times as high                            |
+| **Low gravity**                                                        | You jump three times as high and fall slowly  |
+| **Reversed controls**, **Reversed look**                               | You walk, or look, the opposite way           |
+| **Freeze**                                                             | You can't walk or jump                        |
+| **Slippery floor**                                                     | Like ice                                      |
+| **Can't stop jumping**                                                 | You jump over and over                        |
+| **Launch into the air**, **Push**                                      | Up, or to a random side                       |
+| **Step on a rake**                                                     | The game's own, right in your face            |
+| **Spin around**                                                        | One full turn                                 |
+| **Teleport**                                                           | Somewhere else in the field                   |
+| **Back to the start**                                                  | To where you started from                     |
+| **View upside down**, **Tunnel vision**, **Get dizzy**, **Earthquake** | They turn, narrow, sway or shake what you see |
+| **Blackout**                                                           | Black fog: you see nothing a few meters away  |
+
+</div>
+
+## Where the carrots go
+
+There's no limit on an amount.
+
+- A field is finished once all its carrots are sold, and the new ones viewers bring count too.
+- The carrots that rain or burst stay on the ground, and in your save, until somebody picks them up. Thousands of them can slow the game down: **Carrots to the sell point** clears them.
+- The ones that fall into the sell point are sold.
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while:
+
+- the game is paused, or shows a menu or a scene
+- your inventory is empty, for **Spill the inventory**, or over half full, for **Fill the inventory**
+- there's a roof over you, for **Air strike on the player**
+- there's no room around you, for a robot, a mandrake or an exploding carrot
+
+At the main menu and while your save loads, actions don't run. The game doesn't pause when you leave its window.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Quadrillion Carrots' overlay is at:
+
+```
+http://tokio-app.local:37891/games/quadrillioncarrots/
+```

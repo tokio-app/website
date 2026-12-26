@@ -1,144 +1,38 @@
 ---
 title: Juegos
-description: Haz que tu LIVE genere criaturas, dé objetos y ejecute comandos en Minecraft, tire pelotas y te mande a la criatura en Playrooms, o te llene el campo de pelotas en Ball Picker.
+description: Haz que los regalos, los seguidores y el chat provoquen cosas en Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots o Drink the Ocean, y muéstrales a los espectadores qué hace cada uno.
 ---
 
 import { Steps } from "@astrojs/starlight/components";
-import ModDownload from "../../../../../components/ModDownload.astro";
+import GameShelf from "../../../../../components/GameShelf.astro";
 import Screenshot from "../../../../../components/Screenshot.astro";
 
-Los regalos, los seguidores y el chat provocan cosas en tu mundo de Minecraft, en tu turno de [Playrooms](#playrooms) o en tu campo de [Ball Picker](#ball-picker), y un overlay les muestra a los espectadores qué hace cada uno.
+Los regalos, los seguidores y el chat provocan cosas en el juego que estás jugando. Elígelo para conectarlo y ver qué pueden hacer ahí los espectadores:
 
-<Screenshot
-  name="games-preview"
-  alt="El overlay de juegos sobre un cielo de Minecraft: el ícono de seguir, una flecha y una cabeza de zombi, y luego una Rose, una flecha y un bloque de TNT"
-/>
+<GameShelf />
 
-Cada juego tiene su propia página en **Juegos**, con su conexión, sus acciones y su overlay:
-
-<Screenshot
-  name="games-cards"
-  alt="La página Juegos: una tarjeta para Minecraft, otra para Playrooms y otra para Ball Picker, con lo que los espectadores provocan ahí y si el juego está conectado"
-/>
-
-## Conecta Minecraft
-
-Tokio funciona con Bedrock Edition por sí solo, y con Java Edition a través del mod de Tokio. Los dos se conectan desde el chat del juego, un juego a la vez.
-
-En **Juegos**, elige **Minecraft** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Minecraft**. Tokio solo escucha mientras está activado, y el interruptor es el mismo en todos los perfiles.
-
-## Bedrock Edition
-
-En Minecraft, sigue los pasos que **Juegos** muestra para Bedrock:
-
-<Screenshot
-  name="games-connect-bedrock"
-  alt="Los pasos de Bedrock Edition en Juegos: encender Activar WebSockets en Ajustes → General → Ajustes de red, abrir un mundo con los trucos activados y pegar el comando en el chat, aquí /connect 192.168.1.20:37892"
-/>
-
-**Requiere Websockets encriptados** puede quedar activado. Al salir del mundo se termina la conexión, así que la próxima vez vuelve a escribir el comando `/connect`.
-
-<details>
-<summary>Si no se conecta</summary>
-
-- **El puerto 37892 está en uso**: otro programa ocupa el puerto. Ciérralo y luego apaga y vuelve a encender **Minecraft**.
-- El juego dice que los WebSockets están desactivados: enciende **Activar WebSockets**.
-- El juego no acepta el comando: el mundo necesita los trucos activados.
-
-</details>
-
-## Java Edition
-
-El mod de Tokio, para Fabric, conecta los mundos de un jugador y los mundos LAN que hospedas, no los servidores dedicados. Los trucos pueden quedar desactivados.
-
-<details>
-<summary>En un mundo LAN</summary>
-
-Las criaturas de Tokio nunca persiguen a otros jugadores, y sus explosiones, rayos, flechas, pociones y aliento de dragón no los lastiman. Solo tú ves los meteoritos y los láseres.
-
-</details>
-
-### Instala el mod
-
-Esto se hace una sola vez, para Minecraft Java **26.3**.
-
-<Steps>
-
-1. Instala [Fabric Loader](https://fabricmc.net/use/installer/) para 26.3.
-2. Pon [Fabric API](https://modrinth.com/mod/fabric-api) para 26.3 en la carpeta `mods` de Minecraft.
-3. En **Juegos**, elige **Minecraft**, selecciona **Elegir carpeta mods**, elige esa carpeta y selecciona **Instalar**.
-4. Abre Minecraft con el perfil de Fabric.
-
-</Steps>
-
-Tokio actualiza el mod solo mientras el juego está cerrado, a menos que la versión nueva sea para otra versión de Minecraft o que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
-
-Para instalarlo a mano, descarga <ModDownload /> y ponlo en la carpeta `mods`.
-
-### Conéctate
-
-Abre un mundo y escribe en el chat del juego el comando que muestra **Juegos**:
-
-<Screenshot
-  name="games-connect-java"
-  alt="Los pasos de Java Edition en Juegos: instalar Fabric Loader, Fabric API y el mod de Tokio para 26.3, abrir un mundo y pegar el comando en el chat, aquí /tokio connect 192.168.1.20:37892"
-/>
-
-En la misma computadora que Tokio, basta con `/tokio connect`. El mod nunca se reconecta solo, así que conéctate cada vez que abras el mundo.
-
-| Comando                    | Qué hace                                       |
-| -------------------------- | ---------------------------------------------- |
-| `/tokio`                   | Dice si el mundo está conectado                |
-| `/tokio connect [address]` | Se conecta; sin dirección, a `localhost:37892` |
-| `/tokio disconnect`        | Se desconecta de Tokio                         |
-
-Solo el anfitrión del mundo puede usarlos.
-
-<details>
-<summary>Si no se conecta</summary>
-
-- El juego no reconoce `/tokio`: revisa el perfil de Fabric y la carpeta `mods`.
-- **Couldn't connect to Tokio at …**: activa **Minecraft** y usa una dirección de **Juegos**.
-- **Otro juego se conectó a Tokio.**: otro juego tomó el lugar de este.
-- **Se desactivó Minecraft en Tokio.**: alguien apagó el interruptor en **Juegos**.
-
-</details>
-
-## Otro dispositivo
-
-El mismo comando funciona desde un teléfono u otra computadora de tu red. Si hay más de una dirección, **Juegos** muestra un comando para cada una: usa el de la red de tu dispositivo.
+Todos menos Minecraft son solo para Windows, y se conectan con un mod de Tokio que Tokio instala por ti. El resto de esta página es igual en todos los juegos.
 
 ## Acciones
 
-Una acción es un activador y los pasos que ejecuta. Cada perfil tiene sus propias acciones, y cada edición tiene su pestaña: **Bedrock** y **Java**.
+Una acción es un activador, como un regalo o un seguidor, y los pasos que ejecuta en el juego. Cada juego tiene sus propias acciones, y cada [perfil](/es/docs/features/profiles-and-settings/) también.
 
 <Steps>
 
-1. Elige la pestaña de la edición de tu juego.
-2. Haz clic en **Agregar acción**, debajo de sus acciones. Empieza como una de Seguir que genera un Zombie.
-3. Elige el activador, cambia el paso y haz clic en **Agregar paso** para agregar más.
-4. Haz clic en el botón de reproducir para probarla.
+1. En **Juegos**, elige tu juego y haz clic en **Agregar acción**, en **Acciones**.
+2. Elige el activador y luego lo que hace el paso. **Agregar paso** suma más, y se ejecutan en orden.
+3. Haz clic en el botón de reproducir para probarla.
 
 </Steps>
 
 <Screenshot
-  name="games-actions"
-  alt="La pestaña Bedrock de Acciones: una de Seguir que genera un Zombie con el nombre del espectador, y una de Regalo que ejecuta un comando say"
+  name="games-action"
+  alt="Una acción en PEAK: una Galaxy manda un tornado y luego sacude la cámara por 10 segundos"
 />
 
-Cada acción tiene su propio interruptor para activarla o desactivarla. **Quitar acción** pregunta primero, y **Quitar paso** quita cada paso enseguida.
+Cada acción tiene su propio interruptor, y **Duplicar acción** pone una copia justo después. **Quitar acción** pregunta primero, y **Quitar paso** quita cada paso enseguida.
 
-**Duplicar acción** pone una copia justo después de la acción. Cámbiale la edición para ejecutar los mismos pasos en el otro juego.
-
-<details>
-<summary>Cambiar la edición de una acción</summary>
-
-- La acción se mueve a la otra pestaña.
-- Sus criaturas y objetos pasan a los de la otra edición, o a un Zombie o un Diamond si esa edición no tiene uno igual.
-- En Bedrock, **Meteorito** pasa a ser **Caída de TNT**, los láseres pasan a ser **Rayo**, y **Convertirse en criatura** y **Volver a la normalidad** se quitan.
-- Las ejecuciones que esperaban con su edición anterior se cancelan.
-
-</details>
+### Activadores
 
 Los activadores funcionan como en las [alertas](/es/docs/features/alerts/#activadores), con lo que envían tus [plataformas](/es/docs/features/alerts/#plataformas), pero sin entradas, cofres, Cajas de Super Fan, cambios de canción, **Valor mínimo** ni **De**.
 
@@ -148,75 +42,68 @@ Los activadores funcionan como en las [alertas](/es/docs/features/alerts/#activa
 | **Chat**     | Una palabra clave o frase que el mensaje debe tener                                                                                        |
 | **Me gusta** | Cada cuántos Me gusta, 100 al principio. Se suman los Me gusta de todos los espectadores, y la cuenta vuelve a cero cuando te desconectas. |
 
-Las acciones se ejecutan mientras **Minecraft** está activado, hay un juego de su edición conectado y Tokio no está en [pausa](/es/docs/features/live-controls/#pausa), sin importar qué esté activado en **Inicio**.
+### Cuándo se ejecutan las acciones
 
-## Pasos
+Las acciones se ejecutan mientras su juego está activado en **Juegos** y conectado, y Tokio no está en [pausa](/es/docs/features/live-controls/#pausa), sin importar qué esté activado en **Inicio**. El interruptor de un juego es el mismo en todos los perfiles.
 
-Los pasos se ejecutan en orden, como tú y donde estés. En [Pasos de Minecraft](/es/docs/features/minecraft-steps/) está lo que hace cada uno en el juego.
-
-| Paso                                                                                      | Qué hace                                                                                                        |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [**Generar criatura**](/es/docs/features/minecraft-steps/#generar-criatura)               | De 1 a 100 de una criatura, con un nombre opcional                                                              |
-| [**Convertirse en criatura**](/es/docs/features/minecraft-steps/#convertirse-en-criatura) | Solo en Java: te conviertes en una criatura, hasta **Volver a la normalidad** o durante los segundos que elijas |
-| [**Volver a la normalidad**](/es/docs/features/minecraft-steps/#convertirse-en-criatura)  | Solo en Java: termina **Convertirse en criatura**                                                               |
-| [**Dar objeto**](/es/docs/features/minecraft-steps/#dar-objeto)                           | De 1 a 100 de un objeto, para ti                                                                                |
-| **Clima**                                                                                 | **Despejado**, **Lluvia** o **Tormenta**                                                                        |
-| **Hora del día**                                                                          | **Día**, **Mediodía**, **Noche** o **Medianoche**                                                               |
-| [**Peligro**](/es/docs/features/minecraft-steps/#peligros)                                | Algo que intenta matarte o te estorba                                                                           |
-| [**Ayuda**](/es/docs/features/minecraft-steps/#ayuda)                                     | Algo que te ayuda a sobrevivir                                                                                  |
-| [**Comando**](/es/docs/features/minecraft-steps/#comando)                                 | Cualquier comando, como lo escribirías en el chat, con barra o sin ella                                         |
-
-## Variables
-
-El nombre de una criatura y los comandos pueden usarlas. Haz clic en una para agregarla.
-
-| Variable                 | Activadores                                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| `{username}`, `{handle}` | Todos menos Me gusta                                                                                          |
-| `{comment}`              | Chat, Emote, Suscripción (no en Kick), Bits, Kicks, Puntos del canal, Super Chat                              |
-| `{translation}`          | Chat, Emote, en un perfil con TikTok y la [Traducción del chat](/es/docs/features/chat-translation/) activada |
-| `{gift}`                 | Regalo                                                                                                        |
-| `{count}`                | Regalo (el tamaño del combo, salvo con **Cada regalo**; en YouTube, el de un combo)                           |
-| `{count}`                | Suscripción (los meses), Suscripciones regaladas, Bits, Kicks, Raid (los espectadores)                        |
-| `{reward}`               | Puntos del canal                                                                                              |
-| `{amount}`               | Super Chat (como lo muestra YouTube, por ejemplo $4.99)                                                       |
-
-Los espectadores eligen sus propios nombres y mensajes, así que Tokio limpia lo que una variable agrega a un comando.
+Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. La página de cada juego dice cuándo pasa eso.
 
 <details>
-<summary>Qué quita</summary>
+<summary>Cómo esperan las acciones</summary>
 
-Las comillas (`"` y `'`), las barras invertidas, los corchetes y las llaves (`[ ] { }`), `§`, `@`, `*` y los caracteres de control, y los saltos de línea pasan a ser espacios. También corta el texto a 100 caracteres. El texto que tú escribes en un paso **Comando** queda tal cual, pero el nombre de un **Generar criatura** se limpia entero, incluido lo que escribiste.
+- Cada acción tiene su propia cola, y sus ejecuciones van de una en una. Una avalancha de un regalo no retrasa la acción de otro regalo.
+- Cada ejecución de una acción de **Regalo** o de **Me gusta** se envía, por muchas que lleguen a la vez.
+- Las acciones de otros eventos guardan como máximo 100 ejecuciones en espera. Las que pasen de ahí se omiten hasta que el juego se ponga al día, así que un chat muy activo no las deja minutos atrasadas.
+- Si apagas una acción o su juego, quitas la acción, cambias de perfil, pausas Tokio o cierras el juego, las ejecuciones en espera se cancelan. Desconectarte del LIVE no las cancela.
 
 </details>
 
-## Prueba
+<details>
+<summary>Avisos</summary>
 
-El botón de reproducir ejecuta la acción una vez con valores de ejemplo, de la plataforma del activador o de la primera plataforma del perfil que envía su evento, y muestra las respuestas del juego.
+- **… no está conectado, así que la acción “…” no se ejecutó.** Su activador llegó sin el juego conectado. Como mucho, una vez por minuto.
+- **Un paso de la acción “…” falló en …:** (un comando, en Minecraft) y luego la respuesta del juego. Como mucho, una vez cada 30 segundos por acción.
+- **La acción “…” tiene 100 ejecuciones en espera, así que las nuevas se omiten hasta que … se ponga al día.** Como mucho, una vez cada 30 segundos por acción.
+- **Tokio no pudo esperar conexiones de …. Puede que el puerto … esté en uso.** Otro programa ocupaba el puerto cuando Tokio se inició: el 37892 para Minecraft, el 37893 para los demás juegos.
+
+</details>
+
+### Prueba
+
+Con el juego conectado, el botón de reproducir ejecuta la acción una vez con valores de ejemplo, de la plataforma del activador o de la primera plataforma del perfil que envía su evento. Las respuestas del juego aparecen debajo, con los fallos en rojo.
 
 <Screenshot
   name="games-test"
-  alt="Una acción después de una prueba: 1 de 3 comandos fallaron, el del yunque en rojo"
+  alt="Una acción de Minecraft después de una prueba: 1 de 3 comandos fallaron, el del yunque en rojo"
 />
 
-Los fallos aparecen en rojo, en el idioma del juego. Para probar una acción, tiene que haber un juego de su edición conectado.
+En los juegos con un mod de Tokio, la prueba espera hasta 30 segundos si el juego está en pausa u ocupado: vuelve a él para ejecutarla.
 
 ## Muestra tus acciones en el stream
 
-La sección **Overlay** les muestra a los espectadores qué hace cada evento, con una imagen y un nombre que tú eliges.
+Un overlay les muestra a los espectadores qué hace cada evento, con una imagen y un nombre que tú eliges:
+
+<Screenshot
+  name="games-preview"
+  alt="El overlay de juegos sobre un cielo de Minecraft: el ícono de seguir, una flecha y una cabeza de zombi, y luego una Rose, una flecha y un bloque de TNT"
+/>
 
 <Steps>
 
 1. Activa el servidor de overlays en **Configuración → Servidor de overlays**.
-2. Copia la dirección de **URL del overlay**.
+2. En la página de tu juego, copia la dirección de **URL del overlay**.
 3. Agrégala a tu app de streaming, como en [Agregar un overlay](/es/docs/guides/adding-an-overlay/).
 
 </Steps>
+
+Lo configuras en la sección **Overlay** de la página del juego:
 
 <Screenshot
   name="games-overlay"
   alt="La sección Overlay: su URL, una fila por acción, la vista previa y las opciones de apariencia"
 />
+
+Cada juego tiene su propia dirección, como la de Minecraft:
 
 ```
 http://tokio-app.local:37891/games/minecraft/
@@ -234,13 +121,13 @@ Cada acción tiene una fila, en el mismo orden que las acciones:
 
 ### Imágenes
 
-Tokio no puede incluir las imágenes de Minecraft, así que tú agregas las tuyas: png, jpg, gif o webp, de hasta 50 MB. Haz clic en el cuadrado y luego en **Elegir archivos...** para agregar una o varias.
+Tokio no puede incluir las imágenes de los juegos, así que tú agregas las tuyas: png, jpg, gif o webp, de hasta 50 MB. Haz clic en el cuadrado y luego en **Elegir archivos...** para agregar una o varias.
 
-Todos los perfiles comparten la biblioteca, que está en la carpeta `games/minecraft` dentro de la [carpeta `.tokio`](/es/docs/features/profiles-and-settings/#tus-archivos) de tu carpeta de usuario. **Limpiar** le quita la imagen a una acción. Su botón de eliminar en el selector se la quita a todas las acciones y elimina el archivo.
+Todos los juegos y perfiles comparten la biblioteca, que está en la carpeta `games/minecraft` dentro de la [carpeta `.tokio`](/es/docs/features/profiles-and-settings/#tus-archivos) de tu carpeta de usuario. **Limpiar** le quita la imagen a una acción. Su botón de eliminar en el selector se la quita a todas las acciones y elimina el archivo.
 
 ### Apariencia
 
-**Formato** puede ser **Flecha**, como al principio de esta página, o **Sticker**:
+**Formato** puede ser **Flecha**, como en la primera imagen, o **Sticker**:
 
 <Screenshot
   name="games-preview-sticker"
@@ -266,199 +153,3 @@ Todos los perfiles comparten la biblioteca, que está en la carpeta `games/minec
 Cuando una acción se ejecuta en el juego, se ilumina en el overlay con el color destacado. Si llegan varias seguidas, sigue iluminada hasta 1.5 segundos después de la última.
 
 El botón de reproducir de **Overlay** ilumina la siguiente acción, en la vista previa y en el stream.
-
-<details>
-<summary>Límites</summary>
-
-- Cada ejecución de una acción de **Regalo** o de **Me gusta** se envía, por muchas que lleguen a la vez.
-- Las acciones de otros eventos guardan como máximo 100 ejecuciones en espera. Las que pasen de ahí se omiten hasta que el juego se ponga al día, así que un chat muy activo no las deja minutos atrasadas.
-- Las ejecuciones de una acción van de una en una, y las demás acciones no las esperan. Un **Generar criatura** grande retiene su acción: 100 criaturas tardan unos 25 segundos.
-- Si apagas o quitas una acción, le cambias la edición, desactivas **Minecraft**, cambias de perfil, pausas Tokio o el juego se desconecta, sus ejecuciones en espera se cancelan. Desconectarte del LIVE no las cancela.
-
-</details>
-
-<details>
-<summary>Avisos</summary>
-
-- **Minecraft Java Edition no está conectado, así que la acción “…” no se ejecutó. …** (o Bedrock Edition): una acción se ejecutó sin un juego de su edición conectado. Como mucho, una vez por minuto.
-- **Un comando de la acción “…” falló en Minecraft:** y luego la respuesta del juego. Como mucho, una vez cada 30 segundos por acción.
-- **La acción “…” tiene 100 ejecuciones en espera, así que las nuevas se omiten hasta que Minecraft se ponga al día.** Como mucho, una vez cada 30 segundos por acción.
-- **Tokio no pudo esperar conexiones de Minecraft. Puede que el puerto 37892 esté en uso.**: el puerto estaba en uso cuando Tokio se inició.
-
-</details>
-
-## Playrooms
-
-En [Playrooms](https://store.steampowered.com/app/5037510/), los regalos y el chat te tiran pelotas en tu turno, juegan con el reloj y te mandan a la criatura. El juego se conecta con el mod de Tokio para Playrooms, solo en Windows.
-
-El mod no tiene nada del código del juego. Los desarrolladores de Playrooms no lo hicieron, no lo aprobaron y no le dan soporte.
-
-### Instala el mod de Playrooms
-
-<Steps>
-
-1. Cierra el juego.
-2. En **Juegos**, elige **Playrooms** y selecciona **Instalar**. Tokio encuentra la carpeta del juego por Steam. Si no la encuentra, selecciona **Elegir carpeta** y elige la que tiene `Playrooms.exe`.
-
-</Steps>
-
-<Screenshot
-  name="games-mod"
-  alt="La página de Playrooms antes de instalar su mod: el interruptor, todavía apagado, y al lado el botón Instalar y el que cambia la carpeta"
-/>
-
-No hay que instalar nada más. Tokio actualiza el mod solo mientras el juego está cerrado, a menos que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
-
-Para instalarlo a mano, descarga <ModDownload game="playrooms" />, descomprime `version.dll` y ponlo junto a `Playrooms.exe`. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
-
-### Conecta Playrooms
-
-<Steps>
-
-1. En **Juegos**, elige **Playrooms** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Playrooms**.
-2. Abre el juego. El mod se conecta solo, y vuelve a intentarlo cada 5 segundos mientras Tokio no está.
-
-</Steps>
-
-Las acciones se ejecutan durante un turno. En el menú principal no se ejecutan.
-
-### Tokio en otra computadora
-
-El mod se conecta a Tokio en la misma computadora. Si Tokio está en otra, abre `TokioPlayrooms.ini` junto a `Playrooms.exe`, cambia `Address` a la dirección IP de esa computadora y vuelve a abrir el juego:
-
-```ini
-[Tokio]
-Address=192.168.1.20
-```
-
-El archivo aparece después de abrir el juego por primera vez con el mod. El mod anota lo que hace en `TokioPlayrooms.log`, en la misma carpeta.
-
-### Acciones de Playrooms
-
-La página de Playrooms tiene sus propias **Acciones**, con los mismos [activadores](#acciones) que las de Minecraft. Cada paso es una de las acciones del juego, con una cantidad en las que la usan.
-
-<Screenshot
-  name="playrooms-actions"
-  alt="Las acciones de Playrooms: un seguidor que hace llover 50 pelotas, y una Galaxy que provoca el susto de la criatura"
-/>
-
-| Pelotas                                                  | Qué hace                              |
-| -------------------------------------------------------- | ------------------------------------- |
-| **Lluvia de pelotas**                                    | Tira pelotas donde estás mirando      |
-| **Lluvia de pelotas por todos lados**                    | Tira pelotas a tu alrededor           |
-| **Lluvia de pelotas arcoíris**                           | Tira pelotas arcoíris                 |
-| **Estallido de pelotas**                                 | Las pelotas salen disparadas desde ti |
-| **Recoger pelotas**, **Recoger pelotas por todos lados** | Manda pelotas a los fosos             |
-
-| El reloj             | Qué hace                                                               |
-| -------------------- | ---------------------------------------------------------------------- |
-| **Agregar tiempo**   | Agrega hasta 100,000 segundos al día o a la noche                      |
-| **Quitar tiempo**    | Quita hasta 100,000 segundos, pero nunca deja el día con menos de 10 s |
-| **Amanecer**         | Termina la noche                                                       |
-| **Apagón**           | Apaga las luces                                                        |
-| **Reiniciar el día** | Empieza el día de nuevo                                                |
-
-La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adelanta.
-
-| La criatura                          | Qué hace                                                                     |
-| ------------------------------------ | ---------------------------------------------------------------------------- |
-| **La criatura se vuelve inofensiva** | Hasta **La criatura se vuelve peligrosa** o hasta que termina el turno       |
-| **La criatura se vuelve peligrosa**  | Termina **La criatura se vuelve inofensiva**                                 |
-| **La criatura se va por esta noche** | Saca a la criatura por el resto de la noche                                  |
-| **Susto de la criatura**             | El susto de la criatura sin la muerte, unos 5 segundos                       |
-| **La criatura te mata**              | La muerte real del juego. En Hardcore termina la partida y borra el guardado |
-
-| Comidas                                                                             | Qué hace                        |
-| ----------------------------------------------------------------------------------- | ------------------------------- |
-| **Tomar café**                                                                      | El impulso de la cafetera, 60 s |
-| **Comer una manzana**, **Comer un plátano**, **Comer un limón**, **Comer una pera** | El impulso de una fruta, 90 s   |
-
-El juego también tiene efectos propios para su integración con Twitch. Cada uno muestra el aviso del juego con el nombre del espectador y lo que envió, y el juego limita sus cantidades:
-
-| Efectos del juego                 | Cantidad                                                                                                                |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Dar dinero**, **Quitar dinero** | Hasta 100,000 €                                                                                                         |
-| **Robots aspiradora**             | Hasta 3, con el nombre del espectador. Necesitan una estación de robots colocada; sin ella aparecen y se quedan quietos |
-| **Huelga de robots**              | Hasta 120 segundos                                                                                                      |
-| **Agujero en la bolsa**           | Hasta 100 %                                                                                                             |
-| **Se apagan las luces**           | Hasta 60 segundos                                                                                                       |
-| **Susto en la ventilación**       | Ninguna                                                                                                                 |
-
-Algunas acciones solo funcionan durante el evento festivo del juego, y el selector de pasos las marca con **(evento festivo)**: **Lluvia de pelotas doradas**, **Las pelotas se vuelven de oro**, **Cierre falso**, **Ruido**, **Jaula**, **Enjambre de galletas**, **Caída de regalo**, **Duendes** y **Susto de duendes**.
-
-El botón de reproducir envía cada paso una vez y muestra las respuestas del juego. Si el juego está ocupado, dice **El juego está ocupado. Vuelve a intentarlo en un momento.**
-
-Su **Overlay** funciona como en [Muestra tus acciones en el stream](#muestra-tus-acciones-en-el-stream), en `http://tokio-app.local:37891/games/playrooms/`.
-
-### Cuando el juego está ocupado
-
-Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. Todas las acciones esperan mientras:
-
-- te estás muriendo
-- carga el siguiente turno
-- aparece el anuncio del día o cambia el día
-
-Un susto o una muerte también espera a que termine el susto que se está reproduciendo, así que varios sustos se reproducen uno tras otro. Cada acción tiene su propia cola, así que una avalancha de un regalo no retrasa la acción de otro regalo. Una muerte enviada mientras te estás muriendo espera, y te vuelve a matar después de reaparecer.
-
-[Pausar](/es/docs/features/live-controls/#pausa) Tokio, desactivar **Playrooms** en Tokio o cerrar el juego vacía las colas. En el menú principal, las acciones no se ejecutan.
-
-## Ball Picker
-
-En [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), los regalos y el chat te llenan el campo de pelotas, te achican la bolsa y te sacan del carrito. El juego se conecta con el mod de Tokio para Ball Picker, solo en Windows.
-
-El mod no tiene nada del código del juego. Los desarrolladores de Ball Picker no lo hicieron, no lo aprobaron y no le dan soporte.
-
-### Instala y conecta Ball Picker
-
-<Steps>
-
-1. Con el juego cerrado, abre **Juegos**, elige **Ball Picker** y selecciona **Instalar**.
-2. Activa el interruptor de arriba. El estado a su lado dirá **Esperando a Ball Picker**.
-3. Abre el juego. El mod se conecta solo.
-
-</Steps>
-
-Actualizarlo, quitarlo y elegir la carpeta funciona como en [Playrooms](#instala-el-mod-de-playrooms). Para instalarlo a mano, descarga <ModDownload game="ballpicker" />, descomprime `version.dll` y ponlo junto a `BallPicker.exe`.
-
-Si Tokio está en [otra computadora](#tokio-en-otra-computadora), pon su dirección en `TokioBallPicker.ini`.
-
-### Acciones de Ball Picker
-
-La página de Ball Picker también tiene sus **Acciones**:
-
-<Screenshot
-  name="ballpicker-actions"
-  alt="Las acciones de Ball Picker: un seguidor que sacude la cámara por 10 segundos, y una Rose que hace llover 1,000 pelotas"
-/>
-
-| Pelotas y dinero                  | Qué hace                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------ |
-| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas                 |
-| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas                           |
-| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos, por unos segundos     |
-| **Bolsa diminuta**                | En tu bolsa cabe una décima parte por unos segundos                      |
-| **Dar dinero**, **Quitar dinero** | Una cantidad en dólares. **Quitar dinero** te deja en $0 si tienes menos |
-
-| Tú y el carrito                               | Qué hace                                                  |
-| --------------------------------------------- | --------------------------------------------------------- |
-| **Sacudir la cámara**                         | Por unos segundos                                         |
-| **Dar una vuelta**                            | Un giro completo                                          |
-| **Volar**                                     | Vuelas por unos segundos, también a través de las paredes |
-| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad, por unos segundos     |
-| **Volver al inicio**                          | Te lleva a ti y al carrito a donde empiezas               |
-| **Fuera del carrito**                         | Funciona mientras manejas                                 |
-| **Devolver el carrito**                       | Manda el carrito a donde empieza, si no estás en él       |
-
-La misma acción con tiempo, enviada otra vez, suma sus segundos. **Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. Las dos acciones del carrito necesitan el carrito, que consigues al limpiar el campo.
-
-Las acciones esperan mientras el juego está en pausa o muestra su final, y se ejecutan después. El dinero no espera.
-
-Su **Overlay** está en `http://tokio-app.local:37891/games/ballpicker/`.
-
-### De dónde salen las pelotas
-
-**Lluvia de pelotas** mueve pelotas reales de las zonas más lejanas de tu campo. Cuando se acaban, trae de vuelta pelotas que ya recogiste, y las cobras otra vez.
-
-- Se quedan en tu partida guardada. La zona donde caen tarda más en limpiarse, pero una zona terminada sigue terminada.
-- Las pelotas doradas, las que tienen musgo y los montones de arena no se mueven.
-- No hay más límite que las pelotas del campo, unas 246,000. Unos miles a la vez van bien. Todo el campo a la vez deja el juego casi detenido con una tarjeta gráfica modesta.

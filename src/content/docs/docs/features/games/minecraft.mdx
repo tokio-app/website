@@ -1,11 +1,132 @@
 ---
-title: Minecraft steps
-description: What each step of a Games action does in your world.
+title: Minecraft
+description: Connect Minecraft Bedrock or Java Edition, so gifts, follows and chat spawn mobs, give items, set off hazards and run commands in your world.
 ---
 
-Every step a Games [action](/docs/features/games/#actions) can run, and what it does in the game. Steps run in order, as you, where you stand.
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../components/Screenshot.astro";
 
-## Spawn mob
+Gifts, follows and chat spawn mobs, give items, set off hazards and run commands in your Minecraft world.
+
+<Screenshot
+  name="games-actions"
+  alt="The Bedrock tab of Actions: a follow that spawns a zombie named after the viewer, and a gift that runs a say command"
+/>
+
+Tokio works with Bedrock Edition by itself, and with Java Edition through the Tokio mod. Both connect from the game's chat, one game at a time.
+
+## Connect Minecraft
+
+<Steps>
+
+1. On **Games**, pick **Minecraft** and turn on the switch at the top. The status next to it reads **Waiting for Minecraft**.
+2. Connect from the game, in [Bedrock Edition](#bedrock-edition) or [Java Edition](#java-edition).
+
+</Steps>
+
+Tokio listens only while the switch is on.
+
+## Bedrock Edition
+
+In Minecraft, follow the Bedrock steps **Games** shows:
+
+<Screenshot
+  name="games-connect-bedrock"
+  alt="The Bedrock Edition steps on Games: turn on Enable WebSockets in Settings → General → Network settings, open a world with cheats on, and paste the command in the chat, here /connect 192.168.1.20:37892"
+/>
+
+**Require Encrypted WebSockets** can stay on. Leaving the world ends the connection, so type the `/connect` command again next time.
+
+<details>
+<summary>If it doesn't connect</summary>
+
+- **Port 37892 is in use**: another program holds the port. Close it, then turn **Minecraft** off and on.
+- The game says WebSockets are off: turn on **Enable WebSockets**.
+- The game won't take the command: the world needs cheats on.
+
+</details>
+
+## Java Edition
+
+The Tokio mod, for Fabric, connects single-player and LAN worlds you host, not dedicated servers. Cheats can stay off.
+
+<details>
+<summary>In a LAN world</summary>
+
+Tokio's mobs never go after other players, and its explosions, lightning, arrows, potions and dragon's breath don't hurt them. Only you see the meteors and lasers.
+
+</details>
+
+### Install the mod
+
+You do this once, for Minecraft Java **26.3**.
+
+<Steps>
+
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for 26.3.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 in Minecraft's `mods` folder.
+3. On **Games**, pick **Minecraft**, select **Choose mods folder** and pick that folder, then select **Install**.
+4. Start Minecraft with the Fabric profile.
+
+</Steps>
+
+Tokio updates the mod by itself while the game is closed, unless the new version is for another Minecraft version or you turn that off in **Settings → Updates**. To uninstall, select **Remove the mod**.
+
+To install it by hand, download <ModDownload /> and put it in the `mods` folder.
+
+### Connect
+
+Open a world, then type the command **Games** shows in the game's chat:
+
+<Screenshot
+  name="games-connect-java"
+  alt="The Java Edition steps on Games: install Fabric Loader, Fabric API and the Tokio mod for 26.3, open a world, and paste the command in the chat, here /tokio connect 192.168.1.20:37892"
+/>
+
+On the same PC as Tokio, `/tokio connect` is enough. The mod never reconnects by itself: connect each time you open the world.
+
+| Command                    | What it does                               |
+| -------------------------- | ------------------------------------------ |
+| `/tokio`                   | Says whether the world is connected        |
+| `/tokio connect [address]` | Connects, to `localhost:37892` without one |
+| `/tokio disconnect`        | Disconnects from Tokio                     |
+
+Only the world's host can use them.
+
+<details>
+<summary>If it doesn't connect</summary>
+
+- The game doesn't know `/tokio`: check the Fabric profile and the `mods` folder.
+- **Couldn't connect to Tokio at …**: turn on **Minecraft**, and use an address from **Games**.
+- **Another game connected to Tokio.**: another game replaced this one.
+- **Minecraft was turned off in Tokio.**: the switch on **Games** was turned off.
+
+</details>
+
+## Another device
+
+The same command works from a phone or another PC on your network. With more than one address, **Games** shows a command for each: use the one on your device's network.
+
+## Actions
+
+[Actions](/docs/features/games/#actions) work as in every game, with a tab for each edition: **Bedrock** and **Java**. An action runs and tests only in a game of its edition, and a new one starts as a Follow that spawns one Zombie.
+
+To run the same steps in the other edition, click **Duplicate action** and change the copy's edition.
+
+<details>
+<summary>Changing an action's edition</summary>
+
+- The action moves to the other tab.
+- Its mobs and items become the other edition's, or a zombie or a diamond when that edition has none like them.
+- On Bedrock, **Meteor** becomes **Falling TNT**, the lasers become **Lightning bolt**, and **Turn into mob** and **Back to normal** go away.
+- Runs still waiting for its old edition are dropped.
+
+</details>
+
+Its steps run in order, as you, where you stand. Each is one of these.
+
+### Spawn mob
 
 1 to 100 of a mob, with an optional name. The list has every mob the game can summon, plus **Chicken Jockey**: a baby zombie riding a chicken, with the name on the zombie.
 
@@ -23,7 +144,7 @@ Cave spiders spawn angry. Endermen, zombified piglins and spiders in daylight st
 
 </details>
 
-## Give item
+### Give item
 
 1 to 100 of an item, from every item the game can give. It goes into your inventory, or drops at your feet when that's full.
 
@@ -43,7 +164,13 @@ On Java, armor, weapons, tools, shields, elytras and fishing rods have an **ench
 
 </details>
 
-## Hazards
+### Weather and time of day
+
+**Weather** sets **Clear**, **Rain** or **Thunder**. **Time of day** sets **Day**, **Noon**, **Night** or **Midnight**.
+
+### Hazards
+
+A **Hazard** step tries to kill you or gets in your way:
 
 | Hazard                  | What happens                                                                                                        |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -93,14 +220,16 @@ The last four are Java only, from the Tokio mod. Their blasts break blocks and s
 
 </details>
 
-## Help
+### Help
+
+A **Help** step helps you survive:
 
 - **Netherite armor**: a whole set, put on at once. The armor you wear is lost. On Java, check **enchanted** and each piece gets the best enchantments it can have, as with **Give item**.
 - **Netherite kit**: the same armor, plus a netherite sword, pickaxe and axe, a bow and 64 arrows. On Java it all comes with the best enchantments, the bow with Infinity. Check **replacing yours** so more kits don't fill your inventory.
 - **Full heal**: fills your health and hunger.
 - **Regeneration** II, **Absorption** IV, **Resistance** IV, **Fire resistance**, **Speed** II, **Jump boost** II, **Strength** II, **Slow falling**, **Water breathing**, **Night vision** and **Invisibility**: for 1 to 600 seconds (30 to start).
 
-## Turn into mob
+### Turn into mob
 
 Java only, through the Tokio mod. You become any living mob, bosses too, with its size, health, damage, armor and jump, and you see yourself as the mob in third person.
 
@@ -128,7 +257,7 @@ While you're the mob:
 
 </details>
 
-### Attacks
+#### Attacks
 
 Press **R** to use the mob's own attack where you look, and hold it to keep attacking at the mob's pace. The key is **Mob attack**, under **Tokio** in **Options → Controls → Key Binds**.
 
@@ -162,9 +291,9 @@ Your left-click hits also do what the mob's own hit does: a Wither Skeleton's gi
 
 Your attacks never hurt you or other players, and the arrows and tridents you fire can't be picked up. Their blasts break blocks unless the `mob_griefing` game rule is off, and a Blaze's fireballs start fires.
 
-## Command
+### Command
 
-Use a command step for anything else, like titles or sounds:
+Use a command step for anything else, like titles or sounds. Type it as you would in chat, slash or not:
 
 ```
 say {username} sent {count} {gift}!
@@ -172,4 +301,36 @@ say {username} sent {count} {gift}!
 
 Write it for the action's edition, since some commands differ. A mob or item that doesn't exist runs nothing.
 
-It can use the action's [variables](/docs/features/games/#variables).
+It can use the action's [variables](#variables).
+
+### Variables
+
+A mob's name and a command can use these. Click one to add it.
+
+| Variable                 | Triggers                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `{username}`, `{handle}` | All but Like                                                                                      |
+| `{comment}`              | Chat, Emote, Subscription (not on Kick), Bits, Kicks, Channel points, Super Chat                  |
+| `{translation}`          | Chat, Emote, on a profile with TikTok and [Chat translation](/docs/features/chat-translation/) on |
+| `{gift}`                 | Gift                                                                                              |
+| `{count}`                | Gift (the streak's size, not with **Every gift**; a combo's on YouTube)                           |
+| `{count}`                | Subscription (the months), Gifted subs, Bits, Kicks, Raid (the viewers)                           |
+| `{reward}`               | Channel points                                                                                    |
+| `{amount}`               | Super Chat (as YouTube shows it, like $4.99)                                                      |
+
+Viewers pick their own names and messages, so Tokio cleans what a variable adds to a command.
+
+<details>
+<summary>What it removes</summary>
+
+Quotes (`"` and `'`), backslashes, brackets and braces (`[ ] { }`), `§`, `@`, `*` and control characters, and line breaks become spaces. It also cuts the text to 100 characters. Your own text in a **Command** step stays as you wrote it, but a **Spawn mob** name is cleaned whole, yours included.
+
+</details>
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Minecraft's overlay is at:
+
+```
+http://tokio-app.local:37891/games/minecraft/
+```

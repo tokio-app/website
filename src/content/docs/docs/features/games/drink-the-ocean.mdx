@@ -1,0 +1,139 @@
+---
+title: Drink the Ocean
+description: Connect Drink the Ocean, so gifts, follows and chat lend you helpers, send a kraken to your beach and fill the sea up again.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+In [Drink the Ocean](https://store.steampowered.com/app/3498670/), gifts and chat lend you helpers, send a kraken to your beach and fill the sea up again.
+
+<Screenshot
+  name="drinktheocean-actions"
+  alt="Drink the Ocean's actions: a follow that lends a whale for 30 seconds, and a Galaxy that sends a kraken"
+/>
+
+## Install and connect
+
+Drink the Ocean connects through its Tokio mod, on Windows only.
+
+<Setup
+  game="drinktheocean"
+  name="Drink the Ocean"
+  exe="DrinkTheOcean.exe"
+  file="TokioDrinkTheOcean"
+/>
+
+:::tip
+Gifts change your save, and the game saves every few seconds. To go back to it later, copy the `saves` folder next to `DrinkTheOcean.exe` before you stream, with the game closed.
+:::
+
+With the mod installed, the game sends no scores to Steam's leaderboards, where viewers' help wouldn't be fair to the others, and no crash reports to its developer. Achievements count as always, also for what viewers give you.
+
+## Actions
+
+<div class="actions">
+
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+
+The game says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**, in green for help and pink for trouble. Anything timed also has a line on the right of the screen, with the seconds it has left.
+
+### The sea
+
+| Action             | What it does                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| **Kraken**         | The big one: [a whole show](#the-kraken) that costs you water and money                           |
+| **Drink or lose**  | [A minute to drink enough](#drink-or-lose), or the sea takes a percentage of your water and money |
+| **Refill the sea** | A wave gives the sea back a percentage of all you drank, and throws you up the beach              |
+| **Drain the sea**  | Water leaves the sea, a percentage of the goal you're on. It counts as drunk by you, and pays you |
+| **Treasure chest** | A pelican drops one on the water, for you to fetch                                                |
+| **Rescue**         | Ends all the trouble that's running, except a kraken                                              |
+
+### Your straw and belly
+
+All of them last the seconds you set, but the last one.
+
+| Action               | What it does                          |
+| -------------------- | ------------------------------------- |
+| **Giant straw**      | Sips three times as big               |
+| **Greedy gulps**     | Every sip is a critical one           |
+| **Bottomless belly** | It never fills up                     |
+| **Thin straw**       | The game's first one instead of yours |
+| **Fill the belly**   | Full at once, so off to the toilet    |
+
+### Money
+
+| Action                                  | What it does                                             |
+| --------------------------------------- | -------------------------------------------------------- |
+| **Give money**, **Steal money**         | As many dollars as you set                               |
+| **Give money (%)**, **Steal money (%)** | A percentage of what you have                            |
+| **Toilet jackpot**                      | The prize of a lucky flush, worth a tenth of your goal   |
+| **Shop sale**                           | Everything in the shop 30 % off, for the seconds you set |
+
+### Helpers
+
+**Lend a crab** brings you a crab that drinks for you, for the seconds you set, with the viewer's name over it. The camera shows it arrive. There's an action like it for each of the game's helpers: the pelican, the camel, the robot, the pump station, the whale, the giant vacuum, the supertanker, the waterspout, the second sun, the black hole, the UFO and the multiverse straw.
+
+- Each one drinks 1 % of the goal you're on every second.
+- Another gift brings another one, with its own time and its own name, up to six of a kind.
+- They leave when their time is up, and never go into your save.
+
+**Sea horn** makes all of them three times as fast for the seconds you set, your own helpers too.
+
+### You and the view
+
+All of them last the seconds you set, but the ones that move you at once.
+
+| Action                                                                 | What it does                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------- |
+| **Walk faster**, **Walk slower**                                       | At 2.5 times your speed, or at 40 % of it     |
+| **Jump higher**                                                        | Five times as high                            |
+| **Low gravity**                                                        | You jump three times as high and fall slowly  |
+| **Reversed controls**, **Reversed look**                               | You walk, or look, the opposite way           |
+| **Freeze**                                                             | You can't walk or jump                        |
+| **Slippery floor**                                                     | Like ice                                      |
+| **Can't stop jumping**                                                 | You jump over and over                        |
+| **Launch into the air**, **Push**                                      | Up, or to a random side                       |
+| **Spin around**                                                        | Two full turns                                |
+| **Back to the start**                                                  | To where you started from                     |
+| **View upside down**, **Tunnel vision**, **Get dizzy**, **Earthquake** | They turn, narrow, sway or shake what you see |
+| **Blackout**                                                           | Black fog: you see nothing a few meters away  |
+
+</div>
+
+## The kraken
+
+It's always the same show of some 20 seconds, with nothing to set:
+
+1. The camera shows it come out of the sea. You can't move for some 9 seconds.
+2. Two waves give the sea back a quarter of all you ever drank, and throw you up the beach.
+3. It spits ink on your screen, takes a tenth of your money and goes.
+
+Another gift brings another one beside it, up to three. **Rescue** doesn't send it away.
+
+## Drink or lose
+
+A big clock gives you 60 seconds to drink an amount that fits your own straw, belly and helpers. What viewers drain or their helpers drink counts too.
+
+- If you make it, you lose nothing.
+- If you don't, two waves take the percentage you set of all you drank and of your money. Your tools and helpers stay.
+- **Rescue** ends it.
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while:
+
+- the game is loading or paused, or shows its main menu, another menu or the shop
+- three krakens are there, for **Kraken**
+- one is running, for **Drink or lose**
+- your belly is full, for **Fill the belly**
+
+Once the ocean is empty, the ones that need water don't run. The game doesn't pause when you leave its window.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Drink the Ocean's overlay is at:
+
+```
+http://tokio-app.local:37891/games/drinktheocean/
+```

@@ -1,0 +1,105 @@
+---
+title: Playrooms
+description: Conecta Playrooms para que los regalos, los seguidores y el chat te tiren pelotas en tu turno, jueguen con el reloj y te manden a la criatura.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [Playrooms](https://store.steampowered.com/app/5037510/), los regalos y el chat te tiran pelotas en tu turno, juegan con el reloj y te mandan a la criatura.
+
+<Screenshot
+  name="playrooms-actions"
+  alt="Las acciones de Playrooms: un seguidor que hace llover 50 pelotas, y una Galaxy que provoca el susto de la criatura"
+/>
+
+## Instala y conecta
+
+Playrooms se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="playrooms"
+  name="Playrooms"
+  exe="Playrooms.exe"
+  file="TokioPlayrooms"
+/>
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Se ejecutan durante un turno, no en el menú principal.
+
+### Pelotas
+
+| Acción                                                   | Qué hace                              |
+| -------------------------------------------------------- | ------------------------------------- |
+| **Lluvia de pelotas**                                    | Tira pelotas donde estás mirando      |
+| **Lluvia de pelotas por todos lados**                    | Tira pelotas a tu alrededor           |
+| **Lluvia de pelotas arcoíris**                           | Tira pelotas arcoíris                 |
+| **Estallido de pelotas**                                 | Las pelotas salen disparadas desde ti |
+| **Recoger pelotas**, **Recoger pelotas por todos lados** | Manda pelotas a los fosos             |
+
+### El reloj
+
+| Acción               | Qué hace                                                               |
+| -------------------- | ---------------------------------------------------------------------- |
+| **Agregar tiempo**   | Agrega hasta 100,000 segundos al día o a la noche                      |
+| **Quitar tiempo**    | Quita hasta 100,000 segundos, pero nunca deja el día con menos de 10 s |
+| **Amanecer**         | Termina la noche                                                       |
+| **Apagón**           | Apaga las luces                                                        |
+| **Reiniciar el día** | Empieza el día de nuevo                                                |
+
+La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adelanta.
+
+### La criatura
+
+| Acción                               | Qué hace                                                                     |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| **La criatura se vuelve inofensiva** | Hasta **La criatura se vuelve peligrosa** o hasta que termina el turno       |
+| **La criatura se vuelve peligrosa**  | Termina **La criatura se vuelve inofensiva**                                 |
+| **La criatura se va por esta noche** | Saca a la criatura por el resto de la noche                                  |
+| **Susto de la criatura**             | El susto de la criatura sin la muerte, unos 5 segundos                       |
+| **La criatura te mata**              | La muerte real del juego. En Hardcore termina la partida y borra el guardado |
+
+### Comidas
+
+| Acción                                                                              | Qué hace                        |
+| ----------------------------------------------------------------------------------- | ------------------------------- |
+| **Tomar café**                                                                      | El impulso de la cafetera, 60 s |
+| **Comer una manzana**, **Comer un plátano**, **Comer un limón**, **Comer una pera** | El impulso de una fruta, 90 s   |
+
+### Los efectos del juego
+
+Playrooms los hizo para su integración con Twitch. Cada uno muestra el aviso del juego con el nombre del espectador y lo que envió, y el juego limita sus cantidades:
+
+| Acción                            | Cantidad                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Dar dinero**, **Quitar dinero** | Hasta 100,000 €                                                                                                         |
+| **Robots aspiradora**             | Hasta 3, con el nombre del espectador. Necesitan una estación de robots colocada; sin ella aparecen y se quedan quietos |
+| **Huelga de robots**              | Hasta 120 segundos                                                                                                      |
+| **Agujero en la bolsa**           | Hasta 100 %                                                                                                             |
+| **Se apagan las luces**           | Hasta 60 segundos                                                                                                       |
+| **Susto en la ventilación**       | Ninguna                                                                                                                 |
+
+Algunas solo funcionan durante el evento festivo del juego, y el selector de pasos las marca con **(evento festivo)**: **Lluvia de pelotas doradas**, **Las pelotas se vuelven de oro**, **Cierre falso**, **Ruido**, **Jaula**, **Enjambre de galletas**, **Caída de regalo**, **Duendes** y **Susto de duendes**.
+
+</div>
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras:
+
+- te estás muriendo
+- carga el siguiente turno
+- aparece el anuncio del día o cambia el día
+
+Un susto o una muerte también espera a que termine el susto que se está reproduciendo, así que varios se reproducen uno tras otro. Una muerte enviada mientras te estás muriendo te vuelve a matar después de reaparecer.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Playrooms está en:
+
+```
+http://tokio-app.local:37891/games/playrooms/
+```

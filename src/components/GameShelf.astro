@@ -1,0 +1,193 @@
+---
+// Every game's page, as the cards on the app's Games page: Tokio's own drawing
+// of the game, its name and what viewers set off there. Rows when narrow. The
+// drawings are the app's, exported by its picture script (see AGENTS.md).
+import type { ImageMetadata } from "astro";
+import { langOf, localize, textOf, type Text } from "../i18n";
+
+interface Game {
+  id: keyof Text["games"];
+  name: string;
+  // Its page under /docs/features/games/
+  page: string;
+  // The section it was on this page, which older versions of Tokio link to
+  was?: string;
+}
+
+// In the app's order
+const GAMES: Game[] = [
+  {
+    id: "minecraft",
+    name: "Minecraft",
+    page: "minecraft",
+    was: "java-edition",
+  },
+  {
+    id: "playrooms",
+    name: "Playrooms",
+    page: "playrooms",
+    was: "playrooms",
+  },
+  {
+    id: "ballpicker",
+    name: "Ball Picker",
+    page: "ball-picker",
+    was: "ball-picker",
+  },
+  { id: "peak", name: "PEAK", page: "peak" },
+  {
+    id: "onemillioncoins",
+    name: "One Million Coins",
+    page: "one-million-coins",
+  },
+  { id: "shredabillion", name: "Shred a Billion", page: "shred-a-billion" },
+  {
+    id: "quadrillioncarrots",
+    name: "Quadrillion Carrots",
+    page: "quadrillion-carrots",
+  },
+  {
+    id: "drinktheocean",
+    name: "Drink the Ocean",
+    page: "drink-the-ocean",
+  },
+];
+
+const drawings = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/games/*.svg",
+  { eager: true },
+);
+
+const lang = langOf(Astro.currentLocale);
+const lines = textOf(lang).games;
+---
+
+<div class="shelf not-content">
+  <ul>
+    {GAMES.map(({ id, name, page, was }) => (
+      <li>
+        <a id={was} href={localize(`/docs/features/games/${page}/`, lang)}>
+          <img
+            src={drawings[`../assets/games/${id}.svg`].default.src}
+            alt=""
+            width="320"
+            height="128"
+          />
+          <span class="text">
+            <span class="name">{name}</span>
+            <span class="line">{lines[id]}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  // A section that's now a page of its own opens there, unless detect.mjs is
+  // already moving to the visitor's language: that page does this then
+  const card = document.getElementById(location.hash.slice(1));
+  if (
+    card instanceof HTMLAnchorElement &&
+    card.closest(".shelf") &&
+    !("moving" in document.documentElement.dataset)
+  ) {
+    location.replace(card.href + location.hash);
+  }
+</script>
+
+<style>
+  .shelf {
+    container: shelf / inline-size;
+    margin-block: var(--space-6);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Narrow: a row per game, its drawing on the left */
+  a {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background-tertiary);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--transition-fast);
+  }
+
+  a:hover {
+    border-color: var(--background-secondary-hover);
+  }
+
+  /* As in site.css, which the docs don't load: the browser's own is too dark */
+  a:focus-visible {
+    outline: 2px solid var(--accent-primary-hover);
+    outline-offset: 2px;
+  }
+
+  /* Ink and paper under the app's faint rose dusk. Solid stops mixed into the
+     panel, so the wash has no rings. */
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: radial-gradient(
+      130% 170% at 78% 0,
+      color-mix(in srgb, var(--accent-primary) 14%, var(--background-tertiary)),
+      var(--background-tertiary)
+    );
+  }
+
+  .text {
+    display: grid;
+    align-content: center;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .name {
+    color: var(--font-primary);
+    font-size: var(--font-lg);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .line {
+    color: var(--font-secondary);
+    font-size: var(--font-md);
+    line-height: 1.5;
+  }
+
+  /* Side by side, like a shelf of games */
+  @container shelf (min-width: 34rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    a {
+      grid-template-columns: none;
+      grid-template-rows: auto 1fr;
+    }
+
+    img {
+      height: auto;
+      aspect-ratio: 5 / 2;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .text {
+      align-content: start;
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+title: Ball Picker
+description: Connect Ball Picker, so gifts, follows and chat bury your yard in balls, shrink your bag and throw you out of the cart.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+In [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), gifts and chat bury your yard in balls, shrink your bag and throw you out of the cart.
+
+<Screenshot
+  name="ballpicker-actions"
+  alt="Ball Picker's actions: a follow that shakes the camera for 10 seconds, and a Rose that rains 1,000 balls"
+/>
+
+## Install and connect
+
+Ball Picker connects through its Tokio mod, on Windows only.
+
+<Setup
+  game="ballpicker"
+  name="Ball Picker"
+  exe="BallPicker.exe"
+  file="TokioBallPicker"
+/>
+
+## Actions
+
+<div class="actions">
+
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+
+### Balls and money
+
+| Action                         | What it does                                                           |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| **Rain balls**                 | Drops balls around you, to pick up and get paid for                    |
+| **Empty the bag**              | You lose the balls in your bag, unpaid                                 |
+| **Super pickup**               | You pick up more balls, faster and from farther away, for some seconds |
+| **Tiny bag**                   | Your bag holds a tenth for some seconds                                |
+| **Give money**, **Take money** | An amount in dollars. **Take money** leaves you at $0 if you have less |
+
+### You and the cart
+
+| Action                           | What it does                                              |
+| -------------------------------- | --------------------------------------------------------- |
+| **Shake the camera**             | For some seconds                                          |
+| **Spin around**                  | One full turn                                             |
+| **Fly**                          | You fly for some seconds, through walls too               |
+| **Walk faster**, **Walk slower** | Twice as fast, or at 40 % of your speed, for some seconds |
+| **Back to the start**            | Takes you and the cart back to where you start            |
+| **Out of the cart**              | Works while you're driving                                |
+| **Send the cart back**           | Sends the cart to where it starts, while you're out of it |
+
+**Walk faster** and **Walk slower** replace each other. The two cart actions need the cart, which you get by cleaning the yard.
+
+</div>
+
+## Where the balls come from
+
+**Rain balls** moves real balls from your farthest yards. When those run out, it brings back balls you already picked up, which pay again.
+
+- They stay in your save. The yard they land in takes longer to clean, but a yard you finished stays finished.
+- Golden and mossy balls and sand piles don't move.
+- There's no limit but the yard's own balls, about 246,000. A few thousand at once run fine. The whole yard at once slows the game to a crawl on a modest graphics card.
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while the game is paused or plays its ending. Money doesn't wait.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Ball Picker's overlay is at:
+
+```
+http://tokio-app.local:37891/games/ballpicker/
+```

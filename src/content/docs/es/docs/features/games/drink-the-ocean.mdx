@@ -1,0 +1,139 @@
+---
+title: Drink the Ocean
+description: Conecta Drink the Ocean para que los regalos, los seguidores y el chat te presten ayudantes, te manden un kraken a la playa y vuelvan a llenar el mar.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+En [Drink the Ocean](https://store.steampowered.com/app/3498670/), los regalos y el chat te prestan ayudantes, te mandan un kraken a la playa y vuelven a llenar el mar.
+
+<Screenshot
+  name="drinktheocean-actions"
+  alt="Las acciones de Drink the Ocean: un seguidor que presta una ballena por 30 segundos, y una Galaxy que manda un kraken"
+/>
+
+## Instala y conecta
+
+Drink the Ocean se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="drinktheocean"
+  name="Drink the Ocean"
+  exe="DrinkTheOcean.exe"
+  file="TokioDrinkTheOcean"
+/>
+
+:::tip
+Los regalos cambian tu partida, y el juego la guarda cada pocos segundos. Para volver a ella después, copia la carpeta `saves`, junto a `DrinkTheOcean.exe`, antes de transmitir, con el juego cerrado.
+:::
+
+Con el mod instalado, el juego no manda puntajes a las clasificaciones de Steam, donde la ayuda de tus espectadores no sería justa para los demás, ni informes de fallos a quien lo desarrolla. Los logros cuentan como siempre, también por lo que te dan los espectadores.
+
+## Acciones
+
+<div class="actions">
+
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+
+El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón 10 s**, en verde lo que ayuda y en rosa lo que complica. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda.
+
+### El mar
+
+| Acción               | Qué hace                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Kraken**           | El más grande: [todo un espectáculo](#el-kraken) que te cuesta agua y dinero                                 |
+| **Bebe o pierde**    | [Un minuto para beber lo suficiente](#bebe-o-pierde), o el mar se lleva un porcentaje de tu agua y tu dinero |
+| **Rellenar el mar**  | Una ola le devuelve al mar un porcentaje de todo lo que bebiste, y te lanza playa arriba                     |
+| **Vaciar el mar**    | Sale agua del mar, un porcentaje de tu meta actual. Cuenta como si la bebieras tú, y te la pagan             |
+| **Cofre del tesoro** | Un pelícano deja uno en el agua, para que vayas por él                                                       |
+| **Rescate**          | Termina todas las complicaciones que haya, menos un kraken                                                   |
+
+### Tu pajita y tu barriga
+
+Todas duran los segundos que elijas, menos la última.
+
+| Acción                | Qué hace                                      |
+| --------------------- | --------------------------------------------- |
+| **Pajita gigante**    | Tragos tres veces más grandes                 |
+| **Tragos glotones**   | Cada trago es un crítico                      |
+| **Barriga sin fondo** | Nunca se llena                                |
+| **Pajita delgada**    | La primera del juego en lugar de la tuya      |
+| **Llenar la barriga** | Se llena de golpe, así que directo al inodoro |
+
+### Dinero
+
+| Acción                                   | Qué hace                                                               |
+| ---------------------------------------- | ---------------------------------------------------------------------- |
+| **Dar dinero**, **Robar dinero**         | Los dólares que elijas                                                 |
+| **Dar dinero (%)**, **Robar dinero (%)** | Un porcentaje de lo que tienes                                         |
+| **Premio gordo del inodoro**             | El premio de una descarga con suerte, vale una décima parte de tu meta |
+| **Rebajas en la tienda**                 | Todo en la tienda con 30 % de descuento, los segundos que elijas       |
+
+### Ayudantes
+
+**Prestar un cangrejo** te trae un cangrejo que bebe por ti los segundos que elijas, con el nombre del espectador encima. La cámara muestra cómo llega. Hay una acción igual para cada ayudante del juego: el pelícano, el camello, el robot, la estación de bombeo, la ballena, la aspiradora gigante, el superpetrolero, la tromba marina, el segundo sol, el agujero negro, el OVNI y la pajita multiversal.
+
+- Cada uno bebe el 1 % de tu meta actual por segundo.
+- Otro regalo trae otro, con su propio tiempo y su propio nombre, hasta seis de cada tipo.
+- Se van cuando se les acaba el tiempo, y nunca quedan en tu partida guardada.
+
+**Cuerno marino** los hace a todos tres veces más rápidos los segundos que elijas, también a tus propios ayudantes.
+
+### Tú y la vista
+
+Todas duran los segundos que elijas, menos las que te mueven al momento.
+
+| Acción                                                                | Qué hace                                       |
+| --------------------------------------------------------------------- | ---------------------------------------------- |
+| **Caminar más rápido**, **Caminar más lento**                         | A 2.5 veces tu velocidad, o al 40 % de ella    |
+| **Saltar más alto**                                                   | Cinco veces más alto                           |
+| **Poca gravedad**                                                     | Saltas tres veces más alto y caes despacio     |
+| **Controles invertidos**, **Mirada invertida**                        | Caminas, o miras, hacia el lado contrario      |
+| **Congelar**                                                          | No puedes caminar ni saltar                    |
+| **Piso resbaloso**                                                    | Como hielo                                     |
+| **Saltar sin parar**                                                  | Saltas una y otra vez                          |
+| **Lanzar por los aires**, **Empujar**                                 | Hacia arriba, o hacia un lado al azar          |
+| **Dar una vuelta**                                                    | Dos giros completos                            |
+| **Volver al inicio**                                                  | A donde empezaste                              |
+| **Vista de cabeza**, **Visión de túnel**, **Marearse**, **Terremoto** | Voltean, estrechan, mecen o sacuden lo que ves |
+| **Apagón**                                                            | Niebla negra: no ves nada a unos pocos metros  |
+
+</div>
+
+## El kraken
+
+Siempre es el mismo espectáculo de unos 20 segundos, sin nada que ajustar:
+
+1. La cámara muestra cómo sale del mar. No puedes moverte por unos 9 segundos.
+2. Dos olas le devuelven al mar una cuarta parte de todo lo que has bebido, y te lanzan playa arriba.
+3. Te escupe tinta en la pantalla, se lleva una décima parte de tu dinero y se va.
+
+Otro regalo trae otro a su lado, hasta tres. **Rescate** no lo echa.
+
+## Bebe o pierde
+
+Un reloj grande te da 60 segundos para beber una cantidad que va con tu propia pajita, tu barriga y tus ayudantes. Lo que los espectadores vacían o beben sus ayudantes también cuenta.
+
+- Si lo logras, no pierdes nada.
+- Si no, dos olas se llevan el porcentaje que elegiste de todo lo que bebiste y de tu dinero. Tus herramientas y ayudantes se quedan.
+- **Rescate** lo termina.
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras:
+
+- el juego carga o está en pausa, o muestra su menú principal, otro menú o la tienda
+- hay tres krakens, para **Kraken**
+- hay uno en marcha, para **Bebe o pierde**
+- tu barriga está llena, para **Llenar la barriga**
+
+Cuando el océano está vacío, las que necesitan agua no se ejecutan. El juego no se pausa cuando sales de su ventana.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Drink the Ocean está en:
+
+```
+http://tokio-app.local:37891/games/drinktheocean/
+```

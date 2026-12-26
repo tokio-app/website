@@ -1,0 +1,127 @@
+---
+title: One Million Coins
+description: Connect One Million Coins, so gifts, follows and chat send coins to the bank or throw them back, burst your bag and shake your vault.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+In [One Million Coins](https://store.steampowered.com/app/5258340/), gifts and chat send coins to the bank or throw them back to the pile, burst your bag and shake your vault.
+
+<Screenshot
+  name="onemillioncoins-actions"
+  alt="One Million Coins' actions: a follow that sends 500 coins to the bank, and a Rose that throws 1,000 back to the pile"
+/>
+
+## Install and connect
+
+One Million Coins connects through its Tokio mod, on Windows only.
+
+<Setup
+  game="onemillioncoins"
+  name="One Million Coins"
+  exe="One Million Coins.exe"
+  file="TokioOneMillionCoins"
+/>
+
+:::tip
+Gifts change your run, and the game saves it. Stream in a save slot of its own.
+:::
+
+## Actions
+
+<div class="actions">
+
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+
+The game says who sent it and with what, like **Ana: Rose**.
+
+### Coins
+
+| Action                     | What it does                                                            |
+| -------------------------- | ----------------------------------------------------------------------- |
+| **Coins to the bank**      | Sends that many from the pile, where you're looking                     |
+| **Coins back to the pile** | The machine throws that many banked coins back, where you're looking    |
+| **Scatter banked coins**   | Takes that many out of the bank and leaves them on the floor around you |
+| **Fill the bag**           | From the pile                                                           |
+| **Burst the bag**          | Leaves its coins on the floor                                           |
+| **Proficiency points**     | For the skill tree, up to what every skill costs                        |
+
+Walk up to coins on the floor to pick them up again.
+
+### Boosts
+
+They last the seconds you set.
+
+| Action           | What it does                                                         |
+| ---------------- | -------------------------------------------------------------------- |
+| **Super pickup** | Five times the coins per grab, twice as fast, with every tool        |
+| **Bigger bag**   | Three times the bag. What's over its own size stays in it afterwards |
+| **Walk faster**  | Twice as fast                                                        |
+| **Jump higher**  | Four times as high                                                   |
+| **Low gravity**  | You fall slowly                                                      |
+
+### Trouble
+
+All but **Random tool** last the seconds you set.
+
+| Action                 | What it does                                        |
+| ---------------------- | --------------------------------------------------- |
+| **Walk slower**        | At 40 % of your speed                               |
+| **Reversed controls**  | Every direction is the opposite one                 |
+| **Freeze**             | You can only look and dig                           |
+| **Slippery floor**     | Like ice                                            |
+| **Can't stop jumping** | You jump over and over                              |
+| **Tiny bag**           | A fifth of the bag. Its coins stay, but no more fit |
+| **Bare hands**         | Takes your tool away, and gives it back at the end  |
+| **Jam the tools**      | You can't dig anything up                           |
+| **Random tool**        | Puts another of your tools in your hands            |
+
+### You and the view
+
+| Action                                                 | What it does                                                     |
+| ------------------------------------------------------ | ---------------------------------------------------------------- |
+| **Launch into the air**                                | About 8 meters up                                                |
+| **Push**                                               | To a random side                                                 |
+| **Spin around**                                        | One full turn                                                    |
+| **Teleport**                                           | Somewhere else on the same floor                                 |
+| **Back to the start**                                  | To where your run started                                        |
+| **View upside down**, **Tunnel vision**, **Get dizzy** | For some seconds                                                 |
+| **Blackout**                                           | Black fog: you see nothing past 5 meters, for some seconds       |
+| **Earthquake**                                         | The view shakes and the coins around you slide, for some seconds |
+
+</div>
+
+## Where the coins go
+
+The vault holds exactly a million coins. The mod moves them around, and never makes or loses one.
+
+- The only limit is the pile, or the bank. A big gift can bank everything but the last coin, which is yours to deliver.
+- The same amount sent both ways at once leaves the bank as it was.
+- A big return lands in waves of 10,000 and lifts you as the pile grows. If the coins shut you in under a ceiling, you go back to the start.
+- The skills you've learned stay, even with an empty bank.
+
+## Leaderboards
+
+Actions that help take your run off the game's leaderboards for good:
+
+| Leaderboard        | What takes it off                                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **Fastest runs**   | The first [boost](#boosts), **Coins to the bank**, **Fill the bag**, **Proficiency points** or **Back to the start** |
+| **Lifetime coins** | The first **Coins to the bank** or **Fill the bag**. What you banked before it still counts                          |
+
+The other actions change neither, and none touches your achievements.
+
+## When the game is busy
+
+One Million Coins pauses when you leave its window, and actions [wait their turn](/docs/features/games/#when-actions-run) until you're back. To keep it going, turn on **Allow background play** in the game's settings.
+
+They also wait in its menus, on the lift and during the ending. **Burst the bag** waits for coins in your bag, and **Fill the bag** until it's half empty. At the main menu, actions don't run.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), One Million Coins' overlay is at:
+
+```
+http://tokio-app.local:37891/games/onemillioncoins/
+```

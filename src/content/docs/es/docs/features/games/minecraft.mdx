@@ -1,11 +1,132 @@
 ---
-title: Pasos de Minecraft
-description: Qué hace en tu mundo cada paso de una acción de Juegos.
+title: Minecraft
+description: Conecta Minecraft Bedrock o Java Edition para que los regalos, los seguidores y el chat generen criaturas, den objetos, lancen peligros y ejecuten comandos en tu mundo.
 ---
 
-Todos los pasos que puede ejecutar una [acción](/es/docs/features/games/#acciones) de Juegos, y qué hace cada uno en el juego. Los pasos se ejecutan en orden, como tú y donde estés.
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../../components/Screenshot.astro";
 
-## Generar criatura
+Los regalos, los seguidores y el chat generan criaturas, dan objetos, lanzan peligros y ejecutan comandos en tu mundo de Minecraft.
+
+<Screenshot
+  name="games-actions"
+  alt="La pestaña Bedrock de Acciones: una de Seguir que genera un Zombie con el nombre del espectador, y una de Regalo que ejecuta un comando say"
+/>
+
+Tokio funciona con Bedrock Edition por sí solo, y con Java Edition a través del mod de Tokio. Los dos se conectan desde el chat del juego, un juego a la vez.
+
+## Conecta Minecraft
+
+<Steps>
+
+1. En **Juegos**, elige **Minecraft** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Minecraft**.
+2. Conéctate desde el juego, en [Bedrock Edition](#bedrock-edition) o en [Java Edition](#java-edition).
+
+</Steps>
+
+Tokio solo escucha mientras el interruptor está activado.
+
+## Bedrock Edition
+
+En Minecraft, sigue los pasos que **Juegos** muestra para Bedrock:
+
+<Screenshot
+  name="games-connect-bedrock"
+  alt="Los pasos de Bedrock Edition en Juegos: encender Activar WebSockets en Ajustes → General → Ajustes de red, abrir un mundo con los trucos activados y pegar el comando en el chat, aquí /connect 192.168.1.20:37892"
+/>
+
+**Requiere Websockets encriptados** puede quedar activado. Al salir del mundo se termina la conexión, así que la próxima vez vuelve a escribir el comando `/connect`.
+
+<details>
+<summary>Si no se conecta</summary>
+
+- **El puerto 37892 está en uso**: otro programa ocupa el puerto. Ciérralo y luego apaga y vuelve a encender **Minecraft**.
+- El juego dice que los WebSockets están desactivados: enciende **Activar WebSockets**.
+- El juego no acepta el comando: el mundo necesita los trucos activados.
+
+</details>
+
+## Java Edition
+
+El mod de Tokio, para Fabric, conecta los mundos de un jugador y los mundos LAN que hospedas, no los servidores dedicados. Los trucos pueden quedar desactivados.
+
+<details>
+<summary>En un mundo LAN</summary>
+
+Las criaturas de Tokio nunca persiguen a otros jugadores, y sus explosiones, rayos, flechas, pociones y aliento de dragón no los lastiman. Solo tú ves los meteoritos y los láseres.
+
+</details>
+
+### Instala el mod
+
+Esto se hace una sola vez, para Minecraft Java **26.3**.
+
+<Steps>
+
+1. Instala [Fabric Loader](https://fabricmc.net/use/installer/) para 26.3.
+2. Pon [Fabric API](https://modrinth.com/mod/fabric-api) para 26.3 en la carpeta `mods` de Minecraft.
+3. En **Juegos**, elige **Minecraft**, selecciona **Elegir carpeta mods**, elige esa carpeta y selecciona **Instalar**.
+4. Abre Minecraft con el perfil de Fabric.
+
+</Steps>
+
+Tokio actualiza el mod solo mientras el juego está cerrado, a menos que la versión nueva sea para otra versión de Minecraft o que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
+
+Para instalarlo a mano, descarga <ModDownload /> y ponlo en la carpeta `mods`.
+
+### Conéctate
+
+Abre un mundo y escribe en el chat del juego el comando que muestra **Juegos**:
+
+<Screenshot
+  name="games-connect-java"
+  alt="Los pasos de Java Edition en Juegos: instalar Fabric Loader, Fabric API y el mod de Tokio para 26.3, abrir un mundo y pegar el comando en el chat, aquí /tokio connect 192.168.1.20:37892"
+/>
+
+En la misma computadora que Tokio, basta con `/tokio connect`. El mod nunca se reconecta solo, así que conéctate cada vez que abras el mundo.
+
+| Comando                    | Qué hace                                       |
+| -------------------------- | ---------------------------------------------- |
+| `/tokio`                   | Dice si el mundo está conectado                |
+| `/tokio connect [address]` | Se conecta; sin dirección, a `localhost:37892` |
+| `/tokio disconnect`        | Se desconecta de Tokio                         |
+
+Solo el anfitrión del mundo puede usarlos.
+
+<details>
+<summary>Si no se conecta</summary>
+
+- El juego no reconoce `/tokio`: revisa el perfil de Fabric y la carpeta `mods`.
+- **Couldn't connect to Tokio at …**: activa **Minecraft** y usa una dirección de **Juegos**.
+- **Otro juego se conectó a Tokio.**: otro juego tomó el lugar de este.
+- **Se desactivó Minecraft en Tokio.**: alguien apagó el interruptor en **Juegos**.
+
+</details>
+
+## Otro dispositivo
+
+El mismo comando funciona desde un teléfono u otra computadora de tu red. Si hay más de una dirección, **Juegos** muestra un comando para cada una: usa el de la red de tu dispositivo.
+
+## Acciones
+
+Las [acciones](/es/docs/features/games/#acciones) funcionan como en todos los juegos, con una pestaña para cada edición: **Bedrock** y **Java**. Una acción se ejecuta y se prueba solo en un juego de su edición, y una nueva empieza como una de Seguir que genera un Zombie.
+
+Para ejecutar los mismos pasos en la otra edición, haz clic en **Duplicar acción** y cámbiale la edición a la copia.
+
+<details>
+<summary>Cambiar la edición de una acción</summary>
+
+- La acción se mueve a la otra pestaña.
+- Sus criaturas y objetos pasan a los de la otra edición, o a un Zombie o un Diamond si esa edición no tiene uno igual.
+- En Bedrock, **Meteorito** pasa a ser **Caída de TNT**, los láseres pasan a ser **Rayo**, y **Convertirse en criatura** y **Volver a la normalidad** se quitan.
+- Las ejecuciones que esperaban con su edición anterior se cancelan.
+
+</details>
+
+Sus pasos se ejecutan en orden, como tú y donde estés. Cada uno es uno de estos.
+
+### Generar criatura
 
 De 1 a 100 de una criatura, con un nombre opcional. La lista tiene todas las criaturas que el juego puede invocar, y además **Chicken Jockey**: un zombi bebé montado en una gallina, con el nombre en el zombi.
 
@@ -23,7 +144,7 @@ Las arañas de cueva aparecen enojadas. Los endermen, los piglins zombificados y
 
 </details>
 
-## Dar objeto
+### Dar objeto
 
 De 1 a 100 de un objeto, de entre todos los que el juego puede dar. El objeto va a tu inventario, o cae a tus pies si está lleno.
 
@@ -43,7 +164,13 @@ En Java, la armadura, las armas, las herramientas, los escudos, las elytras y la
 
 </details>
 
-## Peligros
+### Clima y hora del día
+
+**Clima** pone **Despejado**, **Lluvia** o **Tormenta**. **Hora del día** pone **Día**, **Mediodía**, **Noche** o **Medianoche**.
+
+### Peligros
+
+Un paso de **Peligro** intenta matarte o te estorba:
 
 | Peligro                      | Qué pasa                                                                                                                          |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -93,14 +220,16 @@ Los últimos cuatro son solo de Java, del mod de Tokio. Sus explosiones rompen b
 
 </details>
 
-## Ayuda
+### Ayuda
+
+Un paso de **Ayuda** te ayuda a sobrevivir:
 
 - **Armadura de netherita**: un set completo, puesto de una vez. Pierdes la armadura que llevabas. En Java, marca **con encantamientos** y cada pieza lleva los mejores encantamientos que puede tener, como en **Dar objeto**.
 - **Kit de netherita**: la misma armadura, más una espada, un pico y un hacha de netherita, un arco y 64 flechas. En Java todo lleva los mejores encantamientos, el arco con Infinidad. Marca **reemplazando los tuyos** para que más kits no te llenen el inventario.
 - **Curación completa**: te llena la salud y el hambre.
 - **Regeneración** II, **Absorción** IV, **Resistencia** IV, **Resistencia al fuego**, **Velocidad** II, **Impulso en salto** II, **Fuerza** II, **Caída lenta**, **Respiración acuática**, **Visión nocturna** e **Invisibilidad**: durante 1 a 600 segundos (30 al principio).
 
-## Convertirse en criatura
+### Convertirse en criatura
 
 Solo en Java, gracias al mod de Tokio. Te conviertes en cualquier criatura viva, jefes incluidos, con su tamaño, su salud, su daño, su armadura y su salto, y en tercera persona te ves como la criatura.
 
@@ -128,7 +257,7 @@ Mientras eres la criatura:
 
 </details>
 
-### Ataques
+#### Ataques
 
 Presiona **R** para usar el ataque de la criatura hacia donde miras, y mantenla presionada para seguir atacando a su ritmo. La tecla es **Mob attack**, en **Tokio**, dentro de **Opciones → Controles → Asignación de teclas**.
 
@@ -162,9 +291,9 @@ Tus golpes con clic izquierdo también hacen lo que hace el golpe de la criatura
 
 Tus ataques nunca te lastiman a ti ni a otros jugadores, y las flechas y los tridentes que disparas no se pueden recoger. Sus explosiones rompen bloques salvo que la regla de juego `mob_griefing` esté desactivada, y las bolas de fuego de un Blaze prenden fuego.
 
-## Comando
+### Comando
 
-Usa un paso de comando para todo lo demás, como títulos o sonidos:
+Usa un paso de comando para todo lo demás, como títulos o sonidos. Escríbelo como en el chat, con barra o sin ella:
 
 ```
 say {username} sent {count} {gift}!
@@ -172,4 +301,36 @@ say {username} sent {count} {gift}!
 
 Escríbelo para la edición de la acción, porque algunos comandos cambian de una a otra. Si la criatura o el objeto no existe, no se ejecuta nada.
 
-Puede usar las [variables](/es/docs/features/games/#variables) de la acción.
+Puede usar las [variables](#variables) de la acción.
+
+### Variables
+
+El nombre de una criatura y los comandos pueden usarlas. Haz clic en una para agregarla.
+
+| Variable                 | Activadores                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `{username}`, `{handle}` | Todos menos Me gusta                                                                                          |
+| `{comment}`              | Chat, Emote, Suscripción (no en Kick), Bits, Kicks, Puntos del canal, Super Chat                              |
+| `{translation}`          | Chat, Emote, en un perfil con TikTok y la [Traducción del chat](/es/docs/features/chat-translation/) activada |
+| `{gift}`                 | Regalo                                                                                                        |
+| `{count}`                | Regalo (el tamaño del combo, salvo con **Cada regalo**; en YouTube, el de un combo)                           |
+| `{count}`                | Suscripción (los meses), Suscripciones regaladas, Bits, Kicks, Raid (los espectadores)                        |
+| `{reward}`               | Puntos del canal                                                                                              |
+| `{amount}`               | Super Chat (como lo muestra YouTube, por ejemplo $4.99)                                                       |
+
+Los espectadores eligen sus propios nombres y mensajes, así que Tokio limpia lo que una variable agrega a un comando.
+
+<details>
+<summary>Qué quita</summary>
+
+Las comillas (`"` y `'`), las barras invertidas, los corchetes y las llaves (`[ ] { }`), `§`, `@`, `*` y los caracteres de control, y los saltos de línea pasan a ser espacios. También corta el texto a 100 caracteres. El texto que tú escribes en un paso **Comando** queda tal cual, pero el nombre de un **Generar criatura** se limpia entero, incluido lo que escribiste.
+
+</details>
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Minecraft está en:
+
+```
+http://tokio-app.local:37891/games/minecraft/
+```

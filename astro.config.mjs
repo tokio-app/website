@@ -19,6 +19,11 @@ export default defineConfig({
   // Custom domain on GitHub Pages, so no `base`. Must match public/CNAME.
   site: "https://tokio.ialfaro.com",
   trailingSlash: "always",
+  // Pages that joined another one
+  redirects: {
+    "/docs/features/minecraft-steps": "/docs/features/games/minecraft/",
+    "/es/docs/features/minecraft-steps": "/es/docs/features/games/minecraft/",
+  },
   image: {
     // Lossless WebP keeps the app's screenshots pixel for pixel: lossy WebP
     // blurred their small text and dulled the rose. The overlay previews
@@ -109,10 +114,19 @@ export default defineConfig({
             "docs/features/alerts",
             "docs/features/music-requests",
             "docs/features/games",
-            {
-              slug: "docs/features/minecraft-steps",
+            ...[
+              "minecraft",
+              "playrooms",
+              "ball-picker",
+              "peak",
+              "one-million-coins",
+              "shred-a-billion",
+              "quadrillion-carrots",
+              "drink-the-ocean",
+            ].map((game) => ({
+              slug: `docs/features/games/${game}`,
               attrs: { class: "child" },
-            },
+            })),
             "docs/features/chat-commands",
             "docs/features/chat-translation",
             "docs/features/live-controls",

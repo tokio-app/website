@@ -96,7 +96,7 @@ a[rel="me"]:hover {
   font-weight: 500;
 }
 
-/* A page that belongs to the one above it, like Minecraft steps under Games
+/* A page that belongs to the one above it, like each game's under Games
    (the user's call), is indented under it with a hairline of its own inside
    its section's, the way Starlight draws a nested list */
 .sidebar-content a.child {
@@ -187,6 +187,28 @@ site-search button[data-open-modal]:hover {
 @media (min-width: 50rem) {
   .sl-markdown-content td:first-child strong {
     white-space: nowrap;
+  }
+}
+
+/* A game's actions are one table after another, so their columns line up. The
+   first fits the longest name in every language, or wraps it when narrow. */
+.actions {
+  container: actions / inline-size;
+}
+
+.sl-markdown-content .actions table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.sl-markdown-content .actions th:first-child {
+  width: 42%;
+}
+
+@container actions (max-width: 38rem) {
+  .sl-markdown-content .actions td:first-child strong {
+    white-space: normal;
   }
 }
 
