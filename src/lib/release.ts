@@ -16,7 +16,8 @@ export type ModGame =
   | "peak"
   | "onemillioncoins"
   | "shredabillion"
-  | "quadrillioncarrots";
+  | "quadrillioncarrots"
+  | "drinktheocean";
 
 export type OS = "windows" | "mac" | "linux";
 

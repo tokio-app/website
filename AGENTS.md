@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
 The website for Tokio at `https://tokio.ialfaro.com`: a landing page, a download page, the docs and an about/legal page, in English and Spanish.
 
-Tokio itself is an Electron desktop app (Windows, macOS, Linux) that connects to a TikTok LIVE, a Twitch stream, a YouTube LIVE and a Kick stream, any of them at once, and reacts to their events with text-to-speech, music requests (Spotify/YouTube), alerts (sounds, images and videos), game actions (Minecraft commands, and Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion and Quadrillion Carrots through their Tokio mods) and browser-source overlays. It lives in `tokio-app/tokio` (locally `../tokio`) and has its own `AGENTS.md`.
+Tokio itself is an Electron desktop app (Windows, macOS, Linux) that connects to a TikTok LIVE, a Twitch stream, a YouTube LIVE and a Kick stream, any of them at once, and reacts to their events with text-to-speech, music requests (Spotify/YouTube), alerts (sounds, images and videos), game actions (Minecraft commands, and Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots and Drink the Ocean through their Tokio mods) and browser-source overlays. It lives in `tokio-app/tokio` (locally `../tokio`) and has its own `AGENTS.md`.
 
 Stack: Astro 7, Starlight, TypeScript (strict), Yarn 1, Node >= 24. The site is static and deployed to GitHub Pages from `tokio-app/website`.
 
