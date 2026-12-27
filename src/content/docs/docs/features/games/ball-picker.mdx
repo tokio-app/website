@@ -30,6 +30,8 @@ Ball Picker connects through its Tokio mod, on Windows only.
 
 Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
 
+The game says who sent it, with what and what it did, like **Ana (Rose): Fly 10 s**. Anything timed also has a line on the right of the screen, with the seconds it has left. A rain's line says how many balls are still to fall, out of all that viewers sent.
+
 ### Balls and money
 
 | Action                         | What it does                                                           |
@@ -39,6 +41,22 @@ Each step of an [action](/docs/features/games/#actions) is one of these, with an
 | **Super pickup**               | You pick up more balls, faster and from farther away, for some seconds |
 | **Tiny bag**                   | Your bag holds a tenth for some seconds                                |
 | **Give money**, **Take money** | An amount in dollars. **Take money** leaves you at $0 if you have less |
+
+### Tools
+
+Viewers can hand you a tool you haven't bought, or take one away:
+
+| Until your save loads again                     | For some seconds                                 |
+| ----------------------------------------------- | ------------------------------------------------ |
+| **Enable the sweeper**, **Disable the sweeper** | **Lend the sweeper**, **Confiscate the sweeper** |
+
+The picker, the vacuum and the cart have the same four actions. Then you have what you bought.
+
+| Action            | What it does                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| **Jam the tools** | You can't pick anything up for some seconds                            |
+| **Bare hands**    | Takes your tools away for some seconds, and gives them back at the end |
+| **Random tool**   | Puts another of your tools in your hands                               |
 
 ### You and the cart
 
@@ -52,7 +70,7 @@ Each step of an [action](/docs/features/games/#actions) is one of these, with an
 | **Out of the cart**              | Works while you're driving                                |
 | **Send the cart back**           | Sends the cart to where it starts, while you're out of it |
 
-**Walk faster** and **Walk slower** replace each other. The two cart actions need the cart, which you get by cleaning the yard.
+**Walk faster** and **Walk slower** replace each other. **Out of the cart** and **Send the cart back** need the cart, which you get by cleaning the yard or from a viewer.
 
 </div>
 

@@ -28,7 +28,9 @@ Playrooms connects through its Tokio mod, on Windows only.
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. They run during a shift, not at the main menu.
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. They run during a shift, not at the main menu. Sent again, a timed one adds its seconds.
+
+The game says who sent it, with what and what it did, like **Ana (Rose): Drink coffee**. Anything timed also has a line on the right of the screen, with the seconds it has left.
 
 ### Balls
 
@@ -40,7 +42,23 @@ Each step of an [action](/docs/features/games/#actions) is one of these, with an
 | **Ball burst**                                    | Balls burst out from you         |
 | **Clean up balls**, **Clean up balls all around** | Sends balls into the pits        |
 
-A rain drops 200 balls a second, up to 10,000, and a burst has up to 1,000. At most 1,000 of them stay around: the oldest disappear as new ones fall. A rain ends early if you die, pause Tokio or turn off one of Playrooms' actions.
+A rain drops 200 balls a second, up to 10,000, and a burst has up to 1,000. At most 1,000 of them lie around: the oldest make room for new ones, and fall again once you've picked up half. A big number at the top says how many you still have to pick up, like **1,497 Balls**. A rain ends early if you die, pause Tokio or turn off one of Playrooms' actions.
+
+### Tools
+
+Viewers can hand you a tool you haven't bought, or take one away:
+
+| Until the shift ends                                  | For some seconds                                       |
+| ----------------------------------------------------- | ------------------------------------------------------ |
+| **Enable the push broom**, **Disable the push broom** | **Lend the push broom**, **Confiscate the push broom** |
+
+The hand vacuum, the flashlight and the scanner have the same four actions. Then you have what you bought.
+
+| Action            | What it does                                                           |
+| ----------------- | ---------------------------------------------------------------------- |
+| **Jam the tools** | You can't pick anything up for some seconds                            |
+| **Bare hands**    | Takes your tools away for some seconds, and gives them back at the end |
+| **Random tool**   | Puts another of your tools in your hands                               |
 
 ### The clock
 
@@ -50,7 +68,7 @@ A rain drops 200 balls a second, up to 10,000, and a burst has up to 1,000. At m
 | **Remove time**     | Takes up to 100,000 seconds off, but never leaves the day under 10 s |
 | **Sunrise**         | Ends the night                                                       |
 | **Blackout**        | Turns the lights off                                                 |
-| **Restart the day** | Starts the day over                                                  |
+| **Restart the day** | Starts the day over, or a new one if it's night                      |
 
 Night still comes when the day's clock runs out. No action makes it fall sooner.
 
@@ -73,7 +91,7 @@ Night still comes when the day's clock runs out. No action makes it fall sooner.
 
 ### The game's own effects
 
-Playrooms made these for its Twitch integration. Each shows the game's notice with the viewer's name and what they sent, and the game caps their amounts:
+Playrooms made these for its Twitch integration. The game caps their amounts:
 
 | Action                         | Amount                                                                                          |
 | ------------------------------ | ----------------------------------------------------------------------------------------------- |

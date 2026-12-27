@@ -30,6 +30,8 @@ Ball Picker se conecta con su mod de Tokio, solo en Windows.
 
 Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
 
+El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Volar 10 s**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda. La de una lluvia dice cuántas pelotas faltan por caer, de todas las que enviaron los espectadores.
+
 ### Pelotas y dinero
 
 | Acción                            | Qué hace                                                                 |
@@ -39,6 +41,22 @@ Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, c
 | **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos, por unos segundos     |
 | **Bolsa diminuta**                | En tu bolsa cabe una décima parte por unos segundos                      |
 | **Dar dinero**, **Quitar dinero** | Una cantidad en dólares. **Quitar dinero** te deja en $0 si tienes menos |
+
+### Herramientas
+
+Los espectadores pueden darte una herramienta que no has comprado, o quitarte una:
+
+| Hasta que cargas tu partida                       | Por unos segundos                                |
+| ------------------------------------------------- | ------------------------------------------------ |
+| **Activar el sweeper**, **Desactivar el sweeper** | **Prestar el sweeper**, **Confiscar el sweeper** |
+
+El picker, la aspiradora y el carrito tienen las mismas cuatro acciones. Después tienes lo que compraste.
+
+| Acción                      | Qué hace                                                               |
+| --------------------------- | ---------------------------------------------------------------------- |
+| **Trabar las herramientas** | No puedes recoger nada por unos segundos                               |
+| **Solo con las manos**      | Te quita las herramientas por unos segundos y te las devuelve al final |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas                          |
 
 ### Tú y el carrito
 
@@ -52,7 +70,7 @@ Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, c
 | **Fuera del carrito**                         | Funciona mientras manejas                                 |
 | **Devolver el carrito**                       | Manda el carrito a donde empieza, si no estás en él       |
 
-**Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. Las dos acciones del carrito necesitan el carrito, que consigues al limpiar el campo.
+**Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. **Fuera del carrito** y **Devolver el carrito** necesitan el carrito, que consigues al limpiar el campo o de un espectador.
 
 </div>
 

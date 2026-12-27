@@ -28,7 +28,9 @@ Playrooms se conecta con su mod de Tokio, solo en Windows.
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Se ejecutan durante un turno, no en el menú principal.
+Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Se ejecutan durante un turno, no en el menú principal. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+
+El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Tomar café**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda.
 
 ### Pelotas
 
@@ -40,7 +42,23 @@ Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, c
 | **Estallido de pelotas**                                 | Las pelotas salen disparadas desde ti |
 | **Recoger pelotas**, **Recoger pelotas por todos lados** | Manda pelotas a los fosos             |
 
-Una lluvia tira 200 pelotas por segundo, hasta 10,000, y un estallido tiene hasta 1,000. Quedan 1,000 como máximo: las más viejas desaparecen a medida que caen las nuevas. La lluvia termina antes si te mueres, pausas Tokio o apagas una de las acciones de Playrooms.
+Una lluvia tira 200 pelotas por segundo, hasta 10,000, y un estallido tiene hasta 1,000. Quedan 1,000 en el suelo como máximo: las más viejas dejan lugar a las nuevas, y vuelven a caer cuando ya recogiste la mitad. Un número grande arriba dice cuántas te faltan por recoger, como **1,497 Pelotas**. La lluvia termina antes si te mueres, pausas Tokio o apagas una de las acciones de Playrooms.
+
+### Herramientas
+
+Los espectadores pueden darte una herramienta que no has comprado, o quitarte una:
+
+| Hasta que termina el turno                      | Por unos segundos                              |
+| ----------------------------------------------- | ---------------------------------------------- |
+| **Activar la escoba**, **Desactivar la escoba** | **Prestar la escoba**, **Confiscar la escoba** |
+
+El aspirador de mano, la linterna y el escáner tienen las mismas cuatro acciones. Después tienes lo que compraste.
+
+| Acción                      | Qué hace                                                               |
+| --------------------------- | ---------------------------------------------------------------------- |
+| **Trabar las herramientas** | No puedes recoger nada por unos segundos                               |
+| **Solo con las manos**      | Te quita las herramientas por unos segundos y te las devuelve al final |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas                          |
 
 ### El reloj
 
@@ -50,7 +68,7 @@ Una lluvia tira 200 pelotas por segundo, hasta 10,000, y un estallido tiene hast
 | **Quitar tiempo**    | Quita hasta 100,000 segundos, pero nunca deja el día con menos de 10 s |
 | **Amanecer**         | Termina la noche                                                       |
 | **Apagón**           | Apaga las luces                                                        |
-| **Reiniciar el día** | Empieza el día de nuevo                                                |
+| **Reiniciar el día** | Empieza el día de nuevo, o uno nuevo si es de noche                    |
 
 La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adelanta.
 
@@ -73,7 +91,7 @@ La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adela
 
 ### Los efectos del juego
 
-Playrooms los hizo para su integración con Twitch. Cada uno muestra el aviso del juego con el nombre del espectador y lo que envió, y el juego limita sus cantidades:
+Playrooms los hizo para su integración con Twitch. El juego limita sus cantidades:
 
 | Acción                            | Cantidad                                                                                                                |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
