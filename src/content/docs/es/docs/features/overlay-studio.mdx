@@ -69,7 +69,7 @@ El **Cuándo** de cada elemento y de cada grupo define cómo reacciona:
   alt="El Cuándo del mensaje de seguimiento: Aparece con un evento, con Seguir, su entrada, su salida y 5 segundos en pantalla"
 />
 
-Los elementos de un grupo conservan su propio **Cuándo**: uno puede rebotar con cada regalo mientras su grupo flota.
+Los elementos de un grupo conservan su propio **Cuándo**: uno puede rebotar con cada regalo mientras su grupo flota. En un grupo que aparece con un evento, un elemento que espera otro evento nunca sale en el stream.
 
 Los activadores funcionan como en las [alertas](/es/docs/features/alerts/#activadores), con los mismos eventos, filtros y [mínimos](/es/docs/features/alerts/#mínimos), y hasta cinco con **Agregar un activador**, pero sin **De**. Con **Me gusta**, el elemento reacciona cada vez que tus espectadores suman otros 100 Me gusta entre todos, un número que puedes cambiar.
 
@@ -77,7 +77,9 @@ Los activadores funcionan como en las [alertas](/es/docs/features/alerts/#activa
 
 Con **Espera (s)**, un elemento o grupo que aparece o se mueve con un evento espera hasta 10 segundos después de su activador, por ejemplo hasta que termine una alerta.
 
-Si un elemento o grupo que aparece con un evento sigue en pantalla cuando su activador llega otra vez, el evento nuevo espera su turno y luego entra con sus propios valores. **Largo máximo de la cola** descarta los que sobran; con 0, el valor predeterminado, solo se descartan las reacciones a Me gusta cuando ya esperan 10.
+Lo que muestra un evento entra junto, con sus sonidos, y el evento siguiente espera su turno hasta que haya salido.
+
+**Largo máximo de la cola** descarta los que sobran; con 0, el valor predeterminado, solo se descartan los Me gusta cuando ya esperan 10.
 
 ## Texto
 
@@ -95,7 +97,7 @@ Un texto puede mostrar números en vivo de tu LIVE, escritos entre llaves:
 | `{superchats}` | Super Chats recibidos, en dólares estadounidenses |
 | `{gifts}`      | Regalos recibidos                                 |
 | `{giftsubs}`   | Suscripciones regaladas                           |
-| `{uptime}`     | Cuánto llevas en LIVE, como 01:02:03              |
+| `{uptime}`     | El tiempo desde que te conectaste, como 01:02:03  |
 
 Se acortan, como 12.8 k, y marcan 0 mientras no estás en LIVE. Un texto también muestra los [contadores](#contadores) del overlay, como `{rosas}`.
 
@@ -106,7 +108,7 @@ Un texto que reacciona a un evento también puede usar sus valores, como `¡Grac
   alt="La configuración de un texto, con los números en vivo y los valores del evento que puedes agregar debajo"
 />
 
-Un elemento guarda los valores de su último evento hasta que Tokio se cierra, así que `Último seguidor: {username}` se sigue viendo después de recargar la fuente de navegador. Los elementos ocultos también siguen reaccionando.
+Un elemento guarda los valores de su último evento hasta que Tokio se cierra o cambias de perfil, así que `Último seguidor: {username}` se sigue viendo después de recargar la fuente de navegador. Los elementos ocultos también siguen reaccionando.
 
 <details>
 <summary>Estilos del texto</summary>
@@ -127,7 +129,7 @@ Un texto lo muestra como `{rosas}`, y **Meta alcanzada** puede esperarlo. Lo que
 
 Los contadores empiezan en 0 al conectarte, siguen contando cuando Tokio recupera una conexión caída y marcan 0 mientras no estás en LIVE.
 
-Un nombre admite letras sin tildes ni ñ, números y `_`.
+Un nombre admite letras sin tildes ni ñ, números y `_`. Si lo cambias, también cambia en los textos y las metas que lo usan.
 
 ## Barras de meta
 
@@ -229,6 +231,8 @@ Una alerta de otro perfil no muestra nada, y el editor la llama **Alerta elimina
 
 La página puede ejecutar sus propios scripts y reproducir sonido. No puede abrir ventanas, salir de tu overlay, enviar formularios, descargar archivos, usar tu cámara o tu micrófono ni acceder a Tokio.
 
+Se carga con el overlay, así que su sonido se oye aunque el elemento esté oculto.
+
 Muchos sitios no dejan que otras páginas los muestren. En ese caso aparece **Este sitio no deja que otras páginas lo muestren.** debajo de **URL de la página**, y la página queda en blanco, también en tu stream: agrégala a tu app de streaming como una fuente de navegador aparte.
 
 ## Vertical y horizontal
@@ -269,7 +273,7 @@ El editor ofrece solo lo que envían las plataformas del perfil activo: los acti
 <details>
 <summary>Cuándo una reacción espera o empieza de nuevo</summary>
 
-- Otro activador durante la **Espera** de un elemento cambia el evento que muestra, pero no reinicia la espera.
+- Cada evento espera su propia **Espera (s)**. En un grupo que aparece con el mismo evento, la de un elemento empieza después de la del grupo.
 - Con **Me gusta**, la cuenta vuelve a empezar cuando te desconectas.
 - Si cambias la meta de **Meta alcanzada**, puede reaccionar otra vez en el mismo LIVE.
 

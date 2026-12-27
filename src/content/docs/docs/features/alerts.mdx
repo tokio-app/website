@@ -151,7 +151,9 @@ Click a variable to add the event's details:
 | `{amount}`               | Super Chat (what it cost, as YouTube shows it, like $4.99)                                                                                                                                              |
 | `{song}`                 | Music change                                                                                                                                                                                            |
 
-The [TTS page's](/docs/features/text-to-speech/) replacements, **Remove emojis**, banned words, cooldown and queue length apply too, and so does **Max message length** to `{comment}` and `{translation}`. A banned word in a name or comment skips the whole alert, image or video included. For a viewer on the block list, only the message is left out.
+The [TTS page's](/docs/features/text-to-speech/) replacements, **Remove emojis**, banned words and cooldown apply too, and so does **Max message length** to `{comment}` and `{translation}`. A banned word in a name or comment skips the whole alert, image or video included. For a viewer on the block list, only the message is left out.
+
+If the voice fails, the image or video still shows.
 
 ## Images and videos
 
@@ -176,6 +178,7 @@ Copy it from the alert's row, [add it to your streaming app](/docs/guides/adding
 - A video stays while it plays, up to 60 seconds.
 - **Cut** keeps part of it, like a sound's cut.
 - A video that doesn't say its length can't be cut: set its **Duration** instead.
+- Many phones record in HEVC (H.265), and some streaming apps play only its sound. Tokio warns you when you add one: save it as an .mp4 in H.264.
 - A video plays its own sound, at its own **Volume**.
 - To hear one in a browser tab, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
 
@@ -196,11 +199,13 @@ Deleting a file takes it off every alert, in all profiles, and empties the Overl
 
 ## Queue
 
-Alerts play one at a time. **Max queue length** drops the extras, and **Play alerts at the same time** lets different triggers overlap.
+Each alert has its own queue, so different alerts can overlap. Turn off **Play alerts at the same time** to play them one at a time, in the order they come.
 
 <Screenshot
   name="alerts-queue"
   alt="The Alerts page header, with Play alerts at the same time and Max queue length"
 />
 
-An alert with media holds the queue for its duration, so keep it short for likes. Alerts stop when you disconnect.
+An alert that takes longer than its events leave it falls behind, so keep it short for likes and chats. Tokio warns you once it's a minute late, and **Max queue length** drops what's past it.
+
+Alerts stop when you disconnect.

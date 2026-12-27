@@ -69,7 +69,7 @@ Each element's and group's **When** sets how it reacts:
   alt="The follow message's When: Shows on an event, on Follow, with its entrance, its exit and 5 seconds on screen"
 />
 
-The elements in a group keep their own **When**: one can bounce on each gift while its group floats.
+The elements in a group keep their own **When**: one can bounce on each gift while its group floats. In a group that shows on an event, an element that waits for another event never shows on stream.
 
 Triggers work as for [alerts](/docs/features/alerts/#triggers), with the same events, filters and [minimums](/docs/features/alerts/#minimums), and up to five with **Add a trigger**, but without **From**. On **Like**, the element reacts every time your viewers send another 100 likes in total, a number you can change.
 
@@ -77,25 +77,27 @@ Triggers work as for [alerts](/docs/features/alerts/#triggers), with the same ev
 
 **Delay (s)** makes an element or group that shows or moves on an event wait up to 10 seconds after its trigger, for example until an alert is over.
 
-If an element or group that shows on an event is still on screen when its trigger fires again, the new event waits its turn, then comes in with its own values. **Max queue length** drops the extras; at 0, the default, only Like reactions past 10 waiting are dropped.
+What an event shows comes in together, with its sounds, and the next event waits its turn until it has left.
+
+**Max queue length** drops the extras; at 0, the default, only likes past 10 waiting are dropped.
 
 ## Text
 
 A text element can show live numbers from your LIVE, written in braces:
 
-| Variable       | During this LIVE                         |
-| -------------- | ---------------------------------------- |
-| `{likes}`      | Likes                                    |
-| `{viewers}`    | Viewers watching now                     |
-| `{followers}`  | New followers                            |
-| `{shares}`     | Shares                                   |
-| `{coins}`      | TikTok coins received                    |
-| `{kicks}`      | Kicks received                           |
-| `{bits}`       | Bits received                            |
-| `{superchats}` | Super Chats received, in US dollars      |
-| `{gifts}`      | Gifts received                           |
-| `{giftsubs}`   | Subs gifted                              |
-| `{uptime}`     | How long you've been LIVE, like 01:02:03 |
+| Variable       | During this LIVE                            |
+| -------------- | ------------------------------------------- |
+| `{likes}`      | Likes                                       |
+| `{viewers}`    | Viewers watching now                        |
+| `{followers}`  | New followers                               |
+| `{shares}`     | Shares                                      |
+| `{coins}`      | TikTok coins received                       |
+| `{kicks}`      | Kicks received                              |
+| `{bits}`       | Bits received                               |
+| `{superchats}` | Super Chats received, in US dollars         |
+| `{gifts}`      | Gifts received                              |
+| `{giftsubs}`   | Subs gifted                                 |
+| `{uptime}`     | The time since you connected, like 01:02:03 |
 
 They're shortened, like 12.8K, and read 0 while you're not LIVE. A text also shows the overlay's [counters](#counters), like `{roses}`.
 
@@ -106,7 +108,7 @@ A text that reacts to an event can also use its values, like `Thanks {username}!
   alt="A text's settings, with the LIVE numbers and the event's values to add listed under it"
 />
 
-An element keeps its last event's values until Tokio closes, so `Last follower: {username}` still shows after you reload the browser source. Hidden elements keep reacting too.
+An element keeps its last event's values until Tokio closes or you switch profiles, so `Last follower: {username}` still shows after you reload the browser source. Hidden elements keep reacting too.
 
 <details>
 <summary>Text styles</summary>
@@ -127,7 +129,7 @@ A text shows it as `{roses}`, and **Goal reached** can wait for it. What each ev
 
 Counters start at 0 when you connect, keep counting when Tokio recovers a dropped connection, and read 0 while you're not LIVE.
 
-A name takes letters without accents, numbers and `_`.
+A name takes letters without accents, numbers and `_`. Rename one, and the texts and goals that use it follow.
 
 ## Goal bars
 
@@ -229,6 +231,8 @@ An alert from another profile shows nothing, and the editor calls it **Deleted a
 
 The page can run its own scripts and play sound. It can't open windows, leave your overlay, send forms, download files, use your camera or microphone, or reach Tokio.
 
+It loads with the overlay, so its sound plays even while the element is hidden.
+
 Many sites don't let other pages show them. Then **This site doesn't let other pages show it.** shows under **Page URL**, and the page stays blank, on your stream too: add it to your streaming app as a browser source of its own instead.
 
 ## Portrait and landscape
@@ -269,7 +273,7 @@ The editor offers only what the active profile's platforms send: the triggers, t
 <details>
 <summary>When a reaction waits or starts over</summary>
 
-- Another trigger during an element's **Delay** changes the event it shows, but doesn't restart the wait.
+- Each event waits its own **Delay (s)**. In a group that shows on the same event, an element's starts after the group's.
 - On **Like**, the count starts over when you disconnect.
 - If you change the goal of **Goal reached**, it can react again in the same LIVE.
 

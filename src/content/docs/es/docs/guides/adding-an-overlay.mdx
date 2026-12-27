@@ -65,9 +65,10 @@ Tokio ofrece sus overlays como páginas web, y tu app de streaming los muestra s
 <summary>Si el overlay no aparece</summary>
 
 - Tokio está cerrado, o **Activar el servidor** está apagado.
+- Abriste tu app de streaming antes que Tokio. Actualiza la fuente: en OBS, abre sus propiedades y haz clic en **Actualizar la caché de la página actual**.
 - "No se pudo configurar la dirección de los overlays. Acepta el aviso de administrador para agregarla." Vuelve a activar **Activar el servidor** y acepta el aviso.
 - "El servidor de overlays no pudo iniciarse. Puede que el puerto 37891 esté en uso." Otro programa usa ese puerto: ciérralo y vuelve a activar el servidor.
-- Un overlay se actualizó y la fuente de navegador sigue mostrando el anterior. Actualiza la fuente: en OBS, abre sus propiedades y haz clic en **Actualizar la caché de la página actual**.
+- Un overlay se actualizó y la fuente sigue mostrando el anterior. Actualízala también.
 - Escribiste una URL con `localhost`. TikTok LIVE Studio no las acepta: usa `tokio-app.local`.
 - Tu app de streaming está en otra computadora: consulta [En otra computadora](#en-otra-computadora).
 

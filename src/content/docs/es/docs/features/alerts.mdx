@@ -151,7 +151,9 @@ Haz clic en una variable para agregar los datos del evento:
 | `{amount}`               | Super Chat (lo que costó, como lo muestra YouTube, por ejemplo $4.99)                                                                                                                                                                                        |
 | `{song}`                 | Cambio de canción                                                                                                                                                                                                                                            |
 
-También se aplican los reemplazos, **Quitar emojis**, las palabras prohibidas, el tiempo de espera y el largo de la cola de la [página TTS](/es/docs/features/text-to-speech/), y el **Largo máximo del mensaje** para `{comment}` y `{translation}`. Una palabra prohibida en un nombre o un comentario omite toda la alerta, con su imagen o video. Con un espectador en la lista de bloqueados, solo se omite el mensaje.
+También se aplican los reemplazos, **Quitar emojis**, las palabras prohibidas y el tiempo de espera de la [página TTS](/es/docs/features/text-to-speech/), y el **Largo máximo del mensaje** para `{comment}` y `{translation}`. Una palabra prohibida en un nombre o un comentario omite toda la alerta, con su imagen o video. Con un espectador en la lista de bloqueados, solo se omite el mensaje.
+
+Si la voz falla, la imagen o el video aparece igual.
 
 ## Imágenes y videos
 
@@ -176,6 +178,7 @@ Copia la URL desde la fila de la alerta, [agrégala a tu app de streaming](/es/d
 - Un video se queda en pantalla mientras se reproduce, hasta 60 segundos.
 - **Recortar** conserva una parte, igual que el recorte de un sonido.
 - Un video que no indica su duración no se puede recortar: define su **Duración**.
+- Muchos teléfonos graban en HEVC (H.265), y algunas apps de streaming solo reproducen su sonido. Tokio te avisa cuando agregas uno: guárdalo como .mp4 en H.264.
 - Un video reproduce su propio sonido, con su propio **Volumen**.
 - Para oír uno en una pestaña del navegador, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
 
@@ -196,11 +199,13 @@ Si eliminas un archivo, se quita de todas las alertas, en todos los perfiles, y 
 
 ## Cola
 
-Las alertas suenan una a la vez. **Largo máximo de la cola** descarta las que sobran, y **Reproducir alertas al mismo tiempo** deja que se superpongan las de activadores distintos.
+Cada alerta tiene su propia cola, así que las distintas pueden superponerse. Desactiva **Reproducir alertas al mismo tiempo** para que suenen una a la vez, en el orden en que llegan.
 
 <Screenshot
   name="alerts-queue"
   alt="El encabezado de la página Alertas, con Reproducir alertas al mismo tiempo y Largo máximo de la cola"
 />
 
-Una alerta con imagen o video ocupa la cola mientras dura, así que hazla corta si es para los Me gusta. Las alertas se detienen cuando te desconectas.
+Una alerta que dura más de lo que tardan sus eventos en llegar se atrasa, así que hazla corta si es para los Me gusta o el chat. Tokio te avisa cuando va un minuto tarde, y **Largo máximo de la cola** descarta las que sobran.
+
+Las alertas se detienen cuando te desconectas.
