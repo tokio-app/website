@@ -4,6 +4,7 @@ description: Conecta Playrooms para que los regalos, los seguidores y el chat te
 ---
 
 import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 En [Playrooms](https://store.steampowered.com/app/5037510/), los regalos y el chat te tiran pelotas en tu turno, juegan con el reloj y te mandan a la criatura.
@@ -28,21 +29,23 @@ Playrooms se conecta con su mod de Tokio, solo en Windows.
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Se ejecutan durante un turno, no en el menú principal. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+<Actions />
 
-El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Tomar café**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda.
+Se ejecutan durante un turno, no en el menú principal.
 
 ### Pelotas
 
-| Acción                                                   | Qué hace                              |
-| -------------------------------------------------------- | ------------------------------------- |
-| **Lluvia de pelotas**                                    | Tira pelotas donde estás mirando      |
-| **Lluvia de pelotas por todos lados**                    | Tira pelotas a tu alrededor           |
-| **Lluvia de pelotas arcoíris**                           | Tira pelotas arcoíris                 |
-| **Estallido de pelotas**                                 | Las pelotas salen disparadas desde ti |
-| **Recoger pelotas**, **Recoger pelotas por todos lados** | Manda pelotas a los fosos             |
+| Acción                                                   | Qué hace                                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------- |
+| **Lluvia de pelotas**                                    | Donde estás mirando                                           |
+| **Lluvia de pelotas por todos lados**                    | A tu alrededor                                                |
+| **Lluvia de pelotas arcoíris**                           | Igual que **Lluvia de pelotas**, con los colores del arcoíris |
+| **Estallido de pelotas**                                 | Salen disparadas desde ti                                     |
+| **Recoger pelotas**, **Recoger pelotas por todos lados** | Las manda a los fosos                                         |
 
-Una lluvia tira 200 pelotas por segundo, hasta 10,000, y un estallido tiene hasta 1,000. Quedan 1,000 en el suelo como máximo: las más viejas dejan lugar a las nuevas, y vuelven a caer cuando ya recogiste la mitad. Un número grande arriba dice cuántas te faltan por recoger, como **1,497 Pelotas**. La lluvia termina antes si te mueres, pausas Tokio o apagas una de las acciones de Playrooms.
+Una lluvia tira 200 pelotas por segundo, hasta 10,000, y un estallido tiene hasta 1,000. La lluvia termina antes si te mueres.
+
+Quedan como máximo 1,000 pelotas en el suelo: las más viejas dejan lugar a las nuevas, y vuelven a caer cuando ya recogiste la mitad. El número de arriba cuenta todas las que te faltan por recoger.
 
 ### Herramientas
 
@@ -54,11 +57,13 @@ Los espectadores pueden darte una herramienta que no has comprado, o quitarte un
 
 El aspirador de mano, la linterna y el escáner tienen las mismas cuatro acciones. Después tienes lo que compraste.
 
-| Acción                      | Qué hace                                                               |
-| --------------------------- | ---------------------------------------------------------------------- |
-| **Trabar las herramientas** | No puedes recoger nada por unos segundos                               |
-| **Solo con las manos**      | Te quita las herramientas por unos segundos y te las devuelve al final |
-| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas                          |
+| Acción                      | Qué hace                                             |
+| --------------------------- | ---------------------------------------------------- |
+| **Trabar las herramientas** | No puedes recoger nada                               |
+| **Solo con las manos**      | Te quita las herramientas y te las devuelve al final |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas        |
+
+**Trabar las herramientas** y **Solo con las manos** duran unos segundos.
 
 ### El reloj
 
@@ -70,15 +75,13 @@ El aspirador de mano, la linterna y el escáner tienen las mismas cuatro accione
 | **Apagón**           | Apaga las luces                                                        |
 | **Reiniciar el día** | Empieza el día de nuevo, o uno nuevo si es de noche                    |
 
-La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adelanta.
-
 ### La criatura
 
 | Acción                               | Qué hace                                                                     |
 | ------------------------------------ | ---------------------------------------------------------------------------- |
 | **La criatura se vuelve inofensiva** | Hasta **La criatura se vuelve peligrosa** o hasta que termina el turno       |
 | **La criatura se vuelve peligrosa**  | Termina **La criatura se vuelve inofensiva**                                 |
-| **La criatura se va por esta noche** | Saca a la criatura por el resto de la noche                                  |
+| **La criatura se va por esta noche** | Deja de perseguirte                                                          |
 | **Susto de la criatura**             | El susto de la criatura sin la muerte, unos 5 segundos                       |
 | **La criatura te mata**              | La muerte real del juego. En Hardcore termina la partida y borra el guardado |
 
@@ -88,6 +91,8 @@ La noche llega igual cuando se acaba el reloj del día. Ninguna acción la adela
 | ----------------------------------------------------------------------------------- | ------------------------------- |
 | **Tomar café**                                                                      | El impulso de la cafetera, 60 s |
 | **Comer una manzana**, **Comer un plátano**, **Comer un limón**, **Comer una pera** | El impulso de una fruta, 90 s   |
+
+Si la misma comida llega otra vez, su impulso vuelve a empezar.
 
 ### Los efectos del juego
 
@@ -114,9 +119,7 @@ Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las
 - carga el siguiente turno
 - aparece el anuncio del día o cambia el día
 
-Una lluvia también espera mientras quedan 10,000 pelotas por caer.
-
-Un susto o una muerte también espera a que termine el susto que se está reproduciendo, así que varios se reproducen uno tras otro. Una muerte enviada mientras te estás muriendo te vuelve a matar después de reaparecer.
+Una lluvia también espera mientras quedan 10,000 pelotas por caer, y un susto o una muerte, a que termine el susto que se está reproduciendo.
 
 ## Overlay
 

@@ -9,7 +9,7 @@ import Screenshot from "../../../../components/Screenshot.astro";
 
 <Screenshot
   name="coin-stats"
-  alt="LIVE history in Tools on All time: the coins and gifts, the top gifters, and the LIVEs with their coin bars"
+  alt="LIVE history on All time: the totals, the top gifters and the list of LIVEs"
 />
 
 ## Platforms
@@ -28,7 +28,7 @@ A tab lists only the LIVEs that were on its platform. **All** shows every platfo
 <details>
 <summary>What doesn't count</summary>
 
-- Treasure chests, Super Fan subscriptions and subscriptions don't count. Gifted subs do.
+- Treasure chests and subscriptions, Super Fan ones included. Gifted subs do count.
 - YouTube doesn't say what its Gifts cost, so they count as gifts but not as money. Their senders only join a top with Super Chats or gifted subs.
 - Super Chats add up in US dollars at the day's exchange rates from Frankfurter. Until the rates load, Home's **Super Chats** shows a dash, and LIVE history counts them once they do.
 - A Super Chat in a currency Tokio has no exchange rate for counts as 0 dollars.
@@ -41,7 +41,7 @@ A LIVE joins the list when it ends. Select one to see its totals and its top, co
 
 ## Tops
 
-On Twitch, YouTube and Kick, **Rank by** switches the top between the platform's money and **Gifted subs**. A viewer who only gifted subs is only on **Top gifted subs**. TikTok's **Top gifters** ranks coins.
+On Twitch, YouTube and Kick, **Rank by** switches the top between the platform's money and **Gifted subs**. TikTok's **Top gifters** ranks coins.
 
 **All time** adds up every LIVE, with its tops. It keeps up to 10,000 gifters per platform, dropping the ones who sent the least.
 
@@ -51,11 +51,9 @@ Overlays can show the top 10 TikTok gifters of the LIVE and of all time: see [Gi
 
 ## Filtering by date
 
-Above the list, pick **Last 24 hours**, **Last 7 days**, **Last 30 days** or **Last 12 months**. The list shows the LIVEs in that time, and the first row adds up what was sent in it, with its tops.
+Above the list, pick **Last 24 hours**, **Last 7 days**, **Last 30 days** or **Last 12 months**. The first row adds up what was sent in that time, with its tops.
 
-A LIVE that runs past the start or the end counts only what was sent inside the dates, to the minute. **All time** brings back every LIVE.
-
-**Custom dates** picks other days.
+A LIVE that runs past the start or the end counts only what was sent inside the dates, to the minute.
 
 <details>
 <summary>Custom dates</summary>
@@ -72,9 +70,9 @@ Pick **On**, **After**, **Before** or **Between** and the days. Each day can tak
 <details>
 <summary>How LIVEs are saved</summary>
 
-Each profile keeps its last 1,500 LIVEs on your computer. Past that, the oldest goes, and what it counted comes off **All time** too.
+Each profile keeps its last 1,500 LIVEs on your computer. Past that, the oldest goes, and comes off **All time** too.
 
-Tokio saves the LIVE in progress every 30 seconds, so a crash, or closing Tokio before the LIVE ends, loses at most the last 30 seconds.
+A crash, or closing Tokio before the LIVE ends, loses at most its last 30 seconds.
 
 If the connection drops for good and you connect again, the LIVE shows up as two.
 

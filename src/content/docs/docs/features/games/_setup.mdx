@@ -15,7 +15,7 @@ import Screenshot from "../../../../../components/Screenshot.astro";
 
 <Screenshot
   name={`${props.game}-setup`}
-  alt={`${props.name}'s page before its mod is installed: the switch, still off, and beside it the Install button and the button that changes the folder`}
+  alt={`${props.name}'s page, with the Install button beside the switch`}
 />
 
 Tokio updates the mod by itself while the game is closed, unless you turn that off in **Settings → Updates**. To uninstall, select **Remove the mod**.
@@ -35,7 +35,7 @@ To install it by hand, download <ModDownload game={props.game} />, unzip `versio
 <details>
 <summary>Tokio on another PC</summary>
 
-The mod looks for Tokio on its own PC. To use one on another PC, open <code>{props.file}.ini</code> next to <code>{props.exe}</code>, set `Address` to that PC's IP address and restart the game:
+Open <code>{props.file}.ini</code> next to <code>{props.exe}</code>, set `Address` to the IP address of Tokio's PC and restart the game:
 
 ```ini
 [Tokio]

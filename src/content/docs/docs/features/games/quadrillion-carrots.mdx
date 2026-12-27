@@ -4,6 +4,7 @@ description: Connect Quadrillion Carrots, so gifts, follows and chat rain carrot
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [Quadrillion Carrots](https://store.steampowered.com/app/5152560/), gifts and chat rain carrots on your field, send mandrakes after you and give you robots.
@@ -32,9 +33,9 @@ Gifts change your save, and the game has only one. To go back to it later, copy 
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+<Actions />
 
-The game says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**. Anything timed also has a line on the right of the screen, with the seconds it has left. A big number at the top says how many carrots you still have to pick up, like **7,131 Carrots**. Names show without their emoji, which the game can't draw.
+Names show without their emoji, which the game can't draw.
 
 ### Carrots
 
@@ -55,7 +56,7 @@ The game says who sent it, with what and what it did, like **Ana (Rose): Blackou
 
 ### What viewers give and take
 
-It lasts until your save loads again, or for the seconds you set. Then you have what you bought.
+Once it ends, you have what you bought.
 
 | Until your save loads again                                                | For some seconds                                                          |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -65,7 +66,7 @@ It lasts until your save loads again, or for the seconds you set. Then you have 
 
 The rake, the vacuum, the grenade launcher, the boomerang, the air strike and the beacon have the same four actions as the pitchfork. A vacuum from a viewer also pulls planted carrots, which the game's own can't.
 
-The robots are new ones, and work by themselves: one pulls carrots out of the ground, the next packs the loose ones into boxes, and the third sells the boxes. A lent one packs carrots, and brings two new ones for each of its seconds, up to 1,000. Your beacon calls them too.
+The robots work by themselves: one pulls carrots out of the ground, the next packs the loose ones into boxes, and the third sells the boxes. A lent one packs carrots, and brings two new ones for each of its seconds, up to 1,000. Your beacon calls them too.
 
 ### Trouble
 
@@ -74,13 +75,13 @@ The robots are new ones, and work by themselves: one pulls carrots out of the gr
 | **Exploding carrot**         | That many run after you, and blow up. They throw you and what you carry              |
 | **Air strike on the player** | That many planes bomb the ground you stand on, one after the other                   |
 | **Mandrake**                 | Wakes up nearby and screams in your face. If you catch it, it counts like the others |
-| **Jam the tools**            | None of them works, nor do your hands, for some seconds                              |
-| **Bare hands**               | Takes them all away for some seconds, and gives them back at the end                 |
+| **Jam the tools**            | None of them works, nor do your hands, for a while                                   |
+| **Bare hands**               | Takes them all away for a while, and gives them back at the end                      |
 | **Random tool**              | Puts another of your tools in your hands                                             |
 
 ### You and the view
 
-All of them last the seconds you set, but the ones that move you at once.
+All are timed but the ones that move you at once.
 
 | Action                                                                 | What it does                                  |
 | ---------------------------------------------------------------------- | --------------------------------------------- |
@@ -107,8 +108,7 @@ There's no limit on an amount.
 
 - A field is finished once all its carrots are sold, and the new ones viewers bring count too.
 - The carrots that rain or burst stay on the ground, and in your save, until somebody picks them up. Thousands of them can slow the game down: **Carrots to the sell point** clears them.
-- The ones that fall into the sell point are sold.
-- The number at the top has the ones from rains and bursts that nobody has picked up. It starts over when your save loads, though they're still on the ground.
+- A big number at the top, like **7,131 Carrots**, says how many of those are still to pick up. It starts over when your save loads, though they're still on the ground.
 
 ## When the game is busy
 

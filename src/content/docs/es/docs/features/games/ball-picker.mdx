@@ -4,6 +4,7 @@ description: Conecta Ball Picker para que los regalos, los seguidores y el chat 
 ---
 
 import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 En [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), los regalos y el chat te llenan el campo de pelotas, te achican la bolsa y te sacan del carrito.
@@ -28,19 +29,21 @@ Ball Picker se conecta con su mod de Tokio, solo en Windows.
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+<Actions />
 
-El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Volar 10 s**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda. La de una lluvia dice cuántas pelotas faltan por caer, de todas las que enviaron los espectadores.
+La línea de una lluvia cuenta las pelotas que faltan por caer, de todas las que enviaron los espectadores.
 
 ### Pelotas y dinero
 
-| Acción                            | Qué hace                                                                 |
-| --------------------------------- | ------------------------------------------------------------------------ |
-| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas                 |
-| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas                           |
-| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos, por unos segundos     |
-| **Bolsa diminuta**                | En tu bolsa cabe una décima parte por unos segundos                      |
-| **Dar dinero**, **Quitar dinero** | Una cantidad en dólares. **Quitar dinero** te deja en $0 si tienes menos |
+| Acción                            | Qué hace                                                 |
+| --------------------------------- | -------------------------------------------------------- |
+| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas |
+| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas           |
+| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos        |
+| **Bolsa diminuta**                | En tu bolsa cabe una décima parte                        |
+| **Dar dinero**, **Quitar dinero** | En dólares. **Quitar dinero** no baja de $0              |
+
+**Superrecolección** y **Bolsa diminuta** duran unos segundos.
 
 ### Herramientas
 
@@ -52,23 +55,25 @@ Los espectadores pueden darte una herramienta que no has comprado, o quitarte un
 
 El picker, la aspiradora y el carrito tienen las mismas cuatro acciones. Después tienes lo que compraste.
 
-| Acción                      | Qué hace                                                               |
-| --------------------------- | ---------------------------------------------------------------------- |
-| **Trabar las herramientas** | No puedes recoger nada por unos segundos                               |
-| **Solo con las manos**      | Te quita las herramientas por unos segundos y te las devuelve al final |
-| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas                          |
+| Acción                      | Qué hace                                             |
+| --------------------------- | ---------------------------------------------------- |
+| **Trabar las herramientas** | No puedes recoger nada                               |
+| **Solo con las manos**      | Te quita las herramientas y te las devuelve al final |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas        |
+
+**Trabar las herramientas** y **Solo con las manos** duran unos segundos.
 
 ### Tú y el carrito
 
-| Acción                                        | Qué hace                                                  |
-| --------------------------------------------- | --------------------------------------------------------- |
-| **Sacudir la cámara**                         | Por unos segundos                                         |
-| **Dar una vuelta**                            | Un giro completo                                          |
-| **Volar**                                     | Vuelas por unos segundos, también a través de las paredes |
-| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad, por unos segundos     |
-| **Volver al inicio**                          | Te lleva a ti y al carrito a donde empiezas               |
-| **Fuera del carrito**                         | Funciona mientras manejas                                 |
-| **Devolver el carrito**                       | Manda el carrito a donde empieza, si no estás en él       |
+| Acción                                        | Qué hace                           |
+| --------------------------------------------- | ---------------------------------- |
+| **Sacudir la cámara**                         | Dura unos segundos                 |
+| **Dar una vuelta**                            | Un giro completo                   |
+| **Volar**                                     | También a través de las paredes    |
+| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad |
+| **Volver al inicio**                          | Lleva también el carrito           |
+| **Fuera del carrito**                         | Funciona mientras manejas          |
+| **Devolver el carrito**                       | A donde empieza, si no estás en él |
 
 **Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. **Fuera del carrito** y **Devolver el carrito** necesitan el carrito, que consigues al limpiar el campo o de un espectador.
 
@@ -80,7 +85,7 @@ El picker, la aspiradora y el carrito tienen las mismas cuatro acciones. Despué
 
 - Se quedan en tu partida guardada. La zona donde caen tarda más en limpiarse, pero una zona terminada sigue terminada.
 - Las pelotas doradas, las que tienen musgo y los montones de arena no se mueven.
-- No hay más límite que las pelotas del campo, unas 246,000. Unos miles a la vez van bien. Todo el campo a la vez deja el juego casi detenido con una tarjeta gráfica modesta.
+- Como mucho puede caer todo el campo, unas 246,000. Unos miles a la vez van bien, pero todas dejan el juego casi detenido con una tarjeta gráfica modesta.
 
 ## Cuando el juego está ocupado
 

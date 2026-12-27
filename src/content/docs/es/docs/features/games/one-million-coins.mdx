@@ -4,6 +4,7 @@ description: Conecta One Million Coins para que los regalos, los seguidores y el
 ---
 
 import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 En [One Million Coins](https://store.steampowered.com/app/5258340/), los regalos y el chat mandan monedas al banco o las devuelven a la pila, te revientan la bolsa y sacuden tu bóveda.
@@ -32,9 +33,9 @@ Los regalos cambian tu partida, y el juego la guarda. Transmite en un espacio de
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+<Actions />
 
-El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón 10 s**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda. **Monedas al banco** y **Monedas de vuelta a la pila** también tienen una, con las que faltan de todas las que enviaron los espectadores.
+**Monedas al banco** y **Monedas de vuelta a la pila** también muestran cuántas monedas siguen en camino.
 
 ### Monedas
 
@@ -59,11 +60,11 @@ Los espectadores pueden darte una herramienta que no has conseguido, o quitarte 
 
 El imán y el banco portátil tienen las mismas cuatro acciones. Después tienes las que conseguiste.
 
-El juego tiene 13 herramientas más que nunca te da. Los espectadores pueden prestártelas: la aspiradora, el imán diminuto, el cabrestante de oro, la singularidad, el rastrillo de monedas, el cañón de monedas, el taladro aspirador, la granada de vacío, el trabuco de monedas, la horquilla de tormenta Tesla, el martillo sísmico, el prisma de rebote y el transmisor de oro. Salen en la barra de herramientas después de las otras, y llegas a ellas con la rueda del mouse.
+Los espectadores también pueden prestarte 13 herramientas que el juego nunca te da: la aspiradora, el imán diminuto, el cabrestante de oro, la singularidad, el rastrillo de monedas, el cañón de monedas, el taladro aspirador, la granada de vacío, el trabuco de monedas, la horquilla de tormenta Tesla, el martillo sísmico, el prisma de rebote y el transmisor de oro. Llegas a ellas con la rueda del mouse.
 
 ### Ventajas
 
-Duran los segundos que elijas.
+Todas duran unos segundos.
 
 | Acción                 | Qué hace                                                                         |
 | ---------------------- | -------------------------------------------------------------------------------- |
@@ -75,7 +76,7 @@ Duran los segundos que elijas.
 
 ### Complicaciones
 
-Todas menos **Herramienta al azar** duran los segundos que elijas.
+Todas menos **Herramienta al azar** duran unos segundos.
 
 | Acción                      | Qué hace                                                               |
 | --------------------------- | ---------------------------------------------------------------------- |
@@ -91,25 +92,26 @@ Todas menos **Herramienta al azar** duran los segundos que elijas.
 
 ### Tú y la vista
 
-| Acción                                                 | Qué hace                                                                     |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| **Lanzar por los aires**                               | Unos 8 metros hacia arriba                                                   |
-| **Empujar**                                            | Hacia un lado al azar                                                        |
-| **Dar una vuelta**                                     | Un giro completo                                                             |
-| **Teletransportar**                                    | A otro lugar del mismo piso                                                  |
-| **Volver al inicio**                                   | A donde empezó tu partida                                                    |
-| **Vista de cabeza**, **Visión de túnel**, **Marearse** | Por unos segundos                                                            |
-| **Apagón**                                             | Niebla negra: no ves nada a más de 5 metros, por unos segundos               |
-| **Terremoto**                                          | La vista tiembla y las monedas a tu alrededor se deslizan, por unos segundos |
+Las de las tres últimas filas duran unos segundos.
+
+| Acción                                                 | Qué hace                                                  |
+| ------------------------------------------------------ | --------------------------------------------------------- |
+| **Lanzar por los aires**                               | Unos 8 metros hacia arriba                                |
+| **Empujar**                                            | Hacia un lado al azar                                     |
+| **Dar una vuelta**                                     | Un giro completo                                          |
+| **Teletransportar**                                    | A otro lugar del mismo piso                               |
+| **Volver al inicio**                                   | A donde empezó tu partida                                 |
+| **Vista de cabeza**, **Visión de túnel**, **Marearse** | Voltean, estrechan o mecen lo que ves                     |
+| **Apagón**                                             | Niebla negra: no ves nada a más de 5 metros               |
+| **Terremoto**                                          | La vista tiembla y las monedas a tu alrededor se deslizan |
 
 </div>
 
 ## A dónde van las monedas
 
-La bóveda tiene exactamente un millón de monedas. El mod las mueve, y nunca crea ni pierde una.
+La bóveda tiene exactamente un millón de monedas, y el mod solo las mueve.
 
 - El único límite es la pila, o el banco. Un regalo grande puede depositar todo menos la última moneda, que te toca entregar a ti.
-- La misma cantidad enviada en los dos sentidos a la vez deja el banco como estaba.
 - Una devolución grande cae en tandas de 10,000 y te levanta mientras crece la pila. Si las monedas te encierran debajo de un techo, vuelves al inicio.
 - Las habilidades que aprendiste se quedan, incluso con el banco vacío.
 
@@ -122,7 +124,7 @@ Las acciones que ayudan sacan tu partida de las clasificaciones del juego para s
 | **Partidas más rápidas**          | La primera [ventaja](#ventajas), o el primer **Monedas al banco**, **Llenar la bolsa**, **Puntos de habilidad** o **Volver al inicio**, o la primera herramienta que te da un espectador |
 | **Monedas de todas tus partidas** | El primer **Monedas al banco** o **Llenar la bolsa**. Lo que depositaste antes sigue contando                                                                                            |
 
-Las demás acciones no cambian ninguna de las dos, y ninguna toca tus logros.
+Ninguna acción toca tus logros.
 
 ## Cuando el juego está ocupado
 

@@ -30,30 +30,30 @@ An action is a trigger, like a gift or a follow, and the steps it runs in the ga
   alt="An action in PEAK: a Galaxy sends a tornado, then shakes the camera for 10 seconds"
 />
 
-Each action has its own on/off switch, and **Duplicate action** puts a copy right after it. **Remove action** asks first, and each step's **Remove step** deletes it at once.
+**Remove action** asks first, but **Remove step** deletes the step at once.
 
 ### Triggers
 
 Triggers work as for [alerts](/docs/features/alerts/#triggers), with what your [platforms](/docs/features/alerts/#platforms) send, but without joins, envelopes, Super Fan Boxes, song changes, **Worth at least** or **From**.
 
-| Trigger  | Options                                                                                                               |
-| -------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Gift** | The gifts, and **When streak ends** or **Every gift**, as in [gift alerts](/docs/features/alerts/#gift-alerts)        |
-| **Chat** | A keyword or phrase the message must have                                                                             |
-| **Like** | Every how many likes, 100 to start. All viewers' likes count together, and the count starts over when you disconnect. |
+| Trigger  | Options                                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------- |
+| **Gift** | The gifts, and **When streak ends** or **Every gift**, as in [gift alerts](/docs/features/alerts/#gift-alerts) |
+| **Chat** | A keyword or phrase the message must have                                                                      |
+| **Like** | Every how many likes. All viewers' likes count together, and the count starts over when you disconnect.        |
 
 ### When actions run
 
 Actions run while their game is on in **Games** and connected, and Tokio isn't [paused](/docs/features/live-controls/#pause), whatever's on at **Home**. A game's switch is the same for all profiles.
 
-Every gift counts: when the game can't take an action yet, the action waits its turn and runs as soon as the game can, however long that takes. Each game's page says when that happens.
+When the game can't take an action yet, the action waits its turn, however long that takes. Each game's page says when that happens.
 
 <details>
 <summary>How actions wait</summary>
 
-- Each action has its own queue, and its runs go one at a time. A flood of one gift doesn't hold up another gift's action.
+- Each action has its own queue, where its runs go one at a time, so a flood of one gift doesn't hold up another gift's action.
 - Every run of a **Gift** or **Like** action goes out, however many come at once.
-- Actions on other events keep at most 100 runs waiting. More are skipped until the game catches up, so a busy chat can't put them minutes behind.
+- Actions on other events keep at most 100 runs waiting. More are skipped until the game catches up.
 - Turning an action or its game off, removing the action, switching profiles, pausing Tokio or closing the game drops the runs that wait. Disconnecting from the LIVE doesn't.
 - In the games with a Tokio mod, all that, and closing Tokio, also ends what's still going on in the game, like the rest of a ball rain.
 
@@ -62,16 +62,18 @@ Every gift counts: when the game can't take an action yet, the action waits its 
 <details>
 <summary>Notices</summary>
 
-- **… isn't connected, so the … action didn't run.** Its trigger came while the game wasn't connected. At most once a minute.
-- **A step of the … action failed in …:** (a command, in Minecraft), then the game's answer. At most once every 30 seconds per action.
-- **The … action has 100 runs waiting, so new ones are skipped until … catches up.** At most once every 30 seconds per action.
+- **… isn't connected, so the … action didn't run.** Its trigger came while the game wasn't connected.
+- **A step of the … action failed in …:** (a command, in Minecraft), then the game's answer.
+- **The … action has 100 runs waiting, so new ones are skipped until … catches up.**
 - **Tokio couldn't listen for …. Port … may be in use.** Another program had the port when Tokio started: 37892 for Minecraft, 37893 for the other games.
+
+The first comes at most once a minute, and the next two at most once every 30 seconds per action.
 
 </details>
 
 ### Test
 
-With the game connected, the play button runs the action once with sample values, from the trigger's platform or the profile's first platform that sends its event. The game's answers show under it, failures in red.
+With the game connected, the play button runs the action once with sample values. The game's answers show under it:
 
 <Screenshot
   name="games-test"
@@ -86,7 +88,7 @@ An overlay shows viewers what each event does, with a picture and a name you pic
 
 <Screenshot
   name="games-preview"
-  alt="The games overlay over a Minecraft sky: a follow icon, an arrow and a zombie head, then a rose, an arrow and a TNT block"
+  alt="The games overlay: a follow brings a zombie, and a Rose brings TNT"
 />
 
 <Steps>
@@ -97,24 +99,18 @@ An overlay shows viewers what each event does, with a picture and a name you pic
 
 </Steps>
 
-The **Overlay** section of the game's page is where you set it up:
+Set it up in the **Overlay** section of the same page:
 
 <Screenshot
   name="games-overlay"
-  alt="The Overlay section: its URL, a row per action, the preview and the look options"
+  alt="The Overlay section, with a row per action and the preview"
 />
 
-Each game has its own address, like Minecraft's:
-
-```
-http://tokio-app.local:37891/games/minecraft/
-```
-
-Split it into up to 4 **Columns**, or **Rows** when it's horizontal, to spread it over the screen. Each gets its own address under **Overlay URLs**, like `http://tokio-app.local:37891/games/minecraft/2/`, and fills its source, shrinking to fit.
+Split the overlay into up to 4 **Columns**, or **Rows** when it's horizontal, to spread it over the screen. Each gets its own address under **Overlay URLs**, like `http://tokio-app.local:37891/games/minecraft/2/`, and fills its source, shrinking to fit.
 
 ### Rows
 
-Each action has a row, in the actions' order:
+Each action has a row:
 
 - **Show on the overlay** puts an action on the overlay. The action must be on and have a picture or a name.
 - Click the square to pick its picture, and type over the event's text or the name to change them; empty one to go back.
@@ -122,7 +118,7 @@ Each action has a row, in the actions' order:
 
 ### Pictures
 
-Tokio can't include the games' pictures, so you add your own: png, jpg, gif or webp, up to 50 MB. Click the square, then **Browse files...** to add one or several.
+Tokio can't include the games' pictures, so you add your own: png, jpg, gif or webp, up to 50 MB. Click the action's square, then **Browse files...**.
 
 All games and profiles share the library, in the `games/minecraft` folder inside the [`.tokio` folder](/docs/features/profiles-and-settings/#your-files) in your user folder. **Clear** takes the picture off an action; its delete button in the picker takes it off every action and deletes the file.
 
@@ -132,19 +128,19 @@ All games and profiles share the library, in the `games/minecraft` folder inside
 
 <Screenshot
   name="games-preview-sticker"
-  alt="The Sticker format: a zombie head with the follow icon on its corner, and a TNT block with a rose on its corner"
+  alt="The Sticker format: the event's icon sits on the corner of each picture"
 />
 
 **Horizontal** puts the actions side by side, for a strip along the top or bottom of the stream:
 
 <Screenshot
   name="games-preview-horizontal"
-  alt="The Horizontal layout: a follow icon, an arrow and a zombie head, then a rose, an arrow and a TNT block, on one line"
+  alt="The Horizontal layout: the same two actions on one line"
 />
 
 | Option                          | What it does                                                                                                                                 |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Layout**                      | **Vertical** shows every action top to bottom and **Horizontal** side by side; **One at a time** turns every 3 seconds                       |
+| **Layout**                      | **Vertical**, **Horizontal** or **One at a time**, which changes every 3 seconds                                                             |
 | **Counts**                      | **Small**, **Medium** or **Large** numbers on the pictures' corners: an action's amount and the likes' count                                 |
 | **Font**                        | A font on your computer, Archivo by default. [Install it where your streaming app runs too](/docs/guides/adding-an-overlay/#fonts-and-sound) |
 | **Text**, **Accent**, **Arrow** | The colors of the texts, a lit action and the arrows                                                                                         |

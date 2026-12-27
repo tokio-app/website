@@ -35,7 +35,7 @@ platforms: [tiktok]
 
 ### El bloque tokio-setup
 
-`index.html` debe tener el bloque tokio-setup, que se abre exactamente con `<script id="tokio-setup">`. Escríbelo tú, antes de los scripts que lo leen:
+`index.html` debe tener el bloque tokio-setup, que se abre exactamente con `<script id="tokio-setup">`, o Tokio no acepta importar el overlay. Escríbelo antes de los scripts que lo leen:
 
 ```html
 <script id="tokio-setup">
@@ -47,11 +47,11 @@ platforms: [tiktok]
 - `window.__OVERLAY_ID__` es obligatorio. Pásaselo a `tokio.connect` en vez de escribir un ID fijo: las vistas previas de Tokio solo llegan al overlay a través de su propio ID.
 - `window.__OVERLAY_CONFIG__` es solo para overlays con configuración (`config: true`). Dale los valores predeterminados de `config.yaml`, como se explica en [Configuración](#configuración).
 
-Tokio no acepta importar un overlay sin el bloque. Reemplaza todo lo que hay dentro del bloque por el ID del overlay, su configuración guardada y un script que dirige el WebSocket del overlay a la computadora correcta, así que no pongas nada más ahí.
+No pongas nada más en el bloque. Tokio reemplaza todo lo que hay dentro por el ID del overlay, su configuración guardada y un script que dirige el WebSocket del overlay a la computadora correcta.
 
 ## Escuchar los eventos
 
-[`@tokioapp/overlay`](https://www.npmjs.com/package/@tokioapp/overlay) (MIT) se conecta a Tokio y te entrega los eventos. Los overlays que importas lo necesitan, porque las vistas previas de Tokio envían sus eventos al frame del overlay y es la biblioteca la que los recibe.
+[`@tokioapp/overlay`](https://www.npmjs.com/package/@tokioapp/overlay) (MIT) se conecta a Tokio y te entrega los eventos. Los overlays que importas lo necesitan: las vistas previas de Tokio envían sus eventos al iframe del overlay, donde los recibe la biblioteca.
 
 No tiene dependencias, y trae un módulo ES, un build CommonJS y un build para navegador, con tipos de TypeScript.
 
@@ -124,7 +124,7 @@ tokio.on(TOKIO_EVENTS.GIFT, (data) => {
 tokio.connect(window.__OVERLAY_ID__);
 ```
 
-Como `tokio.on` devuelve su propia función para cancelar la suscripción, sirve directo como limpieza de un componente. En React, por ejemplo:
+`tokio.on` devuelve su propia función para cancelar la suscripción, así que sirve como limpieza de un componente. En React:
 
 ```jsx
 useEffect(
@@ -135,15 +135,15 @@ useEffect(
 
 Al hacer el build del overlay:
 
-- Usa rutas relativas para los recursos. El overlay se sirve en `/<overlay>/`, así que las rutas absolutas como `/assets/app.js` no funcionan. En Vite, pon `base: "./"`.
-- Incluye los archivos YAML en el build. `info.yaml` y `config.yaml` tienen que quedar junto al `index.html` generado. En Vite, ponlos en `public/` y se copian a la carpeta de salida.
-- Deja el bloque tokio-setup en la plantilla HTML. Pon el bloque `<script id="tokio-setup">` en tu plantilla `index.html` para que sobreviva al build, y lee `window.__OVERLAY_ID__` (y `window.__OVERLAY_CONFIG__`) en tiempo de ejecución.
+- Usa rutas relativas para los recursos. El overlay se sirve en `/<overlay-id>/`, así que las rutas absolutas como `/assets/app.js` no funcionan. En Vite, pon `base: "./"`.
+- `info.yaml` y `config.yaml` tienen que quedar junto al `index.html` generado. En Vite, ponlos en `public/`.
+- Pon el bloque tokio-setup en tu plantilla `index.html` para que sobreviva al build, y lee `window.__OVERLAY_ID__` y `window.__OVERLAY_CONFIG__` en tiempo de ejecución.
 
 Importa en Tokio la carpeta que genera el build (por ejemplo, `dist/`).
 
 ## Configuración
 
-Cuando `info.yaml` tiene `config: true`, Tokio escribe la configuración guardada del overlay en `window.__OVERLAY_CONFIG__`, en el [bloque tokio-setup](#el-bloque-tokio-setup). `config.yaml` describe la configuración, que el streamer cambia en la ventana **Personalizar** del overlay. Los campos se agrupan en secciones, y el `id` de cada campo pasa a ser una clave de `__OVERLAY_CONFIG__`:
+`config.yaml` describe la configuración que el streamer cambia en la ventana **Personalizar** del overlay. Los campos se agrupan en secciones, y el `id` de cada campo pasa a ser una clave de `window.__OVERLAY_CONFIG__`:
 
 ```yaml
 sections:
@@ -168,7 +168,9 @@ fields:
       default: ffffff
 ```
 
-Cada campo tiene un `name`, un `id` único, una `section` (el `id` de una sección) y un `type`. Sus `attributes` siempre incluyen un `value` y un `default` del mismo tipo. Las columnas de una tabla solo tienen un `default`. Un campo también puede aparecer solo con algunos valores de otro ([Campos condicionales](#campos-condicionales)), y cada nombre se puede traducir ([Traducciones](#traducciones)).
+Cada campo tiene un `name`, un `id` único, una `section` (el `id` de una sección, también único) y un `type`. Sus `attributes` siempre incluyen un `value` y un `default` del mismo tipo.
+
+Un campo también puede aparecer solo con algunos valores de otro ([Campos condicionales](#campos-condicionales)), y cada nombre se puede traducir ([Traducciones](#traducciones)).
 
 | Tipo       | Otros atributos                                                                                                    | Valor en `__OVERLAY_CONFIG__`                                        |
 | ---------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
@@ -182,7 +184,7 @@ Cada campo tiene un `name`, un `id` único, una `section` (el `id` de una secci�
 | `font`     | ninguno; los valores son el nombre de una fuente, o `""` para la fuente de tu overlay                              | El nombre de la fuente, o `""` ([Fuentes](#fuentes))                 |
 | `table`    | `columns`, `max` opcional; los valores son listas de filas                                                         | Una lista de filas, un objeto por fila ([Tablas](#tablas))           |
 
-`mode`, `options`, las `columns` de una tabla y el `min` y el `max` de un slider son obligatorios; `multiple` y `searchable` son `false` si no los pones. El `id` de cada sección debe ser único, y la `section` de cada campo debe nombrar una de ellas.
+`mode`, `options`, las `columns` de una tabla y el `min` y el `max` de un slider son obligatorios; `multiple` y `searchable` son `false` si no los pones.
 
 Un valor `gifts` es `undefined`, o `[]` con `multiple`, mientras Tokio no tiene la lista de regalos, y los IDs de regalos que no conoce se descartan.
 
@@ -190,13 +192,9 @@ Un valor `gifts` es `undefined`, o `[]` con `multiple`, mientras Tokio no tiene 
 
 ### Fuentes
 
-Un campo `font` deja que el streamer elija una de las fuentes instaladas en la computadora de Tokio. Su valor es el nombre de la fuente, de hasta 60 caracteres, y `""` significa la fuente propia de tu overlay.
+Un campo `font` deja que el streamer elija una de las fuentes instaladas en la computadora de Tokio. La computadora que ejecuta la app de streaming también necesita la fuente, como explica [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
 
-La app de streaming es la que dibuja el overlay, así que la fuente también tiene que estar instalada en la computadora que la ejecuta. Si no está, el navegador usa la siguiente fuente de la lista.
-
-Lo que hace el streamer está en [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
-
-Tokio le da al overlay el nombre de la fuente. Ponlo entre comillas y agrega tu propia fuente después:
+Tokio le da al overlay el nombre de la fuente, de hasta 60 caracteres. Ponlo entre comillas y agrega tu propia fuente después, por si no está instalada:
 
 ```js
 const { font } = window.__OVERLAY_CONFIG__;
@@ -255,17 +253,13 @@ window.__OVERLAY_CONFIG__ = {
 - `max` es la mayor cantidad de filas que puede agregar el streamer, un entero de 1 o más. Sin él, no hay límite.
 - Cada fila tiene un valor por columna, con el `id` de la columna como clave, de un tipo que el `default` de esa columna podría tener. Una fila no puede tener otras claves.
 
-Las celdas se leen como los campos: los colores llevan su `#` y una celda `gifts` es un objeto de regalo. Como un campo `gifts`, esa celda puede ser `undefined`, así que revísala antes de usarla.
+Las celdas se leen como los campos: los colores llevan su `#` y una celda `gifts` es un objeto de regalo o `undefined`.
 
-Solo los overlays oficiales reciben actualizaciones. Cuando uno se actualiza, Tokio conserva las filas del streamer, hasta el nuevo `max`.
-
-Una celda se queda cuando su columna conserva su `id` y su `type` y el valor todavía sirve, como una opción de la lista que sigue existiendo. Las demás toman el `default` de su columna, así que mantén estables los `id` de las columnas entre versiones.
-
-Un overlay importado nunca se actualiza: importar una versión nueva crea un segundo overlay, con la configuración predeterminada.
+Solo los overlays oficiales reciben actualizaciones. Cuando uno se actualiza, Tokio conserva las filas del streamer, hasta el nuevo `max`. Una celda toma el `default` de su columna cuando cambió el `id` o el `type` de la columna o el valor ya no sirve, así que mantén estables los `id` de las columnas entre versiones.
 
 ### Campos condicionales
 
-Un campo con `when` aparece en **Personalizar** solo mientras otros campos tienen ciertos valores. Así, una opción que importa para una sola elección no estorba hasta que alguien la elige:
+Un campo con `when` aparece en **Personalizar** solo mientras otros campos tienen ciertos valores:
 
 ```yaml
 - name: Seconds the message stays
@@ -288,11 +282,11 @@ Con más de un campo, todos tienen que coincidir. Un campo que guarda una lista,
 - `when` solo puede nombrar campos que estén antes en `fields`, y no tablas. Las columnas de una tabla no pueden tenerlo.
 - Cada valor tiene que ser uno que el campo nombrado pueda tener: una de las opciones de un `dropdown`, un número dentro del rango de un `slider`, `true` o `false` para un `toggle` o un `check`.
 
-Ocultar un campo solo cambia la ventana **Personalizar**. El campo conserva su valor y tu overlay lo sigue recibiendo en `__OVERLAY_CONFIG__`, así que revisa también en tu código la opción que lo controla (`if (config.show_message)`).
+Un campo oculto conserva su valor y tu overlay lo sigue recibiendo, así que revisa también en tu código la opción que lo controla (`if (config.show_message)`).
 
 ### Traducciones
 
-Tokio muestra tu configuración en su idioma cuando la traduces. Agrega `translations` junto al texto, con el texto de cada idioma bajo su código:
+Para mostrar tu configuración en el idioma de Tokio, agrega `translations` junto al texto, con el texto de cada idioma bajo su código:
 
 ```yaml
 sections:
@@ -330,9 +324,9 @@ fields:
 
 - Las `translations` de una sección, un campo o una columna de tabla traducen su `name`. Las de una opción traducen su `label`, y las que van en los `attributes` de un `input` traducen su `placeholder`.
 - Usa el código del idioma: `es` cubre el español. Tokio busca primero su idioma exacto (`es-419`) y después el código antes del `-`. Un texto sin traducción se muestra como lo escribiste.
-- Solo cambia la ventana **Personalizar**. Los valores, como `Up next` arriba, quedan como los escribiste hasta que el streamer los cambie, y tu overlay no recibe el idioma de Tokio.
+- Solo cambia la ventana **Personalizar**. Los valores, como `Up next` arriba, quedan como los escribiste, y tu overlay no recibe el idioma de Tokio.
 
-Las versiones de Tokio anteriores a estas claves muestran todos los campos, en inglés.
+Las versiones anteriores de Tokio ignoran `when` y `translations`: muestran todos los campos, como los escribiste.
 
 ### Comandos del chat
 
@@ -350,16 +344,16 @@ Cuando tu overlay responde a un comando del chat, avísale a Tokio, para que la 
     default: "!socials"
 ```
 
-Una columna `input` de una tabla también lo acepta. Un comando que nunca cambia va en los `commands` de `info.yaml`. Las versiones de Tokio anteriores a estas claves las ignoran.
+Una columna `input` de una tabla también lo acepta. Un comando que nunca cambia va en los `commands` de `info.yaml`. Las versiones anteriores de Tokio ignoran las dos claves.
 
 ## Probar sin importar
 
-Mientras haces un overlay, pruébalo desde la página **Herramientas** en vez de importarlo después de cada cambio. También funciona con el servidor de desarrollo de tu framework:
+Prueba un overlay desde la página **Herramientas** mientras lo haces. También funciona con el servidor de desarrollo de tu framework:
 
 1. Activa el servidor de overlays en **Configuración → Servidor de overlays**.
 2. En **Herramientas → Overlays de prueba**, escribe un nombre y crea un ID.
 3. Pon ese ID en el `window.__OVERLAY_ID__` de tu overlay y abre el overlay en tu navegador.
-4. Haz clic en **Probar**. Tokio le envía a tu overlay cada evento del LIVE que envían las plataformas del perfil activo, cada uno como lo envía su plataforma, y una muestra de los fans y de quienes más regalan en TikTok, que llega vacía en un perfil sin TikTok. Los eventos siguen desde tu última prueba: vuelven los mismos espectadores, los Me gusta y las monedas se van sumando, y un combo de regalos crece durante varios clics antes de terminar.
+4. Haz clic en **Probar**. Tokio le envía a tu overlay cada evento del LIVE que envían las plataformas del perfil activo, y muestras de `LIVE`, `FANS` y `GIFTERS`, las dos últimas vacías en un perfil sin TikTok. Cada prueba sigue desde la anterior: los Me gusta y las monedas se van sumando, y un combo de regalos crece durante varios clics antes de terminar.
 
 ![Herramientas → Overlays de prueba, con un ID de prueba creado para un overlay, su botón Probar y los botones que copian el ID y la URL del WebSocket](../../../../../assets/screenshots/es/tools-test-overlays.png)
 
@@ -369,15 +363,15 @@ Si Tokio dice "No hay ningún overlay conectado con este ID.", revisa que la pá
 
 ## Impórtalo
 
-Cuando esté listo, importa la carpeta con **Overlays → Importar overlay** (el **+**). Tokio le da un ID, escribe su configuración en la página y la sirve. Si Tokio lo rechaza, `logs/overlays.log` en la carpeta `.tokio` dice por qué. Más detalles en [Overlays](/es/docs/features/overlays/#importa-los-tuyos).
+Cuando esté listo, importa la carpeta con **Overlays → Importar overlay** (el **+**). Si Tokio lo rechaza, `logs/overlays.log` en la carpeta `.tokio` dice por qué.
+
+Un overlay importado nunca se actualiza: importar una versión nueva crea un segundo overlay, con la configuración predeterminada. Más detalles en [Overlays](/es/docs/features/overlays/#importa-los-tuyos).
 
 ## Sin la biblioteca
 
-Los overlays que importas en Tokio necesitan la biblioteca, porque las vistas previas de Tokio envían sus eventos al iframe del overlay.
+Una página que no importas puede abrir un WebSocket por su cuenta, a `ws://localhost:37891/?id=<overlay ID>`. Si se abre en otra computadora, tiene que conectarse a la computadora de Tokio en vez de a `localhost`: a `tokio-app.local`, si apunta a ella, o a su dirección de red (la que aparece en **Configuración → Servidor de overlays**).
 
-Una página que no importas puede abrir un WebSocket por su cuenta, a `ws://localhost:37891/?id=<overlay ID>`. Tokio no sirve esa página, así que nadie reescribe su dirección.
-
-Si se abre en otra computadora, tiene que conectarse a la computadora de Tokio en vez de a `localhost`: a `tokio-app.local`, si apunta a ella, o a su dirección de red (la que aparece en **Configuración → Servidor de overlays**). Cada mensaje es un JSON con el nombre del evento y sus datos:
+Cada mensaje es un JSON con el nombre del evento y sus datos:
 
 ```json
 {

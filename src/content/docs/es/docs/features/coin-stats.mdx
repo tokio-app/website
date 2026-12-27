@@ -9,7 +9,7 @@ import Screenshot from "../../../../../components/Screenshot.astro";
 
 <Screenshot
   name="coin-stats"
-  alt="Historial de LIVEs en Herramientas, en el total histórico: las monedas y los regalos, quienes más regalaron y los LIVEs con sus barras de monedas"
+  alt="Historial de LIVEs en Total histórico: los totales, quienes más regalaron y la lista de LIVEs"
 />
 
 ## Plataformas
@@ -28,7 +28,7 @@ Una pestaña muestra solo los LIVEs que estuvieron en su plataforma. **Todas** m
 <details>
 <summary>Lo que no cuenta</summary>
 
-- Los cofres, las suscripciones de Super Fan y las suscripciones no cuentan. Las suscripciones regaladas sí.
+- Los cofres y las suscripciones, también las de Super Fan. Las suscripciones regaladas sí cuentan.
 - YouTube no dice cuánto cuestan sus Regalos, así que cuentan como regalos pero no como dinero. Quienes los envían solo entran en un top con Super Chats o suscripciones regaladas.
 - Los Super Chats se suman en dólares estadounidenses con los tipos de cambio del día de Frankfurter. Hasta que cargan, **Super Chats** muestra un guion en Inicio, y el Historial de LIVEs los cuenta cuando cargan.
 - Un Super Chat en una moneda de la que Tokio no tiene tipo de cambio cuenta como 0 dólares.
@@ -41,7 +41,7 @@ Un LIVE aparece en la lista cuando termina. Selecciona uno para ver sus totales 
 
 ## Tops
 
-En Twitch, YouTube y Kick, **Ordenar por** cambia el top entre el dinero de la plataforma y **Suscripciones regaladas**. Un espectador que solo regaló suscripciones aparece solo en **Quienes más suscripciones regalaron**. El top de TikTok, **Quienes más regalaron**, ordena por monedas.
+En Twitch, YouTube y Kick, **Ordenar por** cambia el top entre el dinero de la plataforma y **Suscripciones regaladas**. El top de TikTok, **Quienes más regalaron**, ordena por monedas.
 
 **Total histórico** suma todos los LIVEs, con sus tops. Guarda hasta 10,000 espectadores por plataforma, y quita primero a los que enviaron menos.
 
@@ -51,11 +51,9 @@ Los overlays pueden mostrar el top 10 de quienes más regalan en TikTok, en el L
 
 ## Filtrar por fecha
 
-Arriba de la lista, elige **Últimas 24 horas**, **Últimos 7 días**, **Últimos 30 días** o **Últimos 12 meses**. La lista muestra los LIVEs de ese tiempo, y la primera fila suma lo que se envió en él, con sus tops.
+Arriba de la lista, elige **Últimas 24 horas**, **Últimos 7 días**, **Últimos 30 días** o **Últimos 12 meses**. La primera fila suma lo que se envió en ese tiempo, con sus tops.
 
-Un LIVE que empieza antes o termina después cuenta solo lo que se envió dentro de esas fechas, al minuto. **Total histórico** vuelve a mostrar todos los LIVEs.
-
-**Fechas personalizadas** elige otros días.
+Un LIVE que empieza antes o termina después cuenta solo lo que se envió dentro de esas fechas, al minuto.
 
 <details>
 <summary>Fechas personalizadas</summary>
@@ -72,7 +70,9 @@ Elige **El día**, **Después del**, **Antes del** o **Entre el**, y las fechas.
 <details>
 <summary>Cómo se guardan los LIVEs</summary>
 
-Cada perfil guarda sus últimos 1,500 LIVEs en tu computadora. Pasado ese número, el más antiguo se va, y lo que contó también deja de contar en **Total histórico**. Tokio guarda el LIVE en curso cada 30 segundos, así que un fallo, o cerrar Tokio antes de que termine el LIVE, pierde como mucho los últimos 30 segundos.
+Cada perfil guarda sus últimos 1,500 LIVEs en tu computadora. Pasado ese número, el más antiguo se va, también de **Total histórico**.
+
+Si Tokio falla o lo cierras antes de que termine el LIVE, se pierden como mucho los últimos 30 segundos.
 
 Si la conexión se pierde del todo y te vuelves a conectar, el LIVE aparece como dos.
 

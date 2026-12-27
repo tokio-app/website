@@ -4,6 +4,7 @@ description: Connect Drink the Ocean, so gifts, follows and chat lend you helper
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [Drink the Ocean](https://store.steampowered.com/app/3498670/), gifts and chat lend you helpers, send a kraken to your beach and fill the sea up again.
@@ -28,21 +29,21 @@ Drink the Ocean connects through its Tokio mod, on Windows only.
 Gifts change your save, and the game saves every few seconds. To go back to it later, copy the `saves` folder next to `DrinkTheOcean.exe` before you stream, with the game closed.
 :::
 
-With the mod installed, the game sends no scores to Steam's leaderboards, where viewers' help wouldn't be fair to the others, and no crash reports to its developer. Achievements count as always, also for what viewers give you.
+With the mod installed, the game sends no scores to Steam's leaderboards and no crash reports to its developer. Achievements still count, also for what viewers give you.
 
 ## Actions
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+<Actions />
 
-The game says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**, in green for help and pink for trouble. Anything timed also has a line on the right of the screen, with the seconds it has left.
+What helps shows in green, and trouble in pink.
 
 ### The sea
 
 | Action             | What it does                                                                                      |
 | ------------------ | ------------------------------------------------------------------------------------------------- |
-| **Kraken**         | The big one: [a whole show](#the-kraken) that costs you water and money                           |
+| **Kraken**         | [A whole show](#the-kraken) that costs you water and money                                        |
 | **Drink or lose**  | [A minute to drink enough](#drink-or-lose), or the sea takes a percentage of your water and money |
 | **Refill the sea** | A wave gives the sea back a percentage of all you drank, and throws you up the beach              |
 | **Drain the sea**  | Water leaves the sea, a percentage of the goal you're on. It counts as drunk by you, and pays you |
@@ -51,7 +52,7 @@ The game says who sent it, with what and what it did, like **Ana (Rose): Blackou
 
 ### Your straw and belly
 
-All of them last the seconds you set, but the last one.
+All but the last one are timed.
 
 | Action               | What it does                          |
 | -------------------- | ------------------------------------- |
@@ -63,26 +64,26 @@ All of them last the seconds you set, but the last one.
 
 ### Money
 
-| Action                                  | What it does                                             |
-| --------------------------------------- | -------------------------------------------------------- |
-| **Give money**, **Steal money**         | As many dollars as you set                               |
-| **Give money (%)**, **Steal money (%)** | A percentage of what you have                            |
-| **Toilet jackpot**                      | The prize of a lucky flush, worth a tenth of your goal   |
-| **Shop sale**                           | Everything in the shop 30 % off, for the seconds you set |
+| Action                                  | What it does                                           |
+| --------------------------------------- | ------------------------------------------------------ |
+| **Give money**, **Steal money**         | As many dollars as you set                             |
+| **Give money (%)**, **Steal money (%)** | A percentage of what you have                          |
+| **Toilet jackpot**                      | The prize of a lucky flush, worth a tenth of your goal |
+| **Shop sale**                           | Everything in the shop 30 % off, for a while           |
 
 ### Helpers
 
-**Lend a crab** brings you a crab that drinks for you, for the seconds you set, with the viewer's name over it. The camera shows it arrive. There's an action like it for each of the game's helpers: the pelican, the camel, the robot, the pump station, the whale, the giant vacuum, the supertanker, the waterspout, the second sun, the black hole, the UFO and the multiverse straw.
+**Lend a crab** brings you a crab that drinks for you for a while, with the viewer's name over it. The camera shows it arrive. There's an action like it for each of the game's helpers: the pelican, the camel, the robot, the pump station, the whale, the giant vacuum, the supertanker, the waterspout, the second sun, the black hole, the UFO and the multiverse straw.
 
 - Each one drinks 1 % of the goal you're on every second.
-- Another gift brings another one, with its own time and its own name, up to six of a kind.
-- They leave when their time is up, and never go into your save.
+- Another gift brings another one, with its own time, up to six of a kind.
+- They never go into your save.
 
-**Sea horn** makes all of them three times as fast for the seconds you set, your own helpers too.
+**Sea horn** makes all of them three times as fast for a while, your own helpers too.
 
 ### You and the view
 
-All of them last the seconds you set, but the ones that move you at once.
+All are timed but the ones that move you at once.
 
 | Action                                                                 | What it does                                  |
 | ---------------------------------------------------------------------- | --------------------------------------------- |
@@ -103,21 +104,19 @@ All of them last the seconds you set, but the ones that move you at once.
 
 ## The kraken
 
-It's always the same show of some 20 seconds, with nothing to set:
+It's always the same, and takes some 20 seconds:
 
 1. The camera shows it come out of the sea. You can't move for some 9 seconds.
 2. Two waves give the sea back a quarter of all you ever drank, and throw you up the beach.
 3. It spits ink on your screen, takes a tenth of your money and goes.
 
-Another gift brings another one beside it, up to three. **Rescue** doesn't send it away.
+Another gift brings another one beside it, up to three.
 
 ## Drink or lose
 
 A big clock gives you 60 seconds to drink an amount that fits your own straw, belly and helpers. What viewers drain or their helpers drink counts too.
 
-- If you make it, you lose nothing.
-- If you don't, two waves take the percentage you set of all you drank and of your money. Your tools and helpers stay.
-- **Rescue** ends it.
+If you don't make it, two waves take the percentage you set of all you drank and of your money. Your tools and helpers stay.
 
 ## When the game is busy
 

@@ -4,6 +4,7 @@ description: Conecta How to Fish para que los regalos, los seguidores y el chat 
 ---
 
 import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 En [How to Fish](https://store.steampowered.com/app/4001890/), los regalos y el chat sueltan jefes en tu isla, hacen llover peces para vender y te dan armas, para siempre o prestadas.
@@ -27,58 +28,60 @@ How to Fish se conecta con su mod de Tokio, solo en Windows.
 Si lo instalas a mano, busca una carpeta más adentro: la carpeta `How to Fish` de Steam tiene otra con el mismo nombre, y ahí está `How to Fish.exe`.
 
 :::note[Con amigos]
-Juegan juntas hasta cuatro personas, y una de ellas es la anfitriona. Sé tú quien abre la partida, o juega sin nadie más. Como invitado, solo funciona lo que les pasa a tus propios movimientos, a tu vista y a lo que llevas en la mano. El dinero, el bote y la isla son de todos, así que tus amigos también lo notan.
+Sé tú quien abre la partida, o juega sin nadie más: como invitado, solo funciona lo que les pasa a tus propios movimientos, a tu vista y a lo que llevas en la mano. El dinero, el bote y la isla son de todos, así que tus amigos también lo notan.
 :::
 
-Lo que mandan tus espectadores cuenta como tuyo. Los jefes que vences dejan su trofeo, los peces nuevos entran en tu diario y los logros se desbloquean.
+Lo que mandan tus espectadores cuenta como tuyo: los jefes que vences dejan su trofeo, los peces nuevos entran en tu diario y los logros se desbloquean.
 
 ## Acciones
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
-
-Tu pantalla dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón 10 s**. Lo que dura unos segundos también tiene una línea a la derecha, con el tiempo que le queda.
+<Actions />
 
 ### La pesca
 
-| Acción                                                      | Qué hace                                                                                            |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Lluvia de peces**                                         | Los peces muertos que elijas caen a tu alrededor, [listos para vender](#una-lluvia-de-peces)        |
-| **Picadas rápidas**, **Nada pica**                          | Algo pica medio segundo después de que se hunde tu carnada, o no pica nada, los segundos que elijas |
-| **Solo criaturas de lujo**                                  | Todo lo que pica es de lujo, los segundos que elijas                                                |
-| **Capturas más pesadas**                                    | Lo que pica pesa cuatro veces más, y se paga cuatro veces más, los segundos que elijas              |
-| **Carrete más rápido**, **Carrete más lento**               | Al triple de velocidad, o a un tercio, los segundos que elijas                                      |
-| **La captura se escapa**                                    | Lo que cuelgue de tu línea                                                                          |
-| **Dar carnada**, **Robar carnada**                          | Más o menos de la que tienes puesta. Si es la más simple, recibes una al azar                       |
-| **Cocinar el pez en la mano**, **Quemar el pez en la mano** | El que llevas, justo en su punto para venderlo, o quemado                                           |
+Las de lo que pica y las del carrete duran unos segundos.
+
+| Acción                                                      | Qué hace                                                                                     |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **Lluvia de peces**                                         | Los peces muertos que elijas caen a tu alrededor, [listos para vender](#una-lluvia-de-peces) |
+| **Picadas rápidas**, **Nada pica**                          | Algo pica medio segundo después de que se hunde tu carnada, o no pica nada                   |
+| **Solo criaturas de lujo**                                  | Todo lo que pica es de lujo                                                                  |
+| **Capturas más pesadas**                                    | Lo que pica pesa, y se paga, cuatro veces más                                                |
+| **Carrete más rápido**, **Carrete más lento**               | Al triple de velocidad, o a un tercio                                                        |
+| **La captura se escapa**                                    | Lo que cuelgue de tu línea                                                                   |
+| **Dar carnada**, **Robar carnada**                          | Más o menos de la que tienes puesta. Si es la más simple, recibes una al azar                |
+| **Cocinar el pez en la mano**, **Quemar el pez en la mano** | El que llevas, justo en su punto para venderlo, o quemado                                    |
 
 ### El dinero
 
-| Acción                                   | Qué hace                                                                                            |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Dar dinero**, **Robar dinero**         | Los dólares que elijas                                                                              |
-| **Dar dinero (%)**, **Robar dinero (%)** | Un porcentaje de lo que tienes                                                                      |
-| **Dar euros**, **Robar euros**           | El dinero de la isla que cobra en euros                                                             |
-| **Ganar el doble**, **Ganar la mitad**   | Lo que vendes se paga al doble, o a la mitad, los segundos que elijas. El dinero regalado no cuenta |
+| Acción                                   | Qué hace                                                                                      |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Dar dinero**, **Robar dinero**         | Los dólares que elijas                                                                        |
+| **Dar dinero (%)**, **Robar dinero (%)** | Un porcentaje de lo que tienes                                                                |
+| **Dar euros**, **Robar euros**           | El dinero de la isla que cobra en euros                                                       |
+| **Ganar el doble**, **Ganar la mitad**   | Lo que vendes se paga al doble, o a la mitad, por unos segundos. El dinero regalado no cuenta |
 
 ### Las armas y lo que llevas en la mano
 
-| Acción                                                                 | Qué hace                                                                                                                                                                                                        |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dar una pistola**, y otras iguales                                   | Es tuya, y te llega a la mano. Hay una para la escopeta, el subfusil, el fusil de asalto, el fusil de francotirador, el arco, el cuchillo, el puño americano y la caña de pescar, y para una cerveza y dinamita |
-| **Prestar una pistola**, y otras iguales                               | [Los segundos que elijas](#de-prestado), todas menos la cerveza y la dinamita                                                                                                                                   |
-| **Objeto al azar**                                                     | Cualquiera de esos, y es tuyo                                                                                                                                                                                   |
-| **Herramienta al azar**                                                | Otra cosa de tus bolsillos                                                                                                                                                                                      |
-| **Aspecto al azar**                                                    | Otra apariencia para lo que llevas en la mano                                                                                                                                                                   |
-| **Llenar el cargador**, **Vaciar el cargador**                         | El del arma que llevas en la mano                                                                                                                                                                               |
-| **Golpes más fuertes**                                                 | Los disparos, los filos y los puños hacen el triple de daño, los segundos que elijas                                                                                                                            |
-| **Puntería firme**, **Mala puntería**                                  | Tus disparos van derecho y sin sacudida, o se desvían, los segundos que elijas                                                                                                                                  |
-| **Retroceso fuerte**                                                   | Cada disparo te lanza hacia atrás, los segundos que elijas                                                                                                                                                      |
-| **Soltar lo que lleva en la mano**, **Lanzar lo que lleva en la mano** | Cae a tus pies, o sale volando lejos                                                                                                                                                                            |
-| **Soltar todo**                                                        | Todo lo que llevas cae a tu alrededor                                                                                                                                                                           |
-| **Trabar las herramientas**                                            | Tu clic no hace nada: ni disparos, ni golpes, ni carrete, los segundos que elijas                                                                                                                               |
-| **Solo con las manos**                                                 | Todo se queda en tus bolsillos los segundos que elijas                                                                                                                                                          |
+Pueden darte o prestarte una pistola, una escopeta, un subfusil, un fusil de asalto, un fusil de francotirador, un arco, un cuchillo, un puño americano o una caña de pescar. También pueden darte una cerveza o dinamita.
+
+| Acción                                                                 | Qué hace                                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Dar una pistola**, y otras iguales                                   | Es tuya, y te llega a la mano                                                  |
+| **Prestar una pistola**, y otras iguales                               | [Tuya por unos segundos](#de-prestado)                                         |
+| **Objeto al azar**                                                     | Cualquiera de esos, y es tuyo                                                  |
+| **Herramienta al azar**                                                | Otra cosa de tus bolsillos                                                     |
+| **Aspecto al azar**                                                    | Otra apariencia para lo que llevas en la mano                                  |
+| **Llenar el cargador**, **Vaciar el cargador**                         | El del arma que llevas en la mano                                              |
+| **Golpes más fuertes**                                                 | Los disparos, los filos y los puños hacen el triple de daño, por unos segundos |
+| **Puntería firme**, **Mala puntería**                                  | Tus disparos van derecho y sin sacudida, o se desvían, por unos segundos       |
+| **Retroceso fuerte**                                                   | Cada disparo te lanza hacia atrás, por unos segundos                           |
+| **Soltar lo que lleva en la mano**, **Lanzar lo que lleva en la mano** | Cae a tus pies, o sale volando lejos                                           |
+| **Soltar todo**                                                        | Todo lo que llevas cae a tu alrededor                                          |
+| **Trabar las herramientas**                                            | Tu clic no hace nada: ni disparos, ni golpes, ni carrete, por unos segundos    |
+| **Solo con las manos**                                                 | Todo se queda en tus bolsillos por unos segundos                               |
 
 ### La salud y el hambre
 
@@ -88,7 +91,7 @@ Tu pantalla dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apag
 | **Alimentar**, **Dar hambre**   | Un porcentaje de tu estómago                             |
 | **Veneno**, **Prender fuego**   | Los del juego, que se pasan solos                        |
 | **Quitar el veneno y el fuego** | Los dos a la vez                                         |
-| **Invencible**                  | Nada te hace daño los segundos que elijas                |
+| **Invencible**                  | Nada te hace daño por unos segundos                      |
 | **Morir**                       | La muerte de verdad del juego                            |
 | **Revivir**                     | Te levantas justo donde caíste, con todo lo que llevabas |
 
@@ -106,7 +109,7 @@ Tu pantalla dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apag
 
 ### Tú, el bote y la vista
 
-Todas duran los segundos que elijas, menos las que mueven algo de una vez.
+Todas duran unos segundos, menos las que mueven algo de una vez.
 
 | Acción                                                                        | Qué hace                                                                                         |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -117,7 +120,7 @@ Todas duran los segundos que elijas, menos las que mueven algo de una vez.
 | **Lanzar por los aires**, **Empujar**, **Dar una vuelta**                     | Hacia arriba, hacia un lado al azar, o una vuelta completa                                       |
 | **Teletransportar**, **Volver al inicio**                                     | A otra parte de la isla, o adonde apareciste en ella                                             |
 | **Bote por los aires**, **Empujar el bote**, **Hacer girar el bote**          | Contigo a bordo: 8 metros hacia arriba, hacia adelante, o dos vueltas                            |
-| **Motor apagado**                                                             | El bote se detiene hasta que se acabe el tiempo                                                  |
+| **Motor apagado**                                                             | El bote se detiene                                                                               |
 | **Vista de cabeza**, **Visión de túnel**, **Marearse**, **Terremoto**         | Voltean, estrechan, mecen o sacuden lo que ves                                                   |
 | **Apagón**, **Niebla**                                                        | No ves nada a pocos metros, o a unos cuantos más                                                 |
 | **Atardecer**                                                                 | El del propio juego, el de su final                                                              |
@@ -135,7 +138,7 @@ Todas duran los segundos que elijas, menos las que mueven algo de una vez.
 
 ## Una lluvia de peces
 
-Son de las clases que pesca tu propia carnada, y uno de cada diez es de lujo. Llegan muertos, así que puedes venderlos enseguida.
+Son de las clases que pesca tu propia carnada, y uno de cada diez es de lujo.
 
 Un número arriba dice cuántos te quedan por vender, también los que aún no caen. Hay hasta 80 tirados a la vez: si son más, el resto cae a medida que los vendes.
 
@@ -149,7 +152,7 @@ Lo que te prestan te llega a la mano, y lo que llevabas va a un bolsillo, o al s
 
 ## Las criaturas
 
-Por muchas que traiga un regalo, hay hasta 40 vivas a la vez: el resto llega a medida que acabas con ellas, y las últimas 40 que venciste se quedan para que las vendas. A partir de 21, una línea a la derecha dice cuántas faltan por llegar.
+Hay hasta 40 vivas a la vez, y el resto llega a medida que acabas con ellas. Las últimas 40 que venciste se quedan para que las vendas.
 
 ## Los jefes
 
@@ -167,7 +170,9 @@ Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las
 - no estás en el bote, para las del bote
 - no llevas en la mano nada que les sirva, o no cuelga nada de tu línea
 
-Algunas no se ejecutan donde no pueden: un volcán en otra isla, o **Curar al jefe** sin un jefe. El juego no se pausa cuando sales de su ventana.
+En el menú principal y durante el final, las acciones no se ejecutan. Tampoco un volcán en otra isla, ni **Curar al jefe** sin un jefe.
+
+El juego no se pausa cuando sales de su ventana.
 
 ## Overlay
 

@@ -10,7 +10,7 @@ Una encuesta en tu stream: tus espectadores votan escribiendo el número de una 
 
 <Screenshot
   name="polls-running"
-  alt="Una encuesta en curso en Herramientas → Encuestas y sorteos: ¿Qué juego sigue? con Minecraft, Roblox y Fortnite, cada una con su regalo, el tiempo restante y los controles"
+  alt="Una encuesta en curso en Herramientas → Encuestas y sorteos, con sus votos, el tiempo restante y sus controles"
 />
 
 <Steps>
@@ -30,25 +30,25 @@ Una encuesta en tu stream: tus espectadores votan escribiendo el número de una 
 
 ## Controles
 
-| Botón                | Qué hace                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------- |
-| **Iniciar encuesta** | Inicia la encuesta de **Configuración**, en lugar de la que esté en curso.          |
-| **Terminar ya**      | La termina antes de tiempo y muestra el resultado el tiempo que diga **Resultado**. |
-| **Cancelar**         | Quita la encuesta de inmediato. Cuando termina, se llama **Ocultar**.               |
+| Botón                | Qué hace                                                                   |
+| -------------------- | -------------------------------------------------------------------------- |
+| **Iniciar encuesta** | Inicia la encuesta de **Configuración**, en lugar de la que esté en curso. |
+| **Terminar ya**      | La termina antes de tiempo y muestra el resultado.                         |
+| **Cancelar**         | Quita la encuesta de inmediato. Cuando termina, se llama **Ocultar**.      |
 
-La encuesta sigue en curso aunque salgas de su página. Los votos cuentan solo mientras está en curso.
+La encuesta sigue en curso aunque salgas de su página.
 
 ## Configuración
 
 <Screenshot
   name="polls-setup"
-  alt="Configuración: tres opciones, Un color por opción, La más votada arriba, la duración y cuánto se muestra el resultado"
+  alt="La Configuración de la encuesta: sus opciones, colores, duración y resultado"
 />
 
-- Las **Opciones** van de 2 a 6, y una en blanco se deja fuera al iniciar. Los espectadores escriben el número de una opción para votar.
-- **Un color por opción** muestra cada opción en su propio color, para batallas entre equipos. **La más votada arriba** mueve las opciones según sus votos a medida que llegan, y cada una mantiene su número.
-- **Duración** es cuánto dura la encuesta, o marca **Hasta que la termine**. **Resultado** es cuánto queda el resultado al terminar, o marca **Hasta que lo oculte**.
-- **Instrucciones** es la línea que dice cómo votar. Déjala vacía para usar la de Tokio, que sigue cómo votan, escribe la tuya o marca **Ocultarlas**. Al terminar se muestra quién ganó de todos modos.
+- Las **Opciones** van de 2 a 6, y una en blanco se deja fuera al iniciar.
+- **Un color por opción** sirve para batallas entre equipos. **La más votada arriba** reordena las opciones a medida que llegan los votos, y cada una mantiene su número.
+- **Duración** es cuánto dura la encuesta, y **Resultado**, cuánto queda su resultado, salvo que marques **Hasta que la termine** o **Hasta que lo oculte**.
+- **Instrucciones** les dice a tus espectadores cómo votar. Déjalas vacías para usar las de Tokio, o marca **Ocultarlas**.
 
 ## Cómo votan
 
@@ -84,14 +84,14 @@ En **Escribiendo y enviando**, **Qué cuenta** elige qué regalos suman votos al
 - **Monedas**: cualquier regalo, por sus monedas, según la tarifa.
 - **Regalos elegidos**: solo los regalos que elijas, cada uno con los votos que pongas, 1 al empezar.
 
-En **Solo enviando**, cada opción recibe uno o más regalos, cada uno con los votos que pongas: por ejemplo, una Rose para Minecraft y un Lion de 100 votos para Roblox.
+En **Solo enviando**, cada opción necesita uno o más regalos, cada uno con los votos que pongas. Un regalo no puede estar en dos opciones.
 
 <Screenshot
   name="polls-tiktok"
-  alt="Cómo votan en TikTok: Solo enviando, con una Rose y un Finger Heart de 5 votos para Minecraft, un Lion de 100 votos para Roblox y un Ice Cream Cone para Fortnite"
+  alt="Cómo votan en TikTok: Solo enviando, con los regalos de cada opción y sus votos"
 />
 
-**Iniciar encuesta** te dice qué falta cuando una opción no tiene regalo, un regalo está en dos opciones o no elegiste ningún regalo. Una racha de regalos cuenta cada regalo una vez.
+Cada regalo de un combo cuenta.
 
 ## En el stream
 
@@ -99,26 +99,26 @@ El overlay muestra la encuesta mientras está en curso y su resultado, con un [s
 
 Para mostrarla dentro de un overlay tuyo, elige **Encuestas y sorteos** en un [elemento Overlay](/es/docs/features/overlay-studio/#overlays-dentro-de-otro) de Overlay Studio.
 
-**Aspecto** define cómo se ve cada tarjeta, la de la encuesta, la del sorteo y la de la ruleta, debajo de una vista previa con una pestaña para cada una que siempre queda a la vista:
+**Aspecto** define cómo se ven la encuesta, el sorteo y la ruleta, con una vista previa de cada uno:
 
 <Screenshot
   name="polls-look"
-  alt="Aspecto: pestañas para la encuesta, el sorteo y la ruleta sobre la vista previa de la encuesta, y los colores de la tarjeta, el texto, el acento, las barras, el fondo de las barras y el borde"
+  alt="Aspecto: la vista previa de la encuesta sobre los colores"
 />
 
-| Ajuste                        | Qué cambia                                                                                                                                                                             |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Colores**                   | La tarjeta, el texto, el acento, las barras, su fondo y el borde. Cada uno puede ser transparente.                                                                                     |
-| **Redondez**                  | Las esquinas: 0 es cuadrada, 50 como las dibuja Tokio, 100 el doble de redonda.                                                                                                        |
-| **Grosor del borde**          | 0 para ninguno, hasta 10.                                                                                                                                                              |
-| **Grosor de las barras**      | La altura de las barras de una encuesta, de 50 a 300%.                                                                                                                                 |
-| **Espaciado**                 | Filas **Compacto**, **Normal** o **Amplio**.                                                                                                                                           |
-| **Muestra**                   | El título de cada tarjeta (la pregunta, el premio, el título de la ruleta), el tiempo restante (el de una encuesta, el de las inscripciones de un sorteo) y los votos y participantes. |
-| **Cada opción muestra**       | En una encuesta: **Su porcentaje**, **Sus votos** o **Ambos**.                                                                                                                         |
-| **Tamaño**                    | El tamaño de las tarjetas, de 50 a 200%.                                                                                                                                               |
-| **Fuente**                    | Una fuente de tu computadora. Si tu app de streaming está en otra computadora, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).                           |
-| **Las tarjetas crecen desde** | **Arriba** o **Abajo** de la fuente de navegador.                                                                                                                                      |
+| Ajuste                        | Qué cambia                                                                                                                                                   |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Colores**                   | La tarjeta, el texto, el acento, las barras, su fondo y el borde. Cada uno puede ser transparente.                                                           |
+| **Redondez**                  | Las esquinas: 0 es cuadrada, 50 como las dibuja Tokio, 100 el doble de redonda.                                                                              |
+| **Grosor del borde**          | 0 para ninguno, hasta 10.                                                                                                                                    |
+| **Grosor de las barras**      | La altura de las barras de una encuesta, de 50 a 300%.                                                                                                       |
+| **Espaciado**                 | Filas **Compacto**, **Normal** o **Amplio**.                                                                                                                 |
+| **Muestra**                   | Los títulos de las tarjetas, el tiempo restante, y los votos y participantes.                                                                                |
+| **Cada opción muestra**       | En una encuesta: **Su porcentaje**, **Sus votos** o **Ambos**.                                                                                               |
+| **Tamaño**                    | El tamaño de las tarjetas, de 50 a 200%.                                                                                                                     |
+| **Fuente**                    | Una fuente de tu computadora. Si tu app de streaming está en otra computadora, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido). |
+| **Las tarjetas crecen desde** | **Arriba** o **Abajo** de la fuente de navegador.                                                                                                            |
 
 ## Perfiles y reinicios
 
-Cada perfil tiene su propia configuración y aspecto. Una encuesta en curso vive solo en Tokio, así que cambiar de perfil o cerrar Tokio la termina sin resultado. **Pausar todo** no la detiene.
+Cada perfil tiene su propia configuración y aspecto. Cambiar de perfil o cerrar Tokio termina una encuesta en curso sin resultado. **Pausar todo** no la detiene.

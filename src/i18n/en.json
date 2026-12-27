@@ -264,7 +264,7 @@
     "showLess": "Show less",
     "windows": "Run the setup: it installs Tokio for your user and opens it. Windows may show <strong>Windows protected your PC</strong> the first time, since Tokio isn't signed yet.",
     "windowsMore": "To run it anyway, choose <strong>More info</strong>, then <strong>Run anyway</strong>.",
-    "linux": "Tokio comes as an AppImage. Make it executable with <code>chmod +x</code> (or in the file's properties) and run it. AppImages need FUSE.",
+    "linux": "Make the AppImage executable with <code>chmod +x</code> (or in the file's properties) and run it. AppImages need FUSE.",
     "mac": "Unzip it and move <strong>Tokio</strong> to your Applications folder. macOS may block it the first time, since Tokio isn't notarized yet.",
     "macMore": [
       "To open it anyway, go to <strong>System Settings → Privacy &amp; Security</strong>, click <strong>Open Anyway</strong> and confirm.",

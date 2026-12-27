@@ -10,7 +10,7 @@ A poll on your stream: viewers vote by typing an option's number, or by sending 
 
 <Screenshot
   name="polls-running"
-  alt="A poll running in Tools → Polls and giveaways: Which game next? with Minecraft, Roblox and Fortnite, each with its gift, the time left and the controls"
+  alt="A running poll in Tools → Polls and giveaways, with its votes, the time left and its controls"
 />
 
 <Steps>
@@ -30,25 +30,25 @@ A poll on your stream: viewers vote by typing an option's number, or by sending 
 
 ## Controls
 
-| Button         | What it does                                                                  |
-| -------------- | ----------------------------------------------------------------------------- |
-| **Start poll** | Starts the poll set up under **Setup**, in place of one that runs.            |
-| **End now**    | Ends it before its time, and shows the result for as long as **Result** says. |
-| **Cancel**     | Takes the poll off at once. Once it ends, it's called **Hide**.               |
+| Button         | What it does                                                       |
+| -------------- | ------------------------------------------------------------------ |
+| **Start poll** | Starts the poll set up under **Setup**, in place of one that runs. |
+| **End now**    | Ends it early and shows the result.                                |
+| **Cancel**     | Takes the poll off at once. Once it ends, it's called **Hide**.    |
 
-The poll keeps running when you leave its page. Votes count only while it runs.
+The poll keeps running when you leave its page.
 
 ## Setup
 
 <Screenshot
   name="polls-setup"
-  alt="Setup: three options, A color each, Leader on top, the time and how long the result shows"
+  alt="The poll's Setup: its options, colors, time and result"
 />
 
-- **Options** take 2 to 6, and a blank one is left out when the poll starts. Viewers type an option's number to vote.
-- **A color each** draws each option in its own color, for team battles. **Leader on top** moves the options by their votes as they come in, and each keeps its number.
-- **Time** is how long the poll runs, or check **Until I end it**. **Result** is how long the result stays after it ends, or check **Until I hide it**.
-- **Instructions** is the line that tells viewers how to vote. Leave it empty for Tokio's, which follows how they vote, write your own, or check **Hide them**. Who won shows at the end either way.
+- **Options** take 2 to 6, and a blank one is left out when the poll starts.
+- **A color each** suits team battles. **Leader on top** reorders the options as votes come in, and each keeps its number.
+- **Time** is how long the poll runs, and **Result** how long its result stays, unless you check **Until I end it** or **Until I hide it**.
+- **Instructions** tells viewers how to vote. Leave it empty for Tokio's own line, or check **Hide them**.
 
 ## How viewers vote
 
@@ -84,14 +84,14 @@ On **Typing and sending**, **What counts** picks which gifts add votes for the n
 - **Coins**: any gift, by its coins, at the rate.
 - **Chosen gifts**: only the gifts you pick, each worth the votes you set, 1 to start.
 
-On **Sending only**, each option gets one or more gifts, each worth the votes you set: say a Rose for Minecraft, and a Lion worth 100 votes for Roblox.
+On **Sending only**, each option needs one or more gifts, each worth the votes you set. A gift can't be on two options.
 
 <Screenshot
   name="polls-tiktok"
-  alt="How viewers vote on TikTok: Sending only, with a Rose and a Finger Heart worth 5 votes for Minecraft, a Lion worth 100 votes for Roblox and an Ice Cream Cone for Fortnite"
+  alt="How viewers vote on TikTok: Sending only, with each option's gifts and their votes"
 />
 
-**Start poll** says what's missing when an option has no gift, a gift is on two options, or no gift is chosen. A streak of gifts counts each gift once.
+Every gift in a streak counts.
 
 ## On stream
 
@@ -99,26 +99,23 @@ The overlay shows the poll while it runs and its result, with a [giveaway](/docs
 
 To show it inside an overlay of your own, pick **Polls and giveaways** in an [Overlay element](/docs/features/overlay-studio/#embedding-overlays) of Overlay Studio.
 
-**Look** sets how every card looks, the poll's, the giveaway's and the wheel's, under a preview with a tab for each that stays in view:
+**Look** styles the poll, the giveaway and the wheel together, with a preview of each:
 
-<Screenshot
-  name="polls-look"
-  alt="Look: tabs for the poll, the giveaway and the wheel over the poll's preview, and the colors of the card, text, accent, bars, bar background and border"
-/>
+<Screenshot name="polls-look" alt="Look: the poll's preview over the colors" />
 
-| Setting               | What it changes                                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Colors**            | The card, text, accent, bars, bar background and border. Each can be see-through.                                                          |
-| **Roundness**         | The corners: 0 is square, 50 as Tokio draws them, 100 twice as round.                                                                      |
-| **Border width**      | 0 for none, up to 10.                                                                                                                      |
-| **Bar thickness**     | A poll's bars' height, 50 to 300%.                                                                                                         |
-| **Spacing**           | **Compact**, **Normal** or **Roomy** rows.                                                                                                 |
-| **Shows**             | Every card's title (the question, the prize, the wheel's title), the time left (a poll's, a giveaway's entries) and the votes and entries. |
-| **Each option shows** | In a poll: **Its percent**, **Its votes** or **Both**.                                                                                     |
-| **Size**              | The cards' size, 50 to 200%.                                                                                                               |
-| **Font**              | A font on your computer. For a streaming app on another computer, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).  |
-| **Cards grow from**   | **The top** or **The bottom** of the browser source.                                                                                       |
+| Setting               | What it changes                                                                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Colors**            | The card, text, accent, bars, bar background and border. Each can be see-through.                                                         |
+| **Roundness**         | The corners: 0 is square, 50 as Tokio draws them, 100 twice as round.                                                                     |
+| **Border width**      | 0 for none, up to 10.                                                                                                                     |
+| **Bar thickness**     | A poll's bars' height, 50 to 300%.                                                                                                        |
+| **Spacing**           | **Compact**, **Normal** or **Roomy** rows.                                                                                                |
+| **Shows**             | The cards' titles, the time left, and the votes and entries.                                                                              |
+| **Each option shows** | In a poll: **Its percent**, **Its votes** or **Both**.                                                                                    |
+| **Size**              | The cards' size, 50 to 200%.                                                                                                              |
+| **Font**              | A font on your computer. For a streaming app on another computer, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound). |
+| **Cards grow from**   | **The top** or **The bottom** of the browser source.                                                                                      |
 
 ## Profiles and restarts
 
-Each profile has its own setup and look. A running poll lives only in Tokio, so switching profiles or closing Tokio ends it without a result. **Pause everything** doesn't stop it.
+Each profile has its own setup and look. Switching profiles or closing Tokio ends a running poll without a result. **Pause everything** doesn't stop it.

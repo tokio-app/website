@@ -20,9 +20,9 @@ Pick one under **Provider** on the **Music** page, then turn on **Music** under 
 <Tabs>
 <TabItem label="YouTube">
 
-You don't need a Google account, but without Premium, ads play between songs and can delay them or cut them short. **YouTube Premium** or **YouTube Music Premium** skips them once you sign in with it in the player window.
+You don't need a Google account, but without Premium, ads can delay songs or cut them short. **YouTube Premium** or **YouTube Music Premium** skips them once you sign in with it in the player window.
 
-**Block ads** stops them without Premium, using uBlock Origin's filter lists, which Tokio downloads and keeps up to date. Turn it on before you connect.
+**Block ads** stops them without Premium, using uBlock Origin's filter lists. Turn it on before you connect.
 
 :::caution
 YouTube says blocking its ads breaks its Terms of Service, and that it may stop playing videos for you.
@@ -40,12 +40,12 @@ Keep the player window open while you stream: closing it disconnects music.
 </TabItem>
 <TabItem label="Spotify">
 
-You need **Spotify Premium**: only Premium accounts can let another app control playback. Tokio connects through an app of your own, made once in Spotify's dashboard.
+You need **Spotify Premium**. Tokio connects through an app of your own, made once in Spotify's dashboard.
 
 <Steps>
 
 1. Log in to the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Create an app. Any name works, like "Tokio".
+2. Create an app, with any name.
 3. Add this redirect URI, exactly: `http://127.0.0.1:5173/callback`
 4. If it asks which APIs you'll use, check **Web API**.
 5. Accept the terms and save.
@@ -83,7 +83,7 @@ Before your LIVE, open Spotify and play a song, so Tokio has a device to play on
 
 <Screenshot
   name="music-commands"
-  alt="The Controls section, where each chat command can be renamed or turned off"
+  alt="The Controls section, with a field for each chat command"
 />
 
 Rename or turn off each one under **Controls**, where `!last` is **Previous**. Viewers can type them in any case.

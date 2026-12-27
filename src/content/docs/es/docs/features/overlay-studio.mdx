@@ -22,38 +22,36 @@ Crea tus propios overlays con texto, imágenes, cámaras, regalos y los overlays
 
 Los cambios se guardan mientras los haces y llegan a tu stream al instante. Todos los perfiles comparten los mismos overlays, pero las alertas, el temporizador, las encuestas y el overlay de juegos que [pones dentro](#overlays-dentro-de-otro) de un overlay siguen al perfil activo.
 
-Los overlays nuevos son **Vertical**, de 1080 × 1920. Para **Horizontal**, haz clic en un espacio vacío y cambia el **Lienzo** en **Configuración del overlay**. Tu app de streaming ajusta el lienzo a su tamaño. Para usar los dos, elige **Ambos**: mira [Vertical y horizontal](#vertical-y-horizontal).
+Los overlays nuevos son **Vertical**, de 1080 × 1920. Para **Horizontal** o [**Ambos**](#vertical-y-horizontal), haz clic en un espacio vacío y cambia el **Lienzo** en **Configuración del overlay**. El lienzo se ajusta al tamaño de tu fuente de navegador.
 
 <Screenshot
   name="studio-editor"
-  alt="El editor de Overlay Studio: la lista de Elementos con dos grupos y un logo, el lienzo con un banner de Me gusta, una estrella, un mensaje de seguimiento en un globo de diálogo y la imagen de un espectador, y la configuración de la estrella seleccionada con su selector de Forma"
+  alt="El editor de Overlay Studio: la lista de Elementos, el lienzo con un banner de Me gusta y un mensaje de seguimiento, y la configuración de la estrella seleccionada"
 />
 
-La fila de cada overlay tiene **Duplicar overlay**, para una copia con su propia URL, y **Eliminar overlay**.
+**Duplicar overlay**, en la fila de un overlay, crea una copia con su propia URL.
 
 ## Elementos
 
-Un overlay se arma con elementos, lo que se ve:
+Un overlay se arma con elementos:
 
-| Elemento                  | Qué muestra                                                                                                                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Texto**                 | Tu texto, con números en vivo y los valores del evento. Mira [Texto](#texto).                                                                                                              |
-| **Imagen o video**        | Un archivo de la biblioteca multimedia que usas en las [alertas](/es/docs/features/alerts/#imágenes-y-videos). Un video se reproduce con su sonido.                                        |
-| **Cámara**                | Una cámara de esta computadora, en vivo. Mira [Cámaras](#cámaras).                                                                                                                         |
-| **Sonido**                | Un sonido de tu biblioteca, o un mensaje hablado. No se ve nada. Mira [Sonidos](#sonidos).                                                                                                 |
-| **Regalo**                | La imagen del regalo que envía un espectador, o un regalo de TikTok que eliges. Solo con TikTok y YouTube.                                                                                 |
-| **Emote**                 | El emote que envía un espectador en el chat, o uno que eliges entre los que usaron tus espectadores.                                                                                       |
-| **Forma**                 | Un rectángulo, una elipse, un polígono, una estrella, una flecha, un corazón o un globo de diálogo, con **Relleno**, **Borde** o los dos.                                                  |
-| **Imagen del espectador** | La foto de perfil del espectador que lo activó, o su inicial.                                                                                                                              |
-| **Barra de meta**         | Una barra que se llena a medida que un número del LIVE o un [contador](#contadores) llega a su meta. Mira [Barras de meta](#barras-de-meta).                                               |
-| **Lista**                 | Filas con quienes más enviaron o más suscripciones regalaron en este LIVE, o con sus seguidores, regalos o mensajes del chat más nuevos. Mira [Listas](#listas).                           |
-| **Overlay**               | Un overlay instalado, el temporizador, el overlay de encuestas, el overlay de juegos, el overlay de una alerta o una página web. Mira [Overlays dentro de otro](#overlays-dentro-de-otro). |
+| Elemento                                | Qué muestra                                                                                                                    |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [**Texto**](#texto)                     | Tu texto, con números en vivo y los valores del evento.                                                                        |
+| **Imagen o video**                      | Un archivo de la [Biblioteca](/es/docs/features/alerts/#biblioteca) que usan tus alertas. Un video se reproduce con su sonido. |
+| [**Cámara**](#cámaras)                  | Una cámara de esta computadora, en vivo.                                                                                       |
+| [**Sonido**](#sonidos)                  | Nada: reproduce un sonido o un mensaje hablado.                                                                                |
+| **Regalo**                              | La imagen del regalo que envía un espectador, o un regalo de TikTok que eliges. Solo con TikTok y YouTube.                     |
+| **Emote**                               | El emote que envía un espectador en el chat, o uno que eliges entre los que usaron tus espectadores.                           |
+| **Forma**                               | Un rectángulo, una elipse, un polígono, una estrella, una flecha, un corazón o un globo de diálogo.                            |
+| **Imagen del espectador**               | La foto de perfil del espectador que lo activó, o su inicial.                                                                  |
+| [**Barra de meta**](#barras-de-meta)    | Una barra que se llena a medida que un número del LIVE o un [contador](#contadores) llega a su meta.                           |
+| [**Lista**](#listas)                    | Quienes más enviaron o más suscripciones regalaron en este LIVE, o sus seguidores, regalos o mensajes del chat más nuevos.     |
+| [**Overlay**](#overlays-dentro-de-otro) | Otro overlay, o una página web.                                                                                                |
 
-Para ordenar, bloquear, ocultar y mover elementos juntos, ponlos en un grupo. La página [Editor de Overlay Studio](/es/docs/features/overlay-studio-editor/) explica los grupos, cómo ubicar y recortar, y los atajos de teclado.
+Los elementos pueden ir en grupos, que se mueven y reaccionan como un todo. La página [Editor de Overlay Studio](/es/docs/features/overlay-studio-editor/) explica los grupos, cómo ubicar y recortar, los atajos de teclado y los [límites](/es/docs/features/overlay-studio-editor/#límites).
 
-Una fuente que no está instalada en la computadora donde corre tu app de streaming se ve en Archivo, y una pestaña del navegador reproduce el sonido de un video o de un elemento Sonido solo después de un clic en ella. Mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
-
-Cada elemento también tiene **Sombra** y **Desenfoque**. Con **X** e **Y** en 0, la sombra es un brillo.
+Todos los elementos, menos **Sonido**, tienen también **Sombra** y **Desenfoque**. Con **X** e **Y** en 0, la sombra es un brillo. Si una fuente no se ve en tu stream, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
 
 ## Cuándo
 
@@ -64,50 +62,48 @@ El **Cuándo** de cada elemento y de cada grupo define cómo reacciona:
 | **Siempre en pantalla**     | Se queda en pantalla.                                                                                                                               |
 | **Aparece con un evento**   | Queda oculto hasta su **Activador**, y entonces entra con su **Entrada** durante sus **Segundos en pantalla**, de 1 a 60, y sale con su **Salida**. |
 | **Se mueve con un evento**  | Se queda en pantalla y hace su **Animación** cada vez que llega su **Activador**.                                                                   |
-| **Se mueve todo el tiempo** | Se queda en pantalla y repite su **Animación** sin parar, sin activador.                                                                            |
+| **Se mueve todo el tiempo** | Se queda en pantalla y repite su **Animación** sin parar.                                                                                           |
 
 <Screenshot
   name="studio-when"
-  alt="El Cuándo del mensaje de seguimiento: Aparece con un evento, con Seguir, Aparición como entrada, Deslizar hacia abajo como salida, 5 segundos en pantalla y sin espera"
+  alt="El Cuándo del mensaje de seguimiento: Aparece con un evento, con Seguir, su entrada, su salida y 5 segundos en pantalla"
 />
 
-Un grupo reacciona como un todo, y sus elementos conservan su propio **Cuándo**: un elemento puede rebotar con cada regalo mientras su grupo flota. Una alerta dentro de un overlay no tiene activador propio: sigue a su alerta (mira [Overlays dentro de otro](#overlays-dentro-de-otro)).
+Los elementos de un grupo conservan su propio **Cuándo**: uno puede rebotar con cada regalo mientras su grupo flota.
 
-El selector de **Activador** tiene los mismos eventos, filtros y [mínimos](/es/docs/features/alerts/#mínimos) que las [alertas](/es/docs/features/alerts/#activadores), sin **De**. Con **Me gusta**, el elemento reacciona cada vez que tus espectadores suman otros 100 Me gusta entre todos; cambia ese número en el campo junto al activador.
+Los activadores funcionan como en las [alertas](/es/docs/features/alerts/#activadores), con los mismos eventos, filtros y [mínimos](/es/docs/features/alerts/#mínimos), y hasta cinco con **Agregar un activador**, pero sin **De**. Con **Me gusta**, el elemento reacciona cada vez que tus espectadores suman otros 100 Me gusta entre todos, un número que puedes cambiar.
 
-**Agregar un activador** agrega otro debajo de **O**, hasta 5 en total, cada uno con sus propios filtros. El elemento reacciona a cualquiera de ellos.
-
-**Meta alcanzada** reacciona una vez por LIVE, la primera vez que un número llega a su meta. Elige un número del LIVE, como `{likes}` o `{coins}`, o uno de los [contadores](#contadores) del overlay, y luego la meta.
+**Meta alcanzada** reacciona una vez por LIVE, la primera vez que un [número del LIVE](#texto), como `{likes}`, o uno de los [contadores](#contadores) del overlay llega a su meta.
 
 Con **Espera (s)**, un elemento o grupo que aparece o se mueve con un evento espera hasta 10 segundos después de su activador, por ejemplo hasta que termine una alerta.
 
-Si un elemento o grupo que aparece con un evento sigue en pantalla cuando su activador llega otra vez, el evento nuevo espera su turno. **Largo máximo de la cola** descarta los que sobran; con 0, el valor predeterminado, solo se descartan las reacciones a Me gusta cuando ya esperan 10.
+Si un elemento o grupo que aparece con un evento sigue en pantalla cuando su activador llega otra vez, el evento nuevo espera su turno y luego entra con sus propios valores. **Largo máximo de la cola** descarta los que sobran; con 0, el valor predeterminado, solo se descartan las reacciones a Me gusta cuando ya esperan 10.
 
 ## Texto
 
 Un texto puede mostrar números en vivo de tu LIVE, escritos entre llaves:
 
-| Variable       | Muestra                                                                 |
-| -------------- | ----------------------------------------------------------------------- |
-| `{likes}`      | Los Me gusta del LIVE                                                   |
-| `{viewers}`    | Los espectadores que miran ahora                                        |
-| `{followers}`  | Los seguidores nuevos durante este LIVE                                 |
-| `{shares}`     | Los compartidos durante este LIVE                                       |
-| `{coins}`      | Las monedas de TikTok recibidas durante este LIVE                       |
-| `{kicks}`      | Los Kicks recibidos durante este LIVE                                   |
-| `{bits}`       | Los Bits recibidos durante este LIVE                                    |
-| `{superchats}` | Los Super Chats recibidos durante este LIVE, en dólares estadounidenses |
-| `{gifts}`      | Los regalos recibidos durante este LIVE                                 |
-| `{giftsubs}`   | Las suscripciones regaladas durante este LIVE                           |
-| `{uptime}`     | Cuánto llevas en LIVE, como 01:02:03                                    |
+| Variable       | Durante este LIVE                                 |
+| -------------- | ------------------------------------------------- |
+| `{likes}`      | Me gusta                                          |
+| `{viewers}`    | Espectadores que miran ahora                      |
+| `{followers}`  | Seguidores nuevos                                 |
+| `{shares}`     | Compartidos                                       |
+| `{coins}`      | Monedas de TikTok recibidas                       |
+| `{kicks}`      | Kicks recibidos                                   |
+| `{bits}`       | Bits recibidos                                    |
+| `{superchats}` | Super Chats recibidos, en dólares estadounidenses |
+| `{gifts}`      | Regalos recibidos                                 |
+| `{giftsubs}`   | Suscripciones regaladas                           |
+| `{uptime}`     | Cuánto llevas en LIVE, como 01:02:03              |
 
 Se acortan, como 12.8 k, y marcan 0 mientras no estás en LIVE. Un texto también muestra los [contadores](#contadores) del overlay, como `{rosas}`.
 
-Un texto que reacciona a un evento también puede usar sus valores, como `¡Gracias, {username}!`. Haz clic en una variable debajo de **Texto** para agregarla. Con Chat y Emote, `{translation}` muestra la [traducción](/es/docs/features/chat-translation/) del mensaje.
+Un texto que reacciona a un evento también puede usar sus valores, como `¡Gracias, {username}!`: los mismos que [el mensaje de una alerta](/es/docs/features/alerts/#mensajes-hablados), pero ninguno con **Me gusta**. Haz clic en una variable debajo de **Texto** para agregarla.
 
 <Screenshot
   name="studio-text"
-  alt="La configuración de un texto: el mensaje de seguimiento, con los números en vivo y los valores del evento listados debajo para agregarlos"
+  alt="La configuración de un texto, con los números en vivo y los valores del evento que puedes agregar debajo"
 />
 
 Un elemento guarda los valores de su último evento hasta que Tokio se cierra, así que `Último seguidor: {username}` se sigue viendo después de recargar la fuente de navegador. Los elementos ocultos también siguen reaccionando.
@@ -115,13 +111,13 @@ Un elemento guarda los valores de su último evento hasta que Tokio se cierra, a
 <details>
 <summary>Estilos del texto</summary>
 
-**Degradado** hace que el color del texto pase a un segundo color, en el ángulo que elijas: 90 va de izquierda a derecha y 180 de arriba abajo. **Contorno** dibuja una línea alrededor de las letras, por fuera, de su propio color y grosor. **Espacio entre letras** e **Interlineado** son porcentajes del tamaño, y el interlineado empieza en 115. Un contorno grueso puede salirse del recuadro del texto.
+Un **Degradado** a 90 va de izquierda a derecha, y a 180, de arriba abajo. **Espacio entre letras** e **Interlineado** son porcentajes del tamaño del texto. Un **Contorno** grueso puede salirse del recuadro del texto.
 
 </details>
 
 ## Contadores
 
-Un contador cuenta un evento durante cada LIVE, como las rosas o los seguidores nuevos. Sin nada seleccionado, haz clic en **Agregar un contador** en **Configuración del overlay**. Ponle un nombre, como `rosas`, y elige qué cuenta, con los mismos filtros que un activador. Cada overlay tiene hasta 10 propios.
+Un contador cuenta un evento durante cada LIVE, como las rosas o los seguidores nuevos. Sin nada seleccionado, haz clic en **Agregar un contador** en **Configuración del overlay**. Ponle un nombre, como `rosas`, y elige qué cuenta, con los mismos filtros que un activador.
 
 Un texto lo muestra como `{rosas}`, y **Meta alcanzada** puede esperarlo. Lo que suma cada evento:
 
@@ -131,67 +127,58 @@ Un texto lo muestra como `{rosas}`, y **Meta alcanzada** puede esperarlo. Lo que
 
 Los contadores empiezan en 0 al conectarte, siguen contando cuando Tokio recupera una conexión caída y marcan 0 mientras no estás en LIVE.
 
-Un nombre admite letras sin tildes ni ñ, números y `_`, hasta 24 caracteres.
+Un nombre admite letras sin tildes ni ñ, números y `_`.
 
 ## Barras de meta
 
-Una **Barra de meta** se llena a medida que su **Número** llega a su **Meta**. El número es un número del LIVE, como `{likes}` o `{coins}`, o uno de los [contadores](#contadores) del overlay. La barra queda llena al pasar la meta, y vacía mientras no estás en LIVE.
+El **Número** de una **Barra de meta** es un [número del LIVE](#texto) o uno de los [contadores](#contadores) del overlay. La barra sigue llena al pasar la **Meta**, y está vacía mientras no estás en LIVE.
 
-Una barra no muestra palabras: pon un texto encima o al lado, como `{rosas} / 10 rosas`.
+No muestra palabras: pon un texto encima o al lado, como `{rosas} / 10 rosas`.
 
 ## Listas
 
-Una **Lista** muestra una fila por espectador o evento de lo que **Muestra**:
+Una **Lista** tiene una fila por espectador o evento, con el mayor o el más nuevo arriba. En **Chat**, el más nuevo va abajo.
 
-| Muestra                                              | Sus filas                                                                                                              |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Quienes más regalaron en este LIVE**               | Los espectadores que más enviaron en este LIVE en su **Plataforma**, en su dinero: monedas, Bits, Kicks o Super Chats. |
-| **Quienes más suscripciones regalaron en este LIVE** | Los espectadores que más suscripciones regalaron en este LIVE, en Twitch, YouTube o Kick, primero quien más regaló     |
-| **Seguidores nuevos**                                | Los seguidores más nuevos, primero el último. Quien te vuelve a seguir sube                                            |
-| **Últimos regalos**                                  | Los regalos más nuevos, con el regalo y su cantidad, primero el último. Un combo aparece cuando termina                |
-| **Chat**                                             | Los mensajes más nuevos, el último abajo. Los mensajes que solo tienen emotes no aparecen                              |
-
-Cada fila muestra la imagen y el nombre del espectador, con los montos a la derecha (los de YouTube, en dólares estadounidenses). **Filas** define cuántas se ven, hasta 10.
-
-**Espacio entre filas** define la separación, y **Color de los números**, el color de los montos. Desactiva **Imágenes de los espectadores** para mostrar solo los nombres.
+| Muestra                                              | Sus filas                                                                                                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Quienes más regalaron en este LIVE**               | Los espectadores que más enviaron en su **Plataforma**, en su dinero: monedas, Bits, Kicks o Super Chats (en dólares estadounidenses) |
+| **Quienes más suscripciones regalaron en este LIVE** | Los espectadores que más suscripciones regalaron, en Twitch, YouTube o Kick                                                           |
+| **Seguidores nuevos**                                | Los seguidores más nuevos. Quien te vuelve a seguir sube                                                                              |
+| **Últimos regalos**                                  | Los regalos más nuevos, con su cantidad. Un combo aparece cuando termina                                                              |
+| **Chat**                                             | Los mensajes más nuevos, menos los que solo tienen emotes                                                                             |
 
 Las listas están vacías mientras no estás en LIVE y empiezan de nuevo al conectarte.
 
 <details>
-<summary>Qué espectadores y plataformas muestra una lista</summary>
+<summary>Qué deja fuera una lista</summary>
 
-- Un top muestra solo a los espectadores que enviaron algo de su dinero o regalaron suscripciones, así que los Regalos de YouTube, que no tienen precio, nunca ponen a quienes los envían en él.
-- Con otra plataforma además de TikTok en el perfil, un top elige su **Plataforma**. **Seguidores nuevos** solo aparece con una plataforma que avisa cuando te siguen, y **Últimos regalos** con una que envía regalos.
+- Los Regalos de YouTube no tienen precio, así que nunca ponen en un top a quienes los envían.
 - Lo que no cabe en el recuadro se corta en su borde: en el chat, lo más viejo arriba.
 
 </details>
 
 ## Sonidos
 
-Un elemento **Sonido** suena en la página del overlay, donde sea que tu app de streaming la muestre. No se ve nada en el stream, y el lienzo lo marca con un altavoz de líneas punteadas.
+Un elemento **Sonido** suena en el overlay y no muestra nada en el stream. El lienzo lo marca con un altavoz de líneas punteadas.
 
-Elige **Sonido o mensaje**. Un sonido viene de la biblioteca que usas en las [alertas](/es/docs/features/alerts/#sonidos): sube uno, busca entre tus archivos o en MyInstants. Tiene el mismo [**Fragmento**](/es/docs/features/overlay-studio-editor/#videos), **Repetir** y **Volumen** que un video.
-
-Un mensaje hablado usa texto a voz con una voz, **Velocidad**, **Tono** y los valores del evento, como `¡Gracias {username}!`. Mira [Mensajes hablados](/es/docs/features/alerts/#mensajes-hablados). Suena solo con su propio evento.
+Elige **Sonido o mensaje**. Un sonido viene de los mismos lugares que [el de una alerta](/es/docs/features/alerts/#sonidos), y tiene el **Fragmento**, **Repetir** y **Volumen** de [un video](/es/docs/features/overlay-studio-editor/#videos). Un mensaje se configura como [el de una alerta](/es/docs/features/alerts/#mensajes-hablados), y suena solo con su propio evento.
 
 | Cuándo                  | Qué hace                                                                                                                                                     |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Siempre suena**       | Suena mientras el overlay está activo. Con **Repetir**, es música de fondo. Dentro de un grupo que aparece con un evento, suena cada vez que entra el grupo. |
 | **Suena con un evento** | Suena cuando llega su **Activador**, después de su **Espera (s)**.                                                                                           |
 
-En una pestaña del navegador, el sonido suena solo después de un clic en la página. En OBS, activa **Controlar audio vía OBS** en las propiedades de la fuente de navegador para que su sonido tenga un control en el **Mezclador de audio**. Dos fuentes de navegador del mismo overlay reproducen sus sonidos, así que silencia una de ellas ahí.
+Dos fuentes de navegador del mismo overlay reproducen sus sonidos, así que silencia una de ellas en tu app de streaming. Para el control del sonido en OBS, o si no suena en una pestaña del navegador, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
 
 ## Cámaras
 
-Un elemento **Cámara** muestra una cámara de esta computadora, en vivo. Elígela en **Cámara**; una que no está conectada aparece como **(no conectada)**.
+Elige la cámara en **Cámara**. **Calidad** puede ser **720p**, que alcanza para una esquina, o **1080p**, más nítida pero más pesada para tu computadora.
 
-**Calidad** puede ser **720p**, que alcanza para una esquina, o **1080p**, más nítida pero más pesada para tu computadora.
-
-Recórtala y redondea sus esquinas como una imagen, hasta un círculo para una cámara redonda, y usa **Voltear** para reflejarla. Para mostrar solo una cámara, crea un overlay con un elemento **Cámara** que llene el lienzo.
+[Recórtala](/es/docs/features/overlay-studio-editor/#recorte) y redondea sus esquinas, hasta un círculo para una cámara redonda, y usa **Voltear** para reflejarla. Para mostrar solo una cámara, crea un overlay con un elemento **Cámara** que llene el lienzo.
 
 <Screenshot
   name="studio-camera"
-  alt="Una cámara recortada en círculo en el lienzo, con su configuración: Cámara predeterminada en 720p"
+  alt="Una cámara recortada en círculo en el lienzo, con su configuración"
 />
 
 Tokio enciende una cámara solo mientras está abierto el editor o un overlay que la muestra, y la apaga unos segundos después de que se cierra el último. Ocultar el elemento también apaga su cámara.
@@ -213,7 +200,7 @@ Si una cámara no puede iniciar, Tokio lo vuelve a intentar cada 5 segundos, y t
 - En Windows, activa **Permitir que las aplicaciones de escritorio accedan a la cámara** en **Configuración → Privacidad y seguridad → Cámara**.
 - En macOS, permite que Tokio la use cuando te lo pregunte, o después en **Configuración del Sistema → Privacidad y seguridad → Cámara**.
 
-El editor muestra la cámara directamente desde tu computadora, así que funciona con el servidor de overlays apagado. Tu stream la recibe a través del servidor.
+El editor muestra la cámara aunque el servidor de overlays esté apagado, pero tu stream lo necesita encendido.
 
 Otras computadoras de tu red no pueden abrir tu cámara: solo los overlays que sirve Tokio reciben su dirección, que cambia cada vez que se inicia el servidor de overlays.
 
@@ -221,30 +208,26 @@ Otras computadoras de tu red no pueden abrir tu cámara: solo los overlays que s
 
 ## Overlays dentro de otro
 
-Un elemento **Overlay** muestra otro overlay dentro de este: elígelo en **Overlay**. Recórtalo y redondea sus esquinas como una imagen. Si cambias el tamaño de uno recortado, su página se acomoda de nuevo al tamaño nuevo, sin ampliarse. La lista tiene tus overlays instalados, el **Temporizador**, **Encuestas y sorteos**, el **Overlay de juegos**, **Página web** y las alertas del perfil activo que muestran una imagen o un video.
+Un elemento **Overlay** muestra otro overlay dentro de este. Elígelo en **Overlay**: un overlay instalado, el **Temporizador**, **Encuestas y sorteos**, el **Overlay de juegos**, una [página web](#páginas-web) o una alerta del perfil activo que muestra una imagen o un video.
 
-Si tu overlay de juegos tiene más de una columna, cada columna también está en la lista (**Overlay de juegos, columna 2**, u **Overlay de juegos, fila 2** si es horizontal), para que puedas ponerlas por separado. **Overlay de juegos** las muestra todas en un solo recuadro.
+Recórtalo y redondea sus esquinas como una imagen. Si cambias el tamaño de uno recortado, su página se acomoda de nuevo al tamaño nuevo, sin ampliarse.
 
-Es el overlay de Minecraft. Los de Playrooms y Ball Picker van en tu app de streaming, cada uno como una fuente aparte.
+El **Overlay de juegos** es el de Minecraft. Si tiene más de una columna, cada una también está en la lista (**Overlay de juegos, columna 2**, o **fila 2** si es horizontal), para que puedas ponerlas por separado. Los overlays de los otros juegos van en tu app de streaming, cada uno como una fuente aparte.
 
-En tu stream, cada uno es el overlay real en su propia dirección, en vivo. Una alerta de otro perfil no muestra nada, y el editor la llama **Alerta eliminada**.
+Una alerta dentro de un overlay muestra su imagen o video cada vez que suena, uses o no el overlay propio de la alerta. Su sonido o mensaje suena como siempre, no desde este overlay; para que suenen sonidos en él, agrega un elemento [**Sonido**](#sonidos).
 
-Una alerta dentro de un overlay muestra la imagen o el video de la alerta cada vez que suena, uses o no el overlay propio de la alerta. El sonido o el mensaje hablado de la alerta suena como siempre, no desde este overlay; para que suenen sonidos en él, agrega un [sonido](#sonidos). Su **Cuándo** es uno de dos:
+La alerta decide cuándo aparece y por cuánto tiempo, así que no tiene activador ni espera, y su **Cuándo** es uno de dos:
 
 - **Siempre en pantalla**: la imagen o el video aparece y se va dentro de un recuadro que no se mueve.
-- **Aparece con la alerta**: el recuadro queda oculto hasta que aparece la imagen o el video, entra con su **Entrada** y sale con su **Salida** cuando termina.
+- **Aparece con la alerta**: el recuadro entra con su **Entrada** cuando aparece la imagen o el video, y sale con su **Salida** cuando termina.
 
-No tiene activador ni espera propios, porque la alerta decide cuándo y por cuánto tiempo. Si antes la pusiste a moverse, se queda en pantalla.
-
-Si quitas un overlay oficial que pusiste en un elemento, ese elemento no muestra nada hasta que lo instales de nuevo.
+Una alerta de otro perfil no muestra nada, y el editor la llama **Alerta eliminada**.
 
 ### Páginas web
 
-**Página web** muestra en tu overlay una página de internet, como un widget de otro servicio. Escribe su dirección en **URL de la página** y se ve en vivo en el editor y en tu stream.
+**Página web** muestra en vivo en tu overlay una página de internet, como un widget de otro servicio. Escribe su dirección en **URL de la página**.
 
-La página corre aislada. Puede ejecutar sus propios scripts y reproducir sonido, pero no puede abrir ventanas, salir de tu overlay, enviar formularios, descargar archivos ni usar tu cámara o tu micrófono, y no tiene acceso a Tokio.
-
-La dirección empieza con `http://` o `https://`. Las páginas de Tokio no van aquí: elígelas de la lista.
+La página puede ejecutar sus propios scripts y reproducir sonido. No puede abrir ventanas, salir de tu overlay, enviar formularios, descargar archivos, usar tu cámara o tu micrófono ni acceder a Tokio.
 
 Muchos sitios no dejan que otras páginas los muestren. En ese caso aparece **Este sitio no deja que otras páginas lo muestren.** debajo de **URL de la página**, y la página queda en blanco, también en tu stream: agrégala a tu app de streaming como una fuente de navegador aparte.
 
@@ -252,11 +235,7 @@ Muchos sitios no dejan que otras páginas los muestren. En ese caso aparece **Es
 
 Con el **Lienzo** en **Ambos**, un overlay tiene una vista vertical (1080 × 1920) y una horizontal (1920 × 1080). Cada elemento y cada grupo tiene su propia posición, tamaño, rotación, volteo y visibilidad en cada vista. Todo lo demás se comparte: los elementos, los activadores, los contadores y los sonidos.
 
-La segunda vista se arma a partir de la primera:
-
-- Los tamaños se mantienen, salvo que uno tenga que encogerse para caber.
-- Un elemento en el primer o el último tercio conserva su distancia a ese borde.
-- Uno en el tercio del medio conserva su centro en la misma proporción.
+La segunda vista se arma a partir de la primera: los elementos conservan su tamaño si caben, y quedan cerca del mismo borde o del centro.
 
 Cada fuente de navegador elige su vista con `?view=portrait` o `?view=landscape` después de la URL del overlay:
 
@@ -264,7 +243,7 @@ Cada fuente de navegador elige su vista con `?view=portrait` o `?view=landscape`
 http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
 ```
 
-La URL sin nada sigue mostrando la primera vista, así que tus fuentes actuales no cambian. La **Configuración del overlay** tiene una URL por vista, y la fila del overlay tiene un botón de copiar para cada una. Mira [el editor](/es/docs/features/overlay-studio-editor/#vertical-y-horizontal) para cambiar de vista.
+La URL sin nada muestra la primera vista, así que tus fuentes actuales no cambian. La **Configuración del overlay** tiene la URL de cada vista, y la fila del overlay, un botón de copiar para cada una. Para editar cada vista, mira [el editor](/es/docs/features/overlay-studio-editor/#vertical-y-horizontal).
 
 :::note
 Un Tokio más antiguo muestra la primera vista, y su próximo guardado del overlay borra la segunda.
@@ -272,18 +251,16 @@ Un Tokio más antiguo muestra la primera vista, y su próximo guardado del overl
 
 ## Probar
 
-El botón de la estrella fugaz, **Probar los elementos y grupos que reaccionan a eventos**, reproduce una vez cada elemento y grupo que reacciona, con valores de ejemplo, en el editor y en tu stream. También muestra la imagen o el video de cada alerta que pusiste dentro, solo en este overlay y sin el sonido de la alerta. Está desactivado mientras nada reacciona a eventos y no hay ninguna alerta dentro.
+El botón de la estrella fugaz, **Probar los elementos y grupos que reaccionan a eventos**, reproduce cada uno una vez, con valores de ejemplo, en el editor y en tu stream. También muestra la imagen o el video de cada alerta que pusiste dentro, solo en este overlay y sin el sonido de la alerta.
 
-**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo se reproduce con los elementos que reaccionan dentro de él. Un elemento de un grupo que aparece con un evento entra con la entrada del grupo. Está desactivado para un elemento que no espera ningún evento, salvo un sonido de la biblioteca o una alerta dentro, que se reproducen sea cual sea su **Cuándo**.
+**Probar**, en la configuración de un elemento o de un grupo, reproduce solo ese, después de su **Espera (s)**. Un grupo se reproduce con los elementos que reaccionan dentro de él, y un elemento de un grupo que aparece con un evento entra con la entrada del grupo.
 
-Los ejemplos vienen de las plataformas del perfil, así que los elementos de un mismo evento muestran al mismo espectador, y las filas de un top son de su plataforma. Los overlays que pusiste dentro no los reciben.
+Los ejemplos vienen de las plataformas del perfil activo. Los overlays que pusiste dentro no los reciben.
 
 ## Notas
 
 <details>
-<summary>Archivos eliminados y otros perfiles</summary>
-
-Si eliminas un archivo de la biblioteca multimedia, también sale de cada elemento que lo mostraba, y esos elementos quedan vacíos.
+<summary>Otros perfiles y plataformas</summary>
 
 El editor ofrece solo lo que envían las plataformas del perfil activo: los activadores, los números del LIVE y las metas, las listas y los emotes. Lo que un overlay ya tiene de otra plataforma se queda hasta que lo cambies.
 
@@ -293,28 +270,25 @@ El editor ofrece solo lo que envían las plataformas del perfil activo: los acti
 <summary>Cuándo una reacción espera o empieza de nuevo</summary>
 
 - Otro activador durante la **Espera** de un elemento cambia el evento que muestra, pero no reinicia la espera.
-- Si su activador llega otra vez mientras se muestra o sale, el evento nuevo espera su turno y entra con sus propios valores cuando el que está en pantalla haya salido.
 - Con **Me gusta**, la cuenta vuelve a empezar cuando te desconectas.
 - Si cambias la meta de **Meta alcanzada**, puede reaccionar otra vez en el mismo LIVE.
-- Con **Probar**, un elemento que aparece con un evento hace su entrada, sus segundos en pantalla y su salida, después de su espera, y luego vuelve al lienzo.
 
 </details>
 
 <details>
 <summary>Lo que muestra el editor</summary>
 
-- Los números del LIVE, los contadores, las listas y las barras de meta muestran ejemplos: cada contador marca 12 y toda barra se ve llena al 60 %.
-- Un overlay instalado muestra sus propios datos de ejemplo.
-- El temporizador y el overlay de juegos muestran las vistas previas de sus propias páginas, ajustadas al recuadro del elemento. Son aproximadas: revísalos en tu app de streaming.
+- Los números del LIVE, los contadores, las listas, las barras de meta y los overlays instalados muestran datos de ejemplo.
+- El temporizador y el overlay de juegos son aproximados: revísalos en tu app de streaming.
 - **Encuestas y sorteos** dibuja un ejemplo de la encuesta que configuraste, como en el stream.
-- El overlay de una alerta es un recuadro con el nombre de la alerta, porque solo muestra su imagen o video mientras la alerta suena. Con **Probar**, el recuadro muestra la imagen o el video, y un video se oye solo con **Sonido en el lienzo** activado.
-- Una página web se ve en vivo, sin sesión iniciada en ningún sitio, y reproduce su propio sonido aunque **Sonido en el lienzo** esté desactivado. Algunos sitios se ven en tu stream pero quedan en blanco aquí.
+- El overlay de una alerta es un recuadro con el nombre de la alerta. Con **Probar**, muestra la imagen o el video, y un video se oye solo con **Sonido en el lienzo** activado.
+- Una página web se ve en vivo, sin sesión iniciada en ningún sitio, y reproduce su sonido aunque **Sonido en el lienzo** esté desactivado. Algunos sitios se ven en tu stream pero quedan en blanco aquí.
 
 </details>
 
 <details>
 <summary>Un overlay que aparece dos veces comparte su configuración</summary>
 
-Un overlay que pones en dos elementos, o en dos overlays de Overlay Studio, tiene una sola configuración, igual que cuando lo agregas dos veces como fuente de navegador.
+Tiene una sola configuración dondequiera que lo pongas, igual que cuando lo agregas dos veces como fuente de navegador.
 
 </details>

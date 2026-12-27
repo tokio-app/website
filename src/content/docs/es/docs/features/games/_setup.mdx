@@ -15,7 +15,7 @@ import Screenshot from "../../../../../../components/Screenshot.astro";
 
 <Screenshot
   name={`${props.game}-setup`}
-  alt={`La página de ${props.name} antes de instalar su mod: el interruptor, todavía apagado, y al lado el botón Instalar y el que cambia la carpeta`}
+  alt={`La página de ${props.name}, con el botón Instalar al lado del interruptor`}
 />
 
 Tokio actualiza el mod solo mientras el juego está cerrado, a menos que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
@@ -35,7 +35,7 @@ Para instalarlo a mano, descarga <ModDownload game={props.game} />, descomprime 
 <details>
 <summary>Tokio en otra computadora</summary>
 
-El mod busca a Tokio en su misma computadora. Si está en otra, abre <code>{props.file}.ini</code> junto a <code>{props.exe}</code>, cambia `Address` a la dirección IP de esa computadora y vuelve a abrir el juego:
+Abre <code>{props.file}.ini</code> junto a <code>{props.exe}</code>, cambia `Address` a la dirección IP de la computadora de Tokio y vuelve a abrir el juego:
 
 ```ini
 [Tokio]

@@ -30,30 +30,30 @@ Una acción es un activador, como un regalo o un seguidor, y los pasos que ejecu
   alt="Una acción en PEAK: una Galaxy manda un tornado y luego sacude la cámara por 10 segundos"
 />
 
-Cada acción tiene su propio interruptor, y **Duplicar acción** pone una copia justo después. **Quitar acción** pregunta primero, y **Quitar paso** quita cada paso enseguida.
+**Quitar acción** pregunta primero, pero **Quitar paso** quita el paso enseguida.
 
 ### Activadores
 
 Los activadores funcionan como en las [alertas](/es/docs/features/alerts/#activadores), con lo que envían tus [plataformas](/es/docs/features/alerts/#plataformas), pero sin entradas, cofres, Cajas de Super Fan, cambios de canción, **Valor mínimo** ni **De**.
 
-| Activador    | Opciones                                                                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Regalo**   | Los regalos, y **Al terminar el combo** o **Cada regalo**, como en las [alertas de regalos](/es/docs/features/alerts/#alertas-de-regalos)  |
-| **Chat**     | Una palabra clave o frase que el mensaje debe tener                                                                                        |
-| **Me gusta** | Cada cuántos Me gusta, 100 al principio. Se suman los Me gusta de todos los espectadores, y la cuenta vuelve a cero cuando te desconectas. |
+| Activador    | Opciones                                                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Regalo**   | Los regalos, y **Al terminar el combo** o **Cada regalo**, como en las [alertas de regalos](/es/docs/features/alerts/#alertas-de-regalos) |
+| **Chat**     | Una palabra clave o frase que el mensaje debe tener                                                                                       |
+| **Me gusta** | Cada cuántos Me gusta. Se suman los Me gusta de todos los espectadores, y la cuenta vuelve a cero cuando te desconectas.                  |
 
 ### Cuándo se ejecutan las acciones
 
 Las acciones se ejecutan mientras su juego está activado en **Juegos** y conectado, y Tokio no está en [pausa](/es/docs/features/live-controls/#pausa), sin importar qué esté activado en **Inicio**. El interruptor de un juego es el mismo en todos los perfiles.
 
-Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acción espera su turno y se ejecuta en cuanto el juego pueda, sin importar cuánto tarde. La página de cada juego dice cuándo pasa eso.
+Si el juego todavía no puede recibir una acción, la acción espera su turno, sin importar cuánto tarde. La página de cada juego dice cuándo pasa eso.
 
 <details>
 <summary>Cómo esperan las acciones</summary>
 
-- Cada acción tiene su propia cola, y sus ejecuciones van de una en una. Una avalancha de un regalo no retrasa la acción de otro regalo.
+- Cada acción tiene su propia cola, donde sus ejecuciones van de una en una, así que una avalancha de un regalo no retrasa la acción de otro.
 - Cada ejecución de una acción de **Regalo** o de **Me gusta** se envía, por muchas que lleguen a la vez.
-- Las acciones de otros eventos guardan como máximo 100 ejecuciones en espera. Las que pasen de ahí se omiten hasta que el juego se ponga al día, así que un chat muy activo no las deja minutos atrasadas.
+- Las acciones de otros eventos guardan como máximo 100 ejecuciones en espera. Las que pasen de ahí se omiten hasta que el juego se ponga al día.
 - Si apagas una acción o su juego, quitas la acción, cambias de perfil, pausas Tokio o cierras el juego, las ejecuciones en espera se cancelan. Desconectarte del LIVE no las cancela.
 - En los juegos con un mod de Tokio, todo eso, y cerrar Tokio, también termina lo que sigue pasando en el juego, como el resto de una lluvia de pelotas.
 
@@ -62,16 +62,18 @@ Cada regalo cuenta: si el juego todavía no puede recibir una acción, la acció
 <details>
 <summary>Avisos</summary>
 
-- **… no está conectado, así que la acción “…” no se ejecutó.** Su activador llegó sin el juego conectado. Como mucho, una vez por minuto.
-- **Un paso de la acción “…” falló en …:** (un comando, en Minecraft) y luego la respuesta del juego. Como mucho, una vez cada 30 segundos por acción.
-- **La acción “…” tiene 100 ejecuciones en espera, así que las nuevas se omiten hasta que … se ponga al día.** Como mucho, una vez cada 30 segundos por acción.
+- **… no está conectado, así que la acción “…” no se ejecutó.** Su activador llegó sin el juego conectado.
+- **Un paso de la acción “…” falló en …:** (un comando, en Minecraft) y luego la respuesta del juego.
+- **La acción “…” tiene 100 ejecuciones en espera, así que las nuevas se omiten hasta que … se ponga al día.**
 - **Tokio no pudo esperar conexiones de …. Puede que el puerto … esté en uso.** Otro programa ocupaba el puerto cuando Tokio se inició: el 37892 para Minecraft, el 37893 para los demás juegos.
+
+El primero aparece como mucho una vez por minuto, y los dos siguientes una vez cada 30 segundos por acción.
 
 </details>
 
 ### Prueba
 
-Con el juego conectado, el botón de reproducir ejecuta la acción una vez con valores de ejemplo, de la plataforma del activador o de la primera plataforma del perfil que envía su evento. Las respuestas del juego aparecen debajo, con los fallos en rojo.
+Con el juego conectado, el botón de reproducir ejecuta la acción una vez con valores de ejemplo. Las respuestas del juego aparecen debajo:
 
 <Screenshot
   name="games-test"
@@ -86,7 +88,7 @@ Un overlay les muestra a los espectadores qué hace cada evento, con una imagen 
 
 <Screenshot
   name="games-preview"
-  alt="El overlay de juegos sobre un cielo de Minecraft: el ícono de seguir, una flecha y una cabeza de zombi, y luego una Rose, una flecha y un bloque de TNT"
+  alt="El overlay de juegos: un seguidor trae un zombi, y una Rose trae TNT"
 />
 
 <Steps>
@@ -97,24 +99,18 @@ Un overlay les muestra a los espectadores qué hace cada evento, con una imagen 
 
 </Steps>
 
-Lo configuras en la sección **Overlay** de la página del juego:
+Configúralo en la sección **Overlay** de esa misma página:
 
 <Screenshot
   name="games-overlay"
-  alt="La sección Overlay: su URL, una fila por acción, la vista previa y las opciones de apariencia"
+  alt="La sección Overlay, con una fila por acción y la vista previa"
 />
 
-Cada juego tiene su propia dirección, como la de Minecraft:
-
-```
-http://tokio-app.local:37891/games/minecraft/
-```
-
-Divídelo en hasta 4 **Columnas**, o **Filas** si es horizontal, para repartirlo por la pantalla. Cada una tiene su propia dirección en **URLs del overlay**, como `http://tokio-app.local:37891/games/minecraft/2/`, y ocupa toda su fuente de navegador, achicándose para caber.
+Divide el overlay en hasta 4 **Columnas**, o **Filas** si es horizontal, para repartirlo por la pantalla. Cada una tiene su propia dirección en **URLs del overlay**, como `http://tokio-app.local:37891/games/minecraft/2/`, y ocupa toda su fuente de navegador, achicándose para caber.
 
 ### Filas
 
-Cada acción tiene una fila, en el mismo orden que las acciones:
+Cada acción tiene una fila:
 
 - **Mostrar en el overlay** pone una acción en el overlay. La acción tiene que estar activada y tener una imagen o un nombre.
 - Haz clic en el cuadrado para elegir su imagen, y escribe sobre el texto del evento o el nombre para cambiarlos; borra uno para volver al original.
@@ -122,7 +118,7 @@ Cada acción tiene una fila, en el mismo orden que las acciones:
 
 ### Imágenes
 
-Tokio no puede incluir las imágenes de los juegos, así que tú agregas las tuyas: png, jpg, gif o webp, de hasta 50 MB. Haz clic en el cuadrado y luego en **Elegir archivos...** para agregar una o varias.
+Tokio no puede incluir las imágenes de los juegos, así que tú agregas las tuyas: png, jpg, gif o webp, de hasta 50 MB. Haz clic en el cuadrado de la acción y luego en **Elegir archivos...**.
 
 Todos los juegos y perfiles comparten la biblioteca, que está en la carpeta `games/minecraft` dentro de la [carpeta `.tokio`](/es/docs/features/profiles-and-settings/#tus-archivos) de tu carpeta de usuario. **Limpiar** le quita la imagen a una acción. Su botón de eliminar en el selector se la quita a todas las acciones y elimina el archivo.
 
@@ -132,19 +128,19 @@ Todos los juegos y perfiles comparten la biblioteca, que está en la carpeta `ga
 
 <Screenshot
   name="games-preview-sticker"
-  alt="El formato Sticker: una cabeza de zombi con el ícono de seguir en la esquina, y un bloque de TNT con una Rose en la esquina"
+  alt="El formato Sticker: el ícono del evento va en la esquina de cada imagen"
 />
 
 **Horizontal** pone las acciones una al lado de la otra, en una franja para la parte de arriba o de abajo del stream:
 
 <Screenshot
   name="games-preview-horizontal"
-  alt="El diseño Horizontal: el ícono de seguir, una flecha y una cabeza de zombi, y luego una Rose, una flecha y un bloque de TNT, en una sola línea"
+  alt="El diseño Horizontal: las mismas dos acciones en una sola línea"
 />
 
 | Opción                               | Qué hace                                                                                                                                                            |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Diseño**                           | **Vertical** muestra todas las acciones de arriba abajo, y **Horizontal** una al lado de la otra; **Una a la vez** cambia cada 3 segundos                           |
+| **Diseño**                           | **Vertical**, **Horizontal** o **Una a la vez**, que cambia cada 3 segundos                                                                                         |
 | **Cantidades**                       | El tamaño de los números en la esquina de las imágenes, la cantidad de una acción y la de los Me gusta: **Pequeñas**, **Medianas** o **Grandes**                    |
 | **Fuente**                           | Una fuente de tu computadora; la predeterminada es Archivo. [Instálala también donde está tu app de streaming](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido) |
 | **Texto**, **Destacado**, **Flecha** | Los colores de los textos, de la acción iluminada y de las flechas                                                                                                  |

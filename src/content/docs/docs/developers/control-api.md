@@ -3,7 +3,7 @@ title: Control API
 description: Skip songs, stop TTS, replay alerts and pause Tokio from a Stream Deck, Companion or a script.
 ---
 
-The [live controls](/docs/features/live-controls/) answer web requests, so any tool that can send one can press them: a Stream Deck plugin, Bitfocus Companion, Touch Portal or a script.
+The [live controls](/docs/features/live-controls/) answer web requests from a Stream Deck plugin, Bitfocus Companion, Touch Portal or a script.
 
 ## Set it up
 
@@ -35,11 +35,11 @@ From the computer running Tokio, send requests to `http://localhost:37891`. From
 }
 ```
 
-`live` is the @username of the LIVE Tokio is on, or `null`. `music` says whether a music player is connected, and `song` is the song it plays, or `null`. `canReplay` says whether **Replay last alert** has an alert to play. New fields may come later, so read the ones you need.
+`live` is the @username of the LIVE Tokio is on, or `null`. `music` says whether a music player is connected, and `song` is the song it plays, or `null`. `canReplay` says whether **Replay last alert** has an alert to play. New fields may come later.
 
 Every other request answers `{ "done": true, "paused": false }`: `paused` is the state after it, and `done` is `false` when there was nothing to do, such as no alert to replay yet, music not connected, or a pause that was already on.
 
-Without a body, `pause` switches between paused and not. Send `{ "paused": true }` or `{ "paused": false }` as JSON, with `Content-Type: application/json`, to set it whatever it was. Without that header, Tokio ignores the body and switches.
+Without a body, `pause` switches between paused and not. Send `{ "paused": true }` or `{ "paused": false }` as JSON, with `Content-Type: application/json`, to set it. Without that header, Tokio ignores the body and switches.
 
 ```sh
 curl -X POST http://localhost:37891/remote/api/pause \

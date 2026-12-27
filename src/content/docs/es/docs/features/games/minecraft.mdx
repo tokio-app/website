@@ -11,7 +11,7 @@ Los regalos, los seguidores y el chat generan criaturas, dan objetos, lanzan pel
 
 <Screenshot
   name="games-actions"
-  alt="La pestaña Bedrock de Acciones: una de Seguir que genera un Zombie con el nombre del espectador, y una de Regalo que ejecuta un comando say"
+  alt="La pestaña Bedrock de Acciones: una de Seguir que genera un Zombie, y una de Regalo que ejecuta un comando"
 />
 
 Tokio funciona con Bedrock Edition por sí solo, y con Java Edition a través del mod de Tokio. Los dos se conectan desde el chat del juego, un juego a la vez.
@@ -24,8 +24,6 @@ Tokio funciona con Bedrock Edition por sí solo, y con Java Edition a través de
 2. Conéctate desde el juego, en [Bedrock Edition](#bedrock-edition) o en [Java Edition](#java-edition).
 
 </Steps>
-
-Tokio solo escucha mientras el interruptor está activado.
 
 ## Bedrock Edition
 
@@ -54,13 +52,13 @@ El mod de Tokio, para Fabric, conecta los mundos de un jugador y los mundos LAN 
 <details>
 <summary>En un mundo LAN</summary>
 
-Las criaturas de Tokio nunca persiguen a otros jugadores, y sus explosiones, rayos, flechas, pociones y aliento de dragón no los lastiman. Solo tú ves los meteoritos y los láseres.
+Las criaturas de Tokio nunca persiguen a otros jugadores, y sus explosiones, rayos, flechas, pociones y aliento de dragón no los lastiman. Solo los vexes de un evocador y el rugido de un devastador pueden lastimarlos. Solo tú ves los meteoritos y los láseres.
 
 </details>
 
 ### Instala el mod
 
-Esto se hace una sola vez, para Minecraft Java **26.3**.
+El mod es para Minecraft Java **26.3**.
 
 <Steps>
 
@@ -99,8 +97,7 @@ Solo el anfitrión del mundo puede usarlos.
 
 - El juego no reconoce `/tokio`: revisa el perfil de Fabric y la carpeta `mods`.
 - **Couldn't connect to Tokio at …**: activa **Minecraft** y usa una dirección de **Juegos**.
-- **Otro juego se conectó a Tokio.**: otro juego tomó el lugar de este.
-- **Se desactivó Minecraft en Tokio.**: alguien apagó el interruptor en **Juegos**.
+- **Otro juego se conectó a Tokio.**: solo uno sigue conectado, el último.
 
 </details>
 
@@ -110,14 +107,13 @@ El mismo comando funciona desde un teléfono u otra computadora de tu red. Si ha
 
 ## Acciones
 
-Las [acciones](/es/docs/features/games/#acciones) funcionan como en todos los juegos, con una pestaña para cada edición: **Bedrock** y **Java**. Una acción se ejecuta y se prueba solo en un juego de su edición, y una nueva empieza como una de Seguir que genera un Zombie.
+Las [acciones](/es/docs/features/games/#acciones) funcionan como en todos los juegos, con una pestaña para cada edición: **Bedrock** y **Java**. Una acción se ejecuta y se prueba solo en un juego de su edición.
 
 Para ejecutar los mismos pasos en la otra edición, haz clic en **Duplicar acción** y cámbiale la edición a la copia.
 
 <details>
 <summary>Cambiar la edición de una acción</summary>
 
-- La acción se mueve a la otra pestaña.
 - Sus criaturas y objetos pasan a los de la otra edición, o a un Zombie o un Diamond si esa edición no tiene uno igual.
 - En Bedrock, **Meteorito** pasa a ser **Caída de TNT**, los láseres pasan a ser **Rayo**, y **Convertirse en criatura** y **Volver a la normalidad** se quitan.
 - Las ejecuciones que esperaban con su edición anterior se cancelan.
@@ -130,11 +126,11 @@ Sus pasos se ejecutan en orden, como tú y donde estés. Cada uno es uno de esto
 
 De 1 a 100 de una criatura, con un nombre opcional. La lista tiene todas las criaturas que el juego puede invocar, y además **Chicken Jockey**: un zombi bebé montado en una gallina, con el nombre en el zombi.
 
-Si son varias, aparecen de una en una, con un cuarto de segundo entre cada una. Así, 100 tardan unos 25 segundos, y las siguientes ejecuciones de la acción y **Probar** esperan a que terminen.
+Si son varias, aparecen con un cuarto de segundo entre cada una, así que 100 tardan unos 25 segundos. Las siguientes ejecuciones de la acción esperan a que terminen.
 
 Las criaturas que generas no se queman con la luz del día, y las hostiles van por ti.
 
-- En Java, el mod de Tokio se encarga de las dos cosas. Durante su primer segundo no atacan a nadie, así que un grupo no puede matarte apenas aparece.
+- En Java, no atacan a nadie durante su primer segundo.
 - En Bedrock, las que se quemarían reciben resistencia al fuego, y las hostiles te atacan cuando te ven.
 
 <details>
@@ -146,21 +142,19 @@ Las arañas de cueva aparecen enojadas. Los endermen, los piglins zombificados y
 
 ### Dar objeto
 
-De 1 a 100 de un objeto, de entre todos los que el juego puede dar. El objeto va a tu inventario, o cae a tus pies si está lleno.
+De 1 a 100 de cualquier objeto que el juego puede dar. Va a tu inventario, o cae a tus pies si está lleno.
 
-Marca **reemplazando los tuyos** y primero se van los que ya tienes de ese objeto, encantados o no, para que los regalos no te llenen el inventario.
+Marca **reemplazando los tuyos** y primero se van los que ya tienes de ese objeto, encantados o no.
 
 En Java, la armadura, las armas, las herramientas, los escudos, las elytras y las cañas de pescar tienen una casilla **con encantamientos**. Márcala y el objeto llega con los mejores encantamientos que puede tener, cada uno en su nivel más alto, y el paso los muestra debajo.
 
 <details>
 <summary>Qué encantamientos</summary>
 
-- Una espada de netherita lleva Filo V, Barrido III, Aspecto de fuego II, Empuje II, Saqueo III, Irrompibilidad III y Reparación.
 - Cuando dos no pueden ir juntos, el objeto lleva Protección (no Protección contra el fuego, contra explosiones ni contra proyectiles), Filo (no Castigo ni Perdición de los artrópodos), Densidad (no Fisura), Fortuna (no Toque de seda), Agilidad acuática (no Paso helado), Multidisparo (no Perforación), y Lealtad y Conductividad (no Propulsión acuática).
-- Un arco lleva Infinidad, que no puede ir con Reparación. Aun así necesita una flecha en tu inventario para disparar, así que quizá te convenga dar una con él.
+- Un arco lleva Infinidad, que no puede ir con Reparación. Aun así necesita una flecha en tu inventario para disparar.
 - Ningún objeto lleva maldiciones.
 - **Reemplazando los tuyos** en una pieza de armadura también se lleva la que tienes puesta, y la nueva va a tu inventario.
-- Las acciones de Bedrock no tienen la casilla **con encantamientos**: sus objetos llegan sin encantar.
 
 </details>
 
@@ -172,33 +166,33 @@ En Java, la armadura, las armas, las herramientas, los escudos, las elytras y la
 
 Un paso de **Peligro** intenta matarte o te estorba:
 
-| Peligro                      | Qué pasa                                                                                                                          |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Caída de TNT**             | Cae TNT encendida desde 10 bloques de altura, con una mecha de 0 a 30 segundos (4 al principio)                                   |
-| **Anillo de TNT**            | 8 TNT encendidas a tu alrededor, con la misma mecha                                                                               |
-| **Rayo**                     | Cae donde estás, de 1 a 100 veces                                                                                                 |
-| **Creeper cargado**          | Aparecen de 1 a 100 junto a ti, con un cuarto de segundo entre cada uno                                                           |
-| **Colmillos de evocador**    | Muerden desde debajo de ti, de 1 a 100 veces                                                                                      |
-| **Caída de yunque**          | Cae un yunque desde 20 bloques de altura                                                                                          |
-| **Daño instantáneo**         | Te quita 6 corazones                                                                                                              |
-| **Lanzar al cielo**          | Rompe los bloques que tienes encima y te lanza de 5 a 300 bloques hacia arriba (50 al principio) en 1 a 10 segundos, y luego caes |
-| **Lanzar + agua**            | Lo mismo, pero antes te da una cubeta con agua                                                                                    |
-| **Congelar**                 | No puedes caminar durante 1 a 120 segundos (10 al principio)                                                                      |
-| **Apagón**                   | Oscuridad durante 1 a 120 segundos (10 al principio)                                                                              |
-| **Mareo**                    | Tu pantalla se tambalea durante 1 a 120 segundos (10 al principio)                                                                |
-| **Dar la vuelta**            | Quedas mirando hacia el otro lado                                                                                                 |
-| **Teletransporte aleatorio** | A algún lugar dentro de 10 a 10,000 bloques (1,000 al principio)                                                                  |
-| **Trampa de telarañas**      | Las telarañas llenan el aire a tu alrededor y encima de ti                                                                        |
-| **Trampa de miel**           | Una caja de miel te encierra: caminas despacio y no puedes saltar                                                                 |
-| **Prisión de obsidiana**     | Una caja de obsidiana te encierra y tienes que cavar para salir                                                                   |
-| **Lago de lava**             | El suelo a tu alrededor se vuelve lava y te quedas sobre un bloque de obsidiana                                                   |
-| **Hoyo debajo**              | El suelo bajo tus pies se abre, tan hondo como elijas (10 bloques al principio, hasta 64)                                         |
-| **Vaciar el inventario**     | Pierdes todo lo que tienes en el inventario                                                                                       |
-| **Jefe al azar**             | Aparece junto a ti un Guardia (Warden), un Wither, un Devastador o un Evocador, elegido de nuevo cada vez                         |
-| **Meteorito**                | Caen del cielo de 1 a 100 rocas en llamas, la primera donde estás y las demás a tu alrededor                                      |
-| **Láser**                    | Un haz rojo te sigue durante 2 segundos, luego dispara y abre un hoyo donde se detuvo                                             |
-| **Súper láser**              | Cae la noche en tu pantalla, caen rayos a tu alrededor y abre un túnel de 64 bloques hacia abajo                                  |
-| **Súper duper láser**        | Un súper láser que antes atraviesa todo el suelo que tienes encima                                                                |
+| Peligro                      | Qué pasa                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Caída de TNT**             | Cae TNT encendida desde 10 bloques de altura, con una mecha de 0 a 30 segundos                                  |
+| **Anillo de TNT**            | 8 TNT encendidas a tu alrededor, con la misma mecha                                                             |
+| **Rayo**                     | Cae donde estás, de 1 a 100 veces                                                                               |
+| **Creeper cargado**          | Aparecen de 1 a 100 junto a ti, con un cuarto de segundo entre cada uno                                         |
+| **Colmillos de evocador**    | Muerden desde debajo de ti, de 1 a 100 veces                                                                    |
+| **Caída de yunque**          | Cae un yunque desde 20 bloques de altura                                                                        |
+| **Daño instantáneo**         | Te quita 6 corazones                                                                                            |
+| **Lanzar al cielo**          | Rompe los bloques que tienes encima y te lanza de 5 a 300 bloques hacia arriba en 1 a 10 segundos, y luego caes |
+| **Lanzar + agua**            | Lo mismo, pero antes te da una cubeta con agua                                                                  |
+| **Congelar**                 | No puedes caminar durante 1 a 120 segundos                                                                      |
+| **Apagón**                   | Oscuridad durante 1 a 120 segundos                                                                              |
+| **Mareo**                    | Tu pantalla se tambalea durante 1 a 120 segundos                                                                |
+| **Dar la vuelta**            | Quedas mirando hacia el otro lado                                                                               |
+| **Teletransporte aleatorio** | A algún lugar dentro de 10 a 10,000 bloques                                                                     |
+| **Trampa de telarañas**      | Las telarañas llenan el aire a tu alrededor y encima de ti                                                      |
+| **Trampa de miel**           | Una caja de miel te encierra: caminas despacio y no puedes saltar                                               |
+| **Prisión de obsidiana**     | Una caja de obsidiana te encierra y tienes que cavar para salir                                                 |
+| **Lago de lava**             | El suelo a tu alrededor se vuelve lava y te quedas sobre un bloque de obsidiana                                 |
+| **Hoyo debajo**              | El suelo bajo tus pies se abre, tan hondo como elijas, hasta 64 bloques                                         |
+| **Vaciar el inventario**     | Pierdes todo lo que tienes en el inventario                                                                     |
+| **Jefe al azar**             | Aparece junto a ti un Guardia (Warden), un Wither, un Devastador o un Evocador, elegido de nuevo cada vez       |
+| **Meteorito**                | Caen del cielo de 1 a 100 rocas en llamas, la primera donde estás y las demás a tu alrededor                    |
+| **Láser**                    | Un haz rojo te sigue durante 2 segundos, luego dispara y abre un hoyo donde se detuvo                           |
+| **Súper láser**              | Cae la noche en tu pantalla, caen rayos a tu alrededor y abre un túnel de unos 60 bloques hacia abajo           |
+| **Súper duper láser**        | Un súper láser que antes atraviesa todo el suelo que tienes encima                                              |
 
 Los últimos cuatro son solo de Java, del mod de Tokio. Sus explosiones rompen bloques y causan incendios como la TNT, salvo que la regla de juego `tnt_explodes` esté desactivada.
 
@@ -207,15 +201,12 @@ Los últimos cuatro son solo de Java, del mod de Tokio. Sus explosiones rompen b
 
 - La TNT de Bedrock solo tiene dos mechas: 4 s, o una al azar de 0.5 a 2 s cuando eliges 2 s o menos.
 - El yunque necesita aire 20 bloques más arriba, y se queda en el mundo después de caer.
-- Un lanzamiento tarda los segundos que elijas, así que con menos segundos va más rápido. Por encima de unos 190 bloques, 1 segundo es demasiado rápido y tarda un poco más.
+- Por encima de unos 190 bloques, un lanzamiento de 1 segundo tarda un poco más.
 - Un lanzamiento primero abre un hueco de 3×3 hasta donde sube, bedrock incluido, así que en el Nether atraviesas el techo. Los bloques que quita no sueltan nada. Cerca del tope del mundo, la parte de arriba no se puede abrir, y **Probar** la muestra como fallida.
-- La trampa de telarañas solo llena el aire, así que no rompe nada. Las cajas de miel y de obsidiana reemplazan los bloques donde van sus paredes, su piso y su techo, y dejan lo que hay adentro.
-- Para salir de la isla del lago de lava, salta el anillo de lava, de 2 bloques de ancho, o construye una salida. Si caes, te prendes fuego.
+- La trampa de telarañas solo llena el aire. Las cajas de miel y de obsidiana reemplazan los bloques donde van sus paredes, su piso y su techo, y dejan lo que hay adentro.
+- Para salir de la isla del lago de lava, salta el anillo de lava, de 2 bloques de ancho, o construye una salida.
 - El hoyo nunca rompe el bedrock del fondo del mundo: tan cerca de él, no cava nada. En el End, un hoyo lo bastante hondo atraviesa la isla.
-- Con **Cada regalo**, cada regalo de un combo trae su propio jefe al azar.
-- En un mundo LAN, los vexes de un evocador y el rugido de un devastador también pueden alcanzar a otros jugadores.
 - Un meteorito cae en el suelo debajo de ti aunque estés volando, y tienes 2 segundos para quitarte de ahí.
-- La noche de un súper láser solo se ve en tu pantalla: la hora del mundo no cambia.
 - Las partículas de los meteoritos y los láseres siguen tu ajuste de **Partículas** en Minecraft: menos con **Disminuidas**, ninguna con **Mínimas**.
 
 </details>
@@ -224,16 +215,16 @@ Los últimos cuatro son solo de Java, del mod de Tokio. Sus explosiones rompen b
 
 Un paso de **Ayuda** te ayuda a sobrevivir:
 
-- **Armadura de netherita**: un set completo, puesto de una vez. Pierdes la armadura que llevabas. En Java, marca **con encantamientos** y cada pieza lleva los mejores encantamientos que puede tener, como en **Dar objeto**.
-- **Kit de netherita**: la misma armadura, más una espada, un pico y un hacha de netherita, un arco y 64 flechas. En Java todo lleva los mejores encantamientos, el arco con Infinidad. Marca **reemplazando los tuyos** para que más kits no te llenen el inventario.
+- **Armadura de netherita**: un set completo, puesto de una vez. Pierdes la armadura que llevabas. En Java puede venir **con encantamientos**, como en [Dar objeto](#dar-objeto).
+- **Kit de netherita**: la misma armadura, más una espada, un pico y un hacha de netherita, un arco y 64 flechas. En Java todo viene encantado. Marca **reemplazando los tuyos** para que más kits no te llenen el inventario.
 - **Curación completa**: te llena la salud y el hambre.
-- **Regeneración** II, **Absorción** IV, **Resistencia** IV, **Resistencia al fuego**, **Velocidad** II, **Impulso en salto** II, **Fuerza** II, **Caída lenta**, **Respiración acuática**, **Visión nocturna** e **Invisibilidad**: durante 1 a 600 segundos (30 al principio).
+- **Regeneración** II, **Absorción** IV, **Resistencia** IV, **Resistencia al fuego**, **Velocidad** II, **Impulso en salto** II, **Fuerza** II, **Caída lenta**, **Respiración acuática**, **Visión nocturna** e **Invisibilidad**: durante 1 a 600 segundos.
 
 ### Convertirse en criatura
 
 Solo en Java, gracias al mod de Tokio. Te conviertes en cualquier criatura viva, jefes incluidos, con su tamaño, su salud, su daño, su armadura y su salto, y en tercera persona te ves como la criatura.
 
-En **Cuánto tiempo**, elige **hasta volver a la normalidad**, que termina con un paso **Volver a la normalidad**, o **durante** 1 a 600 segundos (30 al principio).
+En **Cuánto tiempo**, elige **hasta volver a la normalidad**, que termina con un paso **Volver a la normalidad**, o **durante** 1 a 600 segundos.
 
 Si cierras el mundo, vuelves a la normalidad. Si mueres, reapareces como la criatura por el tiempo que te quedaba.
 
@@ -242,7 +233,7 @@ Los invitados de tu mundo LAN necesitan el mod para ver la criatura.
 <details>
 <summary>Varias conversiones, y cómo se juega la criatura</summary>
 
-- Mientras dura una con tiempo fijo, un nuevo **Convertirse en criatura** espera a que se acabe ese tiempo y luego empieza con sus propios segundos. Van en el orden en que llegaron.
+- Mientras dura una con tiempo fijo, un nuevo **Convertirse en criatura** espera a que se acabe ese tiempo.
 - Una criatura sin segundos le cede el lugar a la siguiente enseguida, y **Volver a la normalidad** también descarta las que esperaban.
 - Conservas la misma parte de tus corazones: con la mitad de tu salud de jugador, tienes la mitad de los 100 de un Iron Golem.
 
@@ -252,7 +243,7 @@ Mientras eres la criatura:
 - Las criaturas voladoras despegan enseguida y vuelan como en el modo creativo: los ghasts y los blazes más despacio, y los phantoms, los vexes y el Ender Dragon más rápido.
 - Las criaturas acuáticas respiran bajo el agua, y los peces se ahogan en tierra.
 - Las criaturas resistentes al fuego no se queman, los zombis y los esqueletos se prenden fuego al sol, los endermen y los blazes se lastiman con el agua, y las arañas trepan paredes.
-- Haces los sonidos de la criatura al recibir daño, al morir, al caminar y cuando está quieta.
+- Haces los sonidos de la criatura.
 - El Ender Dragon destruye lo que atraviesa volando, salvo que la regla de juego `mob_griefing` esté desactivada.
 
 </details>
@@ -301,11 +292,9 @@ say {username} sent {count} {gift}!
 
 Escríbelo para la edición de la acción, porque algunos comandos cambian de una a otra. Si la criatura o el objeto no existe, no se ejecuta nada.
 
-Puede usar las [variables](#variables) de la acción.
-
 ### Variables
 
-El nombre de una criatura y los comandos pueden usarlas. Haz clic en una para agregarla.
+El nombre de una criatura y los comandos pueden usarlas.
 
 | Variable                 | Activadores                                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------- |

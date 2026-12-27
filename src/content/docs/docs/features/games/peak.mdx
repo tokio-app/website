@@ -4,6 +4,7 @@ description: Connect PEAK, so gifts, follows and chat poison your scout, send be
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [PEAK](https://store.steampowered.com/app/3527290/), gifts and chat poison your scout, send bees and a tornado after you, or hand you a jetpack mid-climb.
@@ -23,30 +24,31 @@ PEAK connects through its Tokio mod, on Windows only. It runs next to BepInEx, a
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these. Some take an amount: a count, seconds or a percentage of a full stamina bar.
+<Actions />
 
-Sent again, a timed one adds its seconds. The screen says who sent each one, with what and what it did, like **Ana (Rose): Poison 20 %**, and anything timed has a line on the right with the seconds it has left. Only you see them.
+Only you see those messages. Percentages are of a full stamina bar.
 
 ### Your scout
 
-| Action                                                                      | What it does                                                         |
-| --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| **Trip**                                                                    | You fall over for a moment                                           |
-| **Launch into the air**                                                     | Straight up. Landing takes 30 % of your stamina bar at most          |
-| **Balloons**                                                                | Ties up to 10 balloons to you                                        |
-| **Low gravity**                                                             | For some seconds                                                     |
-| **Move faster**, **Move slower**                                            | Twice as fast, or half as fast, for some seconds                     |
-| **Reversed keys**                                                           | Forward is back and left is right on your keyboard, for some seconds |
-| **View upside down**, **Tunnel vision**, **Go blind**, **Shake the camera** | For some seconds                                                     |
-| **Turn into a skeleton**                                                    | For some seconds, as the Book of Bones does                          |
+| Action                                                                                       | What it does                                            |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Trip**                                                                                     | You fall over for a moment                              |
+| **Launch into the air**                                                                      | Straight up. Landing takes 30 % at most                 |
+| **Balloons**                                                                                 | Up to 10, tied to you                                   |
+| **Move faster**, **Move slower**                                                             | Twice as fast, or half as fast                          |
+| **Reversed keys**                                                                            | Forward is back and left is right, on the keyboard only |
+| **Low gravity**, **View upside down**, **Tunnel vision**, **Go blind**, **Shake the camera** | Timed                                                   |
+| **Turn into a skeleton**                                                                     | Timed, as the Book of Bones does                        |
+
+**Shake the camera** doesn't add up: sent again, it shakes along with the one that runs.
 
 ### Life and stamina
 
 | Action                               | What it does                                                                             |
 | ------------------------------------ | ---------------------------------------------------------------------------------------- |
 | **Heal**                             | Clears every status but **Curse** and **Turn to stone**, and takes the thorns out        |
-| **Bonus stamina**                    | Up to 100 % of the bar                                                                   |
-| **Infinite stamina**, **Invincible** | For some seconds                                                                         |
+| **Bonus stamina**                    | Up to 100 %                                                                              |
+| **Infinite stamina**, **Invincible** | Timed                                                                                    |
 | **Extra life**                       | Plants a checkpoint flag where you stand. Your next death brings you back to it          |
 | **Revive**                           | Wakes you if you passed out. If you died, it brings you back while a friend still climbs |
 | **Drain stamina**                    | Uses up all of it, the bonus too. If you're climbing, you let go                         |
@@ -59,12 +61,12 @@ Sent again, a timed one adds its seconds. The screen says who sent each one, wit
 
 | Action                                                                             | What it does                                                                             |
 | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **Poison**, **Cold**, **Heat**, **Sleepiness**, **Hunger**, **Injury**, **Spores** | Each fills up to 100 % of your stamina bar. A full bar makes you pass out                |
+| **Poison**, **Cold**, **Heat**, **Sleepiness**, **Hunger**, **Injury**, **Spores** | Each fills up to 100 %. A full bar makes you pass out                                    |
 | **Curse**, **Turn to stone**                                                       | The same, but they last                                                                  |
 | **Thorns**                                                                         | Up to 20, to be pulled out                                                               |
 | **Spider web**                                                                     | You have to struggle out of it                                                           |
 | **Random statuses**                                                                | Clears yours, then fills about half the bar with random ones, as Pandora's Lunchbox does |
-| **Hide the stamina bar**                                                           | For some seconds                                                                         |
+| **Hide the stamina bar**                                                           | Timed                                                                                    |
 
 ### Items
 
@@ -82,27 +84,33 @@ An item goes to your hands, or to the ground when every slot is taken.
 
 ### Creatures and traps
 
-| Action                        | What it does                                          |
-| ----------------------------- | ----------------------------------------------------- |
-| **Swarms of bees**            | Up to 10. They leave when they lose sight of everyone |
-| **Scorpions**, **Beetles**    | Up to 10, after you                                   |
-| **Zombies**                   | Up to 10, after you for two minutes                   |
-| **Tumbleweeds**               | Up to 10, thrown at you                               |
-| **Tornado**                   | Follows you for up to two minutes                     |
-| **The Scoutmaster hunts you** | For some seconds, as when his bugle calls him         |
-| **Banana peels**              | Up to 10, right ahead of you                          |
-| **Lit dynamite**              | Up to 10 sticks around you                            |
+Where a step takes a number, it's up to 10.
+
+| Action                        | What it does                                |
+| ----------------------------- | ------------------------------------------- |
+| **Swarms of bees**            | They leave when they lose sight of everyone |
+| **Scorpions**, **Beetles**    | After you                                   |
+| **Zombies**                   | After you for two minutes                   |
+| **Tumbleweeds**               | Thrown at you                               |
+| **Tornado**                   | Follows you for up to two minutes           |
+| **The Scoutmaster hunts you** | Timed, as when his bugle calls him          |
+| **Banana peels**              | Right ahead of you                          |
+| **Lit dynamite**              | Around you                                  |
+
+Sent again, **The Scoutmaster hunts you** starts his time over.
 
 ### The island
 
 These work only when you host, as you do when you play alone.
 
-| Action                     | What it does                                                           |
-| -------------------------- | ---------------------------------------------------------------------- |
-| **Storm**                  | The area's own, for some seconds. It does nothing where there are none |
-| **Nightfall**, **Sunrise** | Moves the time to just after dusk or dawn                              |
-| **The fog rises**          | Right away                                                             |
-| **Skip to the next area**  | Takes everyone to the next campfire, as far as the Kiln                |
+| Action                     | What it does                                            |
+| -------------------------- | ------------------------------------------------------- |
+| **Storm**                  | The area's own, timed                                   |
+| **Nightfall**, **Sunrise** | Moves the time to just after dusk or dawn               |
+| **The fog rises**          | Right away                                              |
+| **Skip to the next area**  | Takes everyone to the next campfire, as far as the Kiln |
+
+**Storm** waits until you're in the part of the area that has them. Where there are none, it does nothing.
 
 </div>
 
@@ -127,7 +135,7 @@ Actions [wait their turn](/docs/features/games/#when-actions-run) while:
 - a friend carries you, you're warping, or you're still waking up on the beach
 - the game is paused
 
-Statuses also wait until **Invincible** ends. At the main menu, the airport and the end screen, actions don't run.
+Statuses other than **Curse** and **Turn to stone** also wait until **Invincible** ends. At the main menu, the airport and the end screen, actions don't run.
 
 ## Overlay
 

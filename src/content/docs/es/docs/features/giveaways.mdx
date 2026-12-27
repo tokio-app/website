@@ -10,7 +10,7 @@ Un sorteo en tu stream: tus espectadores participan escribiendo una palabra en e
 
 <Screenshot
   name="giveaways-running"
-  alt="Un sorteo en curso en Herramientas → Encuestas y sorteos: eliminaciones por una camiseta firmada con 11 participantes que quedan, los controles y los dos ganadores"
+  alt="Un sorteo en Herramientas → Encuestas y sorteos, con sus controles y dos ganadores"
 />
 
 <Steps>
@@ -38,49 +38,49 @@ Participar siempre es gratis: los regalos y los pagos nunca suman participacione
 | **Cerrar inscripciones** | Deja de aceptar participantes.                                                                              |
 | **Sortear ganadores**    | Cierra las inscripciones si están abiertas, elige a los ganadores al azar y muestra el sorteo en el stream. |
 | **Cancelar**             | Quita el sorteo. Cuando ya se sorteó, se llama **Ocultar**.                                                 |
-| **Volver a sortear**     | Junto a cada ganador, ya sorteado: lo reemplaza por alguien que no ganó este sorteo, también en el stream.  |
+| **Volver a sortear**     | Junto a cada ganador sorteado: lo reemplaza por alguien que no ganó este sorteo, también en el stream.      |
 
-Una participación es la palabra sola en un mensaje, en mayúsculas o minúsculas, también en ancho completo, y cuenta una vez por espectador mientras las inscripciones están abiertas. Si participaron menos personas que ganadores, ganan todos los que participaron.
+Una participación es la palabra sola en un mensaje, en mayúsculas o minúsculas, también en ancho completo, y cuenta una vez por espectador. Si hay menos participantes que ganadores, ganan todos los que participaron.
 
 ## Configuración
 
 <Screenshot
   name="giveaways-setup"
-  alt="Configuración: el premio, la palabra para participar, quién puede participar, Los ganadores anteriores no participan, el tiempo para inscribirse, Sortear al acabar el tiempo, dos ganadores, las instrucciones y Mostrar quién participa"
+  alt="La Configuración del sorteo: el premio, la palabra, quién puede participar, el tiempo y los ganadores"
 />
 
-- **Quién puede participar** acepta solo a los espectadores con alguno de los roles que marques. Sin marcar ninguno, puede participar cualquiera.
+- **Quién puede participar** limita el sorteo a los roles que marques. Sin marcar ninguno, puede participar cualquiera.
 - **Los ganadores anteriores no participan** deja fuera a todos los de [Ganadores anteriores](#ganadores-anteriores).
-- **Tiempo para inscribirse** es cuánto quedan abiertas las inscripciones, o marca **Hasta que las cierre**. Con un tiempo, **Sortear al acabar el tiempo** sortea apenas se acaba.
+- **Tiempo para inscribirse** es cuánto quedan abiertas las inscripciones, o marca **Hasta que las cierre**. **Sortear al acabar el tiempo** hace entonces el sorteo por su cuenta.
 - **Ganadores** va de 1 a 10.
-- **Instrucciones** es lo que se muestra junto a la palabra. Déjala vacía para "para participar", escribe la tuya o marca **Ocultarlas**.
-- **Mostrar quién participa** muestra a los tres últimos participantes debajo de la palabra. Tokio no puede responder en el chat, así que así ven tus espectadores que su participación contó.
+- **Instrucciones** se muestra junto a la palabra. Déjalas vacías para que diga "para participar", o marca **Ocultarlas**.
+- **Mostrar quién participa** muestra a los tres últimos participantes debajo de la palabra, para que vean que su participación contó. Tokio no puede responder en el chat.
 
 ## El sorteo
 
 <Screenshot
   name="giveaways-draw"
-  alt="El sorteo: Nombres que pasan, Una ruleta con los participantes o Eliminaciones, la duración del sorteo y el resultado"
+  alt="El sorteo: sus tres estilos, la duración y el resultado"
 />
 
-| Estilo                               | Lo que ven tus espectadores                                                                                                                                                                             |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Nombres que pasan**                | Los nombres pasan en el lugar de cada ganador, van más lento y se detienen en el ganador.                                                                                                               |
-| **Una ruleta con los participantes** | Una ruleta con los participantes gira y cae en un ganador, y luego se muestran todos los ganadores.                                                                                                     |
-| **Eliminaciones**                    | Los participantes se tachan uno por uno, rápido al principio y más lento al final, hasta que solo quedan los ganadores. Los nombres tachados quedan en su lugar, así cada espectador encuentra el suyo. |
+| Estilo                               | Lo que ven tus espectadores                                                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Nombres que pasan**                | Los nombres pasan en el lugar de cada ganador y se detienen en él.                                                                                           |
+| **Una ruleta con los participantes** | Una ruleta con los participantes gira y cae en un ganador, y luego se muestran todos los ganadores.                                                          |
+| **Eliminaciones**                    | Los participantes se tachan uno por uno hasta que solo quedan los ganadores. Los nombres tachados quedan en su lugar, así cada espectador encuentra el suyo. |
 
 - Un sorteo muestra hasta 24 participantes. Si participaron más, las eliminaciones primero cuentan hacia atrás cuántos quedan, hasta 24.
 - **Duración del sorteo** es cuánto dura el sorteo, de 3 a 60 segundos.
-- **Resultado** es cuánto quedan los ganadores en el stream después del sorteo, o marca **Hasta que lo oculte**.
+- **Resultado** es cuánto quedan los ganadores en el stream, o marca **Hasta que lo oculte**.
 
 ## Ganadores anteriores
 
-Cada ganador queda en **Ganadores anteriores** con el premio y cuándo ganó, del más reciente al más antiguo, hasta 500 por perfil. Si vuelves a sortear, el nuevo ganador también toma ahí el lugar del anterior. **Borrar ganadores**, el botón de la papelera, los borra todos después de preguntar.
+Cada ganador queda en **Ganadores anteriores** con el premio y cuándo ganó, del más reciente al más antiguo, hasta 500 por perfil. Si vuelves a sortear, el nuevo ganador también toma ahí el lugar del anterior. El botón de la papelera, **Borrar ganadores**, los borra todos.
 
 ## En el stream
 
-El sorteo se muestra en el overlay de encuestas, junto a una encuesta y la ruleta cuando están en curso. Su tarjeta muestra el premio, la palabra, el tiempo que queda para inscribirse y cuántos participan, y luego el sorteo y quién ganó. **Aspecto** define sus colores, su tamaño y qué muestra: mira [En el stream](/es/docs/features/polls/#en-el-stream) en Encuestas.
+La tarjeta del sorteo muestra el premio, la palabra, el tiempo que queda para inscribirse y cuántos participan, y luego el sorteo y quién ganó. Comparte su overlay y su **Aspecto** con las encuestas y la ruleta: mira [En el stream](/es/docs/features/polls/#en-el-stream) en Encuestas.
 
 ## Perfiles y reinicios
 
-Cada perfil tiene su propia configuración y sus ganadores anteriores. Un sorteo en curso vive solo en Tokio, así que cambiar de perfil o cerrar Tokio lo quita; los ganadores ya sorteados quedan en **Ganadores anteriores**. **Pausar todo** no lo detiene.
+Cada perfil tiene su propia configuración y sus ganadores anteriores. Cambiar de perfil o cerrar Tokio quita un sorteo en curso, y los ganadores ya sorteados quedan en **Ganadores anteriores**. **Pausar todo** no lo detiene.

@@ -4,6 +4,7 @@ description: Conecta Shred a Billion para que los regalos, los seguidores y el c
 ---
 
 import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 En [SHRED A BILLION](https://store.steampowered.com/app/5472080/), los regalos y el chat hacen llover dinero en tu bóveda, lo mandan a la trituradora y activan o desactivan tus herramientas.
@@ -32,9 +33,7 @@ Los regalos cambian tu partida, y el juego la guarda. Transmite en un espacio de
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
-
-El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón 10 s**. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda.
+<Actions />
 
 ### Dinero
 
@@ -61,7 +60,7 @@ La pala, la aspiradora, el jetpack y los drones tienen las mismas cuatro accione
 
 ### Ventajas
 
-Duran los segundos que elijas, menos **Billete potenciador**.
+Todas menos **Billete potenciador** duran unos segundos.
 
 | Acción                  | Qué hace                                                                  |
 | ----------------------- | ------------------------------------------------------------------------- |
@@ -79,19 +78,19 @@ Duran los segundos que elijas, menos **Billete potenciador**.
 
 ### Eventos de la bóveda
 
-Son los del juego, y van de uno en uno.
+Son los del juego. Los tres primeros duran unos segundos.
 
 | Acción                         | Qué hace                                                          |
 | ------------------------------ | ----------------------------------------------------------------- |
-| **Trituradora a toda máquina** | Todo lo que trituras vale más, por unos segundos                  |
-| **Minuto dorado**              | Cada billete que recoges paga el doble, por unos segundos         |
-| **Oferta relámpago**           | Las mejoras cuestan menos, por unos segundos                      |
+| **Trituradora a toda máquina** | Todo lo que trituras vale más                                     |
+| **Minuto dorado**              | Cada billete que recoges paga el doble                            |
+| **Oferta relámpago**           | Las mejoras cuestan menos                                         |
 | **Pallet dorado**              | Aparece uno cerca, para que lo agarres                            |
 | **Caja del premio mayor**      | Aparece una cerca. Llévala a la trituradora antes de que se hunda |
 
 ### Complicaciones
 
-Todas menos **Herramienta al azar** duran los segundos que elijas.
+Todas menos **Herramienta al azar** duran unos segundos.
 
 | Acción                                         | Qué hace                                                           |
 | ---------------------------------------------- | ------------------------------------------------------------------ |
@@ -109,14 +108,16 @@ Todas menos **Herramienta al azar** duran los segundos que elijas.
 
 ### Tú y la vista
 
-| Acción                                                                | Qué hace                                                       |
-| --------------------------------------------------------------------- | -------------------------------------------------------------- |
-| **Lanzar por los aires**, **Empujar**                                 | Hacia arriba, o hacia un lado al azar                          |
-| **Dar una vuelta**                                                    | Un giro completo                                               |
-| **Teletransportar**                                                   | A otro lugar sobre el dinero                                   |
-| **Volver al inicio**                                                  | A la plataforma                                                |
-| **Vista de cabeza**, **Visión de túnel**, **Marearse**, **Terremoto** | Por unos segundos                                              |
-| **Apagón**                                                            | Niebla negra: no ves nada a más de 5 metros, por unos segundos |
+Las de las dos últimas filas duran unos segundos.
+
+| Acción                                                                | Qué hace                                       |
+| --------------------------------------------------------------------- | ---------------------------------------------- |
+| **Lanzar por los aires**, **Empujar**                                 | Hacia arriba, o hacia un lado al azar          |
+| **Dar una vuelta**                                                    | Un giro completo                               |
+| **Teletransportar**                                                   | A otro lugar sobre el dinero                   |
+| **Volver al inicio**                                                  | A la plataforma                                |
+| **Vista de cabeza**, **Visión de túnel**, **Marearse**, **Terremoto** | Voltean, estrechan, mecen o sacuden lo que ves |
+| **Apagón**                                                            | Niebla negra: no ves nada a más de 5 metros    |
 
 </div>
 
@@ -132,11 +133,11 @@ La bóveda tiene mil millones de billetes, y el mod solo los mueve.
 
 La primera acción que ayuda saca tu partida de la clasificación del juego para siempre. Son **Dinero a la trituradora**, **Llenar la bolsa**, **Bono de dinero**, **Puntos de habilidad**, **Niveles**, todas las [ventajas](#ventajas), los [eventos de la bóveda](#eventos-de-la-bóveda) y cualquier herramienta que te dé un espectador.
 
-Las demás no, y ninguna toca tus logros.
+Ninguna acción toca tus logros.
 
 ## En cooperativo
 
-Solo el juego del anfitrión tiene la bóveda. Si entras a la partida de alguien más, las acciones no pueden mover su dinero ni empezar sus eventos.
+Si entras a la partida de alguien más, las acciones no pueden mover el dinero de la bóveda ni empezar sus eventos.
 
 ## Cuando el juego está ocupado
 

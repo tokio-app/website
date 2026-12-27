@@ -4,6 +4,7 @@ description: Connect Playrooms, so gifts, follows and chat drop balls on your sh
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [Playrooms](https://store.steampowered.com/app/5037510/), gifts and chat drop balls on your shift, play with the clock and set the creature on you.
@@ -28,21 +29,23 @@ Playrooms connects through its Tokio mod, on Windows only.
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. They run during a shift, not at the main menu. Sent again, a timed one adds its seconds.
+<Actions />
 
-The game says who sent it, with what and what it did, like **Ana (Rose): Drink coffee**. Anything timed also has a line on the right of the screen, with the seconds it has left.
+They run during a shift, not at the main menu.
 
 ### Balls
 
-| Action                                            | What it does                     |
-| ------------------------------------------------- | -------------------------------- |
-| **Rain balls**                                    | Drops balls where you're looking |
-| **Rain balls all around**                         | Drops balls all around you       |
-| **Rain rainbow balls**                            | Drops rainbow balls              |
-| **Ball burst**                                    | Balls burst out from you         |
-| **Clean up balls**, **Clean up balls all around** | Sends balls into the pits        |
+| Action                                            | What it does                                  |
+| ------------------------------------------------- | --------------------------------------------- |
+| **Rain balls**                                    | Where you're looking                          |
+| **Rain balls all around**                         | All around you                                |
+| **Rain rainbow balls**                            | The same as **Rain balls**, in rainbow colors |
+| **Ball burst**                                    | They burst out from you                       |
+| **Clean up balls**, **Clean up balls all around** | Sends them into the pits                      |
 
-A rain drops 200 balls a second, up to 10,000, and a burst has up to 1,000. At most 1,000 of them lie around: the oldest make room for new ones, and fall again once you've picked up half. A big number at the top says how many you still have to pick up, like **1,497 Balls**. A rain ends early if you die, pause Tokio or turn off one of Playrooms' actions.
+A rain drops 200 balls a second, up to 10,000, and a burst has up to 1,000. A rain ends early if you die.
+
+At most 1,000 balls lie around: the oldest make room for new ones, and fall again once you've picked up half. The number at the top counts all you still have to pick up.
 
 ### Tools
 
@@ -54,11 +57,13 @@ Viewers can hand you a tool you haven't bought, or take one away:
 
 The hand vacuum, the flashlight and the scanner have the same four actions. Then you have what you bought.
 
-| Action            | What it does                                                           |
-| ----------------- | ---------------------------------------------------------------------- |
-| **Jam the tools** | You can't pick anything up for some seconds                            |
-| **Bare hands**    | Takes your tools away for some seconds, and gives them back at the end |
-| **Random tool**   | Puts another of your tools in your hands                               |
+| Action            | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| **Jam the tools** | You can't pick anything up                            |
+| **Bare hands**    | Takes your tools away, and gives them back at the end |
+| **Random tool**   | Puts another of your tools in your hands              |
+
+**Jam the tools** and **Bare hands** are timed.
 
 ### The clock
 
@@ -70,15 +75,13 @@ The hand vacuum, the flashlight and the scanner have the same four actions. Then
 | **Blackout**        | Turns the lights off                                                 |
 | **Restart the day** | Starts the day over, or a new one if it's night                      |
 
-Night still comes when the day's clock runs out. No action makes it fall sooner.
-
 ### The creature
 
 | Action                            | What it does                                                            |
 | --------------------------------- | ----------------------------------------------------------------------- |
 | **Creature turns harmless**       | Until **Creature turns dangerous** or the shift ends                    |
 | **Creature turns dangerous**      | Ends **Creature turns harmless**                                        |
-| **Creature leaves for the night** | Sends the creature away for the night                                   |
+| **Creature leaves for the night** | It stops hunting you                                                    |
 | **Creature jumpscare**            | The creature's scare without the death, about 5 seconds                 |
 | **Creature kills you**            | The game's real death. In Hardcore it ends the run and deletes the save |
 
@@ -88,6 +91,8 @@ Night still comes when the day's clock runs out. No action makes it fall sooner.
 | ------------------------------------------------------------------- | -------------------------------- |
 | **Drink coffee**                                                    | The coffee machine's boost, 60 s |
 | **Eat an apple**, **Eat a banana**, **Eat a lemon**, **Eat a pear** | A fruit's boost, 90 s            |
+
+The same food again starts its boost over.
 
 ### The game's own effects
 
@@ -114,9 +119,7 @@ Actions [wait their turn](/docs/features/games/#when-actions-run) while:
 - the next shift loads
 - the day's banner shows or the day changes
 
-A rain also waits while 10,000 balls are still to fall.
-
-A jumpscare or a kill also waits for a jumpscare that's playing, so several play one after another. A kill sent while you're dying kills you again after you respawn.
+A rain also waits while 10,000 balls are still to fall, and a jumpscare or a kill until the jumpscare that's playing ends.
 
 ## Overlay
 

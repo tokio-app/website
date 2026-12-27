@@ -22,13 +22,14 @@ Tokio ofrece sus overlays como páginas web, y tu app de streaming los muestra s
 
 2. **Copia la URL del overlay en Tokio**
 
-   Todas las URL empiezan con `http://tokio-app.local:37891`, como `http://tokio-app.local:37891/timer/`.
+   Todas las URL empiezan con `http://tokio-app.local:37891`.
 
    | Dónde copiarla                                                                                                     | URL                     |
    | ------------------------------------------------------------------------------------------------------------------ | ----------------------- |
    | La tarjeta de un [overlay](/es/docs/features/overlays/) en **Overlays**                                            | `/<overlay-id>/`        |
    | La pestaña **Imagen o video** de una [alerta](/es/docs/features/alerts/#imágenes-y-videos)                         | `/alerts/<alert-id>/`   |
    | El [temporizador](/es/docs/features/countdown-timer/) en **Herramientas**                                          | `/timer/`               |
+   | Las [encuestas, los sorteos y la ruleta](/es/docs/features/polls/) en **Herramientas**                             | `/polls/`               |
    | Un overlay de [Overlay Studio](/es/docs/features/overlay-studio/), en **Herramientas**                             | `/studio/<overlay-id>/` |
    | La página de un juego en **Juegos**, para su [overlay](/es/docs/features/games/#muestra-tus-acciones-en-el-stream) | `/games/<game>/`        |
    | La misma página, para su columna o fila 2                                                                          | `/games/<game>/2/`      |
@@ -63,18 +64,18 @@ Tokio ofrece sus overlays como páginas web, y tu app de streaming los muestra s
 <details>
 <summary>Si el overlay no aparece</summary>
 
-- Tokio está cerrado, o **Activar el servidor** está apagado. Los overlays solo aparecen mientras Tokio está abierto con el servidor activado.
+- Tokio está cerrado, o **Activar el servidor** está apagado.
 - "No se pudo configurar la dirección de los overlays. Acepta el aviso de administrador para agregarla." Vuelve a activar **Activar el servidor** y acepta el aviso.
 - "El servidor de overlays no pudo iniciarse. Puede que el puerto 37891 esté en uso." Otro programa usa ese puerto: ciérralo y vuelve a activar el servidor.
 - Un overlay se actualizó y la fuente de navegador sigue mostrando el anterior. Actualiza la fuente: en OBS, abre sus propiedades y haz clic en **Actualizar la caché de la página actual**.
-- Escribiste una URL con `localhost`. TikTok LIVE Studio no las acepta; por eso los overlays usan `tokio-app.local`.
+- Escribiste una URL con `localhost`. TikTok LIVE Studio no las acepta: usa `tokio-app.local`.
 - Tu app de streaming está en otra computadora: consulta [En otra computadora](#en-otra-computadora).
 
 </details>
 
 ## Fuentes y sonido
 
-La fuente que elijas para un overlay, en el overlay de juegos, el temporizador, Overlay Studio o la configuración de un overlay, tiene que estar instalada en la computadora donde está tu app de streaming. Si no, el overlay muestra otra fuente, Archivo en los overlays propios de Tokio.
+La fuente que elijas para cualquier overlay tiene que estar instalada en la computadora donde está tu app de streaming. Si no, el overlay muestra otra, Archivo en los overlays propios de Tokio.
 
 OBS reproduce el sonido de un overlay por sí solo. Activa **Controlar audio vía OBS** en las propiedades de la fuente de navegador para que tenga un control en el **Mezclador de audio** de OBS. En una pestaña del navegador, haz clic una vez en la página para que pueda reproducir sonido.
 

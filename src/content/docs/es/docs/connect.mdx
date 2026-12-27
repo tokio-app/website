@@ -40,7 +40,7 @@ Configura todo antes de salir en vivo. Tokio solo puede conectarse a TikTok y a 
 
    <Screenshot
      name="home-connect"
-     alt="Inicio antes de conectar: Desconectado, la pestaña de TikTok con el + al lado, @tokio.demo escrito y el botón Conectar"
+     alt="Inicio antes de conectar, con un usuario escrito en la pestaña de TikTok"
    />
 
 </Steps>
@@ -60,16 +60,16 @@ No muestres el código en tu stream: quien lo escriba conecta Tokio a su propia 
 
 ## Conéctate a YouTube
 
-YouTube no necesita clave ni inicio de sesión. En su pestaña, escribe el `@handle` de tu canal o pega un enlace al LIVE, a su chat o a tu canal. Tokio se conecta cuando el LIVE ya empezó, con el chat activado.
+En la pestaña de YouTube en **Inicio**, escribe el `@handle` de tu canal o pega un enlace al LIVE, a su chat o a tu canal. El LIVE ya tiene que haber empezado, con el chat activado.
 
 <details>
 <summary>Qué envía YouTube y sus límites</summary>
 
-Tokio acepta el enlace de watch, youtu.be, /live/, chat emergente o YouTube Studio del LIVE, y el de tu canal. Antes de que empiece el LIVE, te avisa que el canal no está en LIVE. Si el chat del LIVE está desactivado, te pide que lo actives en YouTube Studio.
+El enlace del LIVE puede ser de watch, youtu.be, /live/, chat emergente o YouTube Studio.
 
-Tokio lee el chat del LIVE desde el sitio público de YouTube, como lo hace un navegador. No usa una API oficial, así que un cambio en el sitio de YouTube puede hacer que deje de funcionar hasta que una actualización de Tokio lo arregle.
+Tokio lee el chat desde el sitio público de YouTube, sin una API oficial. Un cambio en el sitio puede hacer que deje de funcionar hasta que una actualización de Tokio lo arregle.
 
-En YouTube, las membresías cuentan como suscripciones, las membresías regaladas como suscripciones regaladas, un solo evento por todo el regalo, y los Regalos que se compran con gemas como regalos. Los Super Chats y los Super Stickers tienen su propio evento, **Super Chat**. YouTube no envía seguidores, porque los nuevos suscriptores del canal no aparecen en su chat, ni Me gusta, compartidos o vistas totales.
+En YouTube, las membresías cuentan como suscripciones, las membresías regaladas como suscripciones regaladas, un solo evento por todo el regalo, y los Regalos que se compran con gemas como regalos. Los Super Chats y los Super Stickers tienen su propio evento, **Super Chat**. YouTube no envía seguidores (los nuevos suscriptores del canal), Me gusta, compartidos ni vistas totales.
 
 Las insignias del chat dicen quién modera y quién es miembro, con sus meses cuando la insignia los muestra.
 
@@ -77,26 +77,26 @@ Las insignias del chat dicen quién modera y quién es miembro, con sus meses cu
 
 ## Conéctate a Kick
 
-Kick tampoco necesita clave ni inicio de sesión. Escribe el nombre de tu canal o pega su enlace de kick.com. Tokio se conecta incluso antes de que salgas en vivo, y se desconecta cuando termina la transmisión.
+En la pestaña de Kick en **Inicio**, escribe el nombre de tu canal o pega su enlace de kick.com. Tokio se conecta incluso antes de que salgas en vivo, y se desconecta cuando termina la transmisión.
 
 <details>
 <summary>Qué envía Kick y sus límites</summary>
 
-Tokio también acepta el enlace del chat emergente de tu canal. Solo se desconecta al final de la transmisión si ya la vio en vivo.
+Tokio también acepta el enlace del chat emergente de tu canal.
 
-Tokio lee el sitio web y el feed de chat de Kick como lo hace la propia página de kick.com, sin una API oficial. Un cambio del lado de Kick puede hacer que deje de funcionar hasta que una actualización de Tokio lo arregle.
+Tokio lee el sitio web y el feed de chat de Kick, sin una API oficial. Un cambio del lado de Kick puede hacer que deje de funcionar hasta que una actualización de Tokio lo arregle.
 
-En Kick, los Kicks son el dinero de Kick, como los Bits de Twitch: llegan como su propio evento, **Kicks**, con cuántos envió el espectador y el mensaje que fijó, si lo hay. Kick no envía regalos. Las suscripciones cuentan como suscripciones, con sus meses, las suscripciones regaladas como suscripciones regaladas, un solo evento por todo el regalo, los hosts como raids, con los espectadores que traen, y las recompensas del canal como puntos del canal. Los emotes de Kick cuentan como emotes del chat. Kick no envía seguimientos, porque su feed de chat no los trae, ni Me gusta, compartidos o vistas totales.
+Los Kicks, el dinero de Kick, tienen su propio evento, **Kicks**, con cuántos envió el espectador y el mensaje que fijó, si lo hay. Las suscripciones llegan con sus meses, y las regaladas como un solo evento por todo el regalo. Los hosts cuentan como raids, con los espectadores que traen, las recompensas del canal como puntos del canal, y los emotes de Kick como emotes del chat. Kick no envía regalos, seguidores, Me gusta, compartidos ni vistas totales.
 
-Las insignias del chat dicen quién modera, quién está suscrito y quién es VIP, como en Twitch, con los meses de un suscriptor cuando la insignia los muestra.
+Las insignias del chat dicen quién modera, quién está suscrito y quién es VIP, con los meses de un suscriptor cuando la insignia los muestra.
 
 </details>
 
 ## Varias plataformas juntas
 
-Cada plataforma tiene su propia pestaña en **Inicio**, y todas se conectan al mismo LIVE. El **+** suma una, incluso mientras estás en LIVE, y la × de una pestaña la quita una vez que esa plataforma está desconectada. Arrastra una pestaña para cambiar el orden.
+Cada plataforma tiene su propia pestaña en **Inicio**. El **+** suma una, incluso mientras estás en LIVE, y la × de una pestaña la quita una vez que esa plataforma está desconectada. Arrastra una pestaña para cambiar el orden.
 
-Con dos o más, **Conectar todo** conecta todas las plataformas que están listas, y el **Conectar** de cada pestaña actúa solo sobre su plataforma. Si una falla o su LIVE termina, Tokio sigue con las demás. **Desconectar todo** sale de todas.
+Con dos o más, **Conectar todo** conecta todas las plataformas que están listas, y el **Conectar** de cada pestaña actúa solo sobre su plataforma. Si una falla o su LIVE termina, Tokio sigue con las demás.
 
 | Eventos                                        | Vienen de                      |
 | ---------------------------------------------- | ------------------------------ |
@@ -114,12 +114,12 @@ El dinero de cada plataforma se cuenta aparte y nunca se suma al de otra: consul
 
 ## Durante tu LIVE
 
-Mientras estás conectado, **Inicio** muestra cuánto tiempo llevas en LIVE y tus **Espectadores**, con una línea del LIVE hasta ahora y su **Pico**. Debajo están los números del LIVE y quienes más enviaron, de la plataforma cuya pestaña está abierta.
+**Inicio** muestra cuánto tiempo llevas en LIVE, tus espectadores y su **Pico**. También muestra los números de la plataforma cuya pestaña está abierta y quienes más enviaron ahí.
 
 <details>
 <summary>Qué muestra cada pestaña</summary>
 
-Cada pestaña muestra junto a su nombre los espectadores de su plataforma en ese momento. Una plataforma que desconectas conserva sus números en su pestaña hasta que termina el LIVE.
+Una plataforma que desconectas conserva sus números en su pestaña hasta que termina el LIVE.
 
 | Pestaña | Números                                                                                            |
 | ------- | -------------------------------------------------------------------------------------------------- |
@@ -136,7 +136,7 @@ La cantidad de espectadores de Twitch y la de YouTube se actualizan cada 30 segu
 
 <Screenshot
   name="dashboard"
-  alt="La página de Inicio durante un LIVE: cuánto tiempo lleva, la pestaña de TikTok con sus espectadores y su línea, sus números y quienes más regalaron, las funciones y el feed de actividad con la canción que suena"
+  alt="Inicio durante un LIVE, con los números de la pestaña de TikTok y quienes más regalaron, las funciones y el feed de actividad"
 />
 
 El feed de **Actividad** muestra los últimos 100 eventos de todas las plataformas, y los guarda hasta tu próximo LIVE. Con **Configuración del feed**, el engranaje junto a él, eliges qué eventos muestra de cada plataforma. Los eventos ocultos se siguen contando en los totales.
@@ -146,17 +146,13 @@ El feed de **Actividad** muestra los últimos 100 eventos de todas las plataform
   alt="La ventana del feed de actividad, con un interruptor para cada tipo de evento"
 />
 
-Los espectadores también pueden escribir [comandos de chat](/es/docs/features/chat-commands/), como `!play` para pedir una canción.
-
-Si desactivas una función durante el LIVE, se detiene lo que tenía en cola. En la música, se borran los pedidos y la canción que suena sigue sonando.
+Si desactivas una función durante el LIVE, se borra lo que tenía en cola, y cualquier desconexión borra lo que tenían el TTS, las alertas y la música. La canción que suena sigue sonando.
 
 ## Cuando algo falla
 
 Si Tokio no puede conectarse, te dice por qué. Si el problema fue la red, antes lo intenta dos veces más, con 3 segundos entre cada intento.
 
 Si se cae la conexión, Tokio se vuelve a conectar solo hasta lograrlo o hasta que hagas clic en **Desconectar**. Si mientras tanto terminó el LIVE, **Inicio** dice **Esperando el LIVE…** y Tokio lo busca durante 2 minutos.
-
-Cualquier desconexión borra lo que el TTS, las alertas y la música tenían en cola. La canción que suena sigue sonando.
 
 <details>
 <summary>Por qué falla una conexión</summary>
@@ -169,9 +165,6 @@ Cualquier desconexión borra lo que el TTS, las alertas y la música tenían en 
 - Euler Stream no pudo firmarla o no se puede llegar a TikTok.
 - No iniciaste sesión en Twitch, o Twitch cerró la sesión de Tokio. Vuelve a iniciarla en **Configuración → Twitch**.
 - Twitch, YouTube o Kick está limitando las solicitudes de Tokio: vuelve a intentarlo en unos minutos.
-- El LIVE terminó: Tokio te avisa "El LIVE terminó."
-- El LIVE no volvió en esos 2 minutos: Tokio te avisa "No se pudo reconectar al LIVE. Vuelve a conectarte desde Inicio."
+- El LIVE terminó o no volvió en esos 2 minutos. Cuando estés en LIVE otra vez, conéctate desde **Inicio**.
 
 </details>
-
-Los demás problemas aparecen como notificaciones, en la campana de la barra de título.

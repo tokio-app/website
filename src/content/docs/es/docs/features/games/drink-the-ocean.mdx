@@ -4,6 +4,7 @@ description: Conecta Drink the Ocean para que los regalos, los seguidores y el c
 ---
 
 import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 En [Drink the Ocean](https://store.steampowered.com/app/3498670/), los regalos y el chat te prestan ayudantes, te mandan un kraken a la playa y vuelven a llenar el mar.
@@ -28,21 +29,21 @@ Drink the Ocean se conecta con su mod de Tokio, solo en Windows.
 Los regalos cambian tu partida, y el juego la guarda cada pocos segundos. Para volver a ella después, copia la carpeta `saves`, junto a `DrinkTheOcean.exe`, antes de transmitir, con el juego cerrado.
 :::
 
-Con el mod instalado, el juego no manda puntajes a las clasificaciones de Steam, donde la ayuda de tus espectadores no sería justa para los demás, ni informes de fallos a quien lo desarrolla. Los logros cuentan como siempre, también por lo que te dan los espectadores.
+Con el mod instalado, el juego no manda puntajes a las clasificaciones de Steam ni informes de fallos a quien lo desarrolla. Los logros siguen contando, también por lo que te dan los espectadores.
 
 ## Acciones
 
 <div class="actions">
 
-Cada paso de una [acción](/es/docs/features/games/#acciones) es uno de estos, con una cantidad en los que la usan. Si uno que dura unos segundos llega otra vez, su tiempo se suma.
+<Actions />
 
-El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón 10 s**, en verde lo que ayuda y en rosa lo que complica. Lo que dura unos segundos también tiene una línea a la derecha de la pantalla, con el tiempo que le queda.
+Lo que ayuda sale en verde, y las complicaciones en rosa.
 
 ### El mar
 
 | Acción               | Qué hace                                                                                                     |
 | -------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Kraken**           | El más grande: [todo un espectáculo](#el-kraken) que te cuesta agua y dinero                                 |
+| **Kraken**           | [Todo un espectáculo](#el-kraken) que te cuesta agua y dinero                                                |
 | **Bebe o pierde**    | [Un minuto para beber lo suficiente](#bebe-o-pierde), o el mar se lleva un porcentaje de tu agua y tu dinero |
 | **Rellenar el mar**  | Una ola le devuelve al mar un porcentaje de todo lo que bebiste, y te lanza playa arriba                     |
 | **Vaciar el mar**    | Sale agua del mar, un porcentaje de tu meta actual. Cuenta como si la bebieras tú, y te la pagan             |
@@ -51,7 +52,7 @@ El juego dice quién lo envió, con qué y qué hizo, como **Ana (Rose): Apagón
 
 ### Tu pajita y tu barriga
 
-Todas duran los segundos que elijas, menos la última.
+Todas menos la última duran unos segundos.
 
 | Acción                | Qué hace                                      |
 | --------------------- | --------------------------------------------- |
@@ -68,21 +69,21 @@ Todas duran los segundos que elijas, menos la última.
 | **Dar dinero**, **Robar dinero**         | Los dólares que elijas                                                 |
 | **Dar dinero (%)**, **Robar dinero (%)** | Un porcentaje de lo que tienes                                         |
 | **Premio gordo del inodoro**             | El premio de una descarga con suerte, vale una décima parte de tu meta |
-| **Rebajas en la tienda**                 | Todo en la tienda con 30 % de descuento, los segundos que elijas       |
+| **Rebajas en la tienda**                 | Todo en la tienda con 30 % de descuento, por unos segundos             |
 
 ### Ayudantes
 
-**Prestar un cangrejo** te trae un cangrejo que bebe por ti los segundos que elijas, con el nombre del espectador encima. La cámara muestra cómo llega. Hay una acción igual para cada ayudante del juego: el pelícano, el camello, el robot, la estación de bombeo, la ballena, la aspiradora gigante, el superpetrolero, la tromba marina, el segundo sol, el agujero negro, el OVNI y la pajita multiversal.
+**Prestar un cangrejo** te trae un cangrejo que bebe por ti unos segundos, con el nombre del espectador encima. La cámara muestra cómo llega. Hay una acción igual para cada ayudante del juego: el pelícano, el camello, el robot, la estación de bombeo, la ballena, la aspiradora gigante, el superpetrolero, la tromba marina, el segundo sol, el agujero negro, el OVNI y la pajita multiversal.
 
 - Cada uno bebe el 1 % de tu meta actual por segundo.
-- Otro regalo trae otro, con su propio tiempo y su propio nombre, hasta seis de cada tipo.
-- Se van cuando se les acaba el tiempo, y nunca quedan en tu partida guardada.
+- Otro regalo trae otro, con su propio tiempo, hasta seis de cada tipo.
+- Nunca quedan en tu partida guardada.
 
-**Cuerno marino** los hace a todos tres veces más rápidos los segundos que elijas, también a tus propios ayudantes.
+**Cuerno marino** los hace a todos tres veces más rápidos por unos segundos, también a tus propios ayudantes.
 
 ### Tú y la vista
 
-Todas duran los segundos que elijas, menos las que te mueven al momento.
+Todas duran unos segundos, menos las que te mueven al momento.
 
 | Acción                                                                | Qué hace                                       |
 | --------------------------------------------------------------------- | ---------------------------------------------- |
@@ -103,21 +104,19 @@ Todas duran los segundos que elijas, menos las que te mueven al momento.
 
 ## El kraken
 
-Siempre es el mismo espectáculo de unos 20 segundos, sin nada que ajustar:
+Siempre es igual, y dura unos 20 segundos:
 
 1. La cámara muestra cómo sale del mar. No puedes moverte por unos 9 segundos.
 2. Dos olas le devuelven al mar una cuarta parte de todo lo que has bebido, y te lanzan playa arriba.
 3. Te escupe tinta en la pantalla, se lleva una décima parte de tu dinero y se va.
 
-Otro regalo trae otro a su lado, hasta tres. **Rescate** no lo echa.
+Otro regalo trae otro a su lado, hasta tres.
 
 ## Bebe o pierde
 
 Un reloj grande te da 60 segundos para beber una cantidad que va con tu propia pajita, tu barriga y tus ayudantes. Lo que los espectadores vacían o beben sus ayudantes también cuenta.
 
-- Si lo logras, no pierdes nada.
-- Si no, dos olas se llevan el porcentaje que elegiste de todo lo que bebiste y de tu dinero. Tus herramientas y ayudantes se quedan.
-- **Rescate** lo termina.
+Si no lo logras, dos olas se llevan el porcentaje que elegiste de todo lo que bebiste y de tu dinero. Tus herramientas y ayudantes se quedan.
 
 ## Cuando el juego está ocupado
 

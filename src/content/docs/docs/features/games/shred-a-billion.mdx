@@ -4,6 +4,7 @@ description: Connect Shred a Billion, so gifts, follows and chat rain money on y
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [SHRED A BILLION](https://store.steampowered.com/app/5472080/), gifts and chat rain money on your vault, send it to the shredder and switch your tools on and off.
@@ -32,9 +33,7 @@ Gifts change your run, and the game saves it. Stream in a save slot of its own.
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
-
-The game says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**. Anything timed also has a line on the right of the screen, with the seconds it has left.
+<Actions />
 
 ### Money
 
@@ -57,11 +56,11 @@ Viewers can hand you a tool you haven't bought, or take one away:
 | --------------------------------------------- | ---------------------------------------------- |
 | **Enable the bucket**, **Disable the bucket** | **Lend the bucket**, **Confiscate the bucket** |
 
-The shovel, the vacuum, the jetpack and the drones have the same four actions. Then you have what you bought.
+The shovel, the vacuum, the jetpack and the drones have the same four actions. Afterwards you have what you bought.
 
 ### Boosts
 
-They last the seconds you set, but **Boost bill**.
+All but **Boost bill** are timed.
 
 | Action           | What it does                                                        |
 | ---------------- | ------------------------------------------------------------------- |
@@ -79,19 +78,19 @@ They last the seconds you set, but **Boost bill**.
 
 ### Vault events
 
-They're the game's own, and run one at a time.
+They're the game's own. The first three are timed.
 
 | Action                 | What it does                                                  |
 | ---------------------- | ------------------------------------------------------------- |
-| **Shredder overdrive** | Everything you shred is worth more, for some seconds          |
-| **Golden minute**      | Every bill you pick up pays double, for some seconds          |
-| **Flash sale**         | Upgrades cost less, for some seconds                          |
+| **Shredder overdrive** | Everything you shred is worth more                            |
+| **Golden minute**      | Every bill you pick up pays double                            |
+| **Flash sale**         | Upgrades cost less                                            |
 | **Golden pallet**      | One comes up nearby, for you to grab                          |
 | **Jackpot crate**      | One comes up nearby. Carry it to the shredder before it sinks |
 
 ### Trouble
 
-All but **Random tool** last the seconds you set.
+All but **Random tool** are timed.
 
 | Action                                   | What it does                                          |
 | ---------------------------------------- | ----------------------------------------------------- |
@@ -109,14 +108,16 @@ All but **Random tool** last the seconds you set.
 
 ### You and the view
 
-| Action                                                                 | What it does                                               |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- |
-| **Launch into the air**, **Push**                                      | Up, or to a random side                                    |
-| **Spin around**                                                        | One full turn                                              |
-| **Teleport**                                                           | Somewhere else on the money                                |
-| **Back to the start**                                                  | To the platform                                            |
-| **View upside down**, **Tunnel vision**, **Get dizzy**, **Earthquake** | For some seconds                                           |
-| **Blackout**                                                           | Black fog: you see nothing past 5 meters, for some seconds |
+The last two rows are timed.
+
+| Action                                                                 | What it does                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------- |
+| **Launch into the air**, **Push**                                      | Up, or to a random side                       |
+| **Spin around**                                                        | One full turn                                 |
+| **Teleport**                                                           | Somewhere else on the money                   |
+| **Back to the start**                                                  | To the platform                               |
+| **View upside down**, **Tunnel vision**, **Get dizzy**, **Earthquake** | They turn, narrow, sway or shake what you see |
+| **Blackout**                                                           | Black fog: you see nothing past 5 meters      |
 
 </div>
 
@@ -132,11 +133,11 @@ The vault holds a billion bills, and the mod only moves them around.
 
 The first action that helps takes your run off the game's leaderboard for good. Those are **Money to the shredder**, **Fill the bag**, **Cash bonus**, **Proficiency points**, **Levels**, every [boost](#boosts) and [vault event](#vault-events), and any tool a viewer hands you.
 
-The others don't, and none touches your achievements.
+No action touches your achievements.
 
 ## In co-op
 
-Only the host's game holds the vault. If you're a guest, actions can't move its money or start its events.
+If you're a guest, actions can't move the vault's money or start its events.
 
 ## When the game is busy
 

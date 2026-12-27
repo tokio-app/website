@@ -4,6 +4,7 @@ description: Connect Ball Picker, so gifts, follows and chat bury your yard in b
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), gifts and chat bury your yard in balls, shrink your bag and throw you out of the cart.
@@ -28,19 +29,21 @@ Ball Picker connects through its Tokio mod, on Windows only.
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+<Actions />
 
-The game says who sent it, with what and what it did, like **Ana (Rose): Fly 10 s**. Anything timed also has a line on the right of the screen, with the seconds it has left. A rain's line says how many balls are still to fall, out of all that viewers sent.
+A rain's line counts the balls still to fall, out of all that viewers sent.
 
 ### Balls and money
 
-| Action                         | What it does                                                           |
-| ------------------------------ | ---------------------------------------------------------------------- |
-| **Rain balls**                 | Drops balls around you, to pick up and get paid for                    |
-| **Empty the bag**              | You lose the balls in your bag, unpaid                                 |
-| **Super pickup**               | You pick up more balls, faster and from farther away, for some seconds |
-| **Tiny bag**                   | Your bag holds a tenth for some seconds                                |
-| **Give money**, **Take money** | An amount in dollars. **Take money** leaves you at $0 if you have less |
+| Action                         | What it does                                         |
+| ------------------------------ | ---------------------------------------------------- |
+| **Rain balls**                 | Drops balls around you, to pick up and get paid for  |
+| **Empty the bag**              | You lose the balls in your bag, unpaid               |
+| **Super pickup**               | You pick up more balls, faster and from farther away |
+| **Tiny bag**                   | Your bag holds a tenth                               |
+| **Give money**, **Take money** | In dollars. **Take money** stops at $0               |
+
+**Super pickup** and **Tiny bag** are timed.
 
 ### Tools
 
@@ -52,23 +55,25 @@ Viewers can hand you a tool you haven't bought, or take one away:
 
 The picker, the vacuum and the cart have the same four actions. Then you have what you bought.
 
-| Action            | What it does                                                           |
-| ----------------- | ---------------------------------------------------------------------- |
-| **Jam the tools** | You can't pick anything up for some seconds                            |
-| **Bare hands**    | Takes your tools away for some seconds, and gives them back at the end |
-| **Random tool**   | Puts another of your tools in your hands                               |
+| Action            | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| **Jam the tools** | You can't pick anything up                            |
+| **Bare hands**    | Takes your tools away, and gives them back at the end |
+| **Random tool**   | Puts another of your tools in your hands              |
+
+**Jam the tools** and **Bare hands** are timed.
 
 ### You and the cart
 
-| Action                           | What it does                                              |
-| -------------------------------- | --------------------------------------------------------- |
-| **Shake the camera**             | For some seconds                                          |
-| **Spin around**                  | One full turn                                             |
-| **Fly**                          | You fly for some seconds, through walls too               |
-| **Walk faster**, **Walk slower** | Twice as fast, or at 40 % of your speed, for some seconds |
-| **Back to the start**            | Takes you and the cart back to where you start            |
-| **Out of the cart**              | Works while you're driving                                |
-| **Send the cart back**           | Sends the cart to where it starts, while you're out of it |
+| Action                           | What it does                               |
+| -------------------------------- | ------------------------------------------ |
+| **Shake the camera**             | Timed                                      |
+| **Spin around**                  | One full turn                              |
+| **Fly**                          | Through walls too                          |
+| **Walk faster**, **Walk slower** | Twice as fast, or at 40 % of your speed    |
+| **Back to the start**            | Takes the cart too                         |
+| **Out of the cart**              | Works while you're driving                 |
+| **Send the cart back**           | To where it starts, while you're out of it |
 
 **Walk faster** and **Walk slower** replace each other. **Out of the cart** and **Send the cart back** need the cart, which you get by cleaning the yard or from a viewer.
 
@@ -80,7 +85,7 @@ The picker, the vacuum and the cart have the same four actions. Then you have wh
 
 - They stay in your save. The yard they land in takes longer to clean, but a yard you finished stays finished.
 - Golden and mossy balls and sand piles don't move.
-- There's no limit but the yard's own balls, about 246,000. A few thousand at once run fine. The whole yard at once slows the game to a crawl on a modest graphics card.
+- The most that can fall is the whole yard, about 246,000. A few thousand at once run fine, but all of them slow the game to a crawl on a modest graphics card.
 
 ## When the game is busy
 

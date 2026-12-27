@@ -4,6 +4,7 @@ description: Connect One Million Coins, so gifts, follows and chat send coins to
 ---
 
 import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
 import Setup from "./_setup.mdx";
 
 In [One Million Coins](https://store.steampowered.com/app/5258340/), gifts and chat send coins to the bank or throw them back to the pile, burst your bag and shake your vault.
@@ -32,9 +33,9 @@ Gifts change your run, and the game saves it. Stream in a save slot of its own.
 
 <div class="actions">
 
-Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+<Actions />
 
-The game says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**. Anything timed also has a line on the right of the screen, with the seconds it has left. **Coins to the bank** and **Coins back to the pile** have one too, with how many are left out of all that viewers sent.
+**Coins to the bank** and **Coins back to the pile** also show how many coins are still on their way.
 
 ### Coins
 
@@ -57,13 +58,13 @@ Viewers can hand you a tool you haven't earned, or take one away:
 | --------------------------------------------- | ---------------------------------------------- |
 | **Enable the shovel**, **Disable the shovel** | **Lend the shovel**, **Confiscate the shovel** |
 
-The magnet and the pocket bank have the same four actions. Then you have the ones you earned.
+The magnet and the pocket bank have the same four actions. Afterwards you have the ones you earned.
 
-The game has 13 more tools that it never gives you. Viewers can lend you those: the vacuum, the tiny magnet, the gold winch, the singularity, the coin rake, the coin railgun, the drillvac, the vacuum grenade, the coin blunderbuss, the Tesla stormfork, the seismic thumper, the ricochet prism and the gold transmitter. They show on the tool bar after the others, and you reach them with the mouse wheel.
+Viewers can also lend you 13 tools the game never gives you: the vacuum, the tiny magnet, the gold winch, the singularity, the coin rake, the coin railgun, the drillvac, the vacuum grenade, the coin blunderbuss, the Tesla stormfork, the seismic thumper, the ricochet prism and the gold transmitter. You reach them with the mouse wheel.
 
 ### Boosts
 
-They last the seconds you set.
+All are timed.
 
 | Action           | What it does                                                         |
 | ---------------- | -------------------------------------------------------------------- |
@@ -75,7 +76,7 @@ They last the seconds you set.
 
 ### Trouble
 
-All but **Random tool** last the seconds you set.
+All but **Random tool** are timed.
 
 | Action                 | What it does                                        |
 | ---------------------- | --------------------------------------------------- |
@@ -91,25 +92,26 @@ All but **Random tool** last the seconds you set.
 
 ### You and the view
 
-| Action                                                 | What it does                                                     |
-| ------------------------------------------------------ | ---------------------------------------------------------------- |
-| **Launch into the air**                                | About 8 meters up                                                |
-| **Push**                                               | To a random side                                                 |
-| **Spin around**                                        | One full turn                                                    |
-| **Teleport**                                           | Somewhere else on the same floor                                 |
-| **Back to the start**                                  | To where your run started                                        |
-| **View upside down**, **Tunnel vision**, **Get dizzy** | For some seconds                                                 |
-| **Blackout**                                           | Black fog: you see nothing past 5 meters, for some seconds       |
-| **Earthquake**                                         | The view shakes and the coins around you slide, for some seconds |
+The last three rows are timed.
+
+| Action                                                 | What it does                                   |
+| ------------------------------------------------------ | ---------------------------------------------- |
+| **Launch into the air**                                | About 8 meters up                              |
+| **Push**                                               | To a random side                               |
+| **Spin around**                                        | One full turn                                  |
+| **Teleport**                                           | Somewhere else on the same floor               |
+| **Back to the start**                                  | To where your run started                      |
+| **View upside down**, **Tunnel vision**, **Get dizzy** | They turn, narrow or sway what you see         |
+| **Blackout**                                           | Black fog: you see nothing past 5 meters       |
+| **Earthquake**                                         | The view shakes and the coins around you slide |
 
 </div>
 
 ## Where the coins go
 
-The vault holds exactly a million coins. The mod moves them around, and never makes or loses one.
+The vault holds exactly a million coins, and the mod only moves them around.
 
 - The only limit is the pile, or the bank. A big gift can bank everything but the last coin, which is yours to deliver.
-- The same amount sent both ways at once leaves the bank as it was.
 - A big return lands in waves of 10,000 and lifts you as the pile grows. If the coins shut you in under a ceiling, you go back to the start.
 - The skills you've learned stay, even with an empty bank.
 
@@ -122,7 +124,7 @@ Actions that help take your run off the game's leaderboards for good:
 | **Fastest runs**   | The first [boost](#boosts), **Coins to the bank**, **Fill the bag**, **Proficiency points** or **Back to the start**, or the first tool a viewer hands you |
 | **Lifetime coins** | The first **Coins to the bank** or **Fill the bag**. What you banked before it still counts                                                                |
 
-The other actions change neither, and none touches your achievements.
+No action touches your achievements.
 
 ## When the game is busy
 

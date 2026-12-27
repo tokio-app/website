@@ -10,49 +10,32 @@ The editor opens when you click an overlay in [Overlay Studio](/docs/features/ov
 
 ## Elements and groups
 
-The **Elements** list shows every element, the front one on top, with a small picture of what it shows. An element that reacts to an event says which one under its name.
+The **Elements** list shows every element, the front one on top.
 
 <Screenshot
   name="studio-elements"
-  alt="The Elements list: the logo on its own, a group with a viewer's picture, the follow message and its speech bubble, and a group with the star, the likes text and the banner's rectangle, each with a small picture of what it shows"
+  alt="The Elements list: a logo on its own and two groups with their elements"
 />
 
 **New group**, the last item in the **+** menu, adds a group in front of the rest.
 
 A new element goes into the selected group, or the selected element's group, and the menu names it: **Add to Group 1**. Otherwise it goes in front, on its own.
 
-Drag a row's grip to reorder it. Drop an element on a group's row to put it in the group, or below the list to take it out.
-
-<details>
-<summary>Where a drop lands</summary>
-
-| Drop it                                  | It goes                           |
-| ---------------------------------------- | --------------------------------- |
-| On a group's row                         | In front, in that group           |
-| Near the top edge of a group's row       | In front of the group, on its own |
-| Below the list, or in a gap between rows | There, on its own                 |
-
-</details>
-
-The arrow next to a group's grip folds its elements away in the list.
+Drag a row's grip to reorder it. Drop an element on a group's row to put it in the group, or below the list or in a gap between rows to take it out. Near the top edge of a group's row, it goes in front of the group, on its own.
 
 **Lock** keeps the canvas from picking or moving a group or element; you can still change it from the list. **Hide** takes it off the canvas and the stream. Both show when you point at a row.
 
-Select a group or an element to name it in its settings. An element without a name shows what it is, like its text.
-
-To delete the selection, click the trash button next to **+**. A group goes with its elements, and **Undo** brings them back.
+The trash button next to **+** deletes the selection, a group with its elements.
 
 ## On the canvas
 
 Click an element to select it, drag it to move it and drag any of its corners to resize it. To rotate it, drag the round handle above it.
 
-An element or group that shows on an event stays on the canvas with a dashed outline, so you can place it. What moves all the time moves on the canvas too.
+An element or group that shows on an event stays on the canvas with a dashed outline, so you can place it.
 
 A text's box can't get narrower than its longest word, or shorter than its words. It grows to fit them when you change its text, font, size or bold.
 
-**Position and size**, **Rotation (°)** and **Opacity** set the same things by number. You can also click and hold a number field, then drag left or right to change its number.
-
-**Link width and height**, the button between **Width** and **Height**, keeps the proportions as you change either one, in the fields or by dragging a corner. **Align to the canvas** moves the element to an edge of the canvas or to its center, and **Flip** mirrors it horizontally or vertically.
+An element's settings place it by number too. To change a number, type it, or hold its field and drag left or right. **Link width and height**, the button between **Width** and **Height**, keeps the proportions in the fields and when you drag a corner.
 
 Select a group to move, resize or rotate all its elements at once; its **Opacity** fades the whole group. Click an empty spot to deselect.
 
@@ -82,34 +65,28 @@ You can crop an image, a video, a camera, a gift, an emote or an overlay. The wh
 
 <Screenshot
   name="studio-crop"
-  alt="Cropping the logo on the canvas: all of it shows, the parts cut away dimmed around a frame with a handle on each side and corner"
+  alt="Cropping the logo on the canvas, with the parts cut away dimmed around the frame"
 />
 
-The element's box shrinks to the part you keep. **Crop (%)** in its settings sets the same crop by number, and **Reset the crop** brings back the whole picture.
+The element's box shrinks to the part you keep. **Round corners** goes up to a circle, on a square picture.
 
-**Round corners** rounds them, up to a circle for a square picture.
-
-A viewer's picture crops from its fields only. They pick the part of each viewer's picture that fills its circle.
+A viewer's picture crops only from **Crop (%)** in its settings, which picks the part that fills its circle.
 
 ## Videos
 
-**Cut** keeps a part of a video, as an [alert's cut](/docs/features/alerts/#cutting-a-sound) does: drag the handles, or type the **Start** and **End** seconds. The canvas shows the frame you're at, then plays the cut again, and **Reset the cut** brings back the whole video.
+**Cut** keeps a part of a video, as [an alert's cut](/docs/features/alerts/#cutting-a-sound) does. The canvas shows the frame you're at, then plays the cut again.
 
-**Volume** sets how loud it plays. With **Loop** on, the video starts over when its cut ends.
+With **Loop** off, the video plays once, and an element that shows on an event leaves when it ends instead of after its **Seconds on screen**. An element that moves on an event plays its video again each time.
 
-With **Loop** off, the video plays once, and an element that shows on an event leaves when it ends: its **Seconds on screen** reads **Until the video ends**. **Play again**, next to **Loop**, plays it once more on the canvas.
-
-An element that moves on an event plays its video again each time. The canvas is silent while you edit: click **Canvas sound**, the speaker under the canvas, to hear its videos and sounds.
-
-A **Sound** element has the same **Cut**, **Loop** and **Volume**. See [Sounds](/docs/features/overlay-studio/#sounds).
+The canvas is silent while you edit: click **Canvas sound**, the speaker under it, to hear its videos and sounds.
 
 ## Testing one element
 
-**Test**, on the title row of an element's or group's settings, plays only that one. See [Test](/docs/features/overlay-studio/#test).
+**Test**, on the title row of an element's or group's settings, plays [only that one](/docs/features/overlay-studio/#test).
 
 ## Portrait and landscape
 
-With **Canvas** on **Both**, the canvas bar has a view switch of two icons. Each view has its own position, size, rotation, flip and hiding for every element and group: change one and the other stays. In the **Elements** list, **Hide** becomes **Hide in portrait** or **Hide in landscape**, for the view you're on. See [Portrait and landscape](/docs/features/overlay-studio/#portrait-and-landscape) for the URLs.
+With **Canvas** on **Both**, the two icons in the canvas bar switch views. Placing, resizing, rotating, flipping and hiding change only the view you're on. See [Portrait and landscape](/docs/features/overlay-studio/#portrait-and-landscape) for the rest and the URLs.
 
 ## Copy, paste and undo
 
@@ -119,9 +96,7 @@ Copy, cut and paste work on the selection. The copy stays until Tokio quits, so 
 
 ## Zoom, rulers and guides
 
-Zoom with the bar under the canvas; **Zoom to fit** shows it all again.
-
-**Rulers and guides**, the button beside the zoom, shows rulers along the canvas's top and left edges, in pixels from its top-left corner. Each overlay remembers whether they're on.
+Zoom with the bar under the canvas. **Rulers and guides**, the button beside the zoom, shows rulers along the canvas's top and left edges, in pixels.
 
 <Screenshot
   name="studio-guides"
@@ -130,7 +105,7 @@ Zoom with the bar under the canvas; **Zoom to fit** shows it all again.
 
 Ctrl-drag from the top ruler for a horizontal guide, or from the left one for a vertical guide.
 
-With the rulers on and nothing selected, **Overlay settings** lists the **Guides**: type their positions, add one at the canvas's middle, lock them or remove them all. Guides are saved with the overlay and never show on stream.
+With the rulers on and nothing selected, **Overlay settings** lists the **Guides**, to type their positions, lock them or remove them. Guides never show on stream.
 
 ## Keyboard shortcuts
 
@@ -164,21 +139,19 @@ Ctrl is Cmd on a Mac, and Alt is Option. While you type in a field, its keys wor
 <details>
 <summary>How much an overlay holds</summary>
 
-| What                       | Up to                               |
-| -------------------------- | ----------------------------------- |
-| Elements                   | 100 per overlay                     |
-| Groups                     | 100 per overlay                     |
-| A text or a spoken message | 500 characters                      |
-| A name                     | 60 characters                       |
-| A text's **Size**          | 400                                 |
-| Triggers                   | 5 per element or group              |
-| Counters                   | 10 per overlay                      |
-| A counter's name           | 24 characters                       |
-| A list's **Rows**          | 10                                  |
-| Guides                     | 50 horizontal and 50 vertical       |
-| Zoom                       | 10 to 400 %                         |
-| **Undo**                   | 100 steps, while the editor is open |
-
-When an overlay is full, the **+** menu says so.
+| What                       | Up to                         |
+| -------------------------- | ----------------------------- |
+| Elements                   | 100 per overlay               |
+| Groups                     | 100 per overlay               |
+| A text or a spoken message | 500 characters                |
+| A name                     | 60 characters                 |
+| A text's **Size**          | 400                           |
+| Triggers                   | 5 per element or group        |
+| Counters                   | 10 per overlay                |
+| A counter's name           | 24 characters                 |
+| A list's **Rows**          | 10                            |
+| Guides                     | 50 horizontal and 50 vertical |
+| Zoom                       | 10 to 400 %                   |
+| **Undo**                   | 100 steps                     |
 
 </details>
