@@ -1,0 +1,178 @@
+---
+title: How to Fish
+description: Connect How to Fish, so gifts, follows and chat drop bosses on your island, rain fish to sell and hand you weapons.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Setup from "./_setup.mdx";
+
+In [How to Fish](https://store.steampowered.com/app/4001890/), gifts and chat drop bosses on your island, rain fish to sell and hand you weapons, for good or on loan.
+
+<Screenshot
+  name="howtofish-actions"
+  alt="How to Fish's actions: a follow that rains 20 fish, and a Galaxy that drops The Old Pike"
+/>
+
+## Install and connect
+
+How to Fish connects through its Tokio mod, on Windows only.
+
+<Setup
+  game="howtofish"
+  name="How to Fish"
+  exe="How to Fish.exe"
+  file="TokioHowToFish"
+/>
+
+If you install it by hand, look one folder deeper: Steam's `How to Fish` folder has another one inside with the same name, and that's where `How to Fish.exe` is.
+
+:::note[With friends]
+Up to four people play together, and one of them hosts. Host the game yourself, or play alone. As a guest, only what happens to your own moves, your view and what you hold works. The money, the boat and the island are everybody's, so your friends feel those too.
+:::
+
+What viewers send counts as yours. The bosses you beat leave their trophies, new fish go in your journal, and achievements unlock.
+
+## Actions
+
+<div class="actions">
+
+Each step of an [action](/docs/features/games/#actions) is one of these, with an amount for those that take one. Sent again, a timed one adds its seconds.
+
+Your screen says who sent it, with what and what it did, like **Ana (Rose): Blackout 10 s**. Anything timed also has a line on the right, with the seconds it has left.
+
+### Fishing
+
+| Action                                         | What it does                                                                                  |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Fish rain**                                  | As many dead fish as you set fall around you, [ready to sell](#a-rain-of-fish)                |
+| **Quick bites**, **Nothing bites**             | Something bites half a second after your bait sinks, or nothing does, for the seconds you set |
+| **Only drip creatures**                        | Everything that bites is a drip one, for the seconds you set                                  |
+| **Heavier catches**                            | What bites weighs four times as much, and pays four times as much, for the seconds you set    |
+| **Faster reel**, **Slower reel**               | Three times as fast, or a third, for the seconds you set                                      |
+| **The catch gets away**                        | Whatever hangs on your line                                                                   |
+| **Give bait**, **Steal bait**                  | More or less of the bait on your line. If you're using the plain one, you get a random lure   |
+| **Cook the held fish**, **Burn the held fish** | The fish in your hands, just as it sells best, or burnt                                       |
+
+### Money
+
+| Action                                  | What it does                                                                      |
+| --------------------------------------- | --------------------------------------------------------------------------------- |
+| **Give money**, **Steal money**         | As many dollars as you set                                                        |
+| **Give money (%)**, **Steal money (%)** | A percentage of what you have                                                     |
+| **Give euros**, **Steal euros**         | The money of the island that takes euros                                          |
+| **Earn double**, **Earn half**          | What you sell pays double, or half, for the seconds you set. Gifts of money don't |
+
+### Weapons and what you hold
+
+| Action                                          | What it does                                                                                                                                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Give a pistol**, and more like it             | It's yours, in your hands. There's one for the shotgun, the SMG, the assault rifle, the sniper rifle, the bow, the knife, the brass knuckles and the fishing rod, and for a beer and dynamite |
+| **Lend a pistol**, and more like it             | [For the seconds you set](#on-loan), all but the beer and the dynamite                                                                                                                        |
+| **Random item**                                 | Any of those, yours                                                                                                                                                                           |
+| **Random tool**                                 | Something else out of your pockets                                                                                                                                                            |
+| **Random skin**                                 | Another look for what you hold                                                                                                                                                                |
+| **Fill the magazine**, **Empty the magazine**   | The weapon in your hands                                                                                                                                                                      |
+| **Stronger hits**                               | Shots, blades and fists do three times the damage, for the seconds you set                                                                                                                    |
+| **Steady aim**, **Bad aim**                     | Your shots go straight without a kick, or go astray, for the seconds you set                                                                                                                  |
+| **Strong recoil**                               | Every shot throws you back, for the seconds you set                                                                                                                                           |
+| **Drop the held item**, **Throw the held item** | It falls at your feet, or flies far away                                                                                                                                                      |
+| **Drop everything**                             | All you carry falls around you                                                                                                                                                                |
+| **Jam the tools**                               | Your click does nothing: no shots, no hits, no reel, for the seconds you set                                                                                                                  |
+| **Bare hands**                                  | Everything stays in your pockets for the seconds you set                                                                                                                                      |
+
+### Health and hunger
+
+| Action                      | What it does                                          |
+| --------------------------- | ----------------------------------------------------- |
+| **Heal**, **Hurt**          | A percentage of your health. **Hurt** can kill you    |
+| **Feed**, **Make hungry**   | A percentage of your stomach                          |
+| **Poison**, **Set on fire** | The game's own, which wear off by themselves          |
+| **Cure poison and fire**    | Both at once                                          |
+| **Invincible**              | Nothing hurts you for the seconds you set             |
+| **Die**                     | The game's real death                                 |
+| **Revive**                  | You get up right where you fell, with all you carried |
+
+### Creatures and bosses
+
+| Action                                          | What it does                                                                |
+| ----------------------------------------------- | --------------------------------------------------------------------------- |
+| **Piranhas**, **Crabs**, **Eels**, **Drippers** | As many as you set, alive and after you                                     |
+| **Angry fish**                                  | Any of ten kinds that bite                                                  |
+| **Giant fish**, **Tiny fish**                   | Angry fish three times their size, tougher and worth more, or a third of it |
+| **Seagulls**                                    | They snatch the fish lying around you                                       |
+| **Lit dynamite**                                | As many sticks as you set, around you                                       |
+| **Boss: The Old Pike**, and more like it        | [One drops from the sky](#bosses) where you're looking                      |
+| **Heal the boss**, **Hurt the boss**            | A percentage of all the health it had                                       |
+
+### You, the boat and the view
+
+All of them last the seconds you set, but the ones that move something at once.
+
+| Action                                                                    | What it does                                                              |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Walk faster**, **Walk slower**                                          | At 2.5 times your speed, or at 40 % of it                                 |
+| **Jump higher**, **Low gravity**                                          | Five times as high, or up and down slowly                                 |
+| **Reversed controls**, **Reversed look**                                  | You walk, or look, the opposite way                                       |
+| **Freeze**, **Slippery floor**, **Can't stop jumping**, **Stay crouched** | You can't walk or jump, slide as on ice, jump over and over, or stay down |
+| **Launch into the air**, **Push**, **Spin around**                        | Up, to a random side, or once around                                      |
+| **Teleport**, **Back to the start**                                       | Somewhere else on the island, or where you first appeared on it           |
+| **Boat into the air**, **Push the boat**, **Spin the boat**               | With you on it: 8 meters up, ahead, or twice around                       |
+| **Motor off**                                                             | The boat stops until its time is up                                       |
+| **View upside down**, **Tunnel vision**, **Get dizzy**, **Earthquake**    | They turn, narrow, sway or shake what you see                             |
+| **Blackout**, **Fog**                                                     | You see nothing a few meters away, or a few more                          |
+| **Sunset**                                                                | The game's own, from its ending                                           |
+| **Slow motion**, **Fast motion**                                          | The whole game, at 40 % of its speed or at almost twice                   |
+| **Hide the HUD**                                                          | No money, pockets or hearts on your screen. What viewers do still shows   |
+
+### The islands
+
+| Action                                                   | What it does                                                                  |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Volcano eruption**                                     | A rumble, then rocks and embers. Only on the island with the volcano          |
+| **Skip to the next island**, **Back to the last island** | Everybody goes there, with all they carry. After the last one comes the first |
+
+</div>
+
+## A rain of fish
+
+The fish are of the kinds your own bait catches, and one in ten is a drip one. They come dead, so you can sell them right away.
+
+A number at the top says how many are left to sell, the ones still in the air too. Up to 80 lie around at once: with more than that, the rest falls as you sell them.
+
+## On loan
+
+What viewers lend goes into your hands, and what you held goes to a pocket, or to the ground when they're all full.
+
+- When the time is up it's gone, wherever it is by then.
+- You can't sell it.
+- If you drop it, it stays where it falls. Another gift adds seconds, and doesn't bring it back.
+
+## Creatures
+
+However many a gift brings, up to 40 are alive at once: the rest come as you deal with them, and the last 40 you beat stay for you to sell. From 21 on, a line on the right says how many are still to come.
+
+## Bosses
+
+There are twelve: The Old Pike, Sunfish, Blue Shark, Tuna, Goblin Shark, Bowhead Whale, Manta, Albatross, Giant Piranha, Pufferfish, Spider Crab and Mutated Bowhead Whale. They fight on any island.
+
+The game has one at a time, so the next one waits until you beat it, or until it leaves by itself after some minutes.
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while:
+
+- you're dead, all but **Revive**
+- the game is paused, a menu is open or an island loads
+- another boss is there, for a boss
+- you're not on the boat, for the boat's
+- you hold nothing they're for, or nothing hangs on your line
+
+Some don't run at all where they can't: a volcano on another island, or **Heal the boss** without a boss. The game doesn't pause when you leave its window.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), How to Fish's overlay is at:
+
+```
+http://tokio-app.local:37891/games/howtofish/
+```
