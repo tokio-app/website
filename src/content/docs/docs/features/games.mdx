@@ -99,32 +99,37 @@ An overlay shows viewers what each event does, with a picture and a name you pic
 
 </Steps>
 
-Set it up in the **Overlay** section of the same page:
+To set it up, click **Edit overlay** on the same page:
 
 <Screenshot
   name="games-overlay"
-  alt="The Overlay section, with a row per action and the preview"
+  alt="The editor of Minecraft's overlay: the actions on the left, the overlay in the middle, and the picked action's picture and name on the right"
 />
-
-Split the overlay into up to 4 **Columns**, or **Rows** when it's horizontal, to spread it over the screen. Each gets its own address under **Overlay URLs**, like `http://tokio-app.local:37891/games/minecraft/2/`, and fills its source, shrinking to fit.
 
 To place it next to other overlays, add it in [Overlay Studio](/docs/features/overlay-studio/#embedding-overlays) as an **Overlay** element.
 
-### Rows
+### Edit an action
 
-Each action has a row:
+Click an action, in the list or on the overlay, to pick its picture and type over its texts. Empty a text to go back to Tokio's.
 
-- **Show on the overlay** puts an action on the overlay. The action must be on and have a picture or a name.
-- Click the square to pick its picture, and type over the event's text or the name to change them; empty one to go back.
-- **Column** (**Row** when horizontal) picks where it shows. Drag a row by its dots to reorder it.
+- **Show on the overlay**, or the eye in the list, puts it on the overlay. The action must be on and have a picture or a name.
+- Drag it by its dots to reorder it.
+
+### Columns
+
+Split the overlay into up to 4 **Columns**, or **Rows** when it's horizontal, to spread it over the screen. Each has its own address on the game's page, like `http://tokio-app.local:37891/games/minecraft/2/`, and fills its source, shrinking to fit.
+
+To move an action to another column, drag it there or change its **Column** (**Row** when horizontal).
 
 ### Pictures
 
-Tokio can't include the games' pictures, so you add your own: png, jpg, gif or webp, up to 50 MB. Click the action's square, then **Browse files...**.
+Tokio can't include the games' pictures, so you add your own: png, jpg, gif or webp, up to 50 MB. Click the action's **Picture**, then **Browse files...**.
 
 All games and profiles share the library, in the `games/minecraft` folder inside the [`.tokio` folder](/docs/features/profiles-and-settings/#your-files) in your user folder. **Clear** takes the picture off an action; its delete button in the picker takes it off every action and deletes the file.
 
 ### Look
+
+With no action picked, the right side shows the look. **Close** on an action goes back to it.
 
 **Format** is **Arrow**, as in the first picture, or **Sticker**:
 
@@ -140,15 +145,16 @@ All games and profiles share the library, in the `games/minecraft` folder inside
   alt="The Horizontal layout: the same two actions on one line"
 />
 
-| Option                          | What it does                                                                                                                                 |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Layout**                      | **Vertical**, **Horizontal** or **One at a time**, which changes every 3 seconds                                                             |
-| **Counts**                      | **Small**, **Medium** or **Large** numbers on the pictures' corners: an action's amount and the likes' count                                 |
-| **Font**                        | A font on your computer, Archivo by default. [Install it where your streaming app runs too](/docs/guides/adding-an-overlay/#fonts-and-sound) |
-| **Text**, **Accent**, **Arrow** | The colors of the texts, a lit action and the arrows                                                                                         |
+| Option     | What it does                                                                                                                                 |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Layout** | **Vertical**, **Horizontal** or **One at a time**, which changes every 3 seconds                                                             |
+| **Text**   | **Beside** the pictures, **Below** them, or **Pictures only**, which keeps a text where there's no picture                                   |
+| **Counts** | The size of the numbers on the pictures' corners: an action's amount and the likes' count                                                    |
+| **Font**   | A font on your computer, Archivo by default. [Install it where your streaming app runs too](/docs/guides/adding-an-overlay/#fonts-and-sound) |
+| **Colors** | **Text**, **Accent** for a lit action, and **Arrow**                                                                                         |
 
 ### Light-up
 
 When an action runs in the game, it lights up on the overlay in the accent color. A burst keeps it lit until 1.5 seconds after the last run.
 
-The play button on **Overlay** lights up the next action, in the preview and on stream.
+**Light up the next action** shows how that looks, in the preview and on stream. In the editor, an action's own **Test** lights up only that one.

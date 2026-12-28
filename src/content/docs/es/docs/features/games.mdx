@@ -99,32 +99,37 @@ Un overlay les muestra a los espectadores qué hace cada evento, con una imagen 
 
 </Steps>
 
-Configúralo en la sección **Overlay** de esa misma página:
+Para configurarlo, haz clic en **Editar overlay** en esa misma página:
 
 <Screenshot
   name="games-overlay"
-  alt="La sección Overlay, con una fila por acción y la vista previa"
+  alt="El editor del overlay de Minecraft: las acciones a la izquierda, el overlay en el centro, y la imagen y el nombre de la acción elegida a la derecha"
 />
-
-Divide el overlay en hasta 4 **Columnas**, o **Filas** si es horizontal, para repartirlo por la pantalla. Cada una tiene su propia dirección en **URLs del overlay**, como `http://tokio-app.local:37891/games/minecraft/2/`, y ocupa toda su fuente de navegador, achicándose para caber.
 
 Para ponerlo junto a otros overlays, agrégalo en [Overlay Studio](/es/docs/features/overlay-studio/#overlays-dentro-de-otro) como un elemento **Overlay**.
 
-### Filas
+### Editar una acción
 
-Cada acción tiene una fila:
+Haz clic en una acción, en la lista o en el overlay, para elegir su imagen y escribir sobre sus textos. Borra un texto para volver al de Tokio.
 
-- **Mostrar en el overlay** pone una acción en el overlay. La acción tiene que estar activada y tener una imagen o un nombre.
-- Haz clic en el cuadrado para elegir su imagen, y escribe sobre el texto del evento o el nombre para cambiarlos; borra uno para volver al original.
-- **Columna** (**Fila** si es horizontal) elige dónde se muestra. Arrastra una fila por sus puntos para cambiar su orden.
+- **Mostrar en el overlay**, o el ojo de la lista, la pone en el overlay. La acción tiene que estar activada y tener una imagen o un nombre.
+- Arrástrala por sus puntos para cambiar su orden.
+
+### Columnas
+
+Divide el overlay en hasta 4 **Columnas**, o **Filas** si es horizontal, para repartirlo por la pantalla. Cada una tiene su propia dirección en la página del juego, como `http://tokio-app.local:37891/games/minecraft/2/`, y ocupa toda su fuente de navegador, achicándose para caber.
+
+Para pasar una acción a otra columna, arrástrala o cambia su **Columna** (**Fila** si es horizontal).
 
 ### Imágenes
 
-Tokio no puede incluir las imágenes de los juegos, así que tú agregas las tuyas: png, jpg, gif o webp, de hasta 50 MB. Haz clic en el cuadrado de la acción y luego en **Elegir archivos...**.
+Tokio no puede incluir las imágenes de los juegos, así que tú agregas las tuyas: png, jpg, gif o webp, de hasta 50 MB. Haz clic en la **Imagen** de la acción y luego en **Elegir archivos...**.
 
 Todos los juegos y perfiles comparten la biblioteca, que está en la carpeta `games/minecraft` dentro de la [carpeta `.tokio`](/es/docs/features/profiles-and-settings/#tus-archivos) de tu carpeta de usuario. **Limpiar** le quita la imagen a una acción. Su botón de eliminar en el selector se la quita a todas las acciones y elimina el archivo.
 
 ### Apariencia
+
+Sin una acción elegida, a la derecha se muestra la apariencia. **Cerrar** en una acción vuelve a ella.
 
 **Formato** puede ser **Flecha**, como en la primera imagen, o **Sticker**:
 
@@ -140,15 +145,16 @@ Todos los juegos y perfiles comparten la biblioteca, que está en la carpeta `ga
   alt="El diseño Horizontal: las mismas dos acciones en una sola línea"
 />
 
-| Opción                               | Qué hace                                                                                                                                                            |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Diseño**                           | **Vertical**, **Horizontal** o **Una a la vez**, que cambia cada 3 segundos                                                                                         |
-| **Cantidades**                       | El tamaño de los números en la esquina de las imágenes, la cantidad de una acción y la de los Me gusta: **Pequeñas**, **Medianas** o **Grandes**                    |
-| **Fuente**                           | Una fuente de tu computadora; la predeterminada es Archivo. [Instálala también donde está tu app de streaming](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido) |
-| **Texto**, **Destacado**, **Flecha** | Los colores de los textos, de la acción iluminada y de las flechas                                                                                                  |
+| Opción         | Qué hace                                                                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Diseño**     | **Vertical**, **Horizontal** o **Una a la vez**, que cambia cada 3 segundos                                                                                         |
+| **Texto**      | **Al lado** de las imágenes, **Debajo** de ellas o **Solo imágenes**, que deja el texto donde no hay imagen                                                         |
+| **Cantidades** | El tamaño de los números en la esquina de las imágenes: la cantidad de una acción y la de los Me gusta                                                              |
+| **Fuente**     | Una fuente de tu computadora; la predeterminada es Archivo. [Instálala también donde está tu app de streaming](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido) |
+| **Colores**    | **Texto**, **Destacado** para la acción iluminada, y **Flecha**                                                                                                     |
 
 ### Iluminación
 
 Cuando una acción se ejecuta en el juego, se ilumina en el overlay con el color destacado. Si llegan varias seguidas, sigue iluminada hasta 1.5 segundos después de la última.
 
-El botón de reproducir de **Overlay** ilumina la siguiente acción, en la vista previa y en el stream.
+**Iluminar la siguiente acción** muestra cómo se ve, en la vista previa y en el stream. En el editor, el botón **Probar** de una acción ilumina solo esa.
