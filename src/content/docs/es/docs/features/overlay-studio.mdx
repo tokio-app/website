@@ -20,7 +20,7 @@ Crea tus propios overlays con texto, imágenes, cámaras, regalos y los overlays
 
 </Steps>
 
-Los cambios se guardan mientras los haces y llegan a tu stream al instante. Todos los perfiles comparten los mismos overlays, pero las alertas, el temporizador, las encuestas y el overlay de juegos que [pones dentro](#overlays-dentro-de-otro) de un overlay siguen al perfil activo.
+Los cambios se guardan mientras los haces y llegan a tu stream al instante. Todos los perfiles comparten los mismos overlays, pero las alertas, el temporizador, las encuestas y los overlays de juegos que [pones dentro](#overlays-dentro-de-otro) de un overlay siguen al perfil activo.
 
 Los overlays nuevos son **Vertical**, de 1080 × 1920. Para **Horizontal** o [**Ambos**](#vertical-y-horizontal), haz clic en un espacio vacío y cambia el **Lienzo** en **Configuración del overlay**. El lienzo se ajusta al tamaño de tu fuente de navegador.
 
@@ -47,7 +47,8 @@ Un overlay se arma con elementos:
 | **Imagen del espectador**               | La foto de perfil del espectador que lo activó, o su inicial.                                                                  |
 | [**Barra de meta**](#barras-de-meta)    | Una barra que se llena a medida que un número del LIVE o un [contador](#contadores) llega a su meta.                           |
 | [**Lista**](#listas)                    | Quienes más enviaron o más suscripciones regalaron en este LIVE, o sus seguidores, regalos o mensajes del chat más nuevos.     |
-| [**Overlay**](#overlays-dentro-de-otro) | Otro overlay, o una página web.                                                                                                |
+| [**Overlay**](#overlays-dentro-de-otro) | Otro overlay: uno instalado, el de un juego, el temporizador, las encuestas o el de una alerta.                                |
+| [**Página web**](#páginas-web)          | Una página de internet, en vivo.                                                                                               |
 
 Los elementos pueden ir en grupos, que se mueven y reaccionan como un todo. La página [Editor de Overlay Studio](/es/docs/features/overlay-studio-editor/) explica los grupos, cómo ubicar y recortar, los atajos de teclado y los [límites](/es/docs/features/overlay-studio-editor/#límites).
 
@@ -210,11 +211,13 @@ Otras computadoras de tu red no pueden abrir tu cámara: solo los overlays que s
 
 ## Overlays dentro de otro
 
-Un elemento **Overlay** muestra otro overlay dentro de este. Elígelo en **Overlay**: un overlay instalado, el **Temporizador**, **Encuestas y sorteos**, el **Overlay de juegos**, una [página web](#páginas-web) o una alerta del perfil activo que muestra una imagen o un video.
+Un elemento **Overlay** muestra otro overlay dentro de este. Al agregarlo, eliges cuál: un overlay instalado, el de un [juego](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el **Temporizador**, **Encuestas y sorteos** o una alerta del perfil activo que muestra una imagen o un video.
+
+Para cambiarlo por otro después, haz clic en su nombre en **Overlay**.
 
 Recórtalo y redondea sus esquinas como una imagen. Si cambias el tamaño de uno recortado, su página se acomoda de nuevo al tamaño nuevo, sin ampliarse.
 
-El **Overlay de juegos** es el de Minecraft. Si tiene más de una columna, cada una también está en la lista (**Overlay de juegos, columna 2**, o **fila 2** si es horizontal), para que puedas ponerlas por separado. Los overlays de los otros juegos van en tu app de streaming, cada uno como una fuente aparte.
+Si el overlay de un juego tiene más de una columna, elige una en **Columna** (**Fila** si es horizontal) para poner cada una por separado.
 
 Una alerta dentro de un overlay muestra su imagen o video cada vez que suena, uses o no el overlay propio de la alerta. Su sonido o mensaje suena como siempre, no desde este overlay; para que suenen sonidos en él, agrega un elemento [**Sonido**](#sonidos).
 
@@ -225,9 +228,9 @@ La alerta decide cuándo aparece y por cuánto tiempo, así que no tiene activad
 
 Una alerta de otro perfil no muestra nada, y el editor la llama **Alerta eliminada**.
 
-### Páginas web
+## Páginas web
 
-**Página web** muestra en vivo en tu overlay una página de internet, como un widget de otro servicio. Escribe su dirección en **URL de la página**.
+Un elemento **Página web** muestra en vivo en tu overlay una página de internet, como un widget de otro servicio. Escribe su dirección en **URL de la página**.
 
 La página puede ejecutar sus propios scripts y reproducir sonido. No puede abrir ventanas, salir de tu overlay, enviar formularios, descargar archivos, usar tu cámara o tu micrófono ni acceder a Tokio.
 
@@ -283,7 +286,7 @@ El editor ofrece solo lo que envían las plataformas del perfil activo: los acti
 <summary>Lo que muestra el editor</summary>
 
 - Los números del LIVE, los contadores, las listas, las barras de meta y los overlays instalados muestran datos de ejemplo.
-- El temporizador y el overlay de juegos son aproximados: revísalos en tu app de streaming.
+- El temporizador y los overlays de juegos son aproximados: revísalos en tu app de streaming.
 - **Encuestas y sorteos** dibuja un ejemplo de la encuesta que configuraste, como en el stream.
 - El overlay de una alerta es un recuadro con el nombre de la alerta. Con **Probar**, muestra la imagen o el video, y un video se oye solo con **Sonido en el lienzo** activado.
 - Una página web se ve en vivo, sin sesión iniciada en ningún sitio, y reproduce su sonido aunque **Sonido en el lienzo** esté desactivado. Algunos sitios se ven en tu stream pero quedan en blanco aquí.
