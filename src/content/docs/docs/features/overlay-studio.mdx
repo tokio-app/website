@@ -20,7 +20,7 @@ Build your own overlays from text, images, cameras, gifts and the overlays you a
 
 </Steps>
 
-Changes save as you make them and reach your stream right away. Every profile shares the same overlays, but what you [embed](#embedding-overlays) from alerts, the countdown, polls and the games overlay follows the active profile.
+Changes save as you make them and reach your stream right away. Every profile shares the same overlays, but what you [embed](#embedding-overlays) from alerts, the countdown, polls and games follows the active profile.
 
 New overlays are **Portrait**, 1080 × 1920. For **Landscape** or [**Both**](#portrait-and-landscape), click an empty spot and change **Canvas** in **Overlay settings**. The canvas scales to fit your browser source.
 
@@ -47,7 +47,8 @@ An overlay is made of elements:
 | **Viewer's picture**               | The profile picture of the viewer who set it off, or their initial.                                      |
 | [**Goal bar**](#goal-bars)         | A bar that fills as a LIVE number or a [counter](#counters) comes to its goal.                           |
 | [**List**](#lists)                 | This LIVE's top gifters or top gifted subs, or its newest followers, gifts or chat messages.             |
-| [**Overlay**](#embedding-overlays) | Another overlay, or a web page.                                                                          |
+| [**Overlay**](#embedding-overlays) | Another overlay: an installed one, a game's, the countdown, the polls or an alert's.                     |
+| [**Web page**](#web-pages)         | A page from the internet, live.                                                                          |
 
 Elements can go in groups, which move and react as one. The [Overlay Studio editor](/docs/features/overlay-studio-editor/) page covers groups, placing, cropping, the keyboard shortcuts and the [limits](/docs/features/overlay-studio-editor/#limits).
 
@@ -210,11 +211,13 @@ Other computers on your network can't open your camera: only the overlays Tokio 
 
 ## Embedding overlays
 
-An **Overlay** element shows another overlay inside this one. Pick it in **Overlay**: an installed overlay, the **Countdown**, **Polls and giveaways**, the **Games overlay**, a [web page](#web-pages), or an alert of the active profile that shows an image or video.
+An **Overlay** element shows another overlay inside this one. When you add it, you pick which: an installed overlay, a [game's](/docs/features/games/#show-your-actions-on-stream), the **Countdown**, **Polls and giveaways**, or an alert of the active profile that shows an image or video.
+
+To swap it for another later, click its name in **Overlay**.
 
 Crop it and round its corners like a picture. Resizing a cropped one lays its page out again at the new size, without zooming it.
 
-**Games overlay** is Minecraft's. If it has more than one column, each is in the list too (**Games overlay, column 2**, or **row 2** when it's horizontal), so you can place them apart. The other games' overlays go in your streaming app, each as a source of its own.
+If a game's overlay has more than one column, pick one in **Column** (**Row** when it's horizontal) to place each on its own.
 
 An embedded alert shows its image or video each time the alert plays, whether or not you also use the alert's own overlay. Its sound or message plays as always, not from this overlay; to play sounds in it, add a [**Sound**](#sounds) element.
 
@@ -225,9 +228,9 @@ The alert decides when it shows and for how long, so it has no trigger or delay,
 
 An alert from another profile shows nothing, and the editor calls it **Deleted alert**.
 
-### Web pages
+## Web pages
 
-**Web page** shows a page from the internet live in your overlay, such as a widget from another service. Type its address in **Page URL**.
+A **Web page** element shows a page from the internet live in your overlay, such as a widget from another service. Type its address in **Page URL**.
 
 The page can run its own scripts and play sound. It can't open windows, leave your overlay, send forms, download files, use your camera or microphone, or reach Tokio.
 
@@ -283,7 +286,7 @@ The editor offers only what the active profile's platforms send: the triggers, t
 <summary>What the editor shows</summary>
 
 - LIVE numbers, counters, lists, goal bars and installed overlays show sample data.
-- The countdown and the games overlay are close, not exact: check them in your streaming app.
+- The countdown and a game's overlay are close, not exact: check them in your streaming app.
 - **Polls and giveaways** shows a sample of the poll you set up, drawn as on stream.
 - An alert's overlay is a box with the alert's name. On **Test**, it shows the image or video, a video heard only with **Canvas sound** on.
 - A web page shows live, signed out of every site, and plays its sound even with **Canvas sound** off. A few sites show on your stream but stay blank here.
