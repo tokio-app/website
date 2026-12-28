@@ -11,6 +11,8 @@
 // - The twin is the page's own hreflang alternate, and only a page whose
 //   canonical path is the address bar's moves: the 404 GitHub Pages serves at
 //   any missing path never does.
+// - `data-moving` on <html> tells the page's own scripts it's on its way
+//   (GameShelf.astro).
 import { LANGUAGES } from "./languages.mjs";
 
 export const PICK_KEY = "tokio-language";
@@ -34,5 +36,8 @@ export const DETECT_LANGUAGE = `(() => {
       .find((code) => twins.has(code));
   }
   const twin = wanted && wanted !== here && twins.get(wanted);
-  if (twin) location.replace(twin + location.search + location.hash);
+  if (twin) {
+    document.documentElement.dataset.moving = "";
+    location.replace(twin + location.search + location.hash);
+  }
 })();`;

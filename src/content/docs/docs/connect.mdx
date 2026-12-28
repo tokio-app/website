@@ -40,7 +40,7 @@ Set everything up before you go live. Tokio can only connect to TikTok and YouTu
 
    <Screenshot
      name="home-connect"
-     alt="Home before connecting: Offline, the TikTok tab with the + after it, @tokio.demo typed in and the Connect button"
+     alt="Home before connecting, with a username typed in the TikTok tab"
    />
 
 </Steps>
@@ -60,16 +60,16 @@ Keep the code off your stream: anyone who types it signs Tokio in to their own a
 
 ## Connect to YouTube
 
-YouTube needs no key and no sign-in. In its tab, type your channel's `@handle` or paste a link to the LIVE, its chat or your channel. Tokio connects once the LIVE has started, with its chat turned on.
+In YouTube's tab on **Home**, type your channel's `@handle` or paste a link to the LIVE, its chat or your channel. The LIVE must have started, with its chat turned on.
 
 <details>
 <summary>What YouTube sends, and its limits</summary>
 
-Tokio takes the LIVE's watch, youtu.be, /live/, popout chat or YouTube Studio link, and your channel's. Before the LIVE starts, Tokio tells you the channel isn't LIVE. If the LIVE's chat is turned off, it asks you to turn it on in YouTube Studio.
+The LIVE's link can be a watch, youtu.be, /live/, popout chat or YouTube Studio one.
 
-Tokio reads the LIVE's chat from YouTube's public website, the way a browser does. It doesn't use an official API, so a change to YouTube's site can stop it from working until a Tokio update fixes it.
+Tokio reads the chat from YouTube's public website, without an official API. A change to the site can stop it from working until a Tokio update fixes it.
 
-On YouTube, memberships count as subscriptions, gifted memberships as gifted subs, one event for the whole gift, and Gifts bought with Jewels as gifts. Super Chats and Super Stickers are their own event, **Super Chat**. YouTube doesn't send follows, since new channel subscribers don't show in its chat, nor likes, shares or total views.
+On YouTube, memberships count as subscriptions, gifted memberships as gifted subs, one event for the whole gift, and Gifts bought with Jewels as gifts. Super Chats and Super Stickers are their own event, **Super Chat**. YouTube doesn't send follows (new channel subscribers), likes, shares or total views.
 
 Chat badges say who moderates and who is a member, with their months when the badge shows them.
 
@@ -77,26 +77,26 @@ Chat badges say who moderates and who is a member, with their months when the ba
 
 ## Connect to Kick
 
-Kick needs no key and no sign-in either. Type your channel's name or paste its kick.com link. Tokio connects even before you go live, and disconnects when the stream ends.
+In Kick's tab on **Home**, type your channel's name or paste its kick.com link. Tokio connects even before you go live, and disconnects when the stream ends.
 
 <details>
 <summary>What Kick sends, and its limits</summary>
 
-Tokio also takes your channel's popout chat link. It disconnects at the stream's end only once it has seen the stream live.
+Tokio also takes your channel's popout chat link.
 
-Tokio reads Kick's website and chat feed the way kick.com's own page does, without an official API. A change on Kick's side can stop it from working until a Tokio update fixes it.
+Tokio reads Kick's website and chat feed, without an official API. A change on Kick's side can stop it from working until a Tokio update fixes it.
 
-On Kick, Kicks are Kick's money, like Twitch's Bits: they come as their own event, **Kicks**, with how many the viewer sent and the message they pinned, if any. Kick sends no gifts. Subscriptions count as subscriptions, with their months, gifted subs as gifted subs, one event for the whole gift, hosts as raids, with the viewers they bring, and channel rewards as channel points. Kick's emotes count as chat emotes. Kick doesn't send follows, since its chat feed carries none, nor likes, shares or total views.
+Kicks, Kick's money, are their own event, **Kicks**, with how many the viewer sent and the message they pinned, if any. Subscriptions come with their months, and gifted subs as one event for the whole gift. Hosts count as raids, with the viewers they bring, channel rewards as channel points, and Kick's emotes as chat emotes. Kick doesn't send gifts, follows, likes, shares or total views.
 
-Chat badges say who moderates, who subscribes and who's a VIP, as on Twitch, with a subscriber's months when the badge shows them.
+Chat badges say who moderates, who subscribes and who's a VIP, with a subscriber's months when the badge shows them.
 
 </details>
 
 ## Several platforms together
 
-Each platform has its own tab on **Home**, and they all connect to the same LIVE. The **+** adds one, even while you're LIVE, and a tab's × removes it once that platform is disconnected. Drag a tab to change the order.
+Each platform has its own tab on **Home**. The **+** adds one, even while you're LIVE, and a tab's × removes it once that platform is disconnected. Drag a tab to change the order.
 
-With two or more, **Connect all** connects every platform that's ready, and each tab's **Connect** works on its platform alone. If one fails or its LIVE ends, Tokio keeps going on the others. **Disconnect all** leaves them all.
+With two or more, **Connect all** connects every platform that's ready, and each tab's **Connect** works on its platform alone. If one fails or its LIVE ends, Tokio keeps going on the others.
 
 | Events                        | Come from                        |
 | ----------------------------- | -------------------------------- |
@@ -114,12 +114,12 @@ Each platform's money counts on its own, never added to another's: see [LIVE his
 
 ## While you're LIVE
 
-While you're connected, **Home** shows how long you've been LIVE and your **Viewers**, with a line of the LIVE so far and its **Peak**. Below them are the LIVE's numbers and who sent the most, for the platform whose tab is open.
+**Home** shows how long you've been LIVE, your viewers and their **Peak**, and the numbers and top senders of the platform whose tab is open.
 
 <details>
 <summary>What each tab shows</summary>
 
-Each tab shows its platform's viewers right now next to its name. A platform you disconnect keeps its numbers in its tab until the LIVE ends.
+A platform you disconnect keeps its numbers in its tab until the LIVE ends.
 
 | Tab     | Numbers                                                                         |
 | ------- | ------------------------------------------------------------------------------- |
@@ -136,7 +136,7 @@ Twitch's and YouTube's viewer counts update every 30 seconds, and Kick's every 6
 
 <Screenshot
   name="dashboard"
-  alt="The Home page during a LIVE: how long it's been on, the TikTok tab with its viewers and their line, its numbers and top gifters, the features, and the activity feed with the song playing"
+  alt="Home during a LIVE, with the TikTok tab's numbers and top gifters, the features and the activity feed"
 />
 
 The **Activity** feed shows the last 100 events from every platform, and keeps them until your next LIVE. **Feed settings**, the gear next to it, picks which events it shows from each platform. Hidden events still count in the totals.
@@ -146,17 +146,13 @@ The **Activity** feed shows the last 100 events from every platform, and keeps t
   alt="The Activity feed window, with a switch for each kind of event"
 />
 
-Viewers can also type [chat commands](/docs/features/chat-commands/), like `!play` to request a song.
-
-Turning a feature off during the LIVE stops what it has queued. For music, that clears the requests, and the song playing keeps playing.
+Turning a feature off during the LIVE drops what it has queued, and any disconnect drops what TTS, alerts and music had. The song playing keeps playing.
 
 ## When something fails
 
 If Tokio can't connect, it tells you why. When the network was the problem, it first tries twice more, 3 seconds apart.
 
 If the connection drops, Tokio reconnects on its own until it's back or you click **Disconnect**. If the LIVE ended meanwhile, **Home** says **Waiting for the LIVE…** and Tokio looks for it for 2 minutes.
-
-Any disconnect drops what TTS, alerts and music had queued. The song playing keeps playing.
 
 <details>
 <summary>Why a connect fails</summary>
@@ -169,9 +165,6 @@ Any disconnect drops what TTS, alerts and music had queued. The song playing kee
 - Euler Stream couldn't sign it, or TikTok can't be reached.
 - You aren't signed in to Twitch, or Twitch signed Tokio out. Sign in again in **Settings → Twitch**.
 - Twitch, YouTube or Kick is limiting Tokio's requests: try again in a few minutes.
-- The LIVE ended: Tokio says "The LIVE has ended."
-- The LIVE didn't come back within those 2 minutes: Tokio says "Unable to reconnect to the LIVE. Connect again from Home."
+- The LIVE ended, or didn't come back within those 2 minutes. Once you're LIVE again, connect from **Home**.
 
 </details>
-
-Other problems show as notifications, under the bell in the title bar.

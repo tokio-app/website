@@ -22,13 +22,14 @@ Tokio serves its overlays as web pages, and your streaming app shows them over y
 
 2. **Copy the overlay's URL in Tokio**
 
-   Each URL starts with `http://tokio-app.local:37891`, like `http://tokio-app.local:37891/timer/`.
+   Each URL starts with `http://tokio-app.local:37891`.
 
    | Copy it from                                                                                     | URL                     |
    | ------------------------------------------------------------------------------------------------ | ----------------------- |
    | An [overlay's](/docs/features/overlays/) card on **Overlays**                                    | `/<overlay-id>/`        |
    | An [alert's](/docs/features/alerts/#images-and-videos) **Image or video** tab                    | `/alerts/<alert-id>/`   |
    | The [countdown](/docs/features/countdown-timer/) in **Tools**                                    | `/timer/`               |
+   | The [polls, giveaways and wheel](/docs/features/polls/) in **Tools**                             | `/polls/`               |
    | An overlay in [Overlay Studio](/docs/features/overlay-studio/), in **Tools**                     | `/studio/<overlay-id>/` |
    | A game's page on **Games**, for its [overlay](/docs/features/games/#show-your-actions-on-stream) | `/games/<game>/`        |
    | The same page, for its column or row 2                                                           | `/games/<game>/2/`      |
@@ -63,18 +64,19 @@ Tokio serves its overlays as web pages, and your streaming app shows them over y
 <details>
 <summary>If the overlay doesn't show</summary>
 
-- Tokio is closed, or **Enable server** is off. Overlays show only while Tokio runs with the server on.
+- Tokio is closed, or **Enable server** is off.
+- You opened your streaming app before Tokio. Refresh the source: in OBS, open its properties and click **Refresh cache of current page**.
 - "Unable to set up the overlay address. Accept the administrator prompt to add it." Turn on **Enable server** again and accept the prompt.
 - "The overlay server couldn't start. Port 37891 may be in use." Another program has the port: close it and turn the server on again.
-- An overlay was updated and the browser source still shows the old one. Refresh the source: in OBS, open its properties and click **Refresh cache of current page**.
-- You typed a `localhost` URL. TikTok LIVE Studio doesn't accept those, which is why overlays use `tokio-app.local`.
+- An overlay was updated and the source still shows the old one. Refresh it too.
+- You typed a `localhost` URL. TikTok LIVE Studio doesn't accept those: use `tokio-app.local`.
 - Your streaming app runs on another computer: see [On another computer](#on-another-computer).
 
 </details>
 
 ## Fonts and sound
 
-A font you pick for an overlay, on the games overlay, the countdown, Overlay Studio or an overlay's settings, must be installed on the computer that runs your streaming app. Otherwise the overlay shows another font, Archivo on Tokio's own overlays.
+A font you pick for any overlay must be installed on the computer that runs your streaming app. Otherwise the overlay shows another one, Archivo on Tokio's own overlays.
 
 OBS plays an overlay's sound on its own. Turn on **Control audio via OBS** in the browser source's properties to give it a slider in OBS's **Audio Mixer**. In a browser tab, click the page once before it can play sound.
 

@@ -20,9 +20,9 @@ Elige uno en **Proveedor**, en la página **Música**. Luego, en **Inicio**, act
 <Tabs>
 <TabItem label="YouTube">
 
-No necesitas una cuenta de Google, pero sin Premium salen anuncios entre canciones que pueden retrasarlas o cortarlas. Con **YouTube Premium** o **YouTube Music Premium** no salen, una vez que inicias sesión con esa cuenta en la ventana del reproductor.
+No necesitas una cuenta de Google, pero sin Premium los anuncios pueden retrasar las canciones o cortarlas. Con **YouTube Premium** o **YouTube Music Premium** no salen, una vez que inicias sesión con esa cuenta en la ventana del reproductor.
 
-**Bloquear anuncios** los quita sin Premium, con las listas de filtros de uBlock Origin, que Tokio descarga y mantiene al día. Actívalo antes de conectar.
+**Bloquear anuncios** los quita sin Premium, con las listas de filtros de uBlock Origin. Actívalo antes de conectar.
 
 :::caution
 YouTube dice que bloquear sus anuncios va contra sus Condiciones del Servicio, y que puede bloquearte la reproducción de videos.
@@ -40,12 +40,12 @@ Deja abierta la ventana del reproductor mientras transmites: si la cierras, la m
 </TabItem>
 <TabItem label="Spotify">
 
-Necesitas **Spotify Premium**: solo las cuentas Premium dejan que otra app controle la reproducción. Tokio se conecta a través de una app tuya, que creas una sola vez en el panel de Spotify.
+Necesitas **Spotify Premium**. Tokio se conecta a través de una app tuya, que creas una sola vez en el panel de Spotify.
 
 <Steps>
 
 1. Inicia sesión en el [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
-2. Crea una app. Cualquier nombre sirve, como "Tokio".
+2. Crea una app, con cualquier nombre.
 3. Agrega esta Redirect URI tal cual: `http://127.0.0.1:5173/callback`
 4. Si te pregunta qué APIs vas a usar, marca **Web API**.
 5. Acepta los términos y guarda.
@@ -83,7 +83,7 @@ Antes de tu LIVE, abre Spotify y pon una canción, así Tokio tiene un dispositi
 
 <Screenshot
   name="music-commands"
-  alt="La sección Controles, donde cada comando de chat se puede renombrar o desactivar"
+  alt="La sección Controles, con un campo para cada comando de chat"
 />
 
 Cambia el nombre de cada uno o desactívalo en **Controles**, donde `!last` es **Anterior**. Los espectadores pueden escribirlos en mayúsculas o minúsculas.

@@ -5,13 +5,13 @@ description: Viewers' messages in your language, on Home, in TTS, alerts and ove
 
 import Screenshot from "../../../../components/Screenshot.astro";
 
-Viewers who chat in another language get translated into yours. Tokio translates each message once, as it arrives, and every feature gets the same translation.
+Tokio translates messages in other languages into yours as they arrive, for every feature that shows or reads chat.
 
 ## Turn it on
 
-In **Settings → Chat translation**, pick your language under **Translate into**. **Off**, the default, translates nothing.
+In **Settings → Chat translation**, pick your language under **Translate into**. It's off by default.
 
-Google translates each message in another language for free, with no account to set up.
+Each message to translate is sent to Google, for free and with no account.
 
 Only TikTok's chat is translated, so the section shows only on profiles with TikTok, and so do TTS's **Read translations** and `{translation}`.
 
@@ -19,13 +19,13 @@ To try it, type a message in another language next to **Test**.
 
 <Screenshot
   name="settings-translation"
-  alt="Chat translation into English, with a message in Portuguese tested and its translation under it"
+  alt="Chat translation into English, with a message in Portuguese and its translation"
 />
 
 <details>
 <summary>Speed and limits</summary>
 
-- A translated message reaches every feature a moment later, usually under half a second. Messages that need no translation aren't held up.
+- A translated message reaches every feature a moment later, usually under half a second.
 - Google limits how fast it answers, so Tokio sends it one message a second, after a burst of up to 10. When more come at once, a message that would wait over 2 seconds stays untranslated.
 - When Google doesn't answer, chat stays untranslated for a minute, then Tokio tries again.
 - Google's service isn't an official public API, so it may slow down on very busy LIVEs or stop working.
@@ -42,13 +42,13 @@ TikTok tags each message with its language. Tokio translates the ones tagged wit
 - an overlay's own chat command, like `!socials` for Social Links
 - the open giveaway's keyword and the shown wheel's command, like `!join` and `!spin`
 
-With a [TTS command](/docs/features/text-to-speech/#format) like `!tts`, the command stays as typed and the rest is translated. @mentions stay as typed too. Commands and keywords keep working either way, since they read what the viewer typed.
+With a [TTS command](/docs/features/text-to-speech/#format) like `!tts`, the command stays as typed and the rest is translated. @mentions stay as typed too. Commands and keywords always read what the viewer typed.
 
 ## Where it shows
 
-| Where                                   | What you get                                                                                                                                                               |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home**                                | The translation under the message, in the **Activity** feed                                                                                                                |
-| **TTS**                                 | With **Read translations** checked under [Format](/docs/features/text-to-speech/#format), the translation is read in place of the message                                  |
-| Alerts, game actions and Overlay Studio | `{translation}` in a message or text: the translation, or the message as typed when it wasn't translated. It's offered while a language is picked on a profile with TikTok |
-| Overlays                                | The chat event's `translation`, for overlays that show it. See [Events](/docs/developers/events/#data)                                                                     |
+| Where                                   | What you get                                                                                                                              |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home**                                | The translation under the message, in the **Activity** feed                                                                               |
+| **TTS**                                 | With **Read translations** checked under [Format](/docs/features/text-to-speech/#format), the translation is read in place of the message |
+| Alerts, game actions and Overlay Studio | `{translation}` in a message or text: the translation, or the message as typed when it wasn't translated                                  |
+| Overlays                                | The chat event's `translation`, for overlays that show it. See [Events](/docs/developers/events/#data)                                    |

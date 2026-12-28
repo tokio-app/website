@@ -1,0 +1,159 @@
+---
+title: Shred a Billion
+description: Connect Shred a Billion, so gifts, follows and chat rain money on your vault, send it to the shredder and switch your tools on and off.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+In [SHRED A BILLION](https://store.steampowered.com/app/5472080/), gifts and chat rain money on your vault, send it to the shredder and switch your tools on and off.
+
+<Screenshot
+  name="shredabillion-actions"
+  alt="Shred a Billion's actions: a follow that rains 100,000 bills, and a Galaxy that jams your tools for 10 seconds"
+/>
+
+## Install and connect
+
+Shred a Billion connects through its Tokio mod, on Windows only. You don't need the game's own TikTok mode.
+
+<Setup
+  game="shredabillion"
+  name="Shred a Billion"
+  exe="ShredABillion.exe"
+  file="TokioShredABillion"
+/>
+
+:::tip
+Gifts change your run, and the game saves it. Stream in a save slot of its own.
+:::
+
+## Actions
+
+<div class="actions">
+
+<Actions />
+
+### Money
+
+| Action                             | What it does                                                      |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| **Money to the shredder**          | Sends that many bills from the pile, and pays you for them        |
+| **Money back to the pile**         | The shredder throws that many bills back                          |
+| **Money rain**                     | That many bills fall from the ceiling onto the pile               |
+| **Avalanche**                      | The game's own, with that many bills                              |
+| **Fill the bag**                   | From the pile                                                     |
+| **Burst the bag**                  | Its money goes back to the pile, and your tools jam for 2 seconds |
+| **Cash bonus**, **Steal cash**     | A percentage of the dollars you have, more or less                |
+| **Proficiency points**, **Levels** | As many as you set. Each level brings points too                  |
+
+### Tools
+
+Viewers can hand you a tool you haven't bought, or take one away:
+
+| Until the vault loads again                   | For some seconds                               |
+| --------------------------------------------- | ---------------------------------------------- |
+| **Enable the bucket**, **Disable the bucket** | **Lend the bucket**, **Confiscate the bucket** |
+
+The shovel, the vacuum, the jetpack and the drones have the same four actions. Afterwards you have what you bought.
+
+### Boosts
+
+All but **Boost bill** are timed.
+
+| Action           | What it does                                                        |
+| ---------------- | ------------------------------------------------------------------- |
+| **Double money** | The shredder pays double                                            |
+| **Double speed** | You collect and move twice as fast                                  |
+| **Golden touch** | Money is worth a fortune                                            |
+| **Time warp**    | The shredder and the auto-pump speed up                             |
+| **Frenzy**       | Everything at once, and stronger                                    |
+| **Boost bill**   | One of the game's appears nearby, for you to catch                  |
+| **Super pickup** | Five times the money per grab, and faster, with every tool          |
+| **Bigger bag**   | Five times the bag. What's over its own size stays in it afterwards |
+| **Fly**          | Without a jetpack                                                   |
+| **Jump higher**  | Five times as high                                                  |
+| **Low gravity**  | You fall slowly                                                     |
+
+### Vault events
+
+They're the game's own. The first three are timed.
+
+| Action                 | What it does                                                  |
+| ---------------------- | ------------------------------------------------------------- |
+| **Shredder overdrive** | Everything you shred is worth more                            |
+| **Golden minute**      | Every bill you pick up pays double                            |
+| **Flash sale**         | Upgrades cost less                                            |
+| **Golden pallet**      | One comes up nearby, for you to grab                          |
+| **Jackpot crate**      | One comes up nearby. Carry it to the shredder before it sinks |
+
+### Trouble
+
+All but **Random tool** are timed.
+
+| Action                                   | What it does                                          |
+| ---------------------------------------- | ----------------------------------------------------- |
+| **Jam the shredder**                     | It takes nothing                                      |
+| **Jam the tools**                        | You can't pick anything up                            |
+| **Bare hands**                           | Takes your tool away, and gives it back at the end    |
+| **Random tool**                          | Puts another of your tools in your hands              |
+| **Tiny bag**                             | A tenth of the bag. Its money stays, but no more fits |
+| **Walk slower**                          | At 40 % of your speed                                 |
+| **Reversed controls**, **Reversed look** | You walk, or look, the opposite way                   |
+| **Freeze**                               | You can't walk or jump                                |
+| **Slippery floor**                       | Like ice                                              |
+| **Can't stop jumping**                   | You jump over and over                                |
+| **Knock down**                           | You're on the floor                                   |
+
+### You and the view
+
+The last two rows are timed.
+
+| Action                                                                 | What it does                                  |
+| ---------------------------------------------------------------------- | --------------------------------------------- |
+| **Launch into the air**, **Push**                                      | Up, or to a random side                       |
+| **Spin around**                                                        | One full turn                                 |
+| **Teleport**                                                           | Somewhere else on the money                   |
+| **Back to the start**                                                  | To the platform                               |
+| **View upside down**, **Tunnel vision**, **Get dizzy**, **Earthquake** | They turn, narrow, sway or shake what you see |
+| **Blackout**                                                           | Black fog: you see nothing past 5 meters      |
+
+</div>
+
+## Where the money goes
+
+The vault holds a billion bills, and the mod only moves them around.
+
+- There's no limit on an amount. When a level runs out, the next floor opens and the rest comes from there.
+- A full vault takes no more: only what was taken out can go back in. The rain still falls.
+- The rain lasts from 4 to 20 seconds, and never lands on the platform.
+
+## Leaderboard
+
+The first action that helps takes your run off the game's leaderboard for good. Those are **Money to the shredder**, **Fill the bag**, **Cash bonus**, **Proficiency points**, **Levels**, every [boost](#boosts) and [vault event](#vault-events), and any tool a viewer hands you.
+
+No action touches your achievements.
+
+## In co-op
+
+If you're a guest, actions can't move the vault's money or start its events.
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while:
+
+- the game is paused, or shows a menu or a scene
+- another vault event is on, for the vault's events
+- a boost bill is still out, for **Boost bill**
+- your bag is empty, for **Burst the bag**, or over half full, for **Fill the bag**
+
+At the title screen and while a vault loads, actions don't run. The game doesn't pause when you leave its window.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Shred a Billion's overlay is at:
+
+```
+http://tokio-app.local:37891/games/shredabillion/
+```

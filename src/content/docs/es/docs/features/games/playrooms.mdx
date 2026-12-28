@@ -1,0 +1,130 @@
+---
+title: Playrooms
+description: Conecta Playrooms para que los regalos, los seguidores y el chat te tiren pelotas en tu turno, jueguen con el reloj y te manden a la criatura.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+En [Playrooms](https://store.steampowered.com/app/5037510/), los regalos y el chat te tiran pelotas en tu turno, juegan con el reloj y te mandan a la criatura.
+
+<Screenshot
+  name="playrooms-actions"
+  alt="Las acciones de Playrooms: un seguidor que hace llover 50 pelotas, y una Galaxy que provoca el susto de la criatura"
+/>
+
+## Instala y conecta
+
+Playrooms se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="playrooms"
+  name="Playrooms"
+  exe="Playrooms.exe"
+  file="TokioPlayrooms"
+/>
+
+## Acciones
+
+<div class="actions">
+
+<Actions />
+
+Se ejecutan durante un turno, no en el menú principal.
+
+### Pelotas
+
+| Acción                                                   | Qué hace                                                      |
+| -------------------------------------------------------- | ------------------------------------------------------------- |
+| **Lluvia de pelotas**                                    | Donde estás mirando                                           |
+| **Lluvia de pelotas por todos lados**                    | A tu alrededor                                                |
+| **Lluvia de pelotas arcoíris**                           | Igual que **Lluvia de pelotas**, con los colores del arcoíris |
+| **Estallido de pelotas**                                 | Salen disparadas desde ti                                     |
+| **Recoger pelotas**, **Recoger pelotas por todos lados** | Las manda a los fosos                                         |
+
+Una lluvia tira 200 pelotas por segundo, hasta 10,000, y un estallido tiene hasta 1,000. La lluvia termina antes si te mueres.
+
+Quedan como máximo 1,000 pelotas en el suelo: las más viejas dejan lugar a las nuevas, y vuelven a caer cuando ya recogiste la mitad. El número de arriba cuenta todas las que te faltan por recoger.
+
+### Herramientas
+
+Los espectadores pueden darte una herramienta que no has comprado, o quitarte una:
+
+| Hasta que termina el turno                      | Por unos segundos                              |
+| ----------------------------------------------- | ---------------------------------------------- |
+| **Activar la escoba**, **Desactivar la escoba** | **Prestar la escoba**, **Confiscar la escoba** |
+
+El aspirador de mano, la linterna y el escáner tienen las mismas cuatro acciones. Después tienes lo que compraste.
+
+| Acción                      | Qué hace                                             |
+| --------------------------- | ---------------------------------------------------- |
+| **Trabar las herramientas** | No puedes recoger nada                               |
+| **Solo con las manos**      | Te quita las herramientas y te las devuelve al final |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas        |
+
+**Trabar las herramientas** y **Solo con las manos** duran unos segundos.
+
+### El reloj
+
+| Acción               | Qué hace                                                               |
+| -------------------- | ---------------------------------------------------------------------- |
+| **Agregar tiempo**   | Agrega hasta 100,000 segundos al día o a la noche                      |
+| **Quitar tiempo**    | Quita hasta 100,000 segundos, pero nunca deja el día con menos de 10 s |
+| **Amanecer**         | Termina la noche                                                       |
+| **Apagón**           | Apaga las luces                                                        |
+| **Reiniciar el día** | Empieza el día de nuevo, o uno nuevo si es de noche                    |
+
+### La criatura
+
+| Acción                               | Qué hace                                                                     |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| **La criatura se vuelve inofensiva** | Hasta **La criatura se vuelve peligrosa** o hasta que termina el turno       |
+| **La criatura se vuelve peligrosa**  | Termina **La criatura se vuelve inofensiva**                                 |
+| **La criatura se va por esta noche** | Deja de perseguirte                                                          |
+| **Susto de la criatura**             | El susto de la criatura sin la muerte, unos 5 segundos                       |
+| **La criatura te mata**              | La muerte real del juego. En Hardcore termina la partida y borra el guardado |
+
+### Comidas
+
+| Acción                                                                              | Qué hace                        |
+| ----------------------------------------------------------------------------------- | ------------------------------- |
+| **Tomar café**                                                                      | El impulso de la cafetera, 60 s |
+| **Comer una manzana**, **Comer un plátano**, **Comer un limón**, **Comer una pera** | El impulso de una fruta, 90 s   |
+
+Si la misma comida llega otra vez, su impulso vuelve a empezar.
+
+### Los efectos del juego
+
+Playrooms los hizo para su integración con Twitch. El juego limita sus cantidades:
+
+| Acción                            | Cantidad                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Dar dinero**, **Quitar dinero** | Hasta 100,000 €                                                                                                         |
+| **Robots aspiradora**             | Hasta 3, con el nombre del espectador. Necesitan una estación de robots colocada; sin ella aparecen y se quedan quietos |
+| **Huelga de robots**              | Hasta 120 segundos                                                                                                      |
+| **Agujero en la bolsa**           | Hasta 100 %                                                                                                             |
+| **Se apagan las luces**           | Hasta 60 segundos                                                                                                       |
+| **Susto en la ventilación**       | Ninguna                                                                                                                 |
+
+Algunas solo funcionan durante el evento festivo del juego, y el selector de pasos las marca con **(evento festivo)**: **Lluvia de pelotas doradas**, **Las pelotas se vuelven de oro**, **Cierre falso**, **Ruido**, **Jaula**, **Enjambre de galletas**, **Caída de regalo**, **Duendes** y **Susto de duendes**.
+
+</div>
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras:
+
+- te estás muriendo
+- carga el siguiente turno
+- aparece el anuncio del día o cambia el día
+
+Una lluvia también espera mientras quedan 10,000 pelotas por caer, y un susto o una muerte, a que termine el susto que se está reproduciendo.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Playrooms está en:
+
+```
+http://tokio-app.local:37891/games/playrooms/
+```

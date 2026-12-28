@@ -46,11 +46,9 @@ Tokio connects to TikTok, Twitch, YouTube and Kick, alone or several in the same
 | `KICKS`                                                                                    | Kick                               |
 | `ROOM_USER`                                                                                | All of them, summed and each apart |
 
-An overlay gets the events of every platform the profile connects to, so check `user.platform` to tell them apart. [The LIVE's platforms](#the-lives-platforms) says which ones the LIVE is on.
+An overlay gets the events of every platform the profile connects to, and `user.platform` tells them apart. [The LIVE's platforms](#the-lives-platforms) says which ones the LIVE is on. Twitch only has Bits and channel points on Affiliate and Partner channels.
 
-`ROOM_USER` adds up `viewers` and `views` across the platforms, and its `platforms` has each one's own. Twitch, YouTube and Kick have no `views`, so theirs are 0, and `ranks` are TikTok's. Twitch's and YouTube's viewer counts update every 30 seconds, and Kick's every 60.
-
-In Tokio's previews, **Test** sends the events of the profile's platforms, each the way its platform sends it. Twitch only has Bits and channel points on Affiliate and Partner channels.
+In Tokio's previews, **Test** sends the events of the profile's platforms, each the way its platform sends it. `MUSIC_CHANGE`, `FANS`, `GIFTERS` and `LIVE` only come there with **Test**, as samples.
 
 ## Settings
 
@@ -58,23 +56,21 @@ Tokio sends `CONFIG` (`tokio:config`) with the overlay's settings when the strea
 
 ## Fans
 
-Tokio sends `FANS` (`tokio:fans`) with the TikTok fans the streamer's profile has seen in its LIVEs, when the overlay connects, after a profile switch, and again when the list changes, at most every 5 seconds. In Tokio's previews, it comes as a sample when you click **Test**.
+Tokio sends `FANS` (`tokio:fans`) with the TikTok fans the streamer's profile has seen in its LIVEs: when the overlay connects, after a profile switch, and when the list changes, at most every 5 seconds.
 
-TikTok only sends a viewer's fan level when they do something in the LIVE, so this list has fans your overlay hasn't seen yet. It holds up to 100, from the highest fan level down and, at the same level, the most recently seen first. Twitch's and Kick's subscribers and YouTube's members stay out of it.
+TikTok only sends a viewer's fan level when they do something in the LIVE, so this list has fans your overlay hasn't seen yet. It holds up to 100, from the highest fan level down and, at the same level, the most recently seen first.
 
 ## Gifters
 
 Tokio sends `GIFTERS` (`tokio:gifters`) with the top gifters, at most once a second: when the overlay connects, after a profile loads, when a LIVE starts, ends or is deleted, when the history is cleared, and on gifts.
 
-`live` is this LIVE's top 10 TikTok gifters by coins, empty while Tokio isn't connected. `allTime` is the top 10 across every LIVE the profile kept, this one included. Only TikTok's coins count, so Twitch's Bits, YouTube's Super Chats and Gifts and Kick's Kicks never put anyone here, and one platform's money never ranks against another's.
+`live` is this LIVE's top 10 by coins, empty while Tokio isn't connected. `allTime` is the top 10 across every LIVE the profile kept, this one included. Ties go to whoever got there first.
 
-Ties go to whoever got there first. Only gifts count as coins: treasure chests and Super Fan subscriptions don't.
-
-In Tokio's previews, it comes as a sample when you click **Test**.
+Only TikTok gifts count. Treasure chests, Super Fan subscriptions, Bits, Super Chats, YouTube's Gifts and Kicks don't.
 
 ## The LIVE's platforms
 
-Tokio sends `LIVE` (`tokio:live`) with the platforms the LIVE is on: when the overlay connects, when a LIVE starts or ends, and when a platform joins or leaves it. In Tokio's previews, it comes as a sample when you click **Test**.
+Tokio sends `LIVE` (`tokio:live`) with the platforms the LIVE is on: when the overlay connects, when a LIVE starts or ends, and when a platform joins or leaves it.
 
 `platforms` lists them in the order TikTok, Twitch, YouTube, Kick, each as `{ platform, channel }`, and is empty while Tokio isn't connected. A platform stays in it while Tokio reconnects to it.
 
@@ -84,15 +80,13 @@ Tokio sends `LIVE` (`tokio:live`) with the platforms the LIVE is on: when the ov
 
 Tokio sends `MUSIC_CHANGE` with the whole song request queue each time it changes and when its last song ends. An overlay also gets it as it connects, while the queue has songs.
 
-In Tokio's previews, it comes as a sample when you click **Test**.
-
 The queue is in order: the songs already played, the one playing (`playing: true`), then the ones waiting. When no song is playing, the queue is empty or its last song ended.
 
 `title` is the song and its artists, as `Song - Artist`. Tokio can't tell when a song is paused, so `playing` only marks where the queue is.
 
 ## Connection events
 
-These come from `@tokioapp/overlay` itself, about its WebSocket. They don't fire in Tokio's previews, which don't use one, so don't wait for `OPEN` to show the overlay.
+These come from `@tokioapp/overlay` itself, about its WebSocket. Tokio's previews don't use one, so don't wait for `OPEN` to show the overlay.
 
 | Constant | Event name    | Data                         |
 | -------- | ------------- | ---------------------------- |
@@ -121,19 +115,31 @@ interface UserData {
 }
 ```
 
-`platform` says where the viewer is. Tokio leaves it out for TikTok viewers, and `@tokioapp/overlay` fills in `"tiktok"`, so only a raw WebSocket sees it missing. A Twitch viewer's `userId` starts with `twitch:`, like `twitch:1234`, and a YouTube viewer's is `youtube:` and their channel id, like `youtube:UC…`, so they never match a TikTok one. Tokio takes a YouTube Gift's sender's channel id from the card YouTube shows with the Gift, or from their other events in the LIVE, and otherwise uses `youtube:` and their @handle, like `youtube:@tokio`. A Kick viewer's `userId` is `kick:` and their Kick id, like `kick:1234`. Kick's subscriptions and gifted subs name people only by username, so Tokio finds their id in the LIVE's chat or looks up their channel, and sends the event without one when that fails. Kick's hosts and channel rewards come without a `userId`.
+Tokio leaves `platform` out for TikTok viewers and `@tokioapp/overlay` fills in `"tiktok"`, so only a raw WebSocket sees it missing.
 
-`fanBadge` is the picture TikTok shows for the fan level: a heart that changes every 10 levels, without the number, so draw `fanLevel` next to it. It's empty for a viewer who isn't a fan.
+On a `CHAT`, the other fields depend on the platform:
 
-`follower`, `moderator` and `superfan` are only real on `CHAT` and `GIFT`. Every other TikTok event sends `false`, even `FOLLOW`.
+| Field                  | TikTok             | Twitch                      | YouTube                     | Kick                        |
+| ---------------------- | ------------------ | --------------------------- | --------------------------- | --------------------------- |
+| `userId`               | The id, like `123` | `twitch:1234`               | `youtube:UC…`, the channel  | `kick:1234`                 |
+| `superfan`             | Super Fans         | Subscribers                 | Members                     | Subscribers and founders    |
+| `moderator`            | Moderators         | Moderators and the streamer | Moderators and the streamer | Moderators and the streamer |
+| `vip`                  | Missing            | VIPs                        | Missing                     | VIPs                        |
+| `follower`             | Followers          | Always `false`              | Always `false`              | Always `false`              |
+| `fanLevel`, `fanBadge` | Yes                | Missing                     | Missing                     | Missing                     |
+| `profilePictures`      | Yes                | Empty                       | Yes                         | Empty                       |
+| `subMonths`            | Missing            | Months subscribed           | The badge's last milestone  | Months subscribed           |
 
-Twitch's chat says who moderates and who subscribes, but not who follows. On a Twitch `CHAT`, `moderator` is true for your moderators and for you, `superfan` for your subscribers, `vip` for your VIPs, and `follower` is always `false`. A Twitch viewer has no `fanLevel` or `fanBadge`, nor profile pictures, except a raiding streamer's. Its other events leave `moderator`, `superfan` and `vip` out. A cheer, subscription or gift from an anonymous viewer comes with the username `Anonymous`, and no `userId`.
+`fanBadge` is a heart that changes every 10 levels, without the number, so draw `fanLevel` next to it. It's empty for a viewer who isn't a fan. A YouTube member of a year has 12 `subMonths`, and a new one none.
 
-On a YouTube `CHAT`, `moderator` is true for your channel's moderators and for you, `superfan` for its members, and `follower` is always `false`, since YouTube has no followers. A YouTube viewer has no `fanLevel` or `fanBadge`, but chatters do have profile pictures.
+On the other events:
 
-On a Kick `CHAT`, `moderator` is true for your moderators and for you, `superfan` for your subscribers and founders, `vip` for your VIPs, and `follower` is always `false`, since Kick's chat says nothing about follows. A Kick viewer has no `fanLevel` or `fanBadge`. Chatters have no profile pictures, but a Kicks sender does.
-
-`subMonths` is how many months a Twitch or Kick subscriber, or a YouTube member, has been one, when their chat badge says so. YouTube's badge shows only a milestone, so a member of a year has 12, and a new member none. It's missing on TikTok, and on Twitch's and Kick's events other than `CHAT`.
+- TikTok's `follower` and `moderator` are only real on `CHAT` and `GIFT`. The rest send `false`, even `FOLLOW`.
+- Twitch's and Kick's events and YouTube's `GIFT` leave out `moderator`, `superfan`, `vip` and `subMonths`.
+- Twitch's viewers come with a profile picture when Tokio can get it, and so do Kicks senders.
+- An anonymous Twitch viewer's cheer, subscription or gift has the username `Anonymous` and no `userId`.
+- A YouTube Gift's sender has their @handle as `userId`, like `youtube:@tokio`, when Tokio can't find their channel id.
+- Kick's `SUBSCRIBE` and `GIFT_SUB` have no `userId` when Tokio can't find it, and its `RAID` and `REDEEM` never do.
 
 | Event                                                  | Data                                                                      |
 | ------------------------------------------------------ | ------------------------------------------------------------------------- |
@@ -156,29 +162,49 @@ On a Kick `CHAT`, `moderator` is true for your moderators and for you, `superfan
 | `GIFTERS`                                              | `{ live: TopGifter[], allTime: TopGifter[] }`                             |
 | `LIVE`                                                 | `{ platforms: { platform, channel }[] }`                                  |
 
-Each chat emote is `{ emoteID, index, images }`, and a comment made only of emotes has an empty `content`. A gift's `image` is the URL of its picture.
+`message` and `input` are empty when the viewer wrote nothing.
 
-A chat's `content` is what the viewer typed, and `lang` is the language TikTok tagged it with, empty when it didn't. Twitch's, YouTube's and Kick's chat have no language tag, so their `lang` is always empty and they never come with `translation`. Twitch's `content` leaves out the emotes' codes and cheermotes, and each emote's `emoteID` is `twitch:` and its id, with Twitch's picture in `images`. A Kick emote's `emoteID` is `kick:` and its id, with its picture on files.kick.com. With [Chat translation](/docs/features/chat-translation/) on, a message tagged with another language than the streamer's comes with `translation`: `{ text, from, to }`, the translated text and both languages as lowercase codes, like `en` and `es`. Messages already in the streamer's language, chat commands and messages Tokio couldn't translate come without it, so fall back to `content`. An emote's `index` points into `content`, not the translation.
+### Chat
 
-On Twitch, `tier` is `"1000"`, `"2000"` or `"3000"`, or `"prime"` for a Prime subscription, and `SUBSCRIBE`'s `months` is how many months the viewer has subscribed, 1 for a new subscription. `message` is what the viewer wrote with a subscription or a cheer, without cheermotes, and empty for nothing. `GIFT_SUB`'s `count` is how many subscriptions they gave at once. `RAID`'s `user` is the raiding channel's streamer, and `viewers` the people they brought. `REDEEM`'s `input` is what the reward asked the viewer to type, empty for nothing.
+- `content` is what the viewer typed, without Twitch's and Kick's emote codes or Twitch's cheermotes. It's empty for a comment made only of emotes.
+- Each emote is `{ emoteID, index, images }`, and `index` points into `content`, not the translation. Off TikTok, `emoteID` starts with the platform, like `twitch:` and its id.
+- YouTube's emotes are its members' custom emojis. Standard emojis stay in `content`.
+- `lang` is the language TikTok tagged the message with, empty when it didn't and on every other platform.
+- `translation` is `{ text, from, to }`, with both languages as lowercase codes, like `en` and `es`. It comes with [Chat translation](/docs/features/chat-translation/) on, when TikTok tagged another language than the streamer's. Chat commands and messages Tokio couldn't translate come without it, so fall back to `content`.
 
-On YouTube, `SUBSCRIBE` is a membership: a new member, or a milestone with its `months`. Each channel names its own membership levels, so `tier` is always empty, as is `GIFT_SUB`'s, and a `GIFT_SUB` comes once for the whole gift. A YouTube emote is a member's custom emoji; standard emojis stay in `content`.
+### Gifts and likes
 
-On Kick, `SUBSCRIBE`'s `months` is how many months the viewer has subscribed, `tier` is always empty, as is `GIFT_SUB`'s, and a `GIFT_SUB` comes once for the whole gift. A `RAID` is a host: its `user` is the hosting streamer, by username, and `viewers` the people they brought.
-
-`SUPER_CHAT`'s `amount` is what the viewer paid, as YouTube shows it, like `"$4.99"`, so don't add amounts up: they can be in different currencies. Add up `usd` instead, the amount in US dollars at the day's exchange rates. It's `null` when Tokio couldn't read the amount, before the rates load, or for a currency they don't have. `message` is what they wrote, empty for a Super Sticker, and `sticker` is the Super Sticker's picture URL, empty for a Super Chat.
-
-A YouTube Gift, bought with Jewels, comes as `GIFT` with an `id` of `youtube:` and its picture's file name, like `youtube:vicecity_heart_v2`, and `coins: 0`, since YouTube doesn't say what it costs. A combo, the same Gift sent several times in a row, comes as one `GIFT` with `comboCount` set to how many. Its sender never joins `GIFTERS`.
-
-`KICKS` is Kick's money, like `CHEER`'s Bits: `kicks` is how many the viewer sent, and `message` what they pinned with them, empty for nothing. Kick sends no `GIFT`.
-
-`gift.id` is a string, while a `gifts` setting's value is a number, so compare them with `Number(gift.id)`. `coins` is one gift's price, so a streak is worth `coins × comboCount`.
-
-`totalLikes` can drop for a while, so keep the highest you've seen. In `ROOM_USER`, `viewers` is how many watch now and `views` the LIVE's total, and each of `ranks` is `{ username, handle, profilePictures, userId, platform, score, position }`. `platforms` has each connected platform's own `{ platform, viewers, views }`, in the order TikTok, Twitch, YouTube, Kick.
+- `gift.id` is a string, while a `gifts` setting's value is a number, so compare them with `Number(gift.id)`.
+- `coins` is one gift's price, so a streak is worth `coins × comboCount`. `image` is the URL of the gift's picture.
+- A YouTube Gift, bought with Jewels, has an `id` of `youtube:` and its picture's file name, like `youtube:vicecity_heart_v2`, and `coins: 0`, since YouTube doesn't say what it costs. A combo comes as one `GIFT`, with how many in `comboCount` and `repeatEnd: true`.
+- `totalLikes` can drop for a while, so keep the highest you've seen.
 
 :::tip[Gift combos]
 A gift streak sends several `GIFT` events with a growing `comboCount`. The last one has `repeatEnd: true`; react to that one for a single reaction per combo.
 :::
+
+### Subscriptions, Bits, raids and rewards
+
+- `SUBSCRIBE`'s `months` is how many months the viewer has subscribed, 1 for a new subscription. On YouTube it's a membership: a new member, or a milestone.
+- `tier` is Twitch's `"1000"`, `"2000"` or `"3000"`, or `"prime"` for a Prime subscription. It's always empty on YouTube and Kick.
+- `GIFT_SUB` comes once for the whole gift, with how many in `count`.
+- `CHEER`'s and `SUBSCRIBE`'s `message` comes without cheermotes. `KICKS`' is what the viewer pinned with them.
+- `RAID`'s `user` is the streamer who raids or hosts you, and `viewers` the people they brought.
+- `REDEEM`'s `input` is what the reward asked the viewer to type.
+
+### Super Chats
+
+- `amount` is what the viewer paid, as YouTube shows it, like `"$4.99"`. Amounts can be in different currencies, so add up `usd` instead.
+- `usd` is the amount in US dollars at the day's exchange rates. It's `null` when Tokio couldn't read the amount, before the rates load, or for a currency they don't have.
+- `sticker` is a Super Sticker's picture URL, empty for a Super Chat.
+
+### Room
+
+- `ROOM_USER`'s `viewers` is how many watch now and `views` the LIVE's total, both added up across the platforms. Twitch's and YouTube's viewer counts update every 30 seconds, and Kick's every 60.
+- `platforms` has each connected platform's own `{ platform, viewers, views }`, in the order TikTok, Twitch, YouTube, Kick. Only TikTok has `views`: the others' are 0.
+- `ranks` are TikTok's, each `{ username, handle, profilePictures, userId, platform, score, position }`.
+
+### Fans and gifters
 
 Each fan in `FANS`:
 
@@ -189,7 +215,7 @@ interface Fan {
   handle: string; // @handle
   fanLevel: number;
   fanBadge: string; // the picture of the fan level's badge
-  superfan: boolean; // a Super Fan, as their last chat, gift or Super Fan event said
+  superfan: boolean; // a Super Fan, as their latest events said
   seenAt: number; // when Tokio last saw them, in ms since the epoch
 }
 ```
@@ -211,4 +237,4 @@ interface TopGifter {
 }
 ```
 
-`picture` is empty when TikTok sent none. TikTok's links expire about 2 days after it sends them, so fall back to something, such as their initial, when one fails to load.
+`picture` is empty when TikTok sent none. Its links expire about 2 days after TikTok sends them, so fall back to something, such as their initial, when one fails to load.

@@ -1,0 +1,100 @@
+---
+title: Ball Picker
+description: Conecta Ball Picker para que los regalos, los seguidores y el chat te llenen el campo de pelotas, te achiquen la bolsa y te saquen del carrito.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+En [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), los regalos y el chat te llenan el campo de pelotas, te achican la bolsa y te sacan del carrito.
+
+<Screenshot
+  name="ballpicker-actions"
+  alt="Las acciones de Ball Picker: un seguidor que sacude la cámara por 10 segundos, y una Rose que hace llover 1,000 pelotas"
+/>
+
+## Instala y conecta
+
+Ball Picker se conecta con su mod de Tokio, solo en Windows.
+
+<Setup
+  game="ballpicker"
+  name="Ball Picker"
+  exe="BallPicker.exe"
+  file="TokioBallPicker"
+/>
+
+## Acciones
+
+<div class="actions">
+
+<Actions />
+
+La línea de una lluvia cuenta las pelotas que faltan por caer, de todas las que enviaron los espectadores.
+
+### Pelotas y dinero
+
+| Acción                            | Qué hace                                                 |
+| --------------------------------- | -------------------------------------------------------- |
+| **Lluvia de pelotas**             | Tira pelotas a tu alrededor, para recogerlas y cobrarlas |
+| **Vaciar la bolsa**               | Pierdes las pelotas de tu bolsa, sin cobrarlas           |
+| **Superrecolección**              | Recoges más pelotas, más rápido y desde más lejos        |
+| **Bolsa diminuta**                | En tu bolsa cabe una décima parte                        |
+| **Dar dinero**, **Quitar dinero** | En dólares. **Quitar dinero** no baja de $0              |
+
+**Superrecolección** y **Bolsa diminuta** duran unos segundos.
+
+### Herramientas
+
+Los espectadores pueden darte una herramienta que no has comprado, o quitarte una:
+
+| Hasta que cargas tu partida                       | Por unos segundos                                |
+| ------------------------------------------------- | ------------------------------------------------ |
+| **Activar el sweeper**, **Desactivar el sweeper** | **Prestar el sweeper**, **Confiscar el sweeper** |
+
+El picker, la aspiradora y el carrito tienen las mismas cuatro acciones. Después tienes lo que compraste.
+
+| Acción                      | Qué hace                                             |
+| --------------------------- | ---------------------------------------------------- |
+| **Trabar las herramientas** | No puedes recoger nada                               |
+| **Solo con las manos**      | Te quita las herramientas y te las devuelve al final |
+| **Herramienta al azar**     | Te pone en las manos otra de tus herramientas        |
+
+**Trabar las herramientas** y **Solo con las manos** duran unos segundos.
+
+### Tú y el carrito
+
+| Acción                                        | Qué hace                           |
+| --------------------------------------------- | ---------------------------------- |
+| **Sacudir la cámara**                         | Dura unos segundos                 |
+| **Dar una vuelta**                            | Un giro completo                   |
+| **Volar**                                     | También a través de las paredes    |
+| **Caminar más rápido**, **Caminar más lento** | Al doble o al 40 % de tu velocidad |
+| **Volver al inicio**                          | Lleva también el carrito           |
+| **Fuera del carrito**                         | Funciona mientras manejas          |
+| **Devolver el carrito**                       | A donde empieza, si no estás en él |
+
+**Caminar más rápido** y **Caminar más lento** se reemplazan entre sí. **Fuera del carrito** y **Devolver el carrito** necesitan el carrito, que consigues al limpiar el campo o de un espectador.
+
+</div>
+
+## De dónde salen las pelotas
+
+**Lluvia de pelotas** mueve pelotas reales de las zonas más lejanas de tu campo. Cuando se acaban, trae de vuelta pelotas que ya recogiste, y las cobras otra vez.
+
+- Se quedan en tu partida guardada. La zona donde caen tarda más en limpiarse, pero una zona terminada sigue terminada.
+- Las pelotas doradas, las que tienen musgo y los montones de arena no se mueven.
+- Como mucho puede caer todo el campo, unas 246,000. Unos miles a la vez van bien, pero todas dejan el juego casi detenido con una tarjeta gráfica modesta.
+
+## Cuando el juego está ocupado
+
+Las acciones [esperan su turno](/es/docs/features/games/#cuándo-se-ejecutan-las-acciones) mientras el juego está en pausa o muestra su final. El dinero no espera.
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Ball Picker está en:
+
+```
+http://tokio-app.local:37891/games/ballpicker/
+```

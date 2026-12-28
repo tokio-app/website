@@ -45,15 +45,13 @@ ElevenLabs, Fish Audio, Cartesia and Inworld need your own API key, added with *
 
 ## Clone your voice
 
-Have chat read in your own voice, cloned with ElevenLabs, Fish Audio, Cartesia or Inworld.
-
 <Steps>
 
-1. Create an API key with one of them, and add it with **+** in **Settings → Voice engines**. The table below says what each one needs.
+1. Create an API key with ElevenLabs, Fish Audio, Cartesia or Inworld, and add it with **+** in **Settings → Voice engines**. The table below says what each one needs.
 
    <Screenshot
      name="settings-voice-engines"
-     alt="Settings → Voice engines, with TikTok's session ID and the + menu listing ElevenLabs, Fish Audio, Cartesia and Inworld"
+     alt="Settings → Voice engines, with the + menu listing the services you can add"
    />
 
 2. On the **TTS** page, click **Clone a voice**, the microphone next to **Voice**. It shows once a key is set, and with more than one you pick the **Engine** first. Name the voice and add audio files, or record with **Record**.
@@ -64,7 +62,7 @@ Have chat read in your own voice, cloned with ElevenLabs, Fish Audio, Cartesia o
    />
 
 3. Check that the voice is yours or that you have the speaker's permission, then click **Clone voice**.
-4. Give the new voice to a [special user](#special-users), and keep a free voice for the rest of chat. You pay for every message it reads.
+4. Give the new voice to a [special user](#special-users), and keep a free voice for the rest of chat, since you pay for every message it reads.
 
 </Steps>
 
@@ -80,17 +78,17 @@ Samples work best with one person speaking clearly, without music or background 
 <details>
 <summary>Costs, limits and deleting a voice</summary>
 
-Every message a voice from these services reads is paid from your account with it. On a busy LIVE, reading all of chat with ElevenLabs can spend 30,000 credits in an hour or less, while one special user's messages last many LIVEs. To cap what a LIVE can spend there, set a credit limit on the API key in ElevenLabs. When your credits or balance run out, Tokio tells you, and the voice stays quiet until you add more or pick another one. Meanwhile, Tokio tries that service again once a minute, or right away when you change its key.
+On a busy LIVE, reading all of chat with ElevenLabs can spend 30,000 credits in an hour or less, while one special user's messages last many LIVEs. To cap what a LIVE can spend there, set a credit limit on the API key in ElevenLabs. When your credits or balance run out, Tokio tells you, and the voice stays quiet until you add more or pick another one. Tokio tries the service again once a minute, or right away when you change its key.
 
 A voice takes up to 10 samples of up to 25 MB each: MP3, WAV, M4A, OGG, FLAC or WebM files. Tokio sends them only to the service you clone with and doesn't keep them. To rename or delete a cloned voice, use that service's website.
 
-A recording stops by itself at the longest length in the table. Cartesia and Inworld learn from a single clip, so Tokio joins your samples into one, up to that length.
+A recording stops at the longest length in the table. For Cartesia and Inworld, Tokio joins your samples into one clip, up to that length.
 
 </details>
 
 ## Special users
 
-Under **Special users**, add a viewer's @handle and pick a voice for them. Only the voice changes: the format, permissions, protection, speed, pitch and volume still apply.
+Under **Special users**, add a viewer's @handle and pick a voice for them. Only the voice changes: every other setting still applies.
 
 <Screenshot
   name="tts-special-users"
@@ -99,11 +97,11 @@ Under **Special users**, add a viewer's @handle and pick a voice for them. Only 
 
 ## Format
 
-Pick which messages get read: **All messages**, **Messages starting with a period ( . )**, **Messages starting with a slash ( / )**, or a **Custom command** of your own, like `!tts`. The period, slash or command isn't read, and a blank command reads nothing.
+Pick which messages get read: **All messages**, **Messages starting with a period ( . )**, **Messages starting with a slash ( / )**, or a **Custom command** of your own, like `!tts`. The period, slash or command isn't read. A custom command matches in any case, and a blank one reads nothing.
 
 <Screenshot
   name="tts-format"
-  alt="The Format section: which messages get read, the message template, Remove emojis and Read translations"
+  alt="The Format section, with the message template"
 />
 
 The **Message template** sets what's read:
@@ -155,7 +153,7 @@ Messages over **Max message length**, or with a banned word in the comment, name
 
 <Screenshot
   name="tts-protection"
-  alt="The Protection section: cooldown, maximum queue length, maximum comment length and banned words"
+  alt="The Protection section, with its limits and banned words"
 />
 
 <details>
@@ -167,4 +165,4 @@ Messages over **Max message length**, or with a banned word in the comment, name
 
 </details>
 
-[Alerts that speak](/docs/features/alerts/#spoken-messages) use the replacements, **Remove emojis**, banned words and the block list too, and skip a `{comment}` or `{translation}` over **Max message length**. [Music](/docs/features/music-requests/#who-can-request) has its own permissions.
+The replacements, **Remove emojis**, the block list and **Protection** also apply to [alerts that speak](/docs/features/alerts/#spoken-messages). [Music](/docs/features/music-requests/#who-can-request) has its own permissions and protection.

@@ -1,0 +1,325 @@
+---
+title: Minecraft
+description: Conecta Minecraft Bedrock o Java Edition para que los regalos, los seguidores y el chat generen criaturas, den objetos, lancen peligros y ejecuten comandos en tu mundo.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../../components/Screenshot.astro";
+
+Los regalos, los seguidores y el chat generan criaturas, dan objetos, lanzan peligros y ejecutan comandos en tu mundo de Minecraft.
+
+<Screenshot
+  name="games-actions"
+  alt="La pestaña Bedrock de Acciones: una de Seguir que genera un Zombie, y una de Regalo que ejecuta un comando"
+/>
+
+Tokio funciona con Bedrock Edition por sí solo, y con Java Edition a través del mod de Tokio. Los dos se conectan desde el chat del juego, un juego a la vez.
+
+## Conecta Minecraft
+
+<Steps>
+
+1. En **Juegos**, elige **Minecraft** y activa el interruptor de arriba. El estado a su lado dirá **Esperando a Minecraft**.
+2. Conéctate desde el juego, en [Bedrock Edition](#bedrock-edition) o en [Java Edition](#java-edition).
+
+</Steps>
+
+## Bedrock Edition
+
+En Minecraft, sigue los pasos que **Juegos** muestra para Bedrock:
+
+<Screenshot
+  name="games-connect-bedrock"
+  alt="Los pasos de Bedrock Edition en Juegos: encender Activar WebSockets en Ajustes → General → Ajustes de red, abrir un mundo con los trucos activados y pegar el comando en el chat, aquí /connect 192.168.1.20:37892"
+/>
+
+**Requiere Websockets encriptados** puede quedar activado. Al salir del mundo se termina la conexión, así que la próxima vez vuelve a escribir el comando `/connect`.
+
+<details>
+<summary>Si no se conecta</summary>
+
+- **El puerto 37892 está en uso**: otro programa ocupa el puerto. Ciérralo y luego apaga y vuelve a encender **Minecraft**.
+- El juego dice que los WebSockets están desactivados: enciende **Activar WebSockets**.
+- El juego no acepta el comando: el mundo necesita los trucos activados.
+
+</details>
+
+## Java Edition
+
+El mod de Tokio, para Fabric, conecta los mundos de un jugador y los mundos LAN que hospedas, no los servidores dedicados. Los trucos pueden quedar desactivados.
+
+<details>
+<summary>En un mundo LAN</summary>
+
+Las criaturas de Tokio nunca persiguen a otros jugadores, y sus explosiones, rayos, flechas, pociones y aliento de dragón no los lastiman. Solo los vexes de un evocador y el rugido de un devastador pueden lastimarlos. Solo tú ves los meteoritos y los láseres.
+
+</details>
+
+### Instala el mod
+
+El mod es para Minecraft Java **26.3**.
+
+<Steps>
+
+1. Instala [Fabric Loader](https://fabricmc.net/use/installer/) para 26.3.
+2. Pon [Fabric API](https://modrinth.com/mod/fabric-api) para 26.3 en la carpeta `mods` de Minecraft.
+3. En **Juegos**, elige **Minecraft**, selecciona **Elegir carpeta mods**, elige esa carpeta y selecciona **Instalar**.
+4. Abre Minecraft con el perfil de Fabric.
+
+</Steps>
+
+Tokio actualiza el mod solo mientras el juego está cerrado, a menos que la versión nueva sea para otra versión de Minecraft o que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
+
+Para instalarlo a mano, descarga <ModDownload /> y ponlo en la carpeta `mods`.
+
+### Conéctate
+
+Abre un mundo y escribe en el chat del juego el comando que muestra **Juegos**:
+
+<Screenshot
+  name="games-connect-java"
+  alt="Los pasos de Java Edition en Juegos: instalar Fabric Loader, Fabric API y el mod de Tokio para 26.3, abrir un mundo y pegar el comando en el chat, aquí /tokio connect 192.168.1.20:37892"
+/>
+
+En la misma computadora que Tokio, basta con `/tokio connect`. El mod nunca se reconecta solo, así que conéctate cada vez que abras el mundo.
+
+| Comando                    | Qué hace                                       |
+| -------------------------- | ---------------------------------------------- |
+| `/tokio`                   | Dice si el mundo está conectado                |
+| `/tokio connect [address]` | Se conecta; sin dirección, a `localhost:37892` |
+| `/tokio disconnect`        | Se desconecta de Tokio                         |
+
+Solo el anfitrión del mundo puede usarlos.
+
+<details>
+<summary>Si no se conecta</summary>
+
+- El juego no reconoce `/tokio`: revisa el perfil de Fabric y la carpeta `mods`.
+- **Couldn't connect to Tokio at …**: activa **Minecraft** y usa una dirección de **Juegos**.
+- **Otro juego se conectó a Tokio.**: solo uno sigue conectado, el último.
+
+</details>
+
+## Otro dispositivo
+
+El mismo comando funciona desde un teléfono u otra computadora de tu red. Si hay más de una dirección, **Juegos** muestra un comando para cada una: usa el de la red de tu dispositivo.
+
+## Acciones
+
+Las [acciones](/es/docs/features/games/#acciones) funcionan como en todos los juegos, con una pestaña para cada edición: **Bedrock** y **Java**. Una acción se ejecuta y se prueba solo en un juego de su edición.
+
+Para ejecutar los mismos pasos en la otra edición, haz clic en **Duplicar acción** y cámbiale la edición a la copia.
+
+<details>
+<summary>Cambiar la edición de una acción</summary>
+
+- Sus criaturas y objetos pasan a los de la otra edición, o a un Zombie o un Diamond si esa edición no tiene uno igual.
+- En Bedrock, **Meteorito** pasa a ser **Caída de TNT**, los láseres pasan a ser **Rayo**, y **Convertirse en criatura** y **Volver a la normalidad** se quitan.
+- Las ejecuciones que esperaban con su edición anterior se cancelan.
+
+</details>
+
+Sus pasos se ejecutan en orden, como tú y donde estés. Cada uno es uno de estos.
+
+### Generar criatura
+
+De 1 a 100 de una criatura, con un nombre opcional. La lista tiene todas las criaturas que el juego puede invocar, y además **Chicken Jockey**: un zombi bebé montado en una gallina, con el nombre en el zombi.
+
+Si son varias, aparecen con un cuarto de segundo entre cada una, así que 100 tardan unos 25 segundos. Las siguientes ejecuciones de la acción esperan a que terminen.
+
+Las criaturas que generas no se queman con la luz del día, y las hostiles van por ti.
+
+- En Java, no atacan a nadie durante su primer segundo.
+- En Bedrock, las que se quemarían reciben resistencia al fuego, y las hostiles te atacan cuando te ven.
+
+<details>
+<summary>Criaturas tranquilas y enojadas en Bedrock</summary>
+
+Las arañas de cueva aparecen enojadas. Los endermen, los piglins zombificados y las arañas de día no te atacan hasta que los golpeas.
+
+</details>
+
+### Dar objeto
+
+De 1 a 100 de cualquier objeto que el juego puede dar. Va a tu inventario, o cae a tus pies si está lleno.
+
+Marca **reemplazando los tuyos** y primero se van los que ya tienes de ese objeto, encantados o no.
+
+En Java, la armadura, las armas, las herramientas, los escudos, las elytras y las cañas de pescar tienen una casilla **con encantamientos**. Márcala y el objeto llega con los mejores encantamientos que puede tener, cada uno en su nivel más alto, y el paso los muestra debajo.
+
+<details>
+<summary>Qué encantamientos</summary>
+
+- Cuando dos no pueden ir juntos, el objeto lleva Protección (no Protección contra el fuego, contra explosiones ni contra proyectiles), Filo (no Castigo ni Perdición de los artrópodos), Densidad (no Fisura), Fortuna (no Toque de seda), Agilidad acuática (no Paso helado), Multidisparo (no Perforación), y Lealtad y Conductividad (no Propulsión acuática).
+- Un arco lleva Infinidad, que no puede ir con Reparación. Aun así necesita una flecha en tu inventario para disparar.
+- Ningún objeto lleva maldiciones.
+- **Reemplazando los tuyos** en una pieza de armadura también se lleva la que tienes puesta, y la nueva va a tu inventario.
+
+</details>
+
+### Clima y hora del día
+
+**Clima** pone **Despejado**, **Lluvia** o **Tormenta**. **Hora del día** pone **Día**, **Mediodía**, **Noche** o **Medianoche**.
+
+### Peligros
+
+Un paso de **Peligro** intenta matarte o te estorba:
+
+| Peligro                      | Qué pasa                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Caída de TNT**             | Cae TNT encendida desde 10 bloques de altura, con una mecha de 0 a 30 segundos                                  |
+| **Anillo de TNT**            | 8 TNT encendidas a tu alrededor, con la misma mecha                                                             |
+| **Rayo**                     | Cae donde estás, de 1 a 100 veces                                                                               |
+| **Creeper cargado**          | Aparecen de 1 a 100 junto a ti, con un cuarto de segundo entre cada uno                                         |
+| **Colmillos de evocador**    | Muerden desde debajo de ti, de 1 a 100 veces                                                                    |
+| **Caída de yunque**          | Cae un yunque desde 20 bloques de altura                                                                        |
+| **Daño instantáneo**         | Te quita 6 corazones                                                                                            |
+| **Lanzar al cielo**          | Rompe los bloques que tienes encima y te lanza de 5 a 300 bloques hacia arriba en 1 a 10 segundos, y luego caes |
+| **Lanzar + agua**            | Lo mismo, pero antes te da una cubeta con agua                                                                  |
+| **Congelar**                 | No puedes caminar durante 1 a 120 segundos                                                                      |
+| **Apagón**                   | Oscuridad durante 1 a 120 segundos                                                                              |
+| **Mareo**                    | Tu pantalla se tambalea durante 1 a 120 segundos                                                                |
+| **Dar la vuelta**            | Quedas mirando hacia el otro lado                                                                               |
+| **Teletransporte aleatorio** | A algún lugar dentro de 10 a 10,000 bloques                                                                     |
+| **Trampa de telarañas**      | Las telarañas llenan el aire a tu alrededor y encima de ti                                                      |
+| **Trampa de miel**           | Una caja de miel te encierra: caminas despacio y no puedes saltar                                               |
+| **Prisión de obsidiana**     | Una caja de obsidiana te encierra y tienes que cavar para salir                                                 |
+| **Lago de lava**             | El suelo a tu alrededor se vuelve lava y te quedas sobre un bloque de obsidiana                                 |
+| **Hoyo debajo**              | El suelo bajo tus pies se abre, tan hondo como elijas, hasta 64 bloques                                         |
+| **Vaciar el inventario**     | Pierdes todo lo que tienes en el inventario                                                                     |
+| **Jefe al azar**             | Aparece junto a ti un Guardia (Warden), un Wither, un Devastador o un Evocador, elegido de nuevo cada vez       |
+| **Meteorito**                | Caen del cielo de 1 a 100 rocas en llamas, la primera donde estás y las demás a tu alrededor                    |
+| **Láser**                    | Un haz rojo te sigue durante 2 segundos, luego dispara y abre un hoyo donde se detuvo                           |
+| **Súper láser**              | Cae la noche en tu pantalla, caen rayos a tu alrededor y abre un túnel de unos 60 bloques hacia abajo           |
+| **Súper duper láser**        | Un súper láser que antes atraviesa todo el suelo que tienes encima                                              |
+
+Los últimos cuatro son solo de Java, del mod de Tokio. Sus explosiones rompen bloques y causan incendios como la TNT, salvo que la regla de juego `tnt_explodes` esté desactivada.
+
+<details>
+<summary>Los detalles</summary>
+
+- La TNT de Bedrock solo tiene dos mechas: 4 s, o una al azar de 0.5 a 2 s cuando eliges 2 s o menos.
+- El yunque necesita aire 20 bloques más arriba, y se queda en el mundo después de caer.
+- Por encima de unos 190 bloques, un lanzamiento de 1 segundo tarda un poco más.
+- Un lanzamiento primero abre un hueco de 3×3 hasta donde sube, bedrock incluido, así que en el Nether atraviesas el techo. Los bloques que quita no sueltan nada. Cerca del tope del mundo, la parte de arriba no se puede abrir, y **Probar** la muestra como fallida.
+- La trampa de telarañas solo llena el aire. Las cajas de miel y de obsidiana reemplazan los bloques donde van sus paredes, su piso y su techo, y dejan lo que hay adentro.
+- Para salir de la isla del lago de lava, salta el anillo de lava, de 2 bloques de ancho, o construye una salida.
+- El hoyo nunca rompe el bedrock del fondo del mundo: tan cerca de él, no cava nada. En el End, un hoyo lo bastante hondo atraviesa la isla.
+- Un meteorito cae en el suelo debajo de ti aunque estés volando, y tienes 2 segundos para quitarte de ahí.
+- Las partículas de los meteoritos y los láseres siguen tu ajuste de **Partículas** en Minecraft: menos con **Disminuidas**, ninguna con **Mínimas**.
+
+</details>
+
+### Ayuda
+
+Un paso de **Ayuda** te ayuda a sobrevivir:
+
+- **Armadura de netherita**: un set completo, puesto de una vez. Pierdes la armadura que llevabas. En Java puede venir **con encantamientos**, como en [Dar objeto](#dar-objeto).
+- **Kit de netherita**: la misma armadura, más una espada, un pico y un hacha de netherita, un arco y 64 flechas. En Java todo viene encantado. Marca **reemplazando los tuyos** para que más kits no te llenen el inventario.
+- **Curación completa**: te llena la salud y el hambre.
+- **Regeneración** II, **Absorción** IV, **Resistencia** IV, **Resistencia al fuego**, **Velocidad** II, **Impulso en salto** II, **Fuerza** II, **Caída lenta**, **Respiración acuática**, **Visión nocturna** e **Invisibilidad**: durante 1 a 600 segundos.
+
+### Convertirse en criatura
+
+Solo en Java, gracias al mod de Tokio. Te conviertes en cualquier criatura viva, jefes incluidos, con su tamaño, su salud, su daño, su armadura y su salto, y en tercera persona te ves como la criatura.
+
+En **Cuánto tiempo**, elige **hasta volver a la normalidad**, que termina con un paso **Volver a la normalidad**, o **durante** 1 a 600 segundos.
+
+Si cierras el mundo, vuelves a la normalidad. Si mueres, reapareces como la criatura por el tiempo que te quedaba.
+
+Los invitados de tu mundo LAN necesitan el mod para ver la criatura.
+
+<details>
+<summary>Varias conversiones, y cómo se juega la criatura</summary>
+
+- Mientras dura una con tiempo fijo, un nuevo **Convertirse en criatura** espera a que se acabe ese tiempo.
+- Una criatura sin segundos le cede el lugar a la siguiente enseguida, y **Volver a la normalidad** también descarta las que esperaban.
+- Conservas la misma parte de tus corazones: con la mitad de tu salud de jugador, tienes la mitad de los 100 de un Iron Golem.
+
+Mientras eres la criatura:
+
+- Caminas a su paso, entre la mitad y una vez y media tu paso normal.
+- Las criaturas voladoras despegan enseguida y vuelan como en el modo creativo: los ghasts y los blazes más despacio, y los phantoms, los vexes y el Ender Dragon más rápido.
+- Las criaturas acuáticas respiran bajo el agua, y los peces se ahogan en tierra.
+- Las criaturas resistentes al fuego no se queman, los zombis y los esqueletos se prenden fuego al sol, los endermen y los blazes se lastiman con el agua, y las arañas trepan paredes.
+- Haces los sonidos de la criatura.
+- El Ender Dragon destruye lo que atraviesa volando, salvo que la regla de juego `mob_griefing` esté desactivada.
+
+</details>
+
+#### Ataques
+
+Presiona **R** para usar el ataque de la criatura hacia donde miras, y mantenla presionada para seguir atacando a su ritmo. La tecla es **Mob attack**, en **Tokio**, dentro de **Opciones → Controles → Asignación de teclas**.
+
+Las criaturas que solo muerden o golpean, como los zombis y las arañas, no tienen nada en la R. Golpean con clic izquierdo, con el daño de la criatura.
+
+<details>
+<summary>Qué hace la R con cada criatura</summary>
+
+| Criatura                                                         | Qué hace la R                                                                                                                                                                                             |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wither**                                                       | Un cráneo de Wither de cada una de sus cabezas por turnos, uno cada 0.75 segundos                                                                                                                         |
+| **Ghast**                                                        | Abre la boca un segundo y luego lanza una bola de fuego que explota, cada 3 segundos                                                                                                                      |
+| **Blaze**                                                        | Tres bolas de fuego seguidas, cada 5.6 segundos                                                                                                                                                           |
+| **Skeleton**, **Stray**, **Bogged**, **Parched**, **Illusioner** | Una flecha cada segundo, cada 2.5 en el Bogged. La de un Stray da Lentitud, la de un Bogged Veneno y la de un Parched Debilidad                                                                           |
+| **Pillager**, **Piglin**                                         | Una flecha de ballesta cada 2 segundos                                                                                                                                                                    |
+| **Drowned**                                                      | Un tridente cada 2 segundos                                                                                                                                                                               |
+| **Witch**                                                        | Una poción arrojadiza cada 3 segundos: la que una bruja le lanzaría a la criatura que miras, o Daño instantáneo                                                                                           |
+| **Snow Golem**                                                   | Una bola de nieve cada segundo                                                                                                                                                                            |
+| **Llama**, **Trader Llama**                                      | Un escupitajo cada 2 segundos                                                                                                                                                                             |
+| **Shulker**                                                      | Una bala que sigue a la criatura que miras y la hace flotar, cada 2 segundos                                                                                                                              |
+| **Breeze**                                                       | Toma aire y luego lanza una carga de viento, más o menos cada 1.5 segundos                                                                                                                                |
+| **Ender Dragon**                                                 | Una bola de fuego de dragón que deja una nube de aliento, cada 3 segundos                                                                                                                                 |
+| **Warden**                                                       | Se carga durante 1.7 segundos y luego suelta un estallido sónico que atraviesa paredes hasta la criatura a la que apuntaste, hasta 15 bloques, cada 5 segundos                                            |
+| **Evoker**                                                       | Levanta los brazos, y un segundo después 16 colmillos muerden desde el suelo en línea hacia la criatura a la que apuntaste, o en dos anillos a tu alrededor si está a menos de 3 bloques, cada 5 segundos |
+| **Guardian**, **Elder Guardian**                                 | Un rayo sobre la criatura que miras, que la golpea a los 4 segundos (3 en un Elder Guardian) si no la pierdes de vista                                                                                    |
+| **Creeper**                                                      | Sisea durante 1.5 segundos y luego explota a tu alrededor, cada 3 segundos. Sigues siendo un creeper                                                                                                      |
+
+</details>
+
+Tus golpes con clic izquierdo también hacen lo que hace el golpe de la criatura: el de un Wither Skeleton da Descomposición, el de una Cave Spider y el de una Bee dan Veneno (salvo en Fácil), el de un Iron Golem lanza a las criaturas hacia arriba, y el de un Hoglin y el de un Zoglin las arrojan. Con la mano vacía, el de un Husk da Hambre, y el de un zombi en llamas puede prenderles fuego.
+
+Tus ataques nunca te lastiman a ti ni a otros jugadores, y las flechas y los tridentes que disparas no se pueden recoger. Sus explosiones rompen bloques salvo que la regla de juego `mob_griefing` esté desactivada, y las bolas de fuego de un Blaze prenden fuego.
+
+### Comando
+
+Usa un paso de comando para todo lo demás, como títulos o sonidos. Escríbelo como en el chat, con barra o sin ella:
+
+```
+say {username} sent {count} {gift}!
+```
+
+Escríbelo para la edición de la acción, porque algunos comandos cambian de una a otra. Si la criatura o el objeto no existe, no se ejecuta nada.
+
+### Variables
+
+El nombre de una criatura y los comandos pueden usarlas.
+
+| Variable                 | Activadores                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `{username}`, `{handle}` | Todos menos Me gusta                                                                                          |
+| `{comment}`              | Chat, Emote, Suscripción (no en Kick), Bits, Kicks, Puntos del canal, Super Chat                              |
+| `{translation}`          | Chat, Emote, en un perfil con TikTok y la [Traducción del chat](/es/docs/features/chat-translation/) activada |
+| `{gift}`                 | Regalo                                                                                                        |
+| `{count}`                | Regalo (el tamaño del combo, salvo con **Cada regalo**; en YouTube, el de un combo)                           |
+| `{count}`                | Suscripción (los meses), Suscripciones regaladas, Bits, Kicks, Raid (los espectadores)                        |
+| `{reward}`               | Puntos del canal                                                                                              |
+| `{amount}`               | Super Chat (como lo muestra YouTube, por ejemplo $4.99)                                                       |
+
+Los espectadores eligen sus propios nombres y mensajes, así que Tokio limpia lo que una variable agrega a un comando.
+
+<details>
+<summary>Qué quita</summary>
+
+Las comillas (`"` y `'`), las barras invertidas, los corchetes y las llaves (`[ ] { }`), `§`, `@`, `*` y los caracteres de control, y los saltos de línea pasan a ser espacios. También corta el texto a 100 caracteres. El texto que tú escribes en un paso **Comando** queda tal cual, pero el nombre de un **Generar criatura** se limpia entero, incluido lo que escribiste.
+
+</details>
+
+## Overlay
+
+Para [mostrar tus acciones en el stream](/es/docs/features/games/#muestra-tus-acciones-en-el-stream), el overlay de Minecraft está en:
+
+```
+http://tokio-app.local:37891/games/minecraft/
+```

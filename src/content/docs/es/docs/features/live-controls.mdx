@@ -5,11 +5,11 @@ description: Salta una canción, detén el TTS, repite una alerta o pausa todo d
 
 import Screenshot from "../../../../../components/Screenshot.astro";
 
-Cuatro controles funcionan con una tecla o desde tu celular mientras Tokio sigue en segundo plano, así no tienes que cambiar de ventana durante tu LIVE.
+Cuatro controles funcionan con una tecla o desde tu celular mientras Tokio sigue en segundo plano.
 
 <Screenshot
   name="remote"
-  alt="El control remoto en un celular: el @usuario del LIVE, la canción que suena, Saltar canción, Detener TTS, Repetir la última alerta y Pausar todo"
+  alt="El control remoto en un celular, con la canción que suena y los cuatro controles"
 />
 
 | Control                      | Qué hace                                                                                                                                                                         |
@@ -34,11 +34,11 @@ Un atajo funciona en todas las apps, y las demás apps pierden esas teclas, así
 - Cualquier otra tecla necesita **Ctrl** y otro modificador, como **Ctrl + Mayús + S**. En macOS, **Comando** o **Control** y otro más.
 - En Windows y Linux, **Ctrl + Alt** también necesita **Mayús**, porque en muchos teclados escribe caracteres como @ y €.
 
-Si otra app ya usa uno, Tokio te avisa y muestra **Otra app ya lo usa** debajo: elige otro.
+Si Tokio muestra **Otra app ya lo usa** debajo de un atajo, elige otro.
 
 ## Pausa
 
-Mientras Tokio está en pausa, Inicio lo indica arriba. Haz clic en **Reanudar** ahí o vuelve a presionar el atajo. La música, el temporizador y tus overlays siguen. Conectarte a un LIVE o reiniciar Tokio también reanuda.
+Para reanudar, haz clic en **Reanudar** en la parte de arriba de **Inicio** o vuelve a presionar el atajo. La música, el temporizador y tus overlays siguen. Conectarte a un LIVE o reiniciar Tokio también reanuda.
 
 <Screenshot
   name="home-paused"
@@ -47,19 +47,15 @@ Mientras Tokio está en pausa, Inicio lo indica arriba. Haz clic en **Reanudar**
 
 ## Desde tu celular u otra computadora
 
-En **Configuración → Control remoto**, marca **Activar el control remoto** y haz clic en **Mostrar código QR y clave**. El código y la clave se ocultan otra vez al desactivar el control remoto. Escanea el código con un celular conectado al mismo Wi-Fi, o abre el **Enlace** en otra computadora de tu red. Guarda la página en tus marcadores para volver a abrirla.
+En **Configuración → Control remoto**, marca **Activar el control remoto** y haz clic en **Mostrar código QR y clave**. Escanea el código con un celular conectado al mismo Wi-Fi, o abre el **Enlace** en otra computadora de tu red. Guarda la página en tus marcadores para volver a abrirla.
 
 <Screenshot
   name="settings-remote"
   alt="El control remoto activado, con el código QR, el enlace y la clave"
 />
 
-La página muestra el LIVE, la canción que suena y cuando Tokio está en pausa. Un control que no tiene nada que hacer aparece en gris y dice por qué.
+La página llega a Tokio a través del servidor de overlays, así que marca también **Activar el servidor** en **Configuración → Servidor de overlays**. Si Windows pregunta si quieres permitir Tokio en el firewall, permítelo, o la página [no podrá conectarse](/es/docs/guides/adding-an-overlay/#en-otra-computadora).
 
-Llega a Tokio a través del servidor de overlays, así que marca también **Activar el servidor** en **Configuración → Servidor de overlays**. Si Windows pregunta si quieres permitir Tokio en el firewall, permítelo, o la página [no podrá conectarse](/es/docs/guides/adding-an-overlay/#en-otra-computadora).
+Cualquiera en tu red que tenga el enlace puede usar los controles. El botón junto al título de la sección crea una clave nueva, y los dispositivos con el enlace anterior dejan de funcionar hasta que abras el nuevo.
 
-Cualquiera en tu red que tenga el enlace puede usar los controles. Mientras el control remoto está activado, el botón junto a su título crea una clave nueva, después de preguntarte.
-
-Los dispositivos con el enlace anterior dejan de funcionar hasta que abras el nuevo. Para usar los controles desde un Stream Deck o un script, consulta [API de control](/es/docs/developers/control-api/).
-
-Los asistentes de IA tienen su propia sección, **Configuración → Asistentes de IA** ([MCP](/es/docs/developers/mcp/)).
+Para usar los controles desde un Stream Deck o un script, consulta [API de control](/es/docs/developers/control-api/). Para los asistentes de IA, consulta [MCP](/es/docs/developers/mcp/).

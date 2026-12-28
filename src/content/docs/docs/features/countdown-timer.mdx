@@ -10,12 +10,12 @@ A subathon-style countdown on your stream, which viewers add time to.
 
 <Screenshot
   name="timer-preview"
-  alt="The timer's preview in Tools → Countdown: the title Subathon over a clock at 01:04:57"
+  alt="The timer's preview: the title Subathon over a clock"
 />
 
 <Steps>
 
-1. In **Tools**, open **Countdown** and set the **Starting time**, 60 minutes by default.
+1. In **Tools**, open **Countdown** and set the **Starting time**.
 2. Under **Time added**, set what each event adds.
 3. Add the timer's overlay to your streaming app (see [Adding an overlay](/docs/guides/adding-an-overlay/)):
 
@@ -31,18 +31,18 @@ A subathon-style countdown on your stream, which viewers add time to.
 
 <Screenshot
   name="timer-controls"
-  alt="The countdown running, with its controls, the starting time and the overlay URL"
+  alt="The countdown's controls, starting time and overlay URL"
 />
 
 | Button              | What it does                                                                                                                                                      |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Start**           | Runs the clock from the **Starting time**, or carries on.                                                                                                         |
-| **Pause**           | Holds the clock while events still add time. The status reads **Paused, still adding time**.                                                                      |
-| **Stop**            | Holds the clock, and events add nothing until you **Start** again. The status reads **Stopped, adding no time**.                                                  |
-| **Reset**           | Asks **Reset the countdown?**, then puts the starting time back. The time added so far is lost.                                                                   |
+| **Pause**           | Holds the clock while events still add time.                                                                                                                      |
+| **Stop**            | Holds the clock, and events add nothing until you **Start** again.                                                                                                |
+| **Reset**           | Puts the starting time back. The time added so far is lost.                                                                                                       |
 | **Add**, **Remove** | Change the clock by the minutes you enter, say for a donation from elsewhere. They show once you **Start**, skip the **Multiplier** and stop at **Maximum time**. |
 
-At 0 the status reads **Time's up**, and **Start** waits until you use **Add** or **Reset**. The clock keeps running when you leave its page, and pauses when the LIVE ends or Tokio disconnects, unless you uncheck **Pause when the LIVE ends or disconnects**.
+At 0, **Start** waits until you use **Add** or **Reset**. The clock keeps running when you leave its page, and pauses when the LIVE ends or Tokio disconnects, unless you uncheck **Pause when the LIVE ends or disconnects**.
 
 ## Time added
 
@@ -79,7 +79,7 @@ The overlay shows the clock, an optional **Title**, and what each burst adds, li
 
 <Screenshot
   name="timer-look"
-  alt="Look: the colors, the title, the warning, the fonts and the names shown for each trigger"
+  alt="Look: the timer's colors, title, warning, fonts and trigger names"
 />
 
 - **Warning** turns the clock to its warning color that many minutes before the end. 0 turns it off.

@@ -45,15 +45,13 @@ ElevenLabs, Fish Audio, Cartesia e Inworld necesitan tu propia clave de API, que
 
 ## Clona tu voz
 
-Haz que el chat se lea con tu propia voz, clonada con ElevenLabs, Fish Audio, Cartesia o Inworld.
-
 <Steps>
 
-1. Crea una clave de API en uno de ellos y agrégala con **+** en **Configuración → Motores de voz**. La tabla de abajo dice lo que necesita cada uno.
+1. Crea una clave de API en ElevenLabs, Fish Audio, Cartesia o Inworld y agrégala con **+** en **Configuración → Motores de voz**. La tabla de abajo dice lo que necesita cada uno.
 
    <Screenshot
      name="settings-voice-engines"
-     alt="Configuración → Motores de voz, con el ID de sesión de TikTok y el menú + con ElevenLabs, Fish Audio, Cartesia e Inworld"
+     alt="Configuración → Motores de voz, con el menú + y los servicios que puedes agregar"
    />
 
 2. En la página **TTS**, haz clic en **Clonar una voz**, el micrófono junto a **Voz**. Aparece cuando hay una clave configurada, y si hay más de una, primero eliges el **Motor**. Ponle un nombre a la voz y agrega archivos de audio, o graba con **Grabar**.
@@ -64,7 +62,7 @@ Haz que el chat se lea con tu propia voz, clonada con ElevenLabs, Fish Audio, Ca
    />
 
 3. Marca que la voz es tuya o que tienes el permiso de esa persona, y haz clic en **Clonar voz**.
-4. Dale la voz nueva a un [usuario especial](#usuarios-especiales) y deja una voz gratis para el resto del chat. Pagas cada mensaje que lee.
+4. Dale la voz nueva a un [usuario especial](#usuarios-especiales) y deja una voz gratis para el resto del chat, porque pagas cada mensaje que lee la tuya.
 
 </Steps>
 
@@ -80,17 +78,17 @@ Las muestras funcionan mejor con una sola persona hablando con claridad, sin mú
 <details>
 <summary>Costos, límites y cómo eliminar una voz</summary>
 
-Cada mensaje que lee una voz de estos servicios se paga desde tu cuenta en ese servicio. En un LIVE con mucho chat, leer todos los mensajes con ElevenLabs puede gastar 30,000 créditos en una hora o menos, mientras que los mensajes de un usuario especial duran muchos LIVEs. Para limitar lo que puede gastar un LIVE ahí, ponle un límite de créditos a la clave de API en ElevenLabs. Cuando se acaban tus créditos o tu saldo, Tokio te avisa y la voz deja de leer hasta que agregues más o elijas otra. Mientras tanto, Tokio vuelve a probar ese servicio una vez por minuto, o en el momento si cambias su clave.
+En un LIVE con mucho chat, leer todos los mensajes con ElevenLabs puede gastar 30,000 créditos en una hora o menos, mientras que los mensajes de un usuario especial duran muchos LIVEs. Para limitar lo que puede gastar un LIVE ahí, ponle un límite de créditos a la clave de API en ElevenLabs. Cuando se acaban tus créditos o tu saldo, Tokio te avisa y la voz deja de leer hasta que agregues más o elijas otra. Tokio vuelve a probar el servicio una vez por minuto, o en el momento si cambias su clave.
 
 Una voz acepta hasta 10 muestras de hasta 25 MB cada una: archivos MP3, WAV, M4A, OGG, FLAC o WebM. Tokio solo las envía al servicio con el que clonas y no las guarda. Para cambiarle el nombre a una voz clonada o eliminarla, usa el sitio web de ese servicio.
 
-Una grabación se detiene sola en el largo máximo de la tabla. Cartesia e Inworld aprenden de un solo clip, así que Tokio une tus muestras en una, hasta ese largo.
+Una grabación se detiene en el largo máximo de la tabla. Para Cartesia e Inworld, Tokio une tus muestras en un solo clip, hasta ese largo.
 
 </details>
 
 ## Usuarios especiales
 
-En **Usuarios especiales**, agrega el @usuario de un espectador y elige una voz para él. Solo cambia la voz: el formato, los permisos, la protección, la velocidad, el tono y el volumen se siguen aplicando.
+En **Usuarios especiales**, agrega el @usuario de un espectador y elige una voz para él. Solo cambia la voz: el resto de la configuración se sigue aplicando.
 
 <Screenshot
   name="tts-special-users"
@@ -99,11 +97,11 @@ En **Usuarios especiales**, agrega el @usuario de un espectador y elige una voz 
 
 ## Formato
 
-Elige qué mensajes se leen: **Todos los mensajes**, **Mensajes que empiezan con un punto ( . )**, **Mensajes que empiezan con una barra ( / )**, o un **Comando personalizado** tuyo, como `!tts`. El punto, la barra o el comando no se leen, y un comando vacío no lee nada.
+Elige qué mensajes se leen: **Todos los mensajes**, **Mensajes que empiezan con un punto ( . )**, **Mensajes que empiezan con una barra ( / )**, o un **Comando personalizado** tuyo, como `!tts`. El punto, la barra o el comando no se leen. Un comando personalizado funciona en mayúsculas o minúsculas, y uno vacío no lee nada.
 
 <Screenshot
   name="tts-format"
-  alt="La sección Formato: qué mensajes se leen, la plantilla del mensaje, Quitar emojis y Leer las traducciones"
+  alt="La sección Formato, con la plantilla del mensaje"
 />
 
 La **Plantilla del mensaje** define lo que se lee:
@@ -155,7 +153,7 @@ Se omiten los mensajes que pasan el **Largo máximo del mensaje** o que tienen u
 
 <Screenshot
   name="tts-protection"
-  alt="La sección Protección: tiempo de espera, largo máximo de la cola, largo máximo del mensaje y palabras prohibidas"
+  alt="La sección Protección, con sus límites y las palabras prohibidas"
 />
 
 <details>
@@ -167,4 +165,4 @@ Se omiten los mensajes que pasan el **Largo máximo del mensaje** o que tienen u
 
 </details>
 
-Las [alertas que hablan](/es/docs/features/alerts/#mensajes-hablados) también usan los reemplazos, **Quitar emojis**, las palabras prohibidas y la lista de bloqueados, y omiten un `{comment}` o un `{translation}` que pasa el **Largo máximo del mensaje**. La [música](/es/docs/features/music-requests/#quién-puede-pedir) tiene sus propios permisos.
+Los reemplazos, **Quitar emojis**, la lista de bloqueados y la **Protección** también valen para las [alertas que hablan](/es/docs/features/alerts/#mensajes-hablados). La [música](/es/docs/features/music-requests/#quién-puede-pedir) tiene sus propios permisos y su propia protección.

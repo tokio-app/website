@@ -1,0 +1,146 @@
+---
+title: PEAK
+description: Connect PEAK, so gifts, follows and chat poison your scout, send bees and a tornado after you or hand you a jetpack.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+In [PEAK](https://store.steampowered.com/app/3527290/), gifts and chat poison your scout, send bees and a tornado after you, or hand you a jetpack mid-climb.
+
+<Screenshot
+  name="peak-actions"
+  alt="PEAK's actions: a follow that poisons you for 10 % of the stamina bar, and a Galaxy that sends a tornado"
+/>
+
+## Install and connect
+
+PEAK connects through its Tokio mod, on Windows only. It runs next to BepInEx, and with any of the game's launch options.
+
+<Setup game="peak" name="PEAK" exe="PEAK.exe" file="TokioPeak" />
+
+## Actions
+
+<div class="actions">
+
+<Actions />
+
+Only you see those messages. Percentages are of a full stamina bar.
+
+### Your scout
+
+| Action                                                                                       | What it does                                            |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Trip**                                                                                     | You fall over for a moment                              |
+| **Launch into the air**                                                                      | Straight up. Landing takes 30 % at most                 |
+| **Balloons**                                                                                 | Up to 10, tied to you                                   |
+| **Move faster**, **Move slower**                                                             | Twice as fast, or half as fast                          |
+| **Reversed keys**                                                                            | Forward is back and left is right, on the keyboard only |
+| **Low gravity**, **View upside down**, **Tunnel vision**, **Go blind**, **Shake the camera** | Timed                                                   |
+| **Turn into a skeleton**                                                                     | Timed, as the Book of Bones does                        |
+
+**Shake the camera** doesn't add up: sent again, it shakes along with the one that runs.
+
+### Life and stamina
+
+| Action                               | What it does                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| **Heal**                             | Clears every status but **Curse** and **Turn to stone**, and takes the thorns out        |
+| **Bonus stamina**                    | Up to 100 %                                                                              |
+| **Infinite stamina**, **Invincible** | Timed                                                                                    |
+| **Extra life**                       | Plants a checkpoint flag where you stand. Your next death brings you back to it          |
+| **Revive**                           | Wakes you if you passed out. If you died, it brings you back while a friend still climbs |
+| **Drain stamina**                    | Uses up all of it, the bonus too. If you're climbing, you let go                         |
+| **Pass out**                         | You wake after 3 seconds, unless your bar is full                                        |
+| **Die**                              | Alone, it ends the climb, unless you have an **Extra life**                              |
+| **Back to camp**                     | Takes you to the last campfire, or to the beach                                          |
+| **Warp to a friend**                 | Takes you to a random one who's alive                                                    |
+
+### Statuses
+
+| Action                                                                             | What it does                                                                             |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Poison**, **Cold**, **Heat**, **Sleepiness**, **Hunger**, **Injury**, **Spores** | Each fills up to 100 %. A full bar makes you pass out                                    |
+| **Curse**, **Turn to stone**                                                       | The same, but they last                                                                  |
+| **Thorns**                                                                         | Up to 20, to be pulled out                                                               |
+| **Spider web**                                                                     | You have to struggle out of it                                                           |
+| **Random statuses**                                                                | Clears yours, then fills about half the bar with random ones, as Pandora's Lunchbox does |
+| **Hide the stamina bar**                                                           | Timed                                                                                    |
+
+### Items
+
+| Action               | What it does                            |
+| -------------------- | --------------------------------------- |
+| **Random item**      | Something the island's luggage can hold |
+| **Random food**      | One that's safe to eat                  |
+| **Mystery mushroom** | Poisonous half the time                 |
+| **Luggage**          | A closed one in front of you            |
+| **Drop everything**  | Your backpack too                       |
+
+There's also a **Give** action for each of these: an energy drink, a big lollipop, a first aid kit, a cure-all, a rope, a rope cannon, a magic bean, a scout cannon, a jetpack, a glider, a parachute, a checkpoint flag, a Bing Bong, a Pandora's Lunchbox and a cursed skull.
+
+An item goes to your hands, or to the ground when every slot is taken.
+
+### Creatures and traps
+
+Where a step takes a number, it's up to 10.
+
+| Action                        | What it does                                |
+| ----------------------------- | ------------------------------------------- |
+| **Swarms of bees**            | They leave when they lose sight of everyone |
+| **Scorpions**, **Beetles**    | After you                                   |
+| **Zombies**                   | After you for two minutes                   |
+| **Tumbleweeds**               | Thrown at you                               |
+| **Tornado**                   | Follows you for up to two minutes           |
+| **The Scoutmaster hunts you** | Timed, as when his bugle calls him          |
+| **Banana peels**              | Right ahead of you                          |
+| **Lit dynamite**              | Around you                                  |
+
+Sent again, **The Scoutmaster hunts you** starts his time over.
+
+### The island
+
+These work only when you host, as you do when you play alone.
+
+| Action                     | What it does                                            |
+| -------------------------- | ------------------------------------------------------- |
+| **Storm**                  | The area's own, timed                                   |
+| **Nightfall**, **Sunrise** | Moves the time to just after dusk or dawn               |
+| **The fog rises**          | Right away                                              |
+| **Skip to the next area**  | Takes everyone to the next campfire, as far as the Kiln |
+
+**Storm** waits until you're in the part of the area that has them. Where there are none, it does nothing.
+
+</div>
+
+## With friends
+
+- What happens to your scout happens only to you, whoever hosts.
+- Creatures, traps and luggage are there for everyone in the lobby.
+- PEAK's developers don't support mods in lobbies with console players.
+
+## When you pass out
+
+With nobody else up, PEAK gives you 10 seconds before you die. While Tokio is connected you have 60, so a viewer's **Heal** or **Revive** can reach you.
+
+Holding the interact key still gives up at once.
+
+## When the game is busy
+
+Actions [wait their turn](/docs/features/games/#when-actions-run) while:
+
+- you're passed out. Only **Heal** and **Revive** reach you then
+- you're dead, until a friend revives you or the climb ends
+- a friend carries you, you're warping, or you're still waking up on the beach
+- the game is paused
+
+Statuses other than **Curse** and **Turn to stone** also wait until **Invincible** ends. At the main menu, the airport and the end screen, actions don't run.
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), PEAK's overlay is at:
+
+```
+http://tokio-app.local:37891/games/peak/
+```

@@ -1,0 +1,325 @@
+---
+title: Minecraft
+description: Connect Minecraft Bedrock or Java Edition, so gifts, follows and chat spawn mobs, give items, set off hazards and run commands in your world.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Gifts, follows and chat spawn mobs, give items, set off hazards and run commands in your Minecraft world.
+
+<Screenshot
+  name="games-actions"
+  alt="The Bedrock tab of Actions: a follow that spawns a zombie, and a gift that runs a command"
+/>
+
+Tokio works with Bedrock Edition by itself, and with Java Edition through the Tokio mod. Both connect from the game's chat, one game at a time.
+
+## Connect Minecraft
+
+<Steps>
+
+1. On **Games**, pick **Minecraft** and turn on the switch at the top. The status next to it reads **Waiting for Minecraft**.
+2. Connect from the game, in [Bedrock Edition](#bedrock-edition) or [Java Edition](#java-edition).
+
+</Steps>
+
+## Bedrock Edition
+
+In Minecraft, follow the Bedrock steps **Games** shows:
+
+<Screenshot
+  name="games-connect-bedrock"
+  alt="The Bedrock Edition steps on Games: turn on Enable WebSockets in Settings → General → Network settings, open a world with cheats on, and paste the command in the chat, here /connect 192.168.1.20:37892"
+/>
+
+**Require Encrypted WebSockets** can stay on. Leaving the world ends the connection, so type the `/connect` command again next time.
+
+<details>
+<summary>If it doesn't connect</summary>
+
+- **Port 37892 is in use**: another program holds the port. Close it, then turn **Minecraft** off and on.
+- The game says WebSockets are off: turn on **Enable WebSockets**.
+- The game won't take the command: the world needs cheats on.
+
+</details>
+
+## Java Edition
+
+The Tokio mod, for Fabric, connects single-player and LAN worlds you host, not dedicated servers. Cheats can stay off.
+
+<details>
+<summary>In a LAN world</summary>
+
+Tokio's mobs never go after other players, and its explosions, lightning, arrows, potions and dragon's breath don't hurt them. Only an Evoker's vexes and a Ravager's roar can hurt them. Only you see the meteors and lasers.
+
+</details>
+
+### Install the mod
+
+The mod is for Minecraft Java **26.3**.
+
+<Steps>
+
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for 26.3.
+2. Put [Fabric API](https://modrinth.com/mod/fabric-api) for 26.3 in Minecraft's `mods` folder.
+3. On **Games**, pick **Minecraft**, select **Choose mods folder** and pick that folder, then select **Install**.
+4. Start Minecraft with the Fabric profile.
+
+</Steps>
+
+Tokio updates the mod by itself while the game is closed, unless the new version is for another Minecraft version or you turn that off in **Settings → Updates**. To uninstall, select **Remove the mod**.
+
+To install it by hand, download <ModDownload /> and put it in the `mods` folder.
+
+### Connect
+
+Open a world, then type the command **Games** shows in the game's chat:
+
+<Screenshot
+  name="games-connect-java"
+  alt="The Java Edition steps on Games: install Fabric Loader, Fabric API and the Tokio mod for 26.3, open a world, and paste the command in the chat, here /tokio connect 192.168.1.20:37892"
+/>
+
+On the same PC as Tokio, `/tokio connect` is enough. The mod never reconnects by itself: connect each time you open the world.
+
+| Command                    | What it does                               |
+| -------------------------- | ------------------------------------------ |
+| `/tokio`                   | Says whether the world is connected        |
+| `/tokio connect [address]` | Connects, to `localhost:37892` without one |
+| `/tokio disconnect`        | Disconnects from Tokio                     |
+
+Only the world's host can use them.
+
+<details>
+<summary>If it doesn't connect</summary>
+
+- The game doesn't know `/tokio`: check the Fabric profile and the `mods` folder.
+- **Couldn't connect to Tokio at …**: turn on **Minecraft**, and use an address from **Games**.
+- **Another game connected to Tokio.**: only one stays connected, the last one.
+
+</details>
+
+## Another device
+
+The same command works from a phone or another PC on your network. With more than one address, **Games** shows a command for each: use the one on your device's network.
+
+## Actions
+
+[Actions](/docs/features/games/#actions) work as in every game, with a tab for each edition: **Bedrock** and **Java**. An action runs and tests only in a game of its edition.
+
+To run the same steps in the other edition, click **Duplicate action** and change the copy's edition.
+
+<details>
+<summary>Changing an action's edition</summary>
+
+- Its mobs and items become the other edition's, or a zombie or a diamond when that edition has none like them.
+- On Bedrock, **Meteor** becomes **Falling TNT**, the lasers become **Lightning bolt**, and **Turn into mob** and **Back to normal** go away.
+- Runs still waiting for its old edition are dropped.
+
+</details>
+
+Its steps run in order, as you, where you stand. Each is one of these.
+
+### Spawn mob
+
+1 to 100 of a mob, with an optional name. The list has every mob the game can summon, plus **Chicken Jockey**: a baby zombie riding a chicken, with the name on the zombie.
+
+Several come a quarter of a second apart, so 100 take about 25 seconds. The action's next runs wait for them.
+
+Mobs you spawn don't burn in daylight, and hostile ones come after you.
+
+- On Java, they attack no one for their first second.
+- On Bedrock, mobs that would burn get fire resistance, and hostile ones attack when they see you.
+
+<details>
+<summary>Calm and angry mobs on Bedrock</summary>
+
+Cave spiders spawn angry. Endermen, zombified piglins and spiders in daylight stay calm until you hit them.
+
+</details>
+
+### Give item
+
+1 to 100 of any item the game can give. It goes into your inventory, or drops at your feet when that's full.
+
+Check **replacing yours** and the ones you already have of that item go first, enchanted or not.
+
+On Java, armor, weapons, tools, shields, elytras and fishing rods have an **enchanted** box. Check it and the item comes with the best enchantments it can have, each at its highest level, listed under the step.
+
+<details>
+<summary>Which enchantments</summary>
+
+- Where two can't go together, the item gets Protection (not Fire, Blast or Projectile Protection), Sharpness (not Smite or Bane of Arthropods), Density (not Breach), Fortune (not Silk Touch), Depth Strider (not Frost Walker), Multishot (not Piercing), and Loyalty and Channeling (not Riptide).
+- A bow gets Infinity, which can't go with Mending. It still needs an arrow in your inventory to shoot.
+- No item gets a curse.
+- **Replacing yours** on armor takes the piece you wear too, and the new one goes to your inventory.
+
+</details>
+
+### Weather and time of day
+
+**Weather** sets **Clear**, **Rain** or **Thunder**. **Time of day** sets **Day**, **Noon**, **Night** or **Midnight**.
+
+### Hazards
+
+A **Hazard** step tries to kill you or gets in your way:
+
+| Hazard                  | What happens                                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Falling TNT**         | Lit TNT drops from 10 blocks up, with a fuse of 0 to 30 seconds                                       |
+| **TNT ring**            | 8 lit TNT around you, with the same fuse                                                              |
+| **Lightning bolt**      | Strikes where you stand, 1 to 100 times                                                               |
+| **Charged creeper**     | 1 to 100 appear next to you, a quarter of a second apart                                              |
+| **Evoker fangs**        | Bite up from under you, 1 to 100 times                                                                |
+| **Anvil drop**          | An anvil falls from 20 blocks up                                                                      |
+| **Harming**             | Takes 6 hearts                                                                                        |
+| **Launch into the sky** | Breaks through the blocks over you and flies you 5 to 300 blocks up in 1 to 10 seconds, then you fall |
+| **Launch + water**      | The same, with a water bucket first                                                                   |
+| **Freeze**              | You can't walk, for 1 to 120 seconds                                                                  |
+| **Lights out**          | Darkness, for 1 to 120 seconds                                                                        |
+| **Dizzy**               | Your screen wobbles, for 1 to 120 seconds                                                             |
+| **Turn around**         | You face the other way                                                                                |
+| **Random teleport**     | Somewhere within 10 to 10,000 blocks                                                                  |
+| **Cobweb trap**         | Cobwebs fill the air around you and over you                                                          |
+| **Honey trap**          | A box of honey shuts you in: you walk slowly and can't jump                                           |
+| **Obsidian prison**     | A box of obsidian shuts you in, and you have to dig out                                               |
+| **Lava lake**           | The ground around you turns to lava, and you're left on one block of obsidian                         |
+| **Hole below**          | The ground under you opens, as deep as you set, up to 64 blocks                                       |
+| **Clear inventory**     | Everything in your inventory is gone                                                                  |
+| **Random boss**         | A Warden, a Wither, a Ravager or an Evoker appears next to you, a new pick each time                  |
+| **Meteor**              | 1 to 100 burning rocks fall from the sky, the first where you stand and the rest around you           |
+| **Laser**               | A red beam follows you for 2 seconds, then fires and blasts a hole where it stopped                   |
+| **Super laser**         | Night falls on your screen, lightning strikes around you, and it bores a tunnel about 60 blocks down  |
+| **Super duper laser**   | A super laser that first burns down through the ground over you                                       |
+
+The last four are Java only, from the Tokio mod. Their blasts break blocks and start fires like TNT, unless the `tnt_explodes` game rule is off.
+
+<details>
+<summary>The finer points</summary>
+
+- Bedrock's TNT has only two fuses: 4 s, or a random 0.5 to 2 s when you set 2 s or less.
+- The anvil needs air 20 blocks up, and it stays in the world after it lands.
+- Above about 190 blocks, a 1-second launch takes a little longer.
+- A launch first clears a 3×3 shaft as high as it goes, bedrock too, so in the Nether you go through the roof. The blocks it takes drop nothing. Near the top of the world, the part above it can't be cleared, and **Test** shows it failed.
+- The cobweb trap only fills air. The honey and obsidian boxes replace the blocks where their walls, floor and roof go, and leave what's inside.
+- To get off the lava lake's island, jump the ring of lava, 2 blocks wide, or build your way out.
+- The hole never breaks the bedrock at the bottom of the world: that close to it, it digs nothing. In the End, a deep enough hole goes through the island.
+- A meteor lands on the ground under you even when you fly, and you have 2 seconds to get out of the way.
+- The meteors' and lasers' particles follow your **Particles** setting in Minecraft: fewer on **Decreased**, none on **Minimal**.
+
+</details>
+
+### Help
+
+A **Help** step helps you survive:
+
+- **Netherite armor**: a whole set, put on at once. The armor you wear is lost. On Java it can come **enchanted**, as with [Give item](#give-item).
+- **Netherite kit**: the same armor, plus a netherite sword, pickaxe and axe, a bow and 64 arrows. On Java it all comes enchanted. Check **replacing yours** so more kits don't fill your inventory.
+- **Full heal**: fills your health and hunger.
+- **Regeneration** II, **Absorption** IV, **Resistance** IV, **Fire resistance**, **Speed** II, **Jump boost** II, **Strength** II, **Slow falling**, **Water breathing**, **Night vision** and **Invisibility**: for 1 to 600 seconds.
+
+### Turn into mob
+
+Java only, through the Tokio mod. You become any living mob, bosses too, with its size, health, damage, armor and jump, and you see yourself as the mob in third person.
+
+Under **How long**, pick **until turned back**, which a **Back to normal** step ends, or **for** 1 to 600 seconds.
+
+Closing the world turns you back. If you die, you respawn as the mob for the time you had left.
+
+Guests in your LAN world need the mod to see the mob.
+
+<details>
+<summary>Several turns, and how the mob plays</summary>
+
+- While a timed one runs, a new **Turn into mob** waits until its time is up.
+- A mob without seconds gives way to the next one at once, and **Back to normal** also drops the ones waiting.
+- You keep the same share of your hearts, so half your health as a player is half an iron golem's 100.
+
+While you're the mob:
+
+- You walk at its pace, from half to one and a half times your usual walk.
+- Flying mobs take off at once and fly as in creative mode: ghasts and blazes slower, phantoms, vexes and the Ender Dragon faster.
+- Water mobs breathe underwater, and fish drown on land.
+- Fireproof mobs don't burn, zombies and skeletons catch fire in the sun, endermen and blazes get hurt by water, and spiders climb walls.
+- You make the mob's sounds.
+- The Ender Dragon smashes through what it flies into, unless the `mob_griefing` game rule is off.
+
+</details>
+
+#### Attacks
+
+Press **R** to use the mob's own attack where you look, and hold it to keep attacking at the mob's pace. The key is **Mob attack**, under **Tokio** in **Options → Controls → Key Binds**.
+
+Mobs that only bite or punch, like zombies and spiders, have nothing on R. They hit with left-click, for the mob's damage.
+
+<details>
+<summary>What R does for each mob</summary>
+
+| Mob                                                              | What R does                                                                                                                                                       |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wither**                                                       | A wither skull from each of its heads in turn, one every 0.75 seconds                                                                                             |
+| **Ghast**                                                        | Opens its mouth for a second, then fires a fireball that explodes, every 3 seconds                                                                                |
+| **Blaze**                                                        | Three fireballs in a row, every 5.6 seconds                                                                                                                       |
+| **Skeleton**, **Stray**, **Bogged**, **Parched**, **Illusioner** | An arrow every second, every 2.5 for the Bogged. A Stray's slows, a Bogged's poisons, a Parched's weakens                                                         |
+| **Pillager**, **Piglin**                                         | A crossbow arrow every 2 seconds                                                                                                                                  |
+| **Drowned**                                                      | A trident every 2 seconds                                                                                                                                         |
+| **Witch**                                                        | A splash potion every 3 seconds: what a witch would throw at the mob you look at, or Harming                                                                      |
+| **Snow Golem**                                                   | A snowball every second                                                                                                                                           |
+| **Llama**, **Trader Llama**                                      | Spit every 2 seconds                                                                                                                                              |
+| **Shulker**                                                      | A bullet that follows the mob you look at and makes it float, every 2 seconds                                                                                     |
+| **Breeze**                                                       | Breathes in, then fires a wind charge, about every 1.5 seconds                                                                                                    |
+| **Ender Dragon**                                                 | A dragon fireball that leaves a cloud of breath, every 3 seconds                                                                                                  |
+| **Warden**                                                       | Charges for 1.7 seconds, then a sonic boom that goes through walls to the mob you aimed at, up to 15 blocks, every 5 seconds                                      |
+| **Evoker**                                                       | Raises its arms, and a second later 16 fangs bite up in a line toward the mob you aimed at, or in two rings around you when it's within 3 blocks, every 5 seconds |
+| **Guardian**, **Elder Guardian**                                 | A beam on the mob you look at, which hits after 4 seconds (3 for an Elder Guardian) if you keep it in sight                                                       |
+| **Creeper**                                                      | Hisses for 1.5 seconds, then explodes around you, every 3 seconds. You live on as a creeper                                                                       |
+
+</details>
+
+Your left-click hits also do what the mob's own hit does: a Wither Skeleton's gives Wither, a Cave Spider's and a Bee's give Poison (not on Easy), an Iron Golem's tosses mobs up, and a Hoglin's and a Zoglin's throw them. Bare-handed, a Husk's makes mobs hungry, and a burning zombie's may set them on fire.
+
+Your attacks never hurt you or other players, and the arrows and tridents you fire can't be picked up. Their blasts break blocks unless the `mob_griefing` game rule is off, and a Blaze's fireballs start fires.
+
+### Command
+
+Use a command step for anything else, like titles or sounds. Type it as you would in chat, slash or not:
+
+```
+say {username} sent {count} {gift}!
+```
+
+Write it for the action's edition, since some commands differ. A mob or item that doesn't exist runs nothing.
+
+### Variables
+
+A mob's name and a command can use these.
+
+| Variable                 | Triggers                                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `{username}`, `{handle}` | All but Like                                                                                      |
+| `{comment}`              | Chat, Emote, Subscription (not on Kick), Bits, Kicks, Channel points, Super Chat                  |
+| `{translation}`          | Chat, Emote, on a profile with TikTok and [Chat translation](/docs/features/chat-translation/) on |
+| `{gift}`                 | Gift                                                                                              |
+| `{count}`                | Gift (the streak's size, not with **Every gift**; a combo's on YouTube)                           |
+| `{count}`                | Subscription (the months), Gifted subs, Bits, Kicks, Raid (the viewers)                           |
+| `{reward}`               | Channel points                                                                                    |
+| `{amount}`               | Super Chat (as YouTube shows it, like $4.99)                                                      |
+
+Viewers pick their own names and messages, so Tokio cleans what a variable adds to a command.
+
+<details>
+<summary>What it removes</summary>
+
+Quotes (`"` and `'`), backslashes, brackets and braces (`[ ] { }`), `§`, `@`, `*` and control characters, and line breaks become spaces. It also cuts the text to 100 characters. Your own text in a **Command** step stays as you wrote it, but a **Spawn mob** name is cleaned whole, yours included.
+
+</details>
+
+## Overlay
+
+To [show your actions on stream](/docs/features/games/#show-your-actions-on-stream), Minecraft's overlay is at:
+
+```
+http://tokio-app.local:37891/games/minecraft/
+```

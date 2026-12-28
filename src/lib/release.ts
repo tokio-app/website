@@ -9,7 +9,16 @@ export const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;
 // released on its own as <game>-v<version>
 const MODS_REPO = "tokio-app/game-mods";
 
-export type ModGame = "minecraft" | "playrooms" | "ballpicker";
+export type ModGame =
+  | "minecraft"
+  | "playrooms"
+  | "ballpicker"
+  | "peak"
+  | "onemillioncoins"
+  | "shredabillion"
+  | "quadrillioncarrots"
+  | "drinktheocean"
+  | "howtofish";
 
 export type OS = "windows" | "mac" | "linux";
 

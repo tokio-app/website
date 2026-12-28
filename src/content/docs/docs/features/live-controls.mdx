@@ -5,11 +5,11 @@ description: Skip a song, stop TTS, replay an alert or pause everything from any
 
 import Screenshot from "../../../../components/Screenshot.astro";
 
-Four controls work from a key or your phone while Tokio stays in the background, so you don't have to switch windows during your LIVE.
+Four controls work from a key or your phone while Tokio stays in the background.
 
 <Screenshot
   name="remote"
-  alt="The remote on a phone: the LIVE's @username, the song playing, Skip song, Stop TTS, Replay last alert and Pause everything"
+  alt="The remote on a phone, with the song playing and the four controls"
 />
 
 | Control               | What it does                                                                                                                             |
@@ -34,11 +34,11 @@ A shortcut works in every app, and the other apps lose those keys, so Tokio only
 - Any other key needs **Ctrl** and one more modifier, like **Ctrl + Shift + S**. On macOS, that's **Command** or **Control** and one more.
 - On Windows and Linux, **Ctrl + Alt** also needs **Shift**, since it types characters like @ and € on many keyboards.
 
-When another app already uses one, Tokio tells you and shows **In use by another app** under it: pick a different one.
+If Tokio shows **In use by another app** under a shortcut, pick a different one.
 
 ## Pause
 
-While Tokio is paused, Home says so at the top. Click **Resume** there, or press the shortcut again. The music, the countdown and your overlays carry on. Connecting to a LIVE or restarting Tokio resumes too.
+To resume, click **Resume** at the top of **Home**, or press the shortcut again. The music, the countdown and your overlays carry on. Connecting to a LIVE or restarting Tokio resumes too.
 
 <Screenshot
   name="home-paused"
@@ -47,19 +47,15 @@ While Tokio is paused, Home says so at the top. Click **Resume** there, or press
 
 ## From your phone or another computer
 
-In **Settings → Remote control**, check **Enable remote control** and click **Show QR code and key**. The code and key hide again when you turn remote control off. Scan the code with a phone on the same Wi-Fi, or open the **Link** on another computer on your network. Bookmark the page to open it again.
+In **Settings → Remote control**, check **Enable remote control** and click **Show QR code and key**. Scan the code with a phone on the same Wi-Fi, or open the **Link** on another computer on your network. Bookmark the page to open it again.
 
 <Screenshot
   name="settings-remote"
   alt="Remote control turned on, with the QR code, the link and the key"
 />
 
-The page shows the LIVE, the song playing and when Tokio is paused. A control with nothing to do is grayed out and says why.
+The page reaches Tokio through the overlay server, so check **Enable server** in **Settings → Overlay server** too. If Windows asks whether to allow Tokio through the firewall, allow it, or the page [can't connect](/docs/guides/adding-an-overlay/#on-another-computer).
 
-It reaches Tokio through the overlay server, so check **Enable server** in **Settings → Overlay server** too. If Windows asks whether to allow Tokio through the firewall, allow it, or the page [can't connect](/docs/guides/adding-an-overlay/#on-another-computer).
+Anyone on your network with the link can use the controls. The button next to the section's title makes a new key, and devices with the old link stop working until you open the new one.
 
-Anyone on your network with the link can use the controls. While remote control is on, the button next to its title makes a new key, after asking.
-
-Devices with the old link stop working until you open the new one. To press the controls from a Stream Deck or a script, see [Control API](/docs/developers/control-api/).
-
-AI assistants have their own section, **Settings → AI assistants** ([MCP](/docs/developers/mcp/)).
+To press the controls from a Stream Deck or a script, see [Control API](/docs/developers/control-api/). For AI assistants, see [MCP](/docs/developers/mcp/).

@@ -22,38 +22,36 @@ Build your own overlays from text, images, cameras, gifts and the overlays you a
 
 Changes save as you make them and reach your stream right away. Every profile shares the same overlays, but what you [embed](#embedding-overlays) from alerts, the countdown, polls and the games overlay follows the active profile.
 
-New overlays are **Portrait**, 1080 × 1920. For **Landscape**, click an empty spot and change **Canvas** in **Overlay settings**. Your streaming app scales the canvas to fit. To use both, pick **Both**: see [Portrait and landscape](#portrait-and-landscape).
+New overlays are **Portrait**, 1080 × 1920. For **Landscape** or [**Both**](#portrait-and-landscape), click an empty spot and change **Canvas** in **Overlay settings**. The canvas scales to fit your browser source.
 
 <Screenshot
   name="studio-editor"
-  alt="The Overlay Studio editor: the Elements list with two groups and a logo, the canvas with a likes banner, a star, a follow message in a speech bubble and a viewer's picture, and the selected star's settings with its Shape picker"
+  alt="The Overlay Studio editor: the Elements list, the canvas with a likes banner and a follow message, and the selected star's settings"
 />
 
-Each overlay's row has **Duplicate overlay**, for a copy with its own URL, and **Delete overlay**.
+**Duplicate overlay**, in an overlay's row, makes a copy with its own URL.
 
 ## Elements
 
-An overlay is made of elements, the things that show:
+An overlay is made of elements:
 
-| Element              | What it shows                                                                                                                                               |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Text**             | Your text, with live numbers and the event's values. See [Text](#text).                                                                                     |
-| **Image or video**   | A file from the media library you use for [alerts](/docs/features/alerts/#images-and-videos). A video plays with its sound.                                 |
-| **Camera**           | A camera on this computer, live. See [Cameras](#cameras).                                                                                                   |
-| **Sound**            | A sound from your library, or a spoken message. Nothing shows. See [Sounds](#sounds).                                                                       |
-| **Gift**             | The picture of the gift a viewer sends, or a TikTok gift you pick. TikTok and YouTube only.                                                                 |
-| **Emote**            | The emote a viewer sends in chat, or one you pick from those your viewers have used.                                                                        |
-| **Shape**            | A rectangle, ellipse, polygon, star, arrow, heart or speech bubble, with a **Fill**, a **Border** or both.                                                  |
-| **Viewer's picture** | The profile picture of the viewer who set it off, or their initial.                                                                                         |
-| **Goal bar**         | A bar that fills as a LIVE number or a [counter](#counters) comes to its goal. See [Goal bars](#goal-bars).                                                 |
-| **List**             | Rows of this LIVE's top gifters or top gifted subs, or its newest followers, gifts or chat messages. See [Lists](#lists).                                   |
-| **Overlay**          | An installed overlay, the countdown, the polls overlay, the games overlay, an alert's overlay or a web page. See [Embedding overlays](#embedding-overlays). |
+| Element                            | What it shows                                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| [**Text**](#text)                  | Your text, with live numbers and the event's values.                                                     |
+| **Image or video**                 | A file from the [Library](/docs/features/alerts/#library) your alerts use. A video plays with its sound. |
+| [**Camera**](#cameras)             | A camera on this computer, live.                                                                         |
+| [**Sound**](#sounds)               | Nothing: it plays a sound or a spoken message.                                                           |
+| **Gift**                           | The picture of the gift a viewer sends, or a TikTok gift you pick. TikTok and YouTube only.              |
+| **Emote**                          | The emote a viewer sends in chat, or one you pick from those your viewers have used.                     |
+| **Shape**                          | A rectangle, ellipse, polygon, star, arrow, heart or speech bubble.                                      |
+| **Viewer's picture**               | The profile picture of the viewer who set it off, or their initial.                                      |
+| [**Goal bar**](#goal-bars)         | A bar that fills as a LIVE number or a [counter](#counters) comes to its goal.                           |
+| [**List**](#lists)                 | This LIVE's top gifters or top gifted subs, or its newest followers, gifts or chat messages.             |
+| [**Overlay**](#embedding-overlays) | Another overlay, or a web page.                                                                          |
 
-To order, lock, hide and move elements together, put them in a group. The [Overlay Studio editor](/docs/features/overlay-studio-editor/) page covers groups, placing, cropping and the keyboard shortcuts.
+Elements can go in groups, which move and react as one. The [Overlay Studio editor](/docs/features/overlay-studio-editor/) page covers groups, placing, cropping, the keyboard shortcuts and the [limits](/docs/features/overlay-studio-editor/#limits).
 
-A font that isn't installed on the computer that runs your streaming app shows as Archivo, and a browser tab plays a video's or a Sound element's sound only after a click on it. See [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
-
-Every element also has a **Shadow** and a **Blur**. With **X** and **Y** at 0, the shadow is a glow.
+Every element but **Sound** also has a **Shadow** and a **Blur**. With **X** and **Y** at 0, the shadow is a glow. If a font doesn't show on stream, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
 
 ## When
 
@@ -64,64 +62,64 @@ Each element's and group's **When** sets how it reacts:
 | **Always on screen**   | Stays on screen.                                                                                                                                   |
 | **Shows on an event**  | Stays hidden until its **Trigger**, then comes in with its **Entrance** for its **Seconds on screen**, from 1 to 60, and leaves with its **Exit**. |
 | **Moves on an event**  | Stays on screen and plays its **Animation** each time its **Trigger** fires.                                                                       |
-| **Moves all the time** | Stays on screen and plays its **Animation** over and over, with no trigger.                                                                        |
+| **Moves all the time** | Stays on screen and plays its **Animation** over and over.                                                                                         |
 
 <Screenshot
   name="studio-when"
-  alt="The follow message's When: Shows on an event, on Follow, with Pop as its entrance, Slide down as its exit, 5 seconds on screen and no delay"
+  alt="The follow message's When: Shows on an event, on Follow, with its entrance, its exit and 5 seconds on screen"
 />
 
-A group reacts as one, while its elements keep their own **When**: an element can bounce on each gift while its group floats. An embedded alert has no trigger of its own: it follows its alert (see [Embedding overlays](#embedding-overlays)).
+The elements in a group keep their own **When**: one can bounce on each gift while its group floats. In a group that shows on an event, an element that waits for another event never shows on stream.
 
-The **Trigger** picker has the same events, filters and [minimums](/docs/features/alerts/#minimums) as [alerts](/docs/features/alerts/#triggers), without **From**. On **Like**, the element reacts every time your viewers send another 100 likes in total; change that number in the field next to the trigger.
+Triggers work as for [alerts](/docs/features/alerts/#triggers), with the same events, filters and [minimums](/docs/features/alerts/#minimums), and up to five with **Add a trigger**, but without **From**. On **Like**, the element reacts every time your viewers send another 100 likes in total, a number you can change.
 
-**Add a trigger** adds another one under **Or**, up to 5 in all, each with its own filters. The element reacts to any of them.
-
-**Goal reached** reacts once per LIVE, the first time a number reaches its goal. Pick a LIVE number, like `{likes}` or `{coins}`, or one of the overlay's [counters](#counters), then the goal.
+**Goal reached** reacts once per LIVE, the first time a [LIVE number](#text), like `{likes}`, or one of the overlay's [counters](#counters) reaches its goal.
 
 **Delay (s)** makes an element or group that shows or moves on an event wait up to 10 seconds after its trigger, for example until an alert is over.
 
-If an element or group that shows on an event is still on screen when its trigger fires again, the new event waits its turn. **Max queue length** drops the extras; at 0, the default, only Like reactions past 10 waiting are dropped.
+What an event shows comes in together, with its sounds, and the next event waits its turn until it has left.
+
+**Max queue length** drops the extras; at 0, the default, only likes past 10 waiting are dropped.
 
 ## Text
 
 A text element can show live numbers from your LIVE, written in braces:
 
-| Variable       | Shows                                                |
-| -------------- | ---------------------------------------------------- |
-| `{likes}`      | The LIVE's likes                                     |
-| `{viewers}`    | The viewers watching now                             |
-| `{followers}`  | New followers during this LIVE                       |
-| `{shares}`     | Shares during this LIVE                              |
-| `{coins}`      | TikTok coins received during this LIVE               |
-| `{kicks}`      | Kicks received during this LIVE                      |
-| `{bits}`       | Bits received during this LIVE                       |
-| `{superchats}` | Super Chats received during this LIVE, in US dollars |
-| `{gifts}`      | Gifts received during this LIVE                      |
-| `{giftsubs}`   | Subs gifted during this LIVE                         |
-| `{uptime}`     | How long you've been LIVE, like 01:02:03             |
+| Variable       | During this LIVE                            |
+| -------------- | ------------------------------------------- |
+| `{likes}`      | Likes                                       |
+| `{viewers}`    | Viewers watching now                        |
+| `{followers}`  | New followers                               |
+| `{shares}`     | Shares                                      |
+| `{coins}`      | TikTok coins received                       |
+| `{kicks}`      | Kicks received                              |
+| `{bits}`       | Bits received                               |
+| `{superchats}` | Super Chats received, in US dollars         |
+| `{gifts}`      | Gifts received                              |
+| `{giftsubs}`   | Subs gifted                                 |
+| `{uptime}`     | The time since you connected, like 01:02:03 |
 
 They're shortened, like 12.8K, and read 0 while you're not LIVE. A text also shows the overlay's [counters](#counters), like `{roses}`.
 
-A text that reacts to an event can also use its values, like `Thanks {username}!`. Click a variable under **Text** to add it. On Chat and Emote, `{translation}` shows the message's [translation](/docs/features/chat-translation/).
+A text that reacts to an event can also use its values, like `Thanks {username}!`: the ones [an alert's message](/docs/features/alerts/#spoken-messages) has, but none on **Like**. Click a variable under **Text** to add it.
 
 <Screenshot
   name="studio-text"
-  alt="A text's settings: the follow message, with the LIVE numbers and the event's values listed under it to add"
+  alt="A text's settings, with the LIVE numbers and the event's values to add listed under it"
 />
 
-An element keeps its last event's values until Tokio closes, so `Last follower: {username}` still shows after you reload the browser source. Hidden elements keep reacting too.
+An element keeps its last event's values until Tokio closes or you switch profiles, so `Last follower: {username}` still shows after you reload the browser source. Hidden elements keep reacting too.
 
 <details>
 <summary>Text styles</summary>
 
-**Gradient** fades a text's color into a second one, at the angle you set: 90 runs left to right, 180 top to bottom. **Outline** draws a line around the letters, outside them, in its own color and width. **Letter spacing** and **Line height** are percents of the size, and line height starts at 115. A thick outline can reach past the text's box.
+A **Gradient** at 90 runs left to right, and at 180 top to bottom. **Letter spacing** and **Line height** are percents of the text's size. A thick **Outline** can reach past the text's box.
 
 </details>
 
 ## Counters
 
-A counter counts an event during each LIVE, like roses or follows. With nothing selected, click **Add a counter** in **Overlay settings**. Name it, like `roses`, and pick what it counts, with the same filters as a trigger. Each overlay has up to 10 of its own.
+A counter counts an event during each LIVE, like roses or follows. With nothing selected, click **Add a counter** in **Overlay settings**. Name it, like `roses`, and pick what it counts, with the same filters as a trigger.
 
 A text shows it as `{roses}`, and **Goal reached** can wait for it. What each event adds:
 
@@ -131,67 +129,58 @@ A text shows it as `{roses}`, and **Goal reached** can wait for it. What each ev
 
 Counters start at 0 when you connect, keep counting when Tokio recovers a dropped connection, and read 0 while you're not LIVE.
 
-A name takes letters without accents, numbers and `_`, up to 24 characters.
+A name takes letters without accents, numbers and `_`. Rename one, and the texts and goals that use it follow.
 
 ## Goal bars
 
-A **Goal bar** fills as its **Number** comes to its **Goal**. The number is a LIVE number, like `{likes}` or `{coins}`, or one of the overlay's [counters](#counters). The bar is full past its goal, and empty while you're not LIVE.
+A **Goal bar**'s **Number** is a [LIVE number](#text) or one of the overlay's [counters](#counters). The bar stays full past its **Goal**, and is empty while you're not LIVE.
 
-A bar shows no words: put a text on or next to it, like `{roses} / 10 roses`.
+It shows no words: put a text on or next to it, like `{roses} / 10 roses`.
 
 ## Lists
 
-A **List** shows a row per viewer or event of what it **Shows**:
+A **List** has a row per viewer or event, the biggest or newest on top. In **Chat**, the newest is at the bottom.
 
-| Shows                         | Its rows                                                                                                      |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Top gifters this LIVE**     | The viewers who sent the most this LIVE on its **Platform**, in its money: coins, Bits, Kicks or Super Chats. |
-| **Top gifted subs this LIVE** | The viewers who gifted the most subs this LIVE, on Twitch, YouTube or Kick, the most first                    |
-| **New followers**             | The newest followers, the newest first. One who follows again moves up                                        |
-| **Latest gifts**              | The newest gifts, with the gift and its count, the newest first. A streak shows when it ends                  |
-| **Chat**                      | The newest messages, the newest at the bottom. Messages of emotes alone don't show                            |
-
-Each row shows the viewer's picture and name, with amounts on the right (YouTube's in US dollars). **Rows** sets how many show, up to 10.
-
-**Space between rows** sets the gap and **Number color** the amounts' color. Turn off **Viewers' pictures** to show names alone.
+| Shows                         | Its rows                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Top gifters this LIVE**     | The viewers who sent the most on its **Platform**, in its money: coins, Bits, Kicks or Super Chats (in US dollars) |
+| **Top gifted subs this LIVE** | The viewers who gifted the most subs, on Twitch, YouTube or Kick                                                   |
+| **New followers**             | The newest followers. One who follows again moves up                                                               |
+| **Latest gifts**              | The newest gifts, with their count. A streak shows when it ends                                                    |
+| **Chat**                      | The newest messages, except those of emotes alone                                                                  |
 
 Lists are empty while you're not LIVE and start over when you connect.
 
 <details>
-<summary>Which viewers and platforms a list shows</summary>
+<summary>What a list leaves out</summary>
 
-- A top lists only the viewers who sent some of its money or gifted subs, so YouTube's Gifts, which have no price, never put their senders on it.
-- With a platform besides TikTok in the profile, a top picks its **Platform**. **New followers** shows only with a platform that sends follows, and **Latest gifts** with one that sends gifts.
+- YouTube's Gifts have no price, so they never put their senders on a top.
 - What doesn't fit in the box is cut off at its edge, chat's oldest at the top.
 
 </details>
 
 ## Sounds
 
-A **Sound** element plays in the overlay page, wherever your streaming app shows it. Nothing shows on stream, and the canvas marks it with a dashed speaker.
+A **Sound** element plays in the overlay and shows nothing on stream. The canvas marks it with a dashed speaker.
 
-Pick **Sound or message**. A sound comes from the library you use for [alerts](/docs/features/alerts/#sounds): upload one, browse your files or search MyInstants. It has the same [**Cut**](/docs/features/overlay-studio-editor/#videos), **Loop** and **Volume** as a video.
-
-A spoken message uses text-to-speech with a voice, **Speed**, **Pitch** and the event's values, like `Thanks {username}!`. See [Spoken messages](/docs/features/alerts/#spoken-messages). It plays only on its own event.
+Pick **Sound or message**. A sound comes from the same places as [an alert's](/docs/features/alerts/#sounds), and has the **Cut**, **Loop** and **Volume** of [a video](/docs/features/overlay-studio-editor/#videos). A message is set up like [an alert's](/docs/features/alerts/#spoken-messages), and plays only on its own event.
 
 | When                  | What it does                                                                                                                                       |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Always plays**      | Plays while the overlay is on. With **Loop**, it's background music. Inside a group that shows on an event, it plays each time the group comes in. |
 | **Plays on an event** | Plays when its **Trigger** fires, after its **Delay (s)**.                                                                                         |
 
-In a browser tab, a sound plays only after a click on the page. In OBS, turn on **Control audio via OBS** in the browser source's properties to give its sound a slider in the **Audio Mixer**. Two browser sources of one overlay both play its sounds, so mute one of them there.
+Two browser sources of one overlay both play its sounds, so mute one of them in your streaming app. For a sound's slider in OBS, or no sound in a browser tab, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
 
 ## Cameras
 
-A **Camera** element shows a camera on this computer, live. Pick it in **Camera**; one that isn't plugged in shows as **(not connected)**.
+Pick the camera in **Camera**. **Quality** is **720p**, plenty for a corner, or **1080p**, sharper but heavier on your computer.
 
-**Quality** is **720p**, plenty for a corner, or **1080p**, sharper but heavier on your computer.
-
-Crop it and round its corners like a picture, up to a circle for a round camera, and use **Flip** to mirror it. To show a camera on its own, make an overlay with one **Camera** element that fills the canvas.
+[Crop it](/docs/features/overlay-studio-editor/#cropping) and round its corners, up to a circle for a round camera, and use **Flip** to mirror it. To show a camera on its own, make an overlay with one **Camera** element that fills the canvas.
 
 <Screenshot
   name="studio-camera"
-  alt="A camera cropped to a circle on the canvas, with its settings: Default camera at 720p"
+  alt="A camera cropped to a circle on the canvas, with its settings"
 />
 
 Tokio turns a camera on only while the editor or an overlay that shows it is open, and turns it off a few seconds after the last one closes. Hiding the element turns its camera off too.
@@ -213,7 +202,7 @@ If a camera can't start, Tokio tries again every 5 seconds, and tells you why on
 - On Windows, turn on **Let desktop apps access your camera** in **Settings → Privacy & security → Camera**.
 - On macOS, allow Tokio when it asks, or later in **System Settings → Privacy & Security → Camera**.
 
-The editor shows the camera straight from your computer, so it works with the overlay server off. Your stream gets it through the server.
+The editor shows the camera even with the overlay server off, but your stream needs it on.
 
 Other computers on your network can't open your camera: only the overlays Tokio serves get its address, which changes every time the overlay server starts.
 
@@ -221,30 +210,28 @@ Other computers on your network can't open your camera: only the overlays Tokio 
 
 ## Embedding overlays
 
-An **Overlay** element shows another overlay inside this one: pick it in **Overlay**. Crop it and round its corners like a picture. Resizing a cropped one lays its page out again at the new size, without zooming it. The list has your installed overlays, the **Countdown**, **Polls and giveaways**, the **Games overlay**, **Web page**, and the alerts of the active profile that show an image or video.
+An **Overlay** element shows another overlay inside this one. Pick it in **Overlay**: an installed overlay, the **Countdown**, **Polls and giveaways**, the **Games overlay**, a [web page](#web-pages), or an alert of the active profile that shows an image or video.
 
-If your games overlay has more than one column, each column is in the list too (**Games overlay, column 2**, or **Games overlay, row 2** when it's horizontal), so you can place them apart. **Games overlay** shows all of them in one box.
+Crop it and round its corners like a picture. Resizing a cropped one lays its page out again at the new size, without zooming it.
 
-It's Minecraft's overlay. Playrooms' and Ball Picker's go in your streaming app, each as a source of its own.
+**Games overlay** is Minecraft's. If it has more than one column, each is in the list too (**Games overlay, column 2**, or **row 2** when it's horizontal), so you can place them apart. The other games' overlays go in your streaming app, each as a source of its own.
 
-On your stream, each one is the real overlay at its own address, live. An alert from another profile shows nothing, and the editor calls it **Deleted alert**.
+An embedded alert shows its image or video each time the alert plays, whether or not you also use the alert's own overlay. Its sound or message plays as always, not from this overlay; to play sounds in it, add a [**Sound**](#sounds) element.
 
-An embedded alert shows the alert's image or video each time the alert plays, whether or not you also use the alert's own overlay. The alert's sound or spoken message plays as always, not from this overlay; to play sounds in it, add a [sound](#sounds). Its **When** is one of two:
+The alert decides when it shows and for how long, so it has no trigger or delay, and its **When** is one of two:
 
 - **Always on screen**: the image or video shows and goes inside a box that stays put.
-- **Shows when the alert plays**: the box stays hidden until the image or video shows, comes in with its **Entrance** and leaves with its **Exit** once it's over.
+- **Shows when the alert plays**: the box comes in with its **Entrance** when the image or video shows, and leaves with its **Exit** once it's over.
 
-It has no trigger or delay of its own, since the alert decides when and for how long. If you set one to move before, it now stays on screen.
-
-If you remove an official overlay you embedded, its element shows nothing until you install it again.
+An alert from another profile shows nothing, and the editor calls it **Deleted alert**.
 
 ### Web pages
 
-**Web page** shows a page from the internet in your overlay, such as a widget from another service. Type its address in **Page URL**, and it shows live in the editor and on your stream.
+**Web page** shows a page from the internet live in your overlay, such as a widget from another service. Type its address in **Page URL**.
 
-The page runs in a sandbox. It can run its own scripts and play sound, but it can't open windows, leave your overlay, send forms, download files or use your camera or microphone, and it can't reach Tokio.
+The page can run its own scripts and play sound. It can't open windows, leave your overlay, send forms, download files, use your camera or microphone, or reach Tokio.
 
-The address starts with `http://` or `https://`. Tokio's own pages don't go here: pick them from the list.
+It loads with the overlay, so its sound plays even while the element is hidden.
 
 Many sites don't let other pages show them. Then **This site doesn't let other pages show it.** shows under **Page URL**, and the page stays blank, on your stream too: add it to your streaming app as a browser source of its own instead.
 
@@ -252,11 +239,7 @@ Many sites don't let other pages show them. Then **This site doesn't let other p
 
 With **Canvas** on **Both**, one overlay has a portrait view (1080 × 1920) and a landscape one (1920 × 1080). Each element and group has its own position, size, rotation, flip and hiding per view. Everything else is shared: the elements, triggers, counters and sounds.
 
-The second view is laid out from the first:
-
-- Sizes stay the same, unless one has to shrink to fit.
-- An element in the first or last third keeps its gap to that edge.
-- One in the middle third keeps its center at the same share.
+The second view starts laid out from the first: elements keep their size if they fit, and stay near the same edge or the middle.
 
 Each browser source picks its view with `?view=portrait` or `?view=landscape` after the overlay's URL:
 
@@ -264,7 +247,7 @@ Each browser source picks its view with `?view=portrait` or `?view=landscape` af
 http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
 ```
 
-The plain URL keeps showing the first view, so your existing sources don't change. **Overlay settings** has a URL per view, and the overlay's row has a copy button for each. See [the editor](/docs/features/overlay-studio-editor/#portrait-and-landscape) for switching views.
+The plain URL shows the first view, so your existing sources don't change. **Overlay settings** has each view's URL, and the overlay's row a copy button for each. To edit each view, see [the editor](/docs/features/overlay-studio-editor/#portrait-and-landscape).
 
 :::note
 An older Tokio shows the first view, and its next save of the overlay drops the second.
@@ -272,18 +255,16 @@ An older Tokio shows the first view, and its next save of the overlay drops the 
 
 ## Test
 
-The shooting-star button, **Test the elements and groups that react to events**, plays every element and group that reacts once, with sample values, in the editor and on your stream. It also shows each embedded alert's image or video, in this overlay only and without the alert's sound. It's off while nothing reacts to events and there's no embedded alert.
+The shooting-star button, **Test the elements and groups that react to events**, plays each of them once, with sample values, in the editor and on your stream. It also shows each embedded alert's image or video, in this overlay only and without the alert's sound.
 
-**Test** on an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react. An element in a group that shows on an event plays with the group's entrance. It's off for an element that waits for no event, except a library sound or an embedded alert, which play whatever their **When**.
+**Test** in an element's or group's settings plays only that one, after its **Delay (s)**. A group plays with the elements in it that react, and an element in a group that shows on an event plays with the group's entrance.
 
-The samples come from the profile's platforms, so one event's elements show the same viewer, and a top's rows are its platform's. Embedded overlays don't get them.
+The samples come from the active profile's platforms. Embedded overlays don't get them.
 
 ## Notes
 
 <details>
-<summary>Deleted files and other profiles</summary>
-
-If you delete a file from the media library, it also leaves every element that showed it, and those elements stay empty.
+<summary>Other profiles and platforms</summary>
 
 The editor offers only what the active profile's platforms send: the triggers, the LIVE numbers and goals, the lists and the emotes. What an overlay already has from another platform stays until you change it.
 
@@ -292,29 +273,26 @@ The editor offers only what the active profile's platforms send: the triggers, t
 <details>
 <summary>When a reaction waits or starts over</summary>
 
-- Another trigger during an element's **Delay** changes the event it shows, but doesn't restart the wait.
-- If its trigger fires again while it shows or leaves, the new event waits its turn and comes in with its own values once the one on screen has left.
+- Each event waits its own **Delay (s)**. In a group that shows on the same event, an element's starts after the group's.
 - On **Like**, the count starts over when you disconnect.
 - If you change the goal of **Goal reached**, it can react again in the same LIVE.
-- An element that shows on an event plays its entrance, its seconds on screen and its exit on **Test**, after its delay, then comes back to the canvas.
 
 </details>
 
 <details>
 <summary>What the editor shows</summary>
 
-- LIVE numbers, counters, lists and goal bars show samples: each counter reads 12, and every bar shows 60% full.
-- An installed overlay shows its own sample data.
-- The countdown and the games overlay show the previews from their own pages, scaled to the element's box. They're close, not exact: check them in your streaming app.
+- LIVE numbers, counters, lists, goal bars and installed overlays show sample data.
+- The countdown and the games overlay are close, not exact: check them in your streaming app.
 - **Polls and giveaways** shows a sample of the poll you set up, drawn as on stream.
-- An alert's overlay is a box with the alert's name, since it only shows its image or video while the alert plays. On **Test**, the box shows the image or video, a video heard only with **Canvas sound** on.
-- A web page shows live, signed out of every site, and plays its own sound even with **Canvas sound** off. A few sites show on your stream but stay blank here.
+- An alert's overlay is a box with the alert's name. On **Test**, it shows the image or video, a video heard only with **Canvas sound** on.
+- A web page shows live, signed out of every site, and plays its sound even with **Canvas sound** off. A few sites show on your stream but stay blank here.
 
 </details>
 
 <details>
 <summary>An overlay embedded twice shares its settings</summary>
 
-An overlay you embed in two elements, or in two Overlay Studio overlays, has one set of settings, the same as when you add it twice as browser sources.
+It has one set of settings wherever you embed it, as when you add it twice as browser sources.
 
 </details>

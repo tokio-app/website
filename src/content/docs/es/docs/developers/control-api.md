@@ -3,7 +3,7 @@ title: API de control
 description: Salta canciones, detén el TTS, repite alertas y pausa Tokio desde un Stream Deck, Companion o un script.
 ---
 
-Los [controles del LIVE](/es/docs/features/live-controls/) responden a solicitudes web, así que cualquier herramienta que pueda enviar una puede usarlos: un plugin de Stream Deck, Bitfocus Companion, Touch Portal o un script.
+Los [controles del LIVE](/es/docs/features/live-controls/) responden a solicitudes web de un plugin de Stream Deck, Bitfocus Companion, Touch Portal o un script.
 
 ## Configúralo
 
@@ -35,11 +35,11 @@ Desde la computadora con Tokio, envía las solicitudes a `http://localhost:37891
 }
 ```
 
-`live` es el @usuario del LIVE al que está conectado Tokio, o `null`. `music` dice si hay un reproductor de música conectado, y `song` es la canción que suena, o `null`. `canReplay` dice si **Repetir la última alerta** tiene una alerta para reproducir. Pueden llegar campos nuevos más adelante, así que lee los que necesites.
+`live` es el @usuario del LIVE al que está conectado Tokio, o `null`. `music` dice si hay un reproductor de música conectado, y `song` es la canción que suena, o `null`. `canReplay` dice si **Repetir la última alerta** tiene una alerta para reproducir. Pueden llegar campos nuevos más adelante.
 
 Las demás solicitudes responden `{ "done": true, "paused": false }`: `paused` es el estado después de la solicitud, y `done` es `false` cuando no había nada que hacer, como cuando todavía no hay una alerta que repetir, la música no está conectada o Tokio ya estaba en pausa.
 
-Sin cuerpo, `pause` alterna entre pausa y reanudación. Envía `{ "paused": true }` o `{ "paused": false }` como JSON, con `Content-Type: application/json`, para fijarlo sin importar cómo estaba. Sin ese encabezado, Tokio ignora el cuerpo y alterna.
+Sin cuerpo, `pause` alterna entre pausa y reanudación. Envía `{ "paused": true }` o `{ "paused": false }` como JSON, con `Content-Type: application/json`, para fijarlo. Sin ese encabezado, Tokio ignora el cuerpo y alterna.
 
 ```sh
 curl -X POST http://localhost:37891/remote/api/pause \

@@ -35,7 +35,7 @@ platforms: [tiktok]
 
 ### The setup block
 
-`index.html` must contain a setup block, opened with exactly `<script id="tokio-setup">`. Write it yourself, before the scripts that read it:
+`index.html` must contain a setup block, opened with exactly `<script id="tokio-setup">`, or Tokio refuses to import the overlay. Write it before the scripts that read it:
 
 ```html
 <script id="tokio-setup">
@@ -47,13 +47,13 @@ platforms: [tiktok]
 - `window.__OVERLAY_ID__` is required. Pass it to `tokio.connect`, never a hard-coded ID: Tokio's previews only reach the overlay through its own ID.
 - `window.__OVERLAY_CONFIG__` is only for overlays with settings (`config: true`). Give it the defaults from `config.yaml`, see [Settings](#settings).
 
-Tokio refuses to import an overlay without the block. It replaces everything inside the block with the overlay's ID, its saved settings and a script that sends the overlay's WebSocket to the right computer, so put nothing else in it.
+Put nothing else in the block. Tokio replaces everything inside it with the overlay's ID, its saved settings and a script that sends the overlay's WebSocket to the right computer.
 
 ## Listening to events
 
-[`@tokioapp/overlay`](https://www.npmjs.com/package/@tokioapp/overlay) (MIT) connects to Tokio and hands you the events. Overlays you import need it, since Tokio's previews post their events to the overlay's frame and the library receives them.
+[`@tokioapp/overlay`](https://www.npmjs.com/package/@tokioapp/overlay) (MIT) connects to Tokio and hands you the events. Overlays you import need it: Tokio's previews post their events to the overlay's iframe, where the library receives them.
 
-It has no dependencies, and ships an ES module, a CommonJS build and a browser build with TypeScript types.
+It has no dependencies, and ships an ES module, a CommonJS build and a browser build, with TypeScript types.
 
 - `tokio.on(event, callback)` subscribes to an event and returns a function that unsubscribes.
 - `tokio.off(event, callback)` removes a callback.
@@ -124,7 +124,7 @@ tokio.on(TOKIO_EVENTS.GIFT, (data) => {
 tokio.connect(window.__OVERLAY_ID__);
 ```
 
-Because `tokio.on` returns its own unsubscribe function, it fits a component's cleanup directly. In React, for example:
+`tokio.on` returns its own unsubscribe function, so it fits a component's cleanup. In React:
 
 ```jsx
 useEffect(
@@ -135,15 +135,15 @@ useEffect(
 
 When you build the overlay:
 
-- Use relative asset paths. The overlay is served under `/<overlay>/`, so absolute paths such as `/assets/app.js` don't resolve. In Vite, set `base: "./"`.
-- Ship the YAML files with the build. `info.yaml` and `config.yaml` must sit next to the built `index.html`. In Vite, put them in `public/` and they're copied into the output folder.
-- Keep the setup block in the HTML template. Put the `<script id="tokio-setup">` block in your `index.html` template so it survives the build, and read `window.__OVERLAY_ID__` (and `window.__OVERLAY_CONFIG__`) at runtime.
+- Use relative asset paths. The overlay is served under `/<overlay-id>/`, so absolute paths such as `/assets/app.js` don't resolve. In Vite, set `base: "./"`.
+- `info.yaml` and `config.yaml` must sit next to the built `index.html`. In Vite, put them in `public/`.
+- Put the setup block in your `index.html` template so it survives the build, and read `window.__OVERLAY_ID__` and `window.__OVERLAY_CONFIG__` at runtime.
 
 Import the build output folder (for example `dist/`) into Tokio.
 
 ## Settings
 
-When `info.yaml` has `config: true`, Tokio writes the overlay's saved settings into `window.__OVERLAY_CONFIG__`, in the [setup block](#the-setup-block). `config.yaml` describes the settings, which the streamer changes in the overlay's **Customize** window. Fields are grouped in sections, and each field's `id` becomes a key of `__OVERLAY_CONFIG__`:
+`config.yaml` describes the settings the streamer changes in the overlay's **Customize** window. Fields are grouped in sections, and each field's `id` becomes a key of `window.__OVERLAY_CONFIG__`:
 
 ```yaml
 sections:
@@ -168,7 +168,9 @@ fields:
       default: ffffff
 ```
 
-Every field has a `name`, a unique `id`, a `section` (the `id` of a section) and a `type`. Its `attributes` always include a `value` and a `default` of the same type. A table's columns have only a `default`. A field can also show only for some values of another ([Conditional fields](#conditional-fields)), and every name can be translated ([Translations](#translations)).
+Every field has a `name`, a unique `id`, a `section` (the `id` of a section, unique too) and a `type`. Its `attributes` always include a `value` and a `default` of the same type.
+
+A field can also show only for some values of another ([Conditional fields](#conditional-fields)), and every name can be translated ([Translations](#translations)).
 
 | Type       | Other attributes                                                                                       | Value in `__OVERLAY_CONFIG__`                                    |
 | ---------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -182,7 +184,7 @@ Every field has a `name`, a unique `id`, a `section` (the `id` of a section) and
 | `font`     | none; values are a font's name, or `""` for your overlay's own font                                    | The font's name, or `""` ([Fonts](#fonts))                       |
 | `table`    | `columns`, optional `max`; values are lists of rows                                                    | A list of rows, one object per row ([Tables](#tables))           |
 
-`mode`, `options`, a table's `columns`, and a slider's `min` and `max` are required; `multiple` and `searchable` default to `false`. Each section's `id` must be unique, and each field's `section` must name one.
+`mode`, `options`, a table's `columns`, and a slider's `min` and `max` are required; `multiple` and `searchable` default to `false`.
 
 A `gifts` value is `undefined`, or `[]` with `multiple`, while Tokio has no gift list, and gift IDs it doesn't know are left out.
 
@@ -190,13 +192,9 @@ A `gifts` value is `undefined`, or `[]` with `multiple`, while Tokio has no gift
 
 ### Fonts
 
-A `font` setting lets the streamer pick one of the fonts installed on the Tokio computer. Its value is the font's name, up to 60 characters, and `""` means your overlay's own font.
+A `font` setting lets the streamer pick one of the fonts installed on the Tokio computer. The computer that runs the streaming app needs the font too, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
 
-The streaming app draws the overlay, so the font has to be installed on the computer that runs it too. Without it, the browser uses the next font in the list.
-
-The streamer's side is in [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
-
-Tokio gives the overlay the font's name. Put it in quotes and add your own font after it:
+Tokio gives the overlay the font's name, up to 60 characters. Put it in quotes and add your own font after it, for when it isn't installed:
 
 ```js
 const { font } = window.__OVERLAY_CONFIG__;
@@ -255,17 +253,13 @@ window.__OVERLAY_CONFIG__ = {
 - `max` is the most rows the streamer can add, an integer of 1 or more. Without it, there's no limit.
 - Every row has one value per column, keyed by the column's `id`, of a kind that column's `default` could be. A row can't have any other key.
 
-Cells are read like fields: colors have their `#`, and a `gifts` cell is a gift object. Like a `gifts` field, that cell can be `undefined`, so check it before you use it.
+Cells are read like fields: colors have their `#`, and a `gifts` cell is a gift object or `undefined`.
 
-Only official overlays get updates. When one updates, Tokio keeps the streamer's rows, up to the new `max`.
-
-A cell stays when its column keeps its `id` and `type` and the value still fits, like a dropdown option that's still there. The others take their column's `default`, so keep column ids stable across versions.
-
-An imported overlay never updates: importing a new version makes a second overlay, with default settings.
+Only official overlays get updates. When one updates, Tokio keeps the streamer's rows, up to the new `max`. A cell takes its column's `default` when the column's `id` or `type` changed or the value no longer fits, so keep column ids stable across versions.
 
 ### Conditional fields
 
-A field with `when` shows in **Customize** only while other fields have certain values, so a setting that matters for one choice stays out of the way until it's picked:
+A field with `when` shows in **Customize** only while other fields have certain values:
 
 ```yaml
 - name: Seconds the message stays
@@ -288,11 +282,11 @@ With more than one field, all of them must match. A field that holds a list, lik
 - `when` can only name fields listed before it in `fields`, and not tables. Table columns can't have one.
 - Each value must be one the named field can have: one of a dropdown's options, a number within a slider's range, `true` or `false` for a toggle or a check.
 
-Hiding a field only changes the **Customize** window. The field keeps its value, and your overlay still gets it in `__OVERLAY_CONFIG__`, so check the setting that controls it in your code too (`if (config.show_message)`).
+A hidden field keeps its value, and your overlay still gets it, so check the setting that controls it in your code too (`if (config.show_message)`).
 
 ### Translations
 
-Tokio shows your settings in its language when you translate them. Add `translations` next to the text, with the text for each language under its code:
+To show your settings in Tokio's language, add `translations` next to the text, with the text for each language under its code:
 
 ```yaml
 sections:
@@ -330,9 +324,9 @@ fields:
 
 - The `translations` of a section, a field or a table column translate its `name`. An option's translate its `label`, and the ones in an `input`'s `attributes` translate its `placeholder`.
 - Use the language's code: `es` covers Spanish. Tokio looks for its exact language first (`es-419`), then for the code before the `-`. A text without a translation shows as you wrote it.
-- Only the **Customize** window changes. Values, like `Up next` above, stay as you wrote them until the streamer changes them, and your overlay doesn't get Tokio's language.
+- Only the **Customize** window changes. Values, like `Up next` above, stay as you wrote them, and your overlay doesn't get Tokio's language.
 
-Tokio versions from before these keys show every field, in English.
+Older Tokio versions ignore `when` and `translations`: they show every field, as you wrote it.
 
 ### Chat commands
 
@@ -350,16 +344,16 @@ When your overlay answers a chat command, tell Tokio, so [Chat translation](/doc
     default: "!socials"
 ```
 
-A table's `input` column takes it too. A command that never changes goes in `info.yaml`'s `commands`. Tokio versions from before these keys ignore them.
+A table's `input` column takes it too. A command that never changes goes in `info.yaml`'s `commands`. Older Tokio versions ignore both keys.
 
 ## Testing without importing
 
-While you build an overlay, test it from the **Tools** page instead of importing it after every change. It works with your framework's dev server too:
+Test an overlay from the **Tools** page while you build it. It works with your framework's dev server too:
 
 1. Turn on the overlay server in **Settings → Overlay server**.
 2. On **Tools → Test overlays**, enter a name and create an ID.
 3. Put that ID in your overlay's `window.__OVERLAY_ID__`, and open the overlay in your browser.
-4. Click **Test**. Tokio sends your overlay every LIVE event the active profile's platforms send, each the way its platform sends it, and a sample of TikTok's fans and top gifters, which stay empty on a profile without TikTok. The events carry on from your last test: the same viewers come back, likes and coins add up, and a gift streak grows over a few clicks before it ends.
+4. Click **Test**. Tokio sends your overlay every LIVE event the active profile's platforms send, and samples of `LIVE`, `FANS` and `GIFTERS`, the last two empty on a profile without TikTok. Each test carries on from the last: likes and coins add up, and a gift streak grows over a few clicks before it ends.
 
 ![Tools → Test overlays, with a test ID created for an overlay, its Test button and the buttons that copy the ID and the WebSocket URL](../../../../assets/screenshots/tools-test-overlays.png)
 
@@ -369,15 +363,15 @@ If Tokio says "No overlay connected with this ID.", check that the page is open 
 
 ## Import it
 
-When it's ready, import the folder with **Overlays → Import overlay** (the **+**). Tokio gives it an ID, writes its settings into the page and serves it. If Tokio refuses it, `logs/overlays.log` in the `.tokio` folder says why. See [Overlays](/docs/features/overlays/#import-your-own).
+When it's ready, import the folder with **Overlays → Import overlay** (the **+**). If Tokio refuses it, `logs/overlays.log` in the `.tokio` folder says why.
+
+An imported overlay never updates: importing a new version makes a second overlay, with default settings. See [Overlays](/docs/features/overlays/#import-your-own).
 
 ## Without the library
 
-Overlays you import into Tokio need the library, since Tokio's previews post their events to the overlay's iframe.
+A page you don't import can connect a WebSocket itself, to `ws://localhost:37891/?id=<overlay ID>`. Opened on another computer, it must connect to the Tokio PC instead of `localhost`: to `tokio-app.local` pointed at it, or to its network address (shown in **Settings → Overlay server**).
 
-A page you don't import can connect a WebSocket itself, to `ws://localhost:37891/?id=<overlay ID>`. Tokio doesn't serve that page, so nothing rewrites its address.
-
-Opened on another computer, it must connect to the Tokio PC instead of `localhost`: to `tokio-app.local` pointed at it, or to its network address (shown in **Settings → Overlay server**). Each message is JSON with the event name and its data:
+Each message is JSON with the event name and its data:
 
 ```json
 {
