@@ -110,6 +110,13 @@ export default defineConfig({
           translations: { es: "Funciones" },
           items: [
             "docs/features/overlays",
+            "docs/features/overlay-studio",
+            // Under Overlay Studio, its own name is enough, in every language
+            {
+              slug: "docs/features/overlay-studio-editor",
+              label: "Editor",
+              attrs: { class: "child" },
+            },
             "docs/features/text-to-speech",
             "docs/features/alerts",
             "docs/features/music-requests",
@@ -141,13 +148,6 @@ export default defineConfig({
             "docs/features/polls",
             "docs/features/giveaways",
             "docs/features/wheel",
-            "docs/features/overlay-studio",
-            // Under Overlay Studio, its own name is enough, in every language
-            {
-              slug: "docs/features/overlay-studio-editor",
-              label: "Editor",
-              attrs: { class: "child" },
-            },
             "docs/features/coin-stats",
             "docs/features/fans",
           ],
