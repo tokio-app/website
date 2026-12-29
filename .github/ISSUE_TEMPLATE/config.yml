@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problems with the Tokio app
+    url: https://github.com/tokio-app/tokio/issues
+    about: Bugs and requests for the app itself, not for its website.
+  - name: Problems with an overlay
+    url: https://github.com/tokio-app/overlays/issues
+    about: Bugs and requests for the official overlays.

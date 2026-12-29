@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest something for the website or its docs.
+title: "[FR]: "
+labels: ["enhancement"]
+assignees:
+  - akuqt
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What were you looking for?
+      description: What you wanted to do or find out, and where you looked.
+      placeholder: How to use Tokio with a second computer. I looked in Install and in Overlays.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      placeholder: A page with the steps, and a picture of the setting.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+    validations:
+      required: false
