@@ -53,6 +53,8 @@ No pongas nada más en el bloque. Tokio reemplaza todo lo que hay dentro por el 
 
 [`@tokioapp/overlay`](https://www.npmjs.com/package/@tokioapp/overlay) (MIT) se conecta a Tokio y te entrega los eventos. Los overlays que importas lo necesitan: las vistas previas de Tokio envían sus eventos al iframe del overlay, donde los recibe la biblioteca.
 
+En la página de Overlays, Tokio detiene una vista previa después de unos segundos, con sus temporizadores y animaciones, y sigue mientras tienes el puntero sobre su tarjeta. En el stream nunca se detiene.
+
 No tiene dependencias, y trae un módulo ES, un build CommonJS y un build para navegador, con tipos de TypeScript.
 
 - `tokio.on(event, callback)` se suscribe a un evento y devuelve una función que cancela la suscripción.
