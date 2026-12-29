@@ -171,7 +171,7 @@ Pick **Sound or message**. A sound comes from the same places as [an alert's](/d
 | **Always plays**      | Plays while the overlay is on. With **Loop**, it's background music. Inside a group that shows on an event, it plays each time the group comes in. |
 | **Plays on an event** | Plays when its **Trigger** fires, after its **Delay (s)**.                                                                                         |
 
-Two browser sources of one overlay both play its sounds, so mute one of them in your streaming app. For a sound's slider in OBS, or no sound in a browser tab, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
+Two browser sources of one overlay both play its sounds. If they show its portrait and landscape views, [pick the one that plays them](#portrait-and-landscape). Otherwise, mute one in your streaming app. For a sound's slider in OBS, or no sound in a browser tab, see [Fonts and sound](/docs/guides/adding-an-overlay/#fonts-and-sound).
 
 ## Cameras
 
@@ -251,6 +251,10 @@ http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
 ```
 
 The plain URL shows the first view, so your existing sources don't change. **Overlay settings** has each view's URL, and the overlay's row a copy button for each. To edit each view, see [the editor](/docs/features/overlay-studio-editor/#portrait-and-landscape).
+
+If your stream shows both views, pick the one that plays the overlay's sounds, videos and messages: in **Overlay settings**, set **Sound plays in** to **Portrait**, **Landscape** or **Both**. An alert's own sound and TTS come from Tokio, so you hear them once either way.
+
+A web page, or an imported overlay with its own sound, plays in both views. For those, mute the other view's source in your streaming app.
 
 :::note
 An older Tokio shows the first view, and its next save of the overlay drops the second.

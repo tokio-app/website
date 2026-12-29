@@ -171,7 +171,7 @@ Elige **Sonido o mensaje**. Un sonido viene de los mismos lugares que [el de una
 | **Siempre suena**       | Suena mientras el overlay está activo. Con **Repetir**, es música de fondo. Dentro de un grupo que aparece con un evento, suena cada vez que entra el grupo. |
 | **Suena con un evento** | Suena cuando llega su **Activador**, después de su **Espera (s)**.                                                                                           |
 
-Dos fuentes de navegador del mismo overlay reproducen sus sonidos, así que silencia una de ellas en tu app de streaming. Para el control del sonido en OBS, o si no suena en una pestaña del navegador, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
+Dos fuentes de navegador del mismo overlay reproducen sus sonidos. Si muestran su vista vertical y la horizontal, [elige la que los reproduce](#vertical-y-horizontal). Si no, silencia una en tu app de streaming. Para el control del sonido en OBS, o si no suena en una pestaña del navegador, mira [Fuentes y sonido](/es/docs/guides/adding-an-overlay/#fuentes-y-sonido).
 
 ## Cámaras
 
@@ -251,6 +251,10 @@ http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
 ```
 
 La URL sin nada muestra la primera vista, así que tus fuentes actuales no cambian. La **Configuración del overlay** tiene la URL de cada vista, y la fila del overlay, un botón de copiar para cada una. Para editar cada vista, mira [el editor](/es/docs/features/overlay-studio-editor/#vertical-y-horizontal).
+
+Si tu stream muestra las dos vistas, elige la que reproduce los sonidos, videos y mensajes del overlay: en la **Configuración del overlay**, pon **El sonido se oye en** en **Vertical**, **Horizontal** o **Ambos**. El sonido de una alerta y el TTS salen de Tokio, así que se oyen una sola vez con cualquiera de las tres.
+
+Una página web, o un overlay importado con sonido propio, se oye en las dos vistas. En ese caso, silencia la fuente de la otra vista en tu app de streaming.
 
 :::note
 Un Tokio más antiguo muestra la primera vista, y su próximo guardado del overlay borra la segunda.
