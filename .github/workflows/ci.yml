@@ -1,0 +1,34 @@
+name: CI
+
+# Pull requests and dev. Only main is published (deploy.yml).
+on:
+  pull_request:
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn format:check
+
+      - run: yarn build
+        env:
+          # Avoids GitHub API rate limits when reading the latest release.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

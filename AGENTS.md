@@ -73,10 +73,14 @@ Skills live in `.claude/skills/<name>/SKILL.md`. Claude Code offers each one as 
 - Pages outside the docs use `Base.astro` and the classes in `site.css`, with page-specific styles in the page's scoped `<style>`.
 - Prettier with `prettier-plugin-astro`: 2-space indent, double quotes, semicolons, trailing commas. Run `yarn format` on files you touch; lint-staged runs Prettier at commit.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`). commitlint enforces this in a husky hook, so don't bypass hooks.
+- `dev` is the primary branch, GitHub's default, as in the app: branch from it, open pull requests against it, and merge them with a merge commit. `ci.yml` runs `yarn format:check` and `yarn build` on them and on `dev`.
 
 ## Deployment
 
-- GitHub Pages via Actions (`deploy.yml`), which runs `yarn format:check` and `yarn build` first, so a format or type error blocks the deploy. A push to `main` deploys.
+- Only `main` is published, and it moves only when the user asks (the user's call): to `dev`'s commit, with `git push origin dev:main`, never a merge. Pages about something Tokio hasn't released wait on `dev` for its release.
+- GitHub Pages via Actions (`deploy.yml`), which runs `yarn format:check` and `yarn build` first, so a format or type error blocks the deploy.
+- `deploy.yml` builds `main` whatever starts it. A `repository_dispatch` runs on the default branch, so the `github-pages` environment lets `dev` deploy too.
+- GitHub's rule "Main and dev" (Settings → Rules) requires `ci.yml`'s `checks` job by its name: rename it in both places.
 - `public/CNAME` (`tokio.ialfaro.com`) and `site` in `astro.config.mjs` must match. Don't remove `CNAME` and don't set `base`.
 
 ## Licensing

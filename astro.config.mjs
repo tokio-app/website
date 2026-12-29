@@ -85,7 +85,7 @@ export default defineConfig({
         },
       ],
       editLink: {
-        baseUrl: "https://github.com/tokio-app/website/edit/main/",
+        baseUrl: "https://github.com/tokio-app/website/edit/dev/",
       },
       lastUpdated: true,
       // Pages show their title in their language. Groups and links take a
