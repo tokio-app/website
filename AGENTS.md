@@ -23,8 +23,8 @@ Verify a change with `yarn build` and `yarn format:check`, and a layout change a
 
 ## Agent models
 
-- **Planning:** Opus 5.5 at high effort. Be 90–95% confident in the plan before implementing or handing off; otherwise keep reading code or ask the user.
-- **Implementation subagents:** Sonnet 5.5 at high effort for well-scoped changes that follow existing patterns (a new docs page, a new section on a page). Otherwise Opus 5.5: medium effort for moderate tasks, high for complex or cross-cutting ones (the release fetching, the deploy workflow, licensing text).
+- **Planning:** Opus 5.6 at high effort. Be 90–95% confident in the plan before implementing or handing off; otherwise keep reading code or ask the user.
+- **Implementation subagents:** Sonnet 5.6 at high effort for well-scoped changes that follow existing patterns (a new docs page, a new section on a page). Otherwise Opus 5.6: medium effort for moderate tasks, high for complex or cross-cutting ones (the release fetching, the deploy workflow, licensing text).
 
 ## Layout
 
@@ -73,7 +73,7 @@ Skills live in `.claude/skills/<name>/SKILL.md`. Claude Code offers each one as 
 - Pages outside the docs use `Base.astro` and the classes in `site.css`, with page-specific styles in the page's scoped `<style>`.
 - Prettier with `prettier-plugin-astro`: 2-space indent, double quotes, semicolons, trailing commas. Run `yarn format` on files you touch; lint-staged runs Prettier at commit.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`). commitlint enforces this in a husky hook, so don't bypass hooks.
-- `dev` is the primary branch, GitHub's default, as in the app: branch from it, open pull requests against it, and merge them with a merge commit. `ci.yml` runs `yarn format:check` and `yarn build` on them and on `dev`.
+- `dev` is the primary branch, GitHub's default, as in the app: branch from it, open pull requests against it with the sections of `.github/pull_request_template.md`, and merge them with a merge commit. `ci.yml` runs `yarn format:check` and `yarn build` on them and on `dev`.
 
 ## Deployment
 

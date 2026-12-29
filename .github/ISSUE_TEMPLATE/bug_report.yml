@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a page that looks wrong, a broken link, or docs that say something that isn't so.
+title: "[Bug]: "
+labels: ["bug"]
+assignees:
+  - akuqt
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is for the website and its docs. For a problem with the Tokio app itself, open an issue in [tokio-app/tokio](https://github.com/tokio-app/tokio/issues) instead.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Its address.
+      placeholder: https://tokio.ialfaro.com/docs/install/
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What's wrong?
+      description: Tell us what you expected too. For the docs, say what Tokio does instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      description: For a page that looks wrong or doesn't work.
+      placeholder: Safari on an iPhone
+    validations:
+      required: false
+  - type: input
+    id: tokio-version
+    attributes:
+      label: Tokio version
+      description: For docs that don't match the app. Shown on its **About** page.
+      placeholder: 0.7.5-beta.1
+    validations:
+      required: false
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Upload screenshots
+    validations:
+      required: false
