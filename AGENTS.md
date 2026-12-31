@@ -98,3 +98,4 @@ Skills live in `.claude/skills/<name>/SKILL.md`. Claude Code offers each one as 
 
 - `@emnapi/core` and `@emnapi/runtime` are dev dependencies only because `@astrojs/check` loads a WASM build of `astro2tsx` that needs them as peers, and Yarn 1 doesn't install peers. Without them `astro check` asks to install `@astrojs/check` and checks nothing. Keep them until that's fixed upstream.
 - Keep `typescript` on 5.x or 6.x: `astro check` refuses TypeScript 7.
+- `resolutions` in `package.json` force `css-select` 7 and `css-what` 8 onto `svgo`, which still asks for versions with security alerts (the user's call). Drop them once its own ranges cover fixed ones.
