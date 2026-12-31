@@ -63,24 +63,35 @@ const FORMS = [
             <input type="hidden" name="template" value={template} />
             <div class="panel">
               <div class="writing">
-                <input
-                  class="title"
-                  name="title"
-                  data-field="title"
-                  required
-                  maxlength="100"
-                  autocomplete="off"
-                  aria-label={words.summary}
-                  placeholder={words.summary}
-                />
-                <textarea
-                  name={text}
-                  data-field="text"
-                  required
-                  maxlength="5000"
-                  aria-label={words.text}
-                  placeholder={words.text}
-                />
+                <div class="typed">
+                  <textarea
+                    class="title"
+                    name="title"
+                    data-field="title"
+                    required
+                    maxlength="70"
+                    rows="1"
+                    autocomplete="off"
+                    aria-label={words.summary}
+                    placeholder={words.summary}
+                  ></textarea>
+                  <span class="count js" aria-hidden="true">
+                    0/100
+                  </span>
+                </div>
+                <div class="typed long">
+                  <textarea
+                    name={text}
+                    data-field="text"
+                    required
+                    maxlength="5000"
+                    aria-label={words.text}
+                    placeholder={words.text}
+                  />
+                  <span class="count js" aria-hidden="true">
+                    0/5000
+                  </span>
+                </div>
               </div>
 
               <div class="facts">
@@ -283,6 +294,8 @@ const FORMS = [
 
   .panel {
     display: grid;
+    /* Never wider than the page, whatever is in it */
+    grid-template-columns: minmax(0, 1fr);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--background-tertiary);
@@ -305,41 +318,66 @@ const FORMS = [
     flex-direction: column;
   }
 
-  .writing > * {
-    width: 100%;
+  /* What's typed, its count at the top right */
+  .typed {
+    display: flex;
+    align-items: flex-start;
+    padding-right: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* The description fills the panel */
+  .long {
+    flex: 1;
+    align-items: stretch;
+    border: 0;
+  }
+
+  .typed textarea {
+    flex: 1;
+    min-width: 0;
     padding: var(--space-5);
     border: 0;
     border-radius: var(--radius-lg);
     background: none;
     color: var(--font-primary);
     font: inherit;
+    resize: none;
   }
 
-  /* The caret says where; a rose box this big shouts */
-  .writing > :focus-visible {
-    outline: none;
+  .typed .title {
+    font-size: var(--font-2xl);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    /* As many lines as it needs */
+    field-sizing: content;
   }
 
-  .panel:has(.writing > :focus-visible) {
-    border-color: var(--background-secondary-hover);
+  .long textarea {
+    min-height: 160px;
   }
 
-  .writing ::placeholder {
+  .typed ::placeholder {
     color: var(--font-secondary);
     opacity: 1;
   }
 
-  .writing .title {
-    font-size: var(--font-2xl);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  /* The caret says where; a rose box this big shouts */
+  .typed :focus-visible {
+    outline: none;
   }
 
-  .writing textarea {
-    flex: 1;
-    min-height: 160px;
-    padding-top: var(--space-2);
-    resize: none;
+  .panel:has(.typed :focus-visible) {
+    border-color: var(--background-secondary-hover);
+  }
+
+  .count {
+    flex: none;
+    padding-top: var(--space-5);
+    color: var(--font-secondary);
+    font-size: var(--font-sm);
+    font-variant-numeric: tabular-nums;
   }
 
   .facts {
@@ -680,6 +718,40 @@ const FORMS = [
   const os = detectOS();
   if (os) find<HTMLSelectElement>('[name="os"]').value = OS_LABELS[os];
 
+  // How much of each field's room is used
+  const count = () => {
+    for (const label of root.querySelectorAll<HTMLElement>(".count")) {
+      const field = label.previousElementSibling as HTMLInputElement;
+      const { length } = field.value;
+      label.textContent = `${length}/${field.maxLength}`;
+      // Older browsers don't size a field to its text
+      if (field.matches(".title") && !CSS.supports("field-sizing", "content")) {
+        field.style.height = "auto";
+        field.style.height = `${field.scrollHeight}px`;
+      }
+    }
+  };
+  compose.addEventListener("input", ({ target }) => {
+    const field = target as HTMLTextAreaElement;
+    // It wraps, but it's one line: a pasted break is a space
+    if (field.matches(".title") && /[\r\n]/.test(field.value)) {
+      field.value = field.value.replace(/[\r\n]+/g, " ");
+    }
+    count();
+  });
+  for (const title of root.querySelectorAll<HTMLElement>(".title")) {
+    title.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      title
+        .closest("form")!
+        .querySelector<HTMLElement>('[data-field="text"]')!
+        .focus();
+    });
+  }
+  // The browser may bring back what was typed before a reload
+  count();
+
   // What was typed stays when they change their mind about what it is
   compose.addEventListener("change", ({ target }) => {
     const { name, value } = target as HTMLInputElement;
@@ -691,6 +763,7 @@ const FORMS = [
       to.querySelector<HTMLInputElement>(at)!.value =
         from.querySelector<HTMLInputElement>(at)!.value;
     }
+    count();
   });
 
   // The report.txt of the .zip Tokio's Export logs saves: the newest lines,
@@ -970,6 +1043,7 @@ const FORMS = [
             field.value = "";
           }
         }
+        count();
         for (const { url } of media) URL.revokeObjectURL(url);
         media = [];
         showMedia();
