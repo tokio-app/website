@@ -5,4 +5,4 @@ export const REPORT_API = import.meta.env.DEV
   : "https://api.tokio.ialfaro.com/v1/reports";
 export const TURNSTILE_KEY = import.meta.env.DEV
   ? "1x00000000000000000000AA"
-  : "";
+  : "0x4AAAAAAHLSLY3HmmcC2uxS";
