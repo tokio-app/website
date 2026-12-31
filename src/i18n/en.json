@@ -303,8 +303,11 @@
       "hint": "Add what you expected, and the steps to see it again if you know them.",
       "system": "Your system",
       "pick": "Pick one",
-      "version": "Tokio version (optional)",
-      "versionHint": "It's on Tokio's About page."
+      "version": "Tokio version",
+      "versionHint": "It's on Tokio's About page.",
+      "latest": "{version} (latest)",
+      "older": "An older version",
+      "unknown": "I don't know"
     },
     "feature": {
       "kind": "I'd like a new feature",

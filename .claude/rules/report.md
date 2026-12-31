@@ -13,4 +13,6 @@ paths:
 - `yarn dev` sends to `http://localhost:8787`, tokio-api's `yarn dev`.
 - The logs go in the public issue, as text (the user's call: no storage of our own). The page reads only `report.txt` from the .zip of Tokio's **Export logs**, which has no names. Older versions' exports have names and no such file, so it refuses them: never fall back to their other files.
 - Pictures can't go through: GitHub's API takes no attachments. **Continue on GitHub** is the way.
+- The versions listed are the 10 newest releases, read at build time: each release builds the site again. "Older" and "I don't know" go to the issue in English.
+- The dropdowns are plain `<select>`s styled with `appearance: base-select`, so they need no script. Firefox opens its own list.
 - A token works once, so every try resets the widget.

@@ -90,6 +90,21 @@ export function getLatestRelease(): Promise<Release | null> {
   return cached;
 }
 
+/** Tokio's newest versions, newest first; none when GitHub can't be reached. */
+export async function getVersions(count: number): Promise<string[]> {
+  try {
+    const releases = await fetchGitHub<GitHubRelease[]>(
+      `${REPO}/releases?per_page=${count}`,
+    );
+    return releases
+      .filter((r) => !r.draft)
+      .map((r) => r.tag_name.replace(/^v/, ""));
+  } catch (error) {
+    console.warn(`[release] No versions to list: ${(error as Error).message}`);
+    return [];
+  }
+}
+
 async function fetchGitHub<T>(path: string): Promise<T> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",

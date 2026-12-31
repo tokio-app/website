@@ -306,8 +306,11 @@
       "hint": "Agrega qué esperabas y, si los sabes, los pasos para que vuelva a pasar.",
       "system": "Tu sistema",
       "pick": "Elige uno",
-      "version": "Versión de Tokio (opcional)",
-      "versionHint": "En Tokio, está en la página Acerca de."
+      "version": "Versión de Tokio",
+      "versionHint": "En Tokio, está en la página Acerca de.",
+      "latest": "{version} (la más nueva)",
+      "older": "Una versión anterior",
+      "unknown": "No lo sé"
     },
     "feature": {
       "kind": "Quiero una función nueva",
