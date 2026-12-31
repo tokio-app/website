@@ -28,7 +28,7 @@ Verify a change with `yarn build` and `yarn format:check`, and a layout change a
 
 ## Layout
 
-- `src/pages/`: the pages outside the docs (landing, download, overlays, about), and `es/`, their Spanish routes
+- `src/pages/`: the pages outside the docs (landing, download, overlays, report, about), and `es/`, their Spanish routes
 - `src/content/docs/`: the docs in `docs/`, the Spanish ones in `es/docs/`, and `404.md`; `src/content/i18n/`: Starlight's Spanish texts the site overrides
 - `src/i18n/`: the languages (`languages.mjs`), the words of the pages outside the docs (`en.json`, `es.json`), their helpers (`index.ts`) and the script that opens the visitor's language (`detect.mjs`)
 - `src/layouts/Base.astro`: the layout of the pages outside the docs
@@ -54,6 +54,7 @@ Notes for one area live in `.claude/rules/`. Claude Code loads each one when it 
 - `styling.md`: tokens, type, layout, Starlight's restyled parts, and the look
 - `downloads.md`: the releases the build reads, the download links, and rebuilds
 - `overlays-page.md`: the overlays page and the catalog it reads
+- `report.md`: the report page and the API it sends to
 
 When a change alters what a rule says, update the rule with it. The Writing section of the app's `sync-docs` skill (`../tokio/.claude/skills/sync-docs/SKILL.md`) says what a rule holds.
 

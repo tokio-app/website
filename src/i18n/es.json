@@ -27,7 +27,7 @@
     "buildingAnOverlay": "Crear un overlay",
     "project": "Proyecto",
     "github": "GitHub",
-    "reportBug": "Reportar un error",
+    "reportBug": "Problemas y pedidos",
     "about": "Acerca de y licencia",
     "copyright": "© 2026 Italo Alfaro y colaboradores"
   },
@@ -292,6 +292,51 @@
     "seeOnGitHub": "Verlos en GitHub",
     "byHand": "¿Prefieres hacerlo a mano? Extrae un zip e importa la carpeta con <strong>Overlays → Importar overlay</strong> en Tokio. Los overlays importados no reciben actualizaciones. Los overlays son de código abierto y están en <a href=\"{repo}\">tokio-app/overlays</a>."
   },
+  "report": {
+    "title": "Reporta un problema o comparte una idea",
+    "description": "Cuéntanos qué falla en Tokio o qué debería hacer. No necesitas una cuenta.",
+    "bug": {
+      "kind": "Algo falla",
+      "summary": "¿Qué pasa?",
+      "text": "¿Qué hacías cuando pasó?",
+      "public": "Cualquiera puede leer tu texto y tus registros en GitHub. Las imágenes y los videos son privados."
+    },
+    "feature": {
+      "kind": "Tengo una idea",
+      "summary": "¿Qué debería hacer Tokio?",
+      "text": "¿Cómo funcionaría? ¿Cuándo la usarías?",
+      "public": "Cualquiera puede leer tu idea en GitHub. Las imágenes y los videos son privados."
+    },
+    "system": "Sistema",
+    "version": "Versión",
+    "pick": "Elegir",
+    "latest": "{version} (última)",
+    "older": "Anterior",
+    "unknown": "No sé",
+    "add": "Agregar",
+    "remove": "Quitar",
+    "media": {
+      "label": "Imagen o video",
+      "bad": "Hasta 3 imágenes y un video de 50 MB."
+    },
+    "logs": {
+      "label": "Registros exportados",
+      "bad": "Actualiza Tokio y usa Exportar registros en Configuración → Registros."
+    },
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "github": "Continuar en GitHub",
+    "errors": {
+      "limited": "Hay demasiados reportes ahora. Inténtalo en una hora.",
+      "check": "Falló la comprobación de bots. Inténtalo de nuevo.",
+      "failed": "No se envió. Inténtalo de nuevo, tu texto sigue aquí."
+    },
+    "sent": {
+      "title": "Listo, gracias",
+      "text": "Las respuestas aparecerán ahí.",
+      "again": "Enviar otro"
+    }
+  },
   "about": {
     "title": "Acerca de y licencia",
     "description": "Quién hace Tokio, su licencia, los servicios en línea que usa y qué pasa con tus datos.",
@@ -397,9 +442,10 @@
       "Para conectarte a Twitch inicias sesión en tu propia cuenta. Tokio guarda esa sesión en tu computadora, cifrada si tu sistema lo permite, y solo la envía a Twitch.",
       "Spotify y YouTube suenan en la ventana de música de Tokio como sus propios sitios web. Si inicias sesión en ellos ahí, tu sesión se queda en tu computadora, como en un navegador, y solo se envía a ellos.",
       "Una cámara que agregas en Overlay Studio solo llega a los overlays que sirve Tokio, en una dirección que cambia cada vez que se inicia el servidor de overlays. Tokio no guarda su video.",
-      "Tokio guarda registros en tu computadora para ayudar a encontrar problemas. Con Registros detallados activado, también anotan quién envió cada evento del LIVE y qué regalos, pero nunca lo que alguien escribe en el chat. Solo salen de tu computadora cuando los exportas.",
+      "Tokio guarda registros en tu computadora para ayudar a encontrar problemas. No incluyen los nombres de tus canales ni los de tus espectadores. Con Registros detallados activado, también anotan cada evento del LIVE y qué regalos, pero nunca quién los envió ni lo que alguien escribe en el chat. Solo salen de tu computadora cuando los exportas.",
       "Tokio solo envía solicitudes a los servicios de arriba, cuando usas las funciones que los necesitan, y busca en GitHub versiones nuevas de sí mismo, de los overlays oficiales y de los mods de juegos.",
-      "Este sitio web es estático y está alojado en GitHub Pages. No usa cookies ni analíticas; solo recuerda el idioma que eliges, en tu navegador. GitHub puede registrar datos técnicos, como tu dirección IP, cuando lo visitas o descargas un archivo; consulta la declaración de privacidad de GitHub."
+      "Este sitio web es estático y está alojado en GitHub Pages. No usa cookies ni analíticas; solo recuerda el idioma que eliges, en tu navegador. GitHub puede registrar datos técnicos, como tu dirección IP, cuando lo visitas o descargas un archivo; consulta la declaración de privacidad de GitHub.",
+      "Lo que escribes en la página de reportes y los registros que agregas se publican en GitHub, donde cualquiera puede leerlos. Las imágenes y los videos van a un repositorio privado de GitHub que solo pueden abrir quienes mantienen Tokio. Todo pasa por el servidor de Tokio, que no lo guarda. Para limitar cuántos puede enviar una persona, ese servidor guarda un tiempo tu dirección IP en una forma ilegible. La página usa Cloudflare Turnstile para comprobar que no eres un bot, y se carga cuando empiezas a escribir."
     ],
     "trademarksTitle": "Marcas comerciales",
     "trademarks": "Tokio no está afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick ni a quienes hacen los juegos a los que se conecta, ni cuenta con su respaldo. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean y How to Fish son marcas comerciales de sus respectivos dueños.",

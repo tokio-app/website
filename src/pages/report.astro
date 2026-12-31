@@ -1,0 +1,1066 @@
+---
+import Icon from "../components/Icon.astro";
+import { fill, langOf, textOf } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { OS_LABELS } from "../lib/os";
+import { getVersions, REPO_URL } from "../lib/release";
+import { REPORT_API, TURNSTILE_KEY } from "../lib/report";
+
+// Also /es/report/ and the other languages' (src/pages/<code>/report.astro).
+// The headline is the first choice: something broke, or an idea. The API's
+// limits are in tokio-api's API.md. A field's `name` is its id in the
+// repository's issue form, so "Continue on GitHub", a plain form submit, opens
+// the form with what was typed.
+const lang = langOf(Astro.currentLocale);
+const t = textOf(lang).report;
+// Each release builds the site again, so the newest is always listed
+const versions = await getVersions(10);
+
+const FORMS = [
+  { kind: "bug", template: "bug_report.yml", text: "what-happened", t: t.bug },
+  {
+    kind: "feature",
+    template: "feature_request.yml",
+    text: "question-2",
+    t: t.feature,
+  },
+] as const;
+---
+
+<Base title={t.title} description={t.description}>
+  <section class="section page">
+    <div
+      class="container"
+      id="report"
+      data-api={REPORT_API}
+      data-key={TURNSTILE_KEY}
+      data-lang={lang}
+    >
+      <h1 class="sr-only">{t.title}</h1>
+
+      <div class="compose">
+        <div class="kinds" role="radiogroup" aria-label={t.title}>
+          {FORMS.map(({ kind, t: words }) => (
+            <label>
+              <input
+                class="sr-only"
+                type="radio"
+                name="kind"
+                value={kind}
+                checked={kind === "bug"}
+              />
+              <span>{words.kind}</span>
+            </label>
+          ))}
+        </div>
+
+        {FORMS.map(({ kind, template, text, t: words }) => (
+          <form
+            action={`${REPO_URL}/issues/new`}
+            target="_blank"
+            data-kind={kind}
+          >
+            <input type="hidden" name="template" value={template} />
+            <div class="panel">
+              <div class="writing">
+                <div class="typed">
+                  <textarea
+                    class="title"
+                    name="title"
+                    data-field="title"
+                    required
+                    maxlength="70"
+                    rows="1"
+                    autocomplete="off"
+                    aria-label={words.summary}
+                    placeholder={words.summary}
+                  ></textarea>
+                  <span class="count js" aria-hidden="true">
+                    0/70
+                  </span>
+                </div>
+                <div class="typed long">
+                  <textarea
+                    name={text}
+                    data-field="text"
+                    required
+                    maxlength="5000"
+                    aria-label={words.text}
+                    placeholder={words.text}
+                  />
+                  <span class="count js" aria-hidden="true">
+                    0/5000
+                  </span>
+                </div>
+              </div>
+
+              <div class="facts">
+                {kind === "bug" && (
+                  <>
+                    <label class="row">
+                      <span>{t.system}</span>
+                      <select name="os" data-field="system" required>
+                        <option value="" hidden>
+                          {t.pick}
+                        </option>
+                        {Object.values(OS_LABELS).map((system) => (
+                          <option>{system}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label class="row">
+                      <span>{t.version}</span>
+                      <select name="version" data-field="version" required>
+                        <option value="" hidden>
+                          {t.pick}
+                        </option>
+                        {versions.map((version, i) => (
+                          <option value={version}>
+                            {i === 0 ? fill(t.latest, { version }) : version}
+                          </option>
+                        ))}
+                        {versions.length > 0 && (
+                          <option value={`Older than ${versions.at(-1)}`}>
+                            {t.older}
+                          </option>
+                        )}
+                        <option value="I don't know">{t.unknown}</option>
+                      </select>
+                    </label>
+                  </>
+                )}
+                <div class="row js">
+                  <span id={`${kind}-media`}>{t.media.label}</span>
+                  <button
+                    class="btn"
+                    type="button"
+                    data-add="media"
+                    aria-describedby={`${kind}-media`}
+                  >
+                    {t.add}
+                  </button>
+                </div>
+                <ul class="thumbs js" hidden></ul>
+                <p class="bad" data-bad="media" role="alert" hidden>
+                  {t.media.bad}
+                </p>
+                {kind === "bug" && (
+                  <>
+                    <div class="row js">
+                      <span id="bug-logs">{t.logs.label}</span>
+                      <button
+                        class="btn"
+                        type="button"
+                        data-add="logs"
+                        data-remove={t.remove}
+                        aria-describedby="bug-logs"
+                      >
+                        {t.add}
+                      </button>
+                    </div>
+                    <p class="bad" data-bad="logs" role="alert" hidden>
+                      {t.logs.bad}
+                    </p>
+                  </>
+                )}
+
+                <div class="end js">
+                  <div class="check"></div>
+                  <button
+                    class="btn btn-primary btn-lg send"
+                    data-sending={t.sending}
+                  >
+                    {t.send}
+                  </button>
+                  <div role="alert">
+                    <p class="bad" data-error="rate_limited" hidden>
+                      {t.errors.limited}
+                    </p>
+                    <p class="bad" data-error="check_failed" hidden>
+                      {t.errors.check}
+                    </p>
+                    <p class="bad" data-error="failed" hidden>
+                      {t.errors.failed}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="foot">
+              <p>{words.public}</p>
+              <button class="github" formnovalidate>
+                <Icon name="github" size={18} />
+                {t.github}
+              </button>
+            </div>
+          </form>
+        ))}
+        <input
+          type="file"
+          id="media"
+          multiple
+          hidden
+          accept="image/*,video/mp4,video/quicktime,video/webm,.mkv"
+        />
+        <input type="file" id="logs" hidden accept=".zip" />
+        <template id="thumb">
+          <li>
+            <button type="button" aria-label={t.remove}>
+              <Icon name="close" size={14} />
+            </button>
+          </li>
+        </template>
+      </div>
+
+      <div class="sent" hidden>
+        <h2 tabindex="-1">{t.sent.title}</h2>
+        <a class="issue">
+          <span></span>
+          <b></b>
+        </a>
+        <p>{t.sent.text}</p>
+        <button class="btn again" type="button">
+          {t.sent.again}
+        </button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The wash warms the headline, as on the landing page */
+  .page {
+    padding-block: var(--space-12) var(--space-16);
+    background: radial-gradient(ellipse 60% 60% at 30% 25%, var(--wash));
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* The headline: picking what's on your mind starts the report */
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-12);
+    margin-bottom: var(--space-8);
+  }
+
+  .kinds label {
+    color: var(--font-muted);
+    font-size: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .kinds span {
+    background: linear-gradient(var(--accent-primary), var(--accent-primary))
+      no-repeat 0 100% / 0 4px;
+    padding-bottom: var(--space-1);
+    transition: background-size 0.25s ease-out;
+  }
+
+  .kinds label:hover {
+    color: var(--font-secondary);
+  }
+
+  .kinds label:has(:checked) {
+    color: var(--font-primary);
+  }
+
+  .kinds :checked + span {
+    background-size: 100% 4px;
+  }
+
+  .kinds :focus-visible + span {
+    outline: 2px solid var(--accent-primary-hover);
+    outline-offset: 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* One form at a time, with or without JavaScript */
+  .compose:has([value="bug"]:checked) [data-kind="feature"],
+  .compose:has([value="feature"]:checked) [data-kind="bug"] {
+    display: none;
+  }
+
+  .panel {
+    display: grid;
+    /* Never wider than the page, whatever is in it */
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background-tertiary);
+  }
+
+  /* Writing on the left, the facts beside it: 300 px is the check's width */
+  @media (min-width: 800px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr) 341px;
+      min-height: 440px;
+    }
+
+    .facts {
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  .writing {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* What's typed, its count at the top right */
+  .typed {
+    display: flex;
+    align-items: flex-start;
+    padding-right: var(--space-5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* The description fills the panel */
+  .long {
+    flex: 1;
+    align-items: stretch;
+    border: 0;
+  }
+
+  .typed textarea {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-5);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: none;
+    color: var(--font-primary);
+    font: inherit;
+    resize: none;
+  }
+
+  .typed .title {
+    font-size: var(--font-2xl);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    /* As many lines as it needs */
+    field-sizing: content;
+  }
+
+  .long textarea {
+    min-height: 160px;
+  }
+
+  .typed ::placeholder {
+    color: var(--font-secondary);
+    opacity: 1;
+  }
+
+  /* The caret says where; a rose box this big shouts */
+  .typed :focus-visible {
+    outline: none;
+  }
+
+  .panel:has(.typed :focus-visible) {
+    border-color: var(--background-secondary-hover);
+  }
+
+  .count {
+    flex: none;
+    padding-top: var(--space-5);
+    color: var(--font-secondary);
+    font-size: var(--font-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 799px) {
+    .facts {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 56px;
+    padding: var(--space-2) var(--space-5);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--font-md);
+  }
+
+  .row > span {
+    color: var(--font-secondary);
+  }
+
+  /* 16 px: a smaller one makes iOS zoom in */
+  .row select {
+    --chevron: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>');
+    min-height: var(--control-height);
+    /* Its arrow in line with the buttons below */
+    margin-right: calc(-1 * var(--space-2));
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--font-primary);
+    font: inherit;
+    font-size: var(--font-lg);
+    font-weight: 500;
+    text-align: right;
+    cursor: pointer;
+  }
+
+  .row select:invalid {
+    color: var(--font-secondary);
+  }
+
+  .row select:hover {
+    background: var(--border);
+  }
+
+  /* The site's own list, like the language menu's: a panel of rows, the
+     picked one checked in rose */
+  @supports (appearance: base-select) {
+    .row select,
+    .row select::picker(select) {
+      appearance: base-select;
+    }
+
+    .row select {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .row select::picker-icon {
+      content: "";
+      flex: none;
+      width: 20px;
+      height: 20px;
+      background: var(--font-secondary);
+      mask: var(--chevron);
+      transition: rotate var(--transition-fast);
+    }
+
+    .row select:open::picker-icon {
+      rotate: 180deg;
+    }
+
+    .row select::picker(select) {
+      position-area: block-end span-inline-start;
+      min-width: 220px;
+      /* Cuts a row in half, so it shows there's more */
+      max-height: 300px;
+      margin-block: var(--space-1);
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--background-tertiary);
+      scrollbar-width: thin;
+    }
+
+    .row option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      min-height: 40px;
+      padding: var(--space-1) var(--space-3);
+      color: var(--font-secondary);
+      font-size: var(--font-md);
+    }
+
+    .row option[hidden] {
+      display: none;
+    }
+
+    .row option:not([hidden]) ~ option {
+      border-top: 1px solid var(--border);
+    }
+
+    .row option:is(:hover, :focus-visible, :checked) {
+      color: var(--font-primary);
+    }
+
+    .row option:is(:hover, :focus-visible) {
+      outline: none;
+      background: var(--background-secondary);
+    }
+
+    .row option::checkmark {
+      content: "";
+      order: 1;
+      flex: none;
+      width: 18px;
+      height: 18px;
+      background: var(--accent-primary);
+      mask: var(--check);
+    }
+  }
+
+  /* Firefox opens its own list; the closed control still matches */
+  @supports not (appearance: base-select) {
+    .row select {
+      appearance: none;
+      padding-right: 28px;
+      background: right 4px center / 20px no-repeat
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23a1a1aa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+    }
+  }
+
+  .thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--border);
+    list-style: none;
+  }
+
+  /* Made by the script, so out of the page's scope */
+  .thumbs :global(li) {
+    position: relative;
+    width: 64px;
+    height: 64px;
+  }
+
+  .thumbs :global(:is(img, video)) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    background: var(--background-secondary);
+    object-fit: cover;
+  }
+
+  .thumbs :global(button) {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--background-primary);
+    color: var(--font-primary);
+    cursor: pointer;
+  }
+
+  .end {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding: var(--space-5);
+  }
+
+  /* Room kept for the check, so nothing jumps when it loads */
+  .check {
+    min-height: 65px;
+  }
+
+  .send {
+    width: 100%;
+  }
+
+  .send[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .bad {
+    padding: var(--space-3) var(--space-5);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--font-md);
+  }
+
+  /* No gap for errors that aren't there */
+  .end > [role="alert"]:not(:has(:not([hidden]))) {
+    display: none;
+  }
+
+  .end .bad {
+    padding: 0;
+    border: 0;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-8);
+    margin-top: var(--space-4);
+    color: var(--font-secondary);
+    font-size: var(--font-md);
+  }
+
+  .github {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border: 0;
+    background: none;
+    color: var(--font-secondary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .github:hover {
+    color: var(--font-primary);
+  }
+
+  .sent {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+    min-height: 440px;
+    align-content: start;
+  }
+
+  .sent h2 {
+    font-size: var(--font-display);
+    outline: none;
+  }
+
+  /* What they wrote, as the issue it is now */
+  .issue {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-6);
+    width: min(100%, var(--content-width));
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background-tertiary);
+    color: var(--font-primary);
+    font-size: var(--font-xl);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .issue span {
+    overflow-wrap: anywhere;
+  }
+
+  .issue b {
+    color: var(--accent-primary-hover);
+  }
+
+  .issue:hover {
+    border-color: var(--background-secondary-hover);
+  }
+
+  .sent p {
+    color: var(--font-secondary);
+  }
+
+  /* The rules above would show what's hidden */
+  #report [hidden] {
+    display: none;
+  }
+
+  /* Without JavaScript only GitHub's button works */
+  @media (scripting: none) {
+    .js {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { strFromU8, unzipSync } from "fflate";
+  import { detectOS, OS_LABELS } from "../lib/os";
+
+  interface Turnstile {
+    render(
+      at: Element,
+      options: Record<string, string | ((token: string) => void)>,
+    ): string;
+    getResponse(id: string): string | undefined;
+    reset(id: string): void;
+  }
+  declare global {
+    interface Window {
+      turnstile?: Turnstile;
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>("#report")!;
+  const compose = root.querySelector<HTMLElement>(".compose")!;
+  const sent = root.querySelector<HTMLElement>(".sent")!;
+  const forms = [...root.querySelectorAll("form")];
+  const { api = "", key = "", lang = "en" } = root.dataset;
+  const find = <T extends Element>(selector: string) =>
+    root.querySelector<T>(selector)!;
+
+  // One thing less to fill in
+  const os = detectOS();
+  if (os) find<HTMLSelectElement>('[name="os"]').value = OS_LABELS[os];
+
+  // How much of each field's room is used
+  const count = () => {
+    for (const label of root.querySelectorAll<HTMLElement>(".count")) {
+      const field = label.previousElementSibling as HTMLInputElement;
+      const { length } = field.value;
+      label.textContent = `${length}/${field.maxLength}`;
+      // Older browsers don't size a field to its text
+      if (field.matches(".title") && !CSS.supports("field-sizing", "content")) {
+        field.style.height = "auto";
+        field.style.height = `${field.scrollHeight}px`;
+      }
+    }
+  };
+  compose.addEventListener("input", ({ target }) => {
+    const field = target as HTMLTextAreaElement;
+    // It wraps, but it's one line: a pasted break is a space
+    if (field.matches(".title") && /[\r\n]/.test(field.value)) {
+      field.value = field.value.replace(/[\r\n]+/g, " ");
+    }
+    count();
+  });
+  for (const title of root.querySelectorAll<HTMLElement>(".title")) {
+    title.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      title
+        .closest("form")!
+        .querySelector<HTMLElement>('[data-field="text"]')!
+        .focus();
+    });
+  }
+  // The browser may bring back what was typed before a reload
+  count();
+
+  // What was typed stays when they change their mind about what it is
+  compose.addEventListener("change", ({ target }) => {
+    const { name, value } = target as HTMLInputElement;
+    if (name !== "kind") return;
+    const to = forms.find((form) => form.dataset.kind === value)!;
+    const from = forms.find((form) => form !== to)!;
+    for (const field of ["title", "text"]) {
+      const at = `[data-field="${field}"]`;
+      to.querySelector<HTMLInputElement>(at)!.value =
+        from.querySelector<HTMLInputElement>(at)!.value;
+    }
+    count();
+  });
+
+  // The report.txt of the .zip Tokio's Export logs saves: the newest lines,
+  // without names. Older versions' exports have names and no such file.
+  const readLogs = async (file: File) => {
+    const files = unzipSync(new Uint8Array(await file.arrayBuffer()), {
+      filter: ({ name, originalSize }) =>
+        name === "report.txt" && originalSize < 1024 * 1024,
+    });
+    const report = files["report.txt"];
+    // Reading a missing one gives "", not an error
+    if (!report) throw new Error();
+    return strFromU8(report);
+  };
+
+  // An image as the API takes it: a JPEG, at most 1920 px a side. Drawing it
+  // again also drops what cameras hide in a photo, like its place.
+  const redraw = async (file: File) => {
+    const image = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(image.width, image.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext("2d")!;
+    // A JPEG has no transparency: it would turn black
+    context.fillStyle = "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    image.close();
+    return new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error())),
+        "image/jpeg",
+        0.9,
+      );
+    });
+  };
+
+  interface Media {
+    kind: string;
+    blob: Blob;
+    url: string;
+  }
+  let media: Media[] = [];
+  let logs: string | undefined;
+
+  const bad = (what: "media" | "logs", on: boolean) => {
+    for (const line of root.querySelectorAll<HTMLElement>(
+      `[data-bad="${what}"]`,
+    )) {
+      line.hidden = !on;
+    }
+  };
+
+  const VIDEOS = ["mp4", "mov", "webm", "mkv"];
+  const readMedia = async (file: File): Promise<Media> => {
+    const kind = file.name.split(".").pop()!.toLowerCase();
+    const video = VIDEOS.includes(kind);
+    if (video && file.size > 50 * 1024 * 1024) throw new Error();
+    const blob = video ? file : await redraw(file);
+    return { kind: video ? kind : "jpg", blob, url: URL.createObjectURL(blob) };
+  };
+
+  // Up to 3 images and a video of 50 MB, the API's limits
+  const addMedia = async (files: Iterable<File>) => {
+    const read = await Promise.allSettled([...files].map(readMedia));
+    let refused = read.some(({ status }) => status === "rejected");
+    for (const one of read) {
+      if (one.status === "rejected") continue;
+      const image = one.value.kind === "jpg";
+      const same = media.filter(({ kind }) => (kind === "jpg") === image);
+      if (same.length < (image ? 3 : 1)) media = [...media, one.value];
+      else refused = true;
+    }
+    bad("media", refused);
+    showMedia();
+  };
+
+  const showMedia = () => {
+    for (const list of root.querySelectorAll<HTMLElement>(".thumbs")) {
+      list.hidden = media.length === 0;
+      list.replaceChildren(
+        ...media.map((item) => {
+          const row = find<HTMLTemplateElement>("#thumb").content.cloneNode(
+            true,
+          ) as DocumentFragment;
+          const picture =
+            item.kind === "jpg" ? new Image() : document.createElement("video");
+          picture.src = item.url;
+          row.querySelector("li")!.prepend(picture);
+          row.querySelector("button")!.addEventListener("click", () => {
+            URL.revokeObjectURL(item.url);
+            media = media.filter((other) => other !== item);
+            bad("media", false);
+            showMedia();
+          });
+          return row;
+        }),
+      );
+    }
+  };
+
+  const logsButton = find<HTMLButtonElement>('[data-add="logs"]');
+  const addLabel = logsButton.textContent!;
+  const setLogs = (text: string | undefined) => {
+    logs = text;
+    logsButton.textContent = text ? logsButton.dataset.remove! : addLabel;
+  };
+
+  for (const what of ["media", "logs"] as const) {
+    const input = find<HTMLInputElement>(`#${what}`);
+    for (const button of root.querySelectorAll(`[data-add="${what}"]`)) {
+      button.addEventListener("click", () => {
+        if (what === "logs" && logs) setLogs(undefined);
+        else input.click();
+      });
+    }
+    input.addEventListener("change", async () => {
+      const files = [...(input.files ?? [])];
+      // The same file can be picked again
+      input.value = "";
+      if (files.length === 0) return;
+      if (what === "media") {
+        await addMedia(files);
+        return;
+      }
+      const text = await readLogs(files[0]).catch(() => undefined);
+      setLogs(text);
+      bad("logs", text === undefined);
+    });
+  }
+
+  // A screenshot straight from the clipboard
+  compose.addEventListener("paste", (event) => {
+    const files = event.clipboardData?.files;
+    if (!files?.length) return;
+    event.preventDefault();
+    void addMedia(files);
+  });
+
+  // fetch can't say how much it has sent, and a video takes a while
+  const post = (url: string, body: Blob, onSent: (share: number) => void) =>
+    new Promise<{ ok: boolean; answer: Record<string, string> }>(
+      (resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.open("POST", url);
+        request.responseType = "json";
+        request.timeout = 15 * 60_000;
+        request.upload.onprogress = ({ loaded, total }) =>
+          onSent(loaded / total);
+        request.onload = () =>
+          resolve({ ok: request.status === 201, answer: request.response });
+        request.onerror = request.ontimeout = () => reject(new Error());
+        request.send(body);
+      },
+    );
+
+  let script: Promise<Turnstile> | undefined;
+  // Cloudflare's script, only once someone uses the form
+  const turnstile = () =>
+    (script ??= new Promise<Turnstile>((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src =
+        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      tag.onload = () =>
+        window.turnstile ? resolve(window.turnstile) : reject(new Error());
+      tag.onerror = () => {
+        // The next try asks for it again
+        script = undefined;
+        reject(new Error());
+      };
+      document.head.append(tag);
+    }));
+
+  for (const form of forms) {
+    const send = form.querySelector<HTMLButtonElement>(".send")!;
+    const label = send.textContent!;
+    let widget: string | undefined;
+    // What waits for the check's next answer
+    let settle:
+      { resolve: (t: string) => void; reject: () => void } | undefined;
+
+    const start = async () => {
+      const checks = await turnstile();
+      widget ??= checks.render(form.querySelector(".check")!, {
+        sitekey: key,
+        theme: "dark",
+        language: lang,
+        callback: (token) => settle?.resolve(token),
+        "error-callback": () => settle?.reject(),
+      });
+      return { checks, id: widget };
+    };
+    const token = async () => {
+      const { checks, id } = await start();
+      return (
+        checks.getResponse(id) ||
+        (await new Promise<string>((resolve, reject) => {
+          settle = { resolve, reject: () => reject(new Error()) };
+        }))
+      );
+    };
+    form.addEventListener("focusin", () => void start().catch(() => {}), {
+      once: true,
+    });
+
+    const fail = (code?: string) => {
+      for (const line of form.querySelectorAll<HTMLElement>("[data-error]")) {
+        line.hidden = line.dataset.error !== code;
+      }
+    };
+
+    const busy = (on: boolean) => {
+      send.setAttribute("aria-disabled", String(on));
+      send.textContent = on ? send.dataset.sending! : label;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      if (event.submitter?.classList.contains("github")) return;
+      event.preventDefault();
+      if (send.getAttribute("aria-disabled") === "true") return;
+      const fields = [
+        ...form.querySelectorAll<HTMLInputElement>("[data-field]"),
+      ];
+      // Spaces alone pass the browser's check, not the API's
+      for (const field of fields) {
+        if (!field.value.trim()) field.value = "";
+      }
+      if (!form.reportValidity()) return;
+      fail();
+      busy(true);
+      let code = "failed";
+      try {
+        const passed = await token().catch(() => {
+          code = "check_failed";
+          throw new Error();
+        });
+        const files = media;
+        const report = {
+          kind: form.dataset.kind,
+          ...Object.fromEntries(
+            fields.map((field) => [field.dataset.field, field.value]),
+          ),
+          ...(form.dataset.kind === "bug" && logs && { logs }),
+          files: files.map(({ kind, blob }) => ({ kind, size: blob.size })),
+          token: passed,
+        };
+        const { ok, answer } = await post(
+          api,
+          // The report on one line, then the files' bytes
+          new Blob([
+            JSON.stringify(report),
+            "\n",
+            ...files.map(({ blob }) => blob),
+          ]),
+          (share) => {
+            if (files.length > 0) {
+              send.textContent = `${send.dataset.sending} ${Math.round(share * 100)}%`;
+            }
+          },
+        );
+        if (!ok) {
+          code = answer?.error;
+          throw new Error();
+        }
+        const link = sent.querySelector<HTMLAnchorElement>(".issue")!;
+        link.href = answer.url;
+        link.querySelector("span")!.textContent = fields[0].value;
+        link.querySelector("b")!.textContent = `#${answer.number}`;
+        compose.hidden = true;
+        sent.hidden = false;
+        sent.querySelector("h2")!.focus();
+        for (const other of forms) {
+          for (const field of other.querySelectorAll<HTMLInputElement>(
+            '[data-field="title"], [data-field="text"]',
+          )) {
+            field.value = "";
+          }
+        }
+        count();
+        for (const { url } of media) URL.revokeObjectURL(url);
+        media = [];
+        showMedia();
+        setLogs(undefined);
+      } catch {
+        fail(["rate_limited", "check_failed"].includes(code) ? code : "failed");
+      } finally {
+        busy(false);
+        // A token works once
+        if (widget) window.turnstile?.reset(widget);
+      }
+    });
+  }
+
+  sent.querySelector(".again")!.addEventListener("click", () => {
+    sent.hidden = true;
+    compose.hidden = false;
+    compose.querySelector<HTMLInputElement>(":checked")!.focus();
+  });
+</script>
