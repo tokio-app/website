@@ -1,17 +1,18 @@
 ---
+import Icon from "../components/Icon.astro";
 import { fill, langOf, textOf } from "../i18n";
 import Base from "../layouts/Base.astro";
+import { OS_LABELS } from "../lib/os";
 import { getVersions, REPO_URL } from "../lib/release";
 import { REPORT_API, TURNSTILE_KEY } from "../lib/report";
 
 // Also /es/report/ and the other languages' (src/pages/<code>/report.astro).
-// The API's limits are in tokio-api's API.md. A field with a `github` name is
-// that field's id in the repository's issue form, so "Continue on GitHub", a
-// plain form submit, opens the form with what was typed.
+// The headline is the first choice: something broke, or an idea. The API's
+// limits are in tokio-api's API.md. A field's `name` is its id in the
+// repository's issue form, so "Continue on GitHub", a plain form submit, opens
+// the form with what was typed.
 const lang = langOf(Astro.currentLocale);
 const t = textOf(lang).report;
-const NEW_ISSUE = `${REPO_URL}/issues/new`;
-const SYSTEMS = ["Windows", "macOS", "Linux"];
 // Each release builds the site again, so the newest is always listed
 const versions = await getVersions(10);
 
@@ -27,25 +28,22 @@ const FORMS = [
 ---
 
 <Base title={t.title} description={t.description}>
-  <section class="section">
-    <div class="container layout">
-      <div class="section-head">
-        <h1>{t.heading}</h1>
-        <p>{t.intro}</p>
-      </div>
+  <section class="section page">
+    <div
+      class="container"
+      id="report"
+      data-api={REPORT_API}
+      data-key={TURNSTILE_KEY}
+      data-lang={lang}
+    >
+      <h1 class="sr-only">{t.title}</h1>
 
-      <div
-        class="report"
-        id="report"
-        data-api={REPORT_API}
-        data-key={TURNSTILE_KEY}
-        data-lang={lang}
-      >
-        <fieldset class="kinds">
-          <legend class="sr-only">{t.kind}</legend>
+      <div class="compose">
+        <div class="kinds" role="radiogroup" aria-label={t.title}>
           {FORMS.map(({ kind, t: words }) => (
             <label>
               <input
+                class="sr-only"
                 type="radio"
                 name="kind"
                 value={kind}
@@ -54,212 +52,176 @@ const FORMS = [
               <span>{words.kind}</span>
             </label>
           ))}
-        </fieldset>
+        </div>
 
         {FORMS.map(({ kind, template, text, t: words }) => (
-          <form action={NEW_ISSUE} target="_blank" data-kind={kind}>
+          <form
+            action={`${REPO_URL}/issues/new`}
+            target="_blank"
+            data-kind={kind}
+          >
             <input type="hidden" name="template" value={template} />
-
-            <label class="field">
-              <span>{t.summary}</span>
-              <input
-                name="title"
-                data-field="title"
-                required
-                maxlength="100"
-                autocomplete="off"
-                placeholder={words.summaryExample}
-              />
-            </label>
-
-            <label class="field">
-              <span>{words.text}</span>
-              <textarea
-                name={text}
-                data-field="text"
-                required
-                maxlength="5000"
-                rows="7"
-                aria-describedby={"hint" in words ? `${kind}-hint` : undefined}
-              />
-              {"hint" in words && (
-                <small id={`${kind}-hint`}>{words.hint}</small>
-              )}
-            </label>
-
-            {kind === "bug" ? (
-              <>
-                <div class="pair">
-                  <label class="field">
-                    <span>{t.bug.system}</span>
-                    <select name="os" data-field="system" required>
-                      <option value="" hidden>
-                        {t.bug.pick}
-                      </option>
-                      {SYSTEMS.map((system) => (
-                        <option>{system}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label class="field">
-                    <span>{t.bug.version}</span>
-                    <select
-                      name="version"
-                      data-field="version"
-                      required
-                      aria-describedby="version-hint"
-                    >
-                      <option value="" hidden>
-                        {t.bug.pick}
-                      </option>
-                      {versions.map((version, i) => (
-                        <option value={version}>
-                          {i === 0 ? fill(t.bug.latest, { version }) : version}
-                        </option>
-                      ))}
-                      {versions.length > 0 && (
-                        <option value={`Older than ${versions.at(-1)}`}>
-                          {t.bug.older}
-                        </option>
-                      )}
-                      <option value="I don't know">{t.bug.unknown}</option>
-                    </select>
-                    <small id="version-hint">{t.bug.versionHint}</small>
-                  </label>
-                </div>
-                {/* No name: GitHub's form isn't sent the file's */}
-                <div class="field">
-                  <span id="logs-label">{t.logs.label}</span>
-                  <input
-                    type="file"
-                    accept=".zip"
-                    aria-labelledby="logs-label"
-                    aria-describedby="logs-hint"
-                    data-bad={t.logs.bad}
-                  />
-                  <small id="logs-hint">{t.logs.hint}</small>
-                </div>
-              </>
-            ) : (
-              <label class="field">
-                <span>{t.feature.why}</span>
-                <textarea
-                  name="question-1"
-                  data-field="why"
-                  maxlength="2000"
-                  rows="3"
+            <div class="panel">
+              <div class="writing">
+                <input
+                  class="title"
+                  name="title"
+                  data-field="title"
+                  required
+                  maxlength="100"
+                  autocomplete="off"
+                  aria-label={words.summary}
+                  placeholder={words.summary}
                 />
-              </label>
-            )}
+                <textarea
+                  name={text}
+                  data-field="text"
+                  required
+                  maxlength="5000"
+                  aria-label={words.text}
+                  placeholder={words.text}
+                />
+              </div>
 
-            <div class="field">
-              <span id={`${kind}-media-label`}>{t.media.label}</span>
-              <input
-                type="file"
-                multiple
-                accept="image/*,video/mp4,video/quicktime,video/webm,.mkv"
-                aria-labelledby={`${kind}-media-label`}
-                aria-describedby={`${kind}-media-hint`}
-                data-bad={t.media.bad}
-              />
-              <small id={`${kind}-media-hint`}>{t.media.hint}</small>
+              <div class="facts">
+                {kind === "bug" && (
+                  <>
+                    <label class="row">
+                      <span>{t.system}</span>
+                      <select name="os" data-field="system" required>
+                        <option value="" hidden>
+                          {t.pick}
+                        </option>
+                        {Object.values(OS_LABELS).map((system) => (
+                          <option>{system}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label class="row">
+                      <span>{t.version}</span>
+                      <select name="version" data-field="version" required>
+                        <option value="" hidden>
+                          {t.pick}
+                        </option>
+                        {versions.map((version, i) => (
+                          <option value={version}>
+                            {i === 0 ? fill(t.latest, { version }) : version}
+                          </option>
+                        ))}
+                        {versions.length > 0 && (
+                          <option value={`Older than ${versions.at(-1)}`}>
+                            {t.older}
+                          </option>
+                        )}
+                        <option value="I don't know">{t.unknown}</option>
+                      </select>
+                    </label>
+                  </>
+                )}
+                <div class="row js">
+                  <span id={`${kind}-media`}>{t.media.label}</span>
+                  <button
+                    class="btn"
+                    type="button"
+                    data-add="media"
+                    aria-describedby={`${kind}-media`}
+                  >
+                    {t.add}
+                  </button>
+                </div>
+                <ul class="thumbs js" hidden></ul>
+                <p class="bad" data-bad="media" role="alert" hidden>
+                  {t.media.bad}
+                </p>
+                {kind === "bug" && (
+                  <>
+                    <div class="row js">
+                      <span id="bug-logs">{t.logs.label}</span>
+                      <button
+                        class="btn"
+                        type="button"
+                        data-add="logs"
+                        data-remove={t.remove}
+                        aria-describedby="bug-logs"
+                      >
+                        {t.add}
+                      </button>
+                    </div>
+                    <p class="bad" data-bad="logs" role="alert" hidden>
+                      {t.logs.bad}
+                    </p>
+                  </>
+                )}
+
+                <div class="end js">
+                  <div class="check"></div>
+                  <button
+                    class="btn btn-primary btn-lg send"
+                    data-sending={t.sending}
+                  >
+                    {t.send}
+                  </button>
+                  <div role="alert">
+                    <p class="bad" data-error="rate_limited" hidden>
+                      {t.errors.limited}
+                    </p>
+                    <p class="bad" data-error="check_failed" hidden>
+                      {t.errors.check}
+                    </p>
+                    <p class="bad" data-error="failed" hidden>
+                      {t.errors.failed}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <div class="check" />
-              <p class="public">{t.public}</p>
-            </div>
-            <div class="actions">
-              <button
-                class="btn btn-primary btn-lg send"
-                data-sending={t.sending}
-              >
-                {t.send}
-              </button>
-              <button class="btn btn-lg github" formnovalidate>
+            <div class="foot">
+              <p>{words.public}</p>
+              <button class="github" formnovalidate>
+                <Icon name="github" size={18} />
                 {t.github}
               </button>
             </div>
-            <noscript>
-              <p class="public">{t.noScript}</p>
-            </noscript>
-            <div class="failure" role="alert">
-              <p data-error="rate_limited" hidden>
-                {t.errors.limited}
-              </p>
-              <p data-error="check_failed" hidden>
-                {t.errors.check}
-              </p>
-              <p data-error="failed" hidden>
-                {t.errors.failed}
-              </p>
-            </div>
           </form>
         ))}
-
-        <div class="sent" hidden>
-          <h2 tabindex="-1">{t.sent.title}</h2>
-          <p>
-            {t.sent.text} <a class="issue" href={`${REPO_URL}/issues`} />
-          </p>
-          <button class="btn again" type="button">
-            {t.sent.again}
-          </button>
-        </div>
+        <input
+          type="file"
+          id="media"
+          multiple
+          hidden
+          accept="image/*,video/mp4,video/quicktime,video/webm,.mkv"
+        />
+        <input type="file" id="logs" hidden accept=".zip" />
+        <template id="thumb">
+          <li>
+            <button type="button" aria-label={t.remove}>
+              <Icon name="close" size={14} />
+            </button>
+          </li>
+        </template>
       </div>
 
-      <aside class="aside">
-        <h2>{t.next.title}</h2>
-        <p>{t.next.text}</p>
-        <h2>{t.account.title}</h2>
-        <p>{t.account.text}</p>
-      </aside>
+      <div class="sent" hidden>
+        <h2 tabindex="-1">{t.sent.title}</h2>
+        <a class="issue">
+          <span></span>
+          <b></b>
+        </a>
+        <p>{t.sent.text}</p>
+        <button class="btn again" type="button">
+          {t.sent.again}
+        </button>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  h1 {
-    font-size: var(--font-display);
-  }
-
-  .layout {
-    display: grid;
-    gap: 0 var(--space-16);
-  }
-
-  .aside {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-    margin-top: var(--space-12);
-    color: var(--font-secondary);
-    font-size: var(--font-md);
-  }
-
-  .aside h2 {
-    color: var(--font-primary);
-    font-size: var(--font-lg);
-    letter-spacing: 0;
-  }
-
-  .aside p + h2 {
-    margin-top: var(--space-6);
-  }
-
-  /* The form's text width, and what happens with it beside it */
-  @media (min-width: 960px) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr) 300px;
-    }
-
-    .layout .section-head {
-      grid-column: 1 / -1;
-    }
-
-    .aside {
-      margin-top: 0;
-    }
+  /* The wash warms the headline, as on the landing page */
+  .page {
+    padding-block: var(--space-12) var(--space-16);
+    background: radial-gradient(ellipse 60% 60% at 30% 25%, var(--wash));
   }
 
   .sr-only {
@@ -270,142 +232,184 @@ const FORMS = [
     clip-path: inset(50%);
   }
 
+  /* The headline: picking what's on your mind starts the report */
   .kinds {
-    display: grid;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-8);
-    padding: 0;
-    border: 0;
-  }
-
-  @media (min-width: 560px) {
-    .kinds,
-    .pair {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-12);
+    margin-bottom: var(--space-8);
   }
 
   .kinds label {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 56px;
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--background-tertiary);
-    color: var(--font-secondary);
-    font-weight: 500;
+    color: var(--font-muted);
+    font-size: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     cursor: pointer;
-    transition:
-      background-color var(--transition-fast),
-      color var(--transition-fast);
+    transition: color var(--transition-fast);
   }
 
-  .kinds label:hover,
+  .kinds span {
+    background: linear-gradient(var(--accent-primary), var(--accent-primary))
+      no-repeat 0 100% / 0 4px;
+    padding-bottom: var(--space-1);
+    transition: background-size 0.25s ease-out;
+  }
+
+  .kinds label:hover {
+    color: var(--font-secondary);
+  }
+
   .kinds label:has(:checked) {
     color: var(--font-primary);
   }
 
-  .kinds label:has(:checked) {
-    background: var(--accent-soft);
+  .kinds :checked + span {
+    background-size: 100% 4px;
   }
 
-  .kinds label:has(:focus-visible) {
+  .kinds :focus-visible + span {
     outline: 2px solid var(--accent-primary-hover);
-    outline-offset: 2px;
-  }
-
-  .kinds input {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    outline: none;
-    accent-color: var(--accent-primary);
+    outline-offset: 6px;
+    border-radius: var(--radius-sm);
   }
 
   /* One form at a time, with or without JavaScript */
-  .report:has([value="bug"]:checked) [data-kind="feature"],
-  .report:has([value="feature"]:checked) [data-kind="bug"] {
+  .compose:has([value="bug"]:checked) [data-kind="feature"],
+  .compose:has([value="feature"]:checked) [data-kind="bug"] {
     display: none;
   }
 
-  form,
-  .field {
+  .panel {
     display: grid;
-  }
-
-  form {
-    gap: var(--space-6);
-  }
-
-  .field {
-    gap: var(--space-2);
-    align-content: start;
-  }
-
-  .field span {
-    font-weight: 500;
-  }
-
-  .field small {
-    color: var(--font-secondary);
-    font-size: var(--font-md);
-  }
-
-  .pair {
-    display: grid;
-    gap: var(--space-6) var(--space-4);
-  }
-
-  /* 16 px: a smaller field makes iOS zoom in */
-  .field input,
-  .field textarea,
-  .field select {
-    width: 100%;
-    min-height: var(--control-height-lg);
-    padding: var(--space-2) var(--space-3);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--background-secondary);
+    border-radius: var(--radius-lg);
+    background: var(--background-tertiary);
+  }
+
+  /* Writing on the left, the facts beside it: 300 px is the check's width */
+  @media (min-width: 800px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr) 341px;
+      min-height: 440px;
+    }
+
+    .facts {
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  .writing {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .writing > * {
+    width: 100%;
+    padding: var(--space-5);
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: none;
     color: var(--font-primary);
     font: inherit;
   }
 
-  .field textarea {
-    resize: vertical;
+  /* The caret says where; a rose box this big shouts */
+  .writing > :focus-visible {
+    outline: none;
   }
 
-  .field select {
-    --chevron: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>');
-    cursor: pointer;
+  .panel:has(.writing > :focus-visible) {
+    border-color: var(--background-secondary-hover);
   }
 
-  /* Nothing picked yet, like a placeholder */
-  .field select:invalid {
+  .writing ::placeholder {
+    color: var(--font-secondary);
+    opacity: 1;
+  }
+
+  .writing .title {
+    font-size: var(--font-2xl);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .writing textarea {
+    flex: 1;
+    min-height: 160px;
+    padding-top: var(--space-2);
+    resize: none;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 799px) {
+    .facts {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 56px;
+    padding: var(--space-2) var(--space-5);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--font-md);
+  }
+
+  .row > span {
     color: var(--font-secondary);
   }
 
-  .field select:hover {
-    border-color: var(--background-secondary-hover);
+  /* 16 px: a smaller one makes iOS zoom in */
+  .row select {
+    --chevron: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>');
+    min-height: var(--control-height);
+    /* Its arrow in line with the buttons below */
+    margin-right: calc(-1 * var(--space-2));
+    padding: var(--space-1) var(--space-2);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--font-primary);
+    font: inherit;
+    font-size: var(--font-lg);
+    font-weight: 500;
+    text-align: right;
+    cursor: pointer;
+  }
+
+  .row select:invalid {
+    color: var(--font-secondary);
+  }
+
+  .row select:hover {
+    background: var(--border);
   }
 
   /* The site's own list, like the language menu's: a panel of rows, the
      picked one checked in rose */
   @supports (appearance: base-select) {
-    .field select,
-    .field select::picker(select) {
+    .row select,
+    .row select::picker(select) {
       appearance: base-select;
     }
 
-    .field select {
+    .row select {
       display: flex;
       align-items: center;
+      gap: var(--space-1);
     }
 
-    .field select::picker-icon {
+    .row select::picker-icon {
       content: "";
       flex: none;
       width: 20px;
@@ -415,11 +419,13 @@ const FORMS = [
       transition: rotate var(--transition-fast);
     }
 
-    .field select:open::picker-icon {
+    .row select:open::picker-icon {
       rotate: 180deg;
     }
 
-    .field select::picker(select) {
+    .row select::picker(select) {
+      position-area: block-end span-inline-start;
+      min-width: 220px;
       /* Cuts a row in half, so it shows there's more */
       max-height: 300px;
       margin-block: var(--space-1);
@@ -430,7 +436,7 @@ const FORMS = [
       scrollbar-width: thin;
     }
 
-    .field option {
+    .row option {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -439,27 +445,26 @@ const FORMS = [
       padding: var(--space-1) var(--space-3);
       color: var(--font-secondary);
       font-size: var(--font-md);
-      font-weight: 500;
     }
 
-    .field option[hidden] {
+    .row option[hidden] {
       display: none;
     }
 
-    .field option:not([hidden]) ~ option {
+    .row option:not([hidden]) ~ option {
       border-top: 1px solid var(--border);
     }
 
-    .field option:is(:hover, :focus-visible, :checked) {
+    .row option:is(:hover, :focus-visible, :checked) {
       color: var(--font-primary);
     }
 
-    .field option:is(:hover, :focus-visible) {
+    .row option:is(:hover, :focus-visible) {
       outline: none;
       background: var(--background-secondary);
     }
 
-    .field option::checkmark {
+    .row option::checkmark {
       content: "";
       order: 1;
       flex: none;
@@ -472,110 +477,182 @@ const FORMS = [
 
   /* Firefox opens its own list; the closed control still matches */
   @supports not (appearance: base-select) {
-    .field select {
+    .row select {
       appearance: none;
-      padding-right: var(--space-10);
-      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23a1a1aa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-      background-position: right var(--space-3) center;
-      background-size: 20px;
-      background-repeat: no-repeat;
+      padding-right: 28px;
+      background: right 4px center / 20px no-repeat
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23a1a1aa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
     }
   }
 
-  /* Only the button opens the file dialog, not the rest of the field */
-  .field [type="file"] {
-    pointer-events: none;
-  }
-
-  .field ::file-selector-button {
-    pointer-events: auto;
-    margin-right: var(--space-3);
-    padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--background-tertiary);
-    color: var(--font-primary);
-    font: inherit;
-    font-size: var(--font-md);
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      background-color var(--transition-fast),
-      border-color var(--transition-fast);
-  }
-
-  .field ::file-selector-button:hover {
-    border-color: var(--background-secondary-hover);
-    background: var(--border);
-  }
-
-  .field ::placeholder {
-    color: var(--font-secondary);
-    opacity: 0.8;
-  }
-
-  .field :is(input, textarea, select):focus-visible {
-    outline-offset: -1px;
-  }
-
-  /* The rules above would show what's hidden */
-  .report [hidden] {
-    display: none;
-  }
-
-  .failure:not(:has(p:not([hidden]))) {
-    display: none;
-  }
-
-  .actions {
+  .thumbs {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--border);
+    list-style: none;
   }
 
-  .btn[aria-disabled="true"] {
+  /* Made by the script, so out of the page's scope */
+  .thumbs :global(li) {
+    position: relative;
+    width: 64px;
+    height: 64px;
+  }
+
+  .thumbs :global(:is(img, video)) {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-md);
+    background: var(--background-secondary);
+    object-fit: cover;
+  }
+
+  .thumbs :global(button) {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--background-primary);
+    color: var(--font-primary);
+    cursor: pointer;
+  }
+
+  .end {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding: var(--space-5);
+  }
+
+  /* Room kept for the check, so nothing jumps when it loads */
+  .check {
+    min-height: 65px;
+  }
+
+  .send {
+    width: 100%;
+  }
+
+  .send[aria-disabled="true"] {
     opacity: 0.7;
     cursor: default;
   }
 
-  /* Without JavaScript only GitHub's button works */
-  @media (scripting: none) {
-    .send {
-      display: none;
-    }
+  .bad {
+    padding: var(--space-3) var(--space-5);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--font-md);
   }
 
-  .failure p::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: var(--space-2);
-    border-radius: var(--radius-full);
-    background: var(--danger);
+  /* No gap for errors that aren't there */
+  .end > [role="alert"]:not(:has(:not([hidden]))) {
+    display: none;
+  }
+
+  .end .bad {
+    padding: 0;
+    border: 0;
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-8);
+    margin-top: var(--space-4);
+    color: var(--font-secondary);
+    font-size: var(--font-md);
+  }
+
+  .github {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border: 0;
+    background: none;
+    color: var(--font-secondary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .github:hover {
+    color: var(--font-primary);
   }
 
   .sent {
-    gap: var(--space-4);
-    justify-items: start;
-  }
-
-  .sent:not([hidden]) {
     display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+    min-height: 440px;
+    align-content: start;
   }
 
   .sent h2 {
-    font-size: var(--font-title);
+    font-size: var(--font-display);
     outline: none;
+  }
+
+  /* What they wrote, as the issue it is now */
+  .issue {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-6);
+    width: min(100%, var(--content-width));
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background-tertiary);
+    color: var(--font-primary);
+    font-size: var(--font-xl);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .issue span {
+    overflow-wrap: anywhere;
+  }
+
+  .issue b {
+    color: var(--accent-primary-hover);
+  }
+
+  .issue:hover {
+    border-color: var(--background-secondary-hover);
   }
 
   .sent p {
     color: var(--font-secondary);
   }
+
+  /* The rules above would show what's hidden */
+  #report [hidden] {
+    display: none;
+  }
+
+  /* Without JavaScript only GitHub's button works */
+  @media (scripting: none) {
+    .js {
+      display: none;
+    }
+  }
 </style>
 
 <script>
   import { strFromU8, unzipSync } from "fflate";
+  import { detectOS, OS_LABELS } from "../lib/os";
 
   interface Turnstile {
     render(
@@ -592,10 +669,29 @@ const FORMS = [
   }
 
   const root = document.querySelector<HTMLElement>("#report")!;
-  const kinds = root.querySelector<HTMLElement>(".kinds")!;
+  const compose = root.querySelector<HTMLElement>(".compose")!;
   const sent = root.querySelector<HTMLElement>(".sent")!;
   const forms = [...root.querySelectorAll("form")];
   const { api = "", key = "", lang = "en" } = root.dataset;
+  const find = <T extends Element>(selector: string) =>
+    root.querySelector<T>(selector)!;
+
+  // One thing less to fill in
+  const os = detectOS();
+  if (os) find<HTMLSelectElement>('[name="os"]').value = OS_LABELS[os];
+
+  // What was typed stays when they change their mind about what it is
+  compose.addEventListener("change", ({ target }) => {
+    const { name, value } = target as HTMLInputElement;
+    if (name !== "kind") return;
+    const to = forms.find((form) => form.dataset.kind === value)!;
+    const from = forms.find((form) => form !== to)!;
+    for (const field of ["title", "text"]) {
+      const at = `[data-field="${field}"]`;
+      to.querySelector<HTMLInputElement>(at)!.value =
+        from.querySelector<HTMLInputElement>(at)!.value;
+    }
+  });
 
   // The report.txt of the .zip Tokio's Export logs saves: the newest lines,
   // without names. Older versions' exports have names and no such file.
@@ -633,23 +729,107 @@ const FORMS = [
     });
   };
 
-  // Up to 3 images and a video of 50 MB, the API's limits
-  const VIDEOS = ["mp4", "mov", "webm", "mkv"];
-  const readMedia = async (picked: FileList | null) => {
-    const files = await Promise.all(
-      [...(picked ?? [])].map(async (file) => {
-        const kind = file.name.split(".").pop()!.toLowerCase();
-        if (!VIDEOS.includes(kind)) {
-          return { kind: "jpg", blob: await redraw(file) };
-        }
-        if (file.size > 50 * 1024 * 1024) throw new Error();
-        return { kind, blob: file };
-      }),
-    );
-    const images = files.filter(({ kind }) => kind === "jpg").length;
-    if (images > 3 || files.length - images > 1) throw new Error();
-    return files;
+  interface Media {
+    kind: string;
+    blob: Blob;
+    url: string;
+  }
+  let media: Media[] = [];
+  let logs: string | undefined;
+
+  const bad = (what: "media" | "logs", on: boolean) => {
+    for (const line of root.querySelectorAll<HTMLElement>(
+      `[data-bad="${what}"]`,
+    )) {
+      line.hidden = !on;
+    }
   };
+
+  const VIDEOS = ["mp4", "mov", "webm", "mkv"];
+  const readMedia = async (file: File): Promise<Media> => {
+    const kind = file.name.split(".").pop()!.toLowerCase();
+    const video = VIDEOS.includes(kind);
+    if (video && file.size > 50 * 1024 * 1024) throw new Error();
+    const blob = video ? file : await redraw(file);
+    return { kind: video ? kind : "jpg", blob, url: URL.createObjectURL(blob) };
+  };
+
+  // Up to 3 images and a video of 50 MB, the API's limits
+  const addMedia = async (files: Iterable<File>) => {
+    const read = await Promise.allSettled([...files].map(readMedia));
+    let refused = read.some(({ status }) => status === "rejected");
+    for (const one of read) {
+      if (one.status === "rejected") continue;
+      const image = one.value.kind === "jpg";
+      const same = media.filter(({ kind }) => (kind === "jpg") === image);
+      if (same.length < (image ? 3 : 1)) media = [...media, one.value];
+      else refused = true;
+    }
+    bad("media", refused);
+    showMedia();
+  };
+
+  const showMedia = () => {
+    for (const list of root.querySelectorAll<HTMLElement>(".thumbs")) {
+      list.hidden = media.length === 0;
+      list.replaceChildren(
+        ...media.map((item) => {
+          const row = find<HTMLTemplateElement>("#thumb").content.cloneNode(
+            true,
+          ) as DocumentFragment;
+          const picture =
+            item.kind === "jpg" ? new Image() : document.createElement("video");
+          picture.src = item.url;
+          row.querySelector("li")!.prepend(picture);
+          row.querySelector("button")!.addEventListener("click", () => {
+            URL.revokeObjectURL(item.url);
+            media = media.filter((other) => other !== item);
+            bad("media", false);
+            showMedia();
+          });
+          return row;
+        }),
+      );
+    }
+  };
+
+  const logsButton = find<HTMLButtonElement>('[data-add="logs"]');
+  const addLabel = logsButton.textContent!;
+  const setLogs = (text: string | undefined) => {
+    logs = text;
+    logsButton.textContent = text ? logsButton.dataset.remove! : addLabel;
+  };
+
+  for (const what of ["media", "logs"] as const) {
+    const input = find<HTMLInputElement>(`#${what}`);
+    for (const button of root.querySelectorAll(`[data-add="${what}"]`)) {
+      button.addEventListener("click", () => {
+        if (what === "logs" && logs) setLogs(undefined);
+        else input.click();
+      });
+    }
+    input.addEventListener("change", async () => {
+      const files = [...(input.files ?? [])];
+      // The same file can be picked again
+      input.value = "";
+      if (files.length === 0) return;
+      if (what === "media") {
+        await addMedia(files);
+        return;
+      }
+      const text = await readLogs(files[0]).catch(() => undefined);
+      setLogs(text);
+      bad("logs", text === undefined);
+    });
+  }
+
+  // A screenshot straight from the clipboard
+  compose.addEventListener("paste", (event) => {
+    const files = event.clipboardData?.files;
+    if (!files?.length) return;
+    event.preventDefault();
+    void addMedia(files);
+  });
 
   // fetch can't say how much it has sent, and a video takes a while
   const post = (url: string, body: Blob, onSent: (share: number) => void) =>
@@ -713,28 +893,6 @@ const FORMS = [
         }))
       );
     };
-    // Says so when what was picked can't be read, before it's sent
-    const checked = (
-      input: HTMLInputElement | null,
-      read: (files: FileList) => Promise<unknown>,
-    ) => {
-      input?.addEventListener("change", async () => {
-        const good =
-          !input.files?.length ||
-          (await read(input.files).then(
-            () => true,
-            () => false,
-          ));
-        input.setCustomValidity(good ? "" : input.dataset.bad!);
-        if (!good) input.reportValidity();
-      });
-      return input;
-    };
-    const zip = checked(form.querySelector('[accept=".zip"]'), ([file]) =>
-      readLogs(file),
-    );
-    const media = checked(form.querySelector("[multiple]"), readMedia);
-
     form.addEventListener("focusin", () => void start().catch(() => {}), {
       once: true,
     });
@@ -770,13 +928,13 @@ const FORMS = [
           code = "check_failed";
           throw new Error();
         });
-        const files = await readMedia(media!.files);
+        const files = media;
         const report = {
           kind: form.dataset.kind,
           ...Object.fromEntries(
             fields.map((field) => [field.dataset.field, field.value]),
           ),
-          ...(zip?.files?.[0] && { logs: await readLogs(zip.files[0]) }),
+          ...(form.dataset.kind === "bug" && logs && { logs }),
           files: files.map(({ kind, blob }) => ({ kind, size: blob.size })),
           token: passed,
         };
@@ -800,12 +958,22 @@ const FORMS = [
         }
         const link = sent.querySelector<HTMLAnchorElement>(".issue")!;
         link.href = answer.url;
-        link.textContent = `#${answer.number}`;
-        form.reset();
-        kinds.hidden = true;
-        for (const other of forms) other.hidden = true;
+        link.querySelector("span")!.textContent = fields[0].value;
+        link.querySelector("b")!.textContent = `#${answer.number}`;
+        compose.hidden = true;
         sent.hidden = false;
         sent.querySelector("h2")!.focus();
+        for (const other of forms) {
+          for (const field of other.querySelectorAll<HTMLInputElement>(
+            '[data-field="title"], [data-field="text"]',
+          )) {
+            field.value = "";
+          }
+        }
+        for (const { url } of media) URL.revokeObjectURL(url);
+        media = [];
+        showMedia();
+        setLogs(undefined);
       } catch {
         fail(["rate_limited", "check_failed"].includes(code) ? code : "failed");
       } finally {
@@ -818,8 +986,7 @@ const FORMS = [
 
   sent.querySelector(".again")!.addEventListener("click", () => {
     sent.hidden = true;
-    kinds.hidden = false;
-    for (const form of forms) form.hidden = false;
-    kinds.querySelector<HTMLInputElement>(":checked")!.focus();
+    compose.hidden = false;
+    compose.querySelector<HTMLInputElement>(":checked")!.focus();
   });
 </script>

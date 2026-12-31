@@ -293,63 +293,48 @@
     "byHand": "¿Prefieres hacerlo a mano? Extrae un zip e importa la carpeta con <strong>Overlays → Importar overlay</strong> en Tokio. Los overlays importados no reciben actualizaciones. Los overlays son de código abierto y están en <a href=\"{repo}\">tokio-app/overlays</a>."
   },
   "report": {
-    "title": "Reportar un problema o pedir una función",
-    "description": "Cuéntanos qué no funciona en Tokio o qué te gustaría que hiciera. No necesitas una cuenta.",
-    "heading": "¿Qué arreglamos o agregamos?",
-    "intro": "Cuéntanos qué no funciona en Tokio o qué te gustaría que hiciera. No necesitas una cuenta.",
-    "kind": "De qué se trata",
-    "summary": "Resúmelo en pocas palabras",
+    "title": "Reporta un problema o comparte una idea",
+    "description": "Cuéntanos qué falla en Tokio o qué debería hacer. No necesitas una cuenta.",
     "bug": {
-      "kind": "Algo no funciona",
-      "summaryExample": "Las alertas no suenan en OBS",
-      "text": "¿Qué pasó?",
-      "hint": "Agrega qué esperabas y, si los sabes, los pasos para que vuelva a pasar.",
-      "system": "Tu sistema",
-      "pick": "Elige uno",
-      "version": "Versión de Tokio",
-      "versionHint": "En Tokio, está en la página Acerca de.",
-      "latest": "{version} (la más nueva)",
-      "older": "Una versión anterior",
-      "unknown": "No lo sé"
+      "kind": "Algo falla",
+      "summary": "¿Qué pasa?",
+      "text": "¿Qué hacías cuando pasó?",
+      "public": "Cualquiera puede leer tu texto y tus registros en GitHub. Las imágenes y los videos son privados."
     },
     "feature": {
-      "kind": "Quiero una función nueva",
-      "summaryExample": "Pausar el temporizador con un regalo",
-      "text": "¿Qué te gustaría que hiciera Tokio?",
-      "why": "¿Para qué la usarías? (opcional)"
+      "kind": "Tengo una idea",
+      "summary": "¿Qué debería hacer Tokio?",
+      "text": "¿Cómo funcionaría? ¿Cuándo la usarías?",
+      "public": "Cualquiera puede leer tu idea en GitHub. Las imágenes y los videos son privados."
     },
-    "public": "Todo lo que envíes, menos las imágenes y los videos, será público en GitHub. No incluyas contraseñas, claves ni datos personales.",
+    "system": "Sistema",
+    "version": "Versión",
+    "pick": "Elegir",
+    "latest": "{version} (última)",
+    "older": "Anterior",
+    "unknown": "No sé",
+    "add": "Agregar",
+    "remove": "Quitar",
+    "media": {
+      "label": "Imagen o video",
+      "bad": "Hasta 3 imágenes y un video de 50 MB."
+    },
+    "logs": {
+      "label": "Registros exportados",
+      "bad": "Actualiza Tokio y usa Exportar registros en Configuración → Registros."
+    },
     "send": "Enviar",
     "sending": "Enviando…",
     "github": "Continuar en GitHub",
-    "noScript": "Para enviar desde esta página se necesita JavaScript. Puedes continuar en GitHub.",
     "errors": {
-      "limited": "Llegaron demasiados reportes. Inténtalo de nuevo en una hora o continúa en GitHub.",
-      "check": "No se pudo comprobar que no eres un bot. Inténtalo de nuevo o continúa en GitHub.",
-      "failed": "No se envió. Lo que escribiste sigue aquí: inténtalo de nuevo o continúa en GitHub."
+      "limited": "Hay demasiados reportes ahora. Inténtalo en una hora.",
+      "check": "Falló la comprobación de bots. Inténtalo de nuevo.",
+      "failed": "No se envió. Inténtalo de nuevo, tu texto sigue aquí."
     },
     "sent": {
-      "title": "Gracias, ya lo recibimos",
-      "text": "Las respuestas aparecerán en su página, así que guarda el enlace:",
+      "title": "Listo, gracias",
+      "text": "Las respuestas aparecerán ahí.",
       "again": "Enviar otro"
-    },
-    "next": {
-      "title": "Qué pasa después",
-      "text": "Tu mensaje se publica en la página de Tokio en GitHub, donde se hace la app. Recibes su enlace para seguirlo y leer las respuestas."
-    },
-    "logs": {
-      "label": "Registros (opcional)",
-      "hint": "El .zip que guarda Exportar registros en Tokio, en Configuración → Registros. Tokio no incluye nombres en él.",
-      "bad": "Este no es un .zip de Exportar registros de Tokio, o es de una versión anterior. Actualiza Tokio y expórtalos de nuevo."
-    },
-    "account": {
-      "title": "¿Tienes una cuenta de GitHub?",
-      "text": "Continúa ahí y GitHub te avisa cuando alguien responde. Las imágenes y los videos que agregues ahí son públicos."
-    },
-    "media": {
-      "label": "Imágenes o un video (opcional)",
-      "hint": "Hasta 3 imágenes y un video de 50 MB (MP4, MOV, WebM o MKV). Solo pueden abrirlos quienes mantienen Tokio.",
-      "bad": "Elige hasta 3 imágenes que tu navegador pueda abrir, como PNG o JPG, y un video MP4, MOV, WebM o MKV de hasta 50 MB."
     }
   },
   "about": {

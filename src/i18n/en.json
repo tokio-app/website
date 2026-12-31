@@ -290,63 +290,48 @@
     "byHand": "Prefer to do it by hand? Extract a zip and import the folder with <strong>Overlays → Import overlay</strong> in Tokio. Imported overlays don't get updates. The overlays are open source, in <a href=\"{repo}\">tokio-app/overlays</a>."
   },
   "report": {
-    "title": "Report a problem or request a feature",
-    "description": "Tell us what isn't working in Tokio or what you'd like it to do. You don't need an account.",
-    "heading": "What should we fix or add?",
-    "intro": "Tell us what isn't working in Tokio or what you'd like it to do. You don't need an account.",
-    "kind": "What it's about",
-    "summary": "Sum it up in a few words",
+    "title": "Report a problem or share an idea",
+    "description": "Tell us what broke in Tokio or what it should do next. You don't need an account.",
     "bug": {
-      "kind": "Something isn't working",
-      "summaryExample": "Alerts have no sound in OBS",
-      "text": "What happened?",
-      "hint": "Add what you expected, and the steps to see it again if you know them.",
-      "system": "Your system",
-      "pick": "Pick one",
-      "version": "Tokio version",
-      "versionHint": "It's on Tokio's About page.",
-      "latest": "{version} (latest)",
-      "older": "An older version",
-      "unknown": "I don't know"
+      "kind": "Something broke",
+      "summary": "What's wrong?",
+      "text": "What were you doing when it happened?",
+      "public": "Anyone can read your text and logs on GitHub. Images and videos stay private."
     },
     "feature": {
-      "kind": "I'd like a new feature",
-      "summaryExample": "Pause the timer with a gift",
-      "text": "What would you like Tokio to do?",
-      "why": "What would you use it for? (optional)"
+      "kind": "I have an idea",
+      "summary": "What should Tokio do?",
+      "text": "How would it work? When would you use it?",
+      "public": "Anyone can read your idea on GitHub. Images and videos stay private."
     },
-    "public": "Except for images and videos, everything you send will be public on GitHub. Leave out passwords, keys and personal details.",
+    "system": "System",
+    "version": "Version",
+    "pick": "Pick",
+    "latest": "{version} (latest)",
+    "older": "Older",
+    "unknown": "Not sure",
+    "add": "Add",
+    "remove": "Remove",
+    "media": {
+      "label": "Image or video",
+      "bad": "Up to 3 images and one video of 50 MB."
+    },
+    "logs": {
+      "label": "Exported logs",
+      "bad": "Update Tokio, then use Export logs in Settings → Logs."
+    },
     "send": "Send",
     "sending": "Sending…",
     "github": "Continue on GitHub",
-    "noScript": "Sending from this page needs JavaScript. You can still continue on GitHub.",
     "errors": {
-      "limited": "Too many reports came in. Try again in an hour, or continue on GitHub.",
-      "check": "The check that you're not a bot didn't work. Try again, or continue on GitHub.",
-      "failed": "It wasn't sent. What you wrote is still here: try again, or continue on GitHub."
+      "limited": "Too many reports right now. Try again in an hour.",
+      "check": "The bot check failed. Try again.",
+      "failed": "It didn't send. Try again, your text is still here."
     },
     "sent": {
-      "title": "Thank you, we got it",
-      "text": "Answers will show up on its page, so keep the link:",
+      "title": "Got it, thanks",
+      "text": "Answers will show up there.",
       "again": "Send another"
-    },
-    "next": {
-      "title": "What happens next",
-      "text": "Your message is posted on Tokio's GitHub page, where the app is made. You get its link, to follow it and read the answers."
-    },
-    "logs": {
-      "label": "Logs (optional)",
-      "hint": "The .zip that Export logs saves in Tokio, in Settings → Logs. Tokio leaves names out of it.",
-      "bad": "This isn't a .zip from Tokio's Export logs, or it's from an older version. Update Tokio and export them again."
-    },
-    "account": {
-      "title": "Have a GitHub account?",
-      "text": "Continue there and GitHub tells you when someone answers. Images and videos you add there are public."
-    },
-    "media": {
-      "label": "Images or a video (optional)",
-      "hint": "Up to 3 images and a video of 50 MB (MP4, MOV, WebM or MKV). Only Tokio's maintainers can open them.",
-      "bad": "Pick up to 3 images your browser can open, like PNG or JPG, and one MP4, MOV, WebM or MKV video of up to 50 MB."
     }
   },
   "about": {
