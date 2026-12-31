@@ -11,4 +11,6 @@ paths:
 - **Continue on GitHub** is a plain form submit to GitHub's `issues/new`, so it works without JavaScript and when the API is down. The fields' `name`s are the ids in the app's `.github/ISSUE_TEMPLATE/`, and `data-field` is the API's name for each.
 - Cloudflare's Turnstile script loads on the form's first focus, never on arrival, as the About page's privacy text says. Its site key is public and only works on the site's own hostname; `yarn dev` uses Cloudflare's test key, which always passes.
 - `yarn dev` sends to `http://localhost:8787`, tokio-api's `yarn dev`.
+- The logs go in the public issue, as text (the user's call: no storage of our own). The page reads only `report.txt` from the .zip of Tokio's **Export logs**, which has no names. Older versions' exports have names and no such file, so it refuses them: never fall back to their other files.
+- Pictures can't go through: GitHub's API takes no attachments. **Continue on GitHub** is the way.
 - A token works once, so every try resets the widget.

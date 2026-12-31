@@ -86,28 +86,41 @@ const FORMS = [
             </label>
 
             {kind === "bug" ? (
-              <div class="pair">
+              <>
+                <div class="pair">
+                  <label class="field">
+                    <span>{t.bug.system}</span>
+                    <select name="os" data-field="system" required>
+                      <option value="">{t.bug.pick}</option>
+                      {SYSTEMS.map((system) => (
+                        <option>{system}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>{t.bug.version}</span>
+                    <input
+                      name="version"
+                      data-field="version"
+                      maxlength="40"
+                      autocomplete="off"
+                      aria-describedby="version-hint"
+                    />
+                    <small id="version-hint">{t.bug.versionHint}</small>
+                  </label>
+                </div>
+                {/* No name: GitHub's form isn't sent the file's */}
                 <label class="field">
-                  <span>{t.bug.system}</span>
-                  <select name="os" data-field="system" required>
-                    <option value="">{t.bug.pick}</option>
-                    {SYSTEMS.map((system) => (
-                      <option>{system}</option>
-                    ))}
-                  </select>
-                </label>
-                <label class="field">
-                  <span>{t.bug.version}</span>
+                  <span>{t.logs.label}</span>
                   <input
-                    name="version"
-                    data-field="version"
-                    maxlength="40"
-                    autocomplete="off"
-                    aria-describedby="version-hint"
+                    type="file"
+                    accept=".zip"
+                    aria-describedby="logs-hint"
+                    data-bad={t.logs.bad}
                   />
-                  <small id="version-hint">{t.bug.versionHint}</small>
+                  <small id="logs-hint">{t.logs.hint}</small>
                 </label>
-              </div>
+              </>
             ) : (
               <label class="field">
                 <span>{t.feature.why}</span>
@@ -332,6 +345,19 @@ const FORMS = [
     resize: vertical;
   }
 
+  .field ::file-selector-button {
+    margin-right: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background-tertiary);
+    color: var(--font-primary);
+    font: inherit;
+    font-size: var(--font-md);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
   .field ::placeholder {
     color: var(--font-secondary);
     opacity: 0.8;
@@ -418,6 +444,20 @@ const FORMS = [
   const forms = [...root.querySelectorAll("form")];
   const { api = "", key = "", lang = "en" } = root.dataset;
 
+  // The report.txt of the .zip Tokio's Export logs saves: the newest lines,
+  // without names. Older versions' exports have names and no such file.
+  const readLogs = async (file: File) => {
+    const { strFromU8, unzipSync } = await import("fflate");
+    const files = unzipSync(new Uint8Array(await file.arrayBuffer()), {
+      filter: ({ name, originalSize }) =>
+        name === "report.txt" && originalSize < 1024 * 1024,
+    });
+    const report = files["report.txt"];
+    // Reading a missing one gives "", not an error
+    if (!report) throw new Error();
+    return strFromU8(report);
+  };
+
   let script: Promise<Turnstile> | undefined;
   // Cloudflare's script, only once someone uses the form
   const turnstile = () =>
@@ -449,8 +489,6 @@ const FORMS = [
         sitekey: key,
         theme: "dark",
         language: lang,
-        // Seen only when Cloudflare needs a click
-        appearance: "interaction-only",
         callback: (token) => settle?.resolve(token),
         "error-callback": () => settle?.reject(),
       });
@@ -465,6 +503,19 @@ const FORMS = [
         }))
       );
     };
+    const zip = form.querySelector<HTMLInputElement>("[type=file]");
+    zip?.addEventListener("change", async () => {
+      const [file] = zip.files ?? [];
+      const good =
+        !file ||
+        (await readLogs(file).then(
+          () => true,
+          () => false,
+        ));
+      zip.setCustomValidity(good ? "" : zip.dataset.bad!);
+      if (!good) zip.reportValidity();
+    });
+
     form.addEventListener("focusin", () => void start().catch(() => {}), {
       once: true,
     });
@@ -508,6 +559,7 @@ const FORMS = [
             ...Object.fromEntries(
               fields.map((field) => [field.dataset.field, field.value]),
             ),
+            ...(zip?.files?.[0] && { logs: await readLogs(zip.files[0]) }),
             token: checked,
           }),
           signal: AbortSignal.timeout(30_000),

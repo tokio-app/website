@@ -315,7 +315,7 @@
       "text": "¿Qué te gustaría que hiciera Tokio?",
       "why": "¿Para qué la usarías? (opcional)"
     },
-    "public": "Será público en GitHub. No incluyas contraseñas, claves ni datos personales.",
+    "public": "Todo lo que envíes será público en GitHub. No incluyas contraseñas, claves ni datos personales.",
     "send": "Enviar",
     "sending": "Enviando…",
     "github": "Continuar en GitHub",
@@ -335,8 +335,13 @@
       "text": "Tu mensaje se publica en la página de Tokio en GitHub, donde se hace la app. Recibes su enlace para seguirlo y leer las respuestas."
     },
     "files": {
-      "title": "Capturas y registros",
-      "text": "Para adjuntarlos, continúa en GitHub. Necesitas una cuenta ahí, y te avisa cuando alguien responde."
+      "title": "Capturas de pantalla",
+      "text": "Para agregarlas, continúa en GitHub. Necesitas una cuenta ahí, y te avisa cuando alguien responde."
+    },
+    "logs": {
+      "label": "Registros (opcional)",
+      "hint": "El .zip que guarda Exportar registros en Tokio, en Configuración → Registros. Tokio no incluye nombres en él.",
+      "bad": "Este no es un .zip de Exportar registros de Tokio, o es de una versión anterior. Actualiza Tokio y expórtalos de nuevo."
     }
   },
   "about": {
@@ -444,7 +449,7 @@
       "Para conectarte a Twitch inicias sesión en tu propia cuenta. Tokio guarda esa sesión en tu computadora, cifrada si tu sistema lo permite, y solo la envía a Twitch.",
       "Spotify y YouTube suenan en la ventana de música de Tokio como sus propios sitios web. Si inicias sesión en ellos ahí, tu sesión se queda en tu computadora, como en un navegador, y solo se envía a ellos.",
       "Una cámara que agregas en Overlay Studio solo llega a los overlays que sirve Tokio, en una dirección que cambia cada vez que se inicia el servidor de overlays. Tokio no guarda su video.",
-      "Tokio guarda registros en tu computadora para ayudar a encontrar problemas. Con Registros detallados activado, también anotan quién envió cada evento del LIVE y qué regalos, pero nunca lo que alguien escribe en el chat. Solo salen de tu computadora cuando los exportas.",
+      "Tokio guarda registros en tu computadora para ayudar a encontrar problemas. No incluyen los nombres de tus canales ni los de tus espectadores. Con Registros detallados activado, también anotan cada evento del LIVE y qué regalos, pero nunca quién los envió ni lo que alguien escribe en el chat. Solo salen de tu computadora cuando los exportas.",
       "Tokio solo envía solicitudes a los servicios de arriba, cuando usas las funciones que los necesitan, y busca en GitHub versiones nuevas de sí mismo, de los overlays oficiales y de los mods de juegos.",
       "Este sitio web es estático y está alojado en GitHub Pages. No usa cookies ni analíticas; solo recuerda el idioma que eliges, en tu navegador. GitHub puede registrar datos técnicos, como tu dirección IP, cuando lo visitas o descargas un archivo; consulta la declaración de privacidad de GitHub.",
       "Lo que envías desde la página de reportes se publica en GitHub, donde cualquiera puede leerlo. Pasa por el servidor de Tokio, que no lo guarda. Para limitar cuántos puede enviar una persona, ese servidor guarda un tiempo tu dirección IP en una forma ilegible. La página usa Cloudflare Turnstile para comprobar que no eres un bot, y se carga cuando empiezas a escribir."
