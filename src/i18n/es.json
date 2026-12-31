@@ -318,7 +318,7 @@
       "text": "¿Qué te gustaría que hiciera Tokio?",
       "why": "¿Para qué la usarías? (opcional)"
     },
-    "public": "Todo lo que envíes será público en GitHub. No incluyas contraseñas, claves ni datos personales.",
+    "public": "Todo lo que envíes, menos las imágenes y los videos, será público en GitHub. No incluyas contraseñas, claves ni datos personales.",
     "send": "Enviar",
     "sending": "Enviando…",
     "github": "Continuar en GitHub",
@@ -337,14 +337,19 @@
       "title": "Qué pasa después",
       "text": "Tu mensaje se publica en la página de Tokio en GitHub, donde se hace la app. Recibes su enlace para seguirlo y leer las respuestas."
     },
-    "files": {
-      "title": "Capturas de pantalla",
-      "text": "Para agregarlas, continúa en GitHub. Necesitas una cuenta ahí, y te avisa cuando alguien responde."
-    },
     "logs": {
       "label": "Registros (opcional)",
       "hint": "El .zip que guarda Exportar registros en Tokio, en Configuración → Registros. Tokio no incluye nombres en él.",
       "bad": "Este no es un .zip de Exportar registros de Tokio, o es de una versión anterior. Actualiza Tokio y expórtalos de nuevo."
+    },
+    "account": {
+      "title": "¿Tienes una cuenta de GitHub?",
+      "text": "Continúa ahí y GitHub te avisa cuando alguien responde. Las imágenes y los videos que agregues ahí son públicos."
+    },
+    "media": {
+      "label": "Imágenes o un video (opcional)",
+      "hint": "Hasta 3 imágenes y un video de 50 MB (MP4, MOV, WebM o MKV). Solo pueden abrirlos quienes mantienen Tokio.",
+      "bad": "Elige hasta 3 imágenes que tu navegador pueda abrir, como PNG o JPG, y un video MP4, MOV, WebM o MKV de hasta 50 MB."
     }
   },
   "about": {
@@ -455,7 +460,7 @@
       "Tokio guarda registros en tu computadora para ayudar a encontrar problemas. No incluyen los nombres de tus canales ni los de tus espectadores. Con Registros detallados activado, también anotan cada evento del LIVE y qué regalos, pero nunca quién los envió ni lo que alguien escribe en el chat. Solo salen de tu computadora cuando los exportas.",
       "Tokio solo envía solicitudes a los servicios de arriba, cuando usas las funciones que los necesitan, y busca en GitHub versiones nuevas de sí mismo, de los overlays oficiales y de los mods de juegos.",
       "Este sitio web es estático y está alojado en GitHub Pages. No usa cookies ni analíticas; solo recuerda el idioma que eliges, en tu navegador. GitHub puede registrar datos técnicos, como tu dirección IP, cuando lo visitas o descargas un archivo; consulta la declaración de privacidad de GitHub.",
-      "Lo que envías desde la página de reportes se publica en GitHub, donde cualquiera puede leerlo. Pasa por el servidor de Tokio, que no lo guarda. Para limitar cuántos puede enviar una persona, ese servidor guarda un tiempo tu dirección IP en una forma ilegible. La página usa Cloudflare Turnstile para comprobar que no eres un bot, y se carga cuando empiezas a escribir."
+      "Lo que escribes en la página de reportes y los registros que agregas se publican en GitHub, donde cualquiera puede leerlos. Las imágenes y los videos van a un repositorio privado de GitHub que solo pueden abrir quienes mantienen Tokio. Todo pasa por el servidor de Tokio, que no lo guarda. Para limitar cuántos puede enviar una persona, ese servidor guarda un tiempo tu dirección IP en una forma ilegible. La página usa Cloudflare Turnstile para comprobar que no eres un bot, y se carga cuando empiezas a escribir."
     ],
     "trademarksTitle": "Marcas comerciales",
     "trademarks": "Tokio no está afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick ni a quienes hacen los juegos a los que se conecta, ni cuenta con su respaldo. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean y How to Fish son marcas comerciales de sus respectivos dueños.",

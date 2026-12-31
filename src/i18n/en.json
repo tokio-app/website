@@ -315,7 +315,7 @@
       "text": "What would you like Tokio to do?",
       "why": "What would you use it for? (optional)"
     },
-    "public": "Everything you send will be public on GitHub. Leave out passwords, keys and personal details.",
+    "public": "Except for images and videos, everything you send will be public on GitHub. Leave out passwords, keys and personal details.",
     "send": "Send",
     "sending": "Sending…",
     "github": "Continue on GitHub",
@@ -334,14 +334,19 @@
       "title": "What happens next",
       "text": "Your message is posted on Tokio's GitHub page, where the app is made. You get its link, to follow it and read the answers."
     },
-    "files": {
-      "title": "Screenshots",
-      "text": "To add them, continue on GitHub. You need an account there, and it tells you when someone answers."
-    },
     "logs": {
       "label": "Logs (optional)",
       "hint": "The .zip that Export logs saves in Tokio, in Settings → Logs. Tokio leaves names out of it.",
       "bad": "This isn't a .zip from Tokio's Export logs, or it's from an older version. Update Tokio and export them again."
+    },
+    "account": {
+      "title": "Have a GitHub account?",
+      "text": "Continue there and GitHub tells you when someone answers. Images and videos you add there are public."
+    },
+    "media": {
+      "label": "Images or a video (optional)",
+      "hint": "Up to 3 images and a video of 50 MB (MP4, MOV, WebM or MKV). Only Tokio's maintainers can open them.",
+      "bad": "Pick up to 3 images your browser can open, like PNG or JPG, and one MP4, MOV, WebM or MKV video of up to 50 MB."
     }
   },
   "about": {
@@ -449,7 +454,7 @@
       "Tokio keeps logs on your computer to help find problems. They leave out your channels' names and your viewers'. With Detailed logs on, they also note each LIVE event and which gifts, but never who sent them or what anyone writes in chat. They leave your computer only when you export them.",
       "Tokio sends requests only to the services listed above, when you use the features that need them, and checks GitHub for new versions of itself, of the official overlays and of the game mods.",
       "This website is static and hosted on GitHub Pages. It sets no cookies and uses no analytics; it only remembers the language you pick, in your browser. GitHub may log technical data such as your IP address when you visit or download a file; see GitHub's privacy statement.",
-      "What you send from the report page is posted on GitHub, where anyone can read it. It goes through Tokio's own server, which doesn't keep it. To limit how many one person can send, that server keeps a scrambled form of your IP address for a while. The page uses Cloudflare Turnstile to check that you're not a bot, which loads when you start writing."
+      "What you write on the report page and the logs you add are posted on GitHub, where anyone can read them. Images and videos go to a private GitHub repository that only Tokio's maintainers can open. All of it goes through Tokio's own server, which doesn't keep it. To limit how many one person can send, that server keeps a scrambled form of your IP address for a while. The page uses Cloudflare Turnstile to check that you're not a bot, which loads when you start writing."
     ],
     "trademarksTitle": "Trademarks",
     "trademarks": "Tokio is not affiliated with or endorsed by TikTok, ByteDance, Twitch, YouTube, Google, Kick or the makers of the games it connects to. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean and How to Fish are trademarks of their respective owners.",

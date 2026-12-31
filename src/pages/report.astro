@@ -152,6 +152,19 @@ const FORMS = [
               </label>
             )}
 
+            <div class="field">
+              <span id={`${kind}-media-label`}>{t.media.label}</span>
+              <input
+                type="file"
+                multiple
+                accept="image/*,video/mp4,video/quicktime,video/webm,.mkv"
+                aria-labelledby={`${kind}-media-label`}
+                aria-describedby={`${kind}-media-hint`}
+                data-bad={t.media.bad}
+              />
+              <small id={`${kind}-media-hint`}>{t.media.hint}</small>
+            </div>
+
             <div>
               <div class="check" />
               <p class="public">{t.public}</p>
@@ -198,8 +211,8 @@ const FORMS = [
       <aside class="aside">
         <h2>{t.next.title}</h2>
         <p>{t.next.text}</p>
-        <h2>{t.files.title}</h2>
-        <p>{t.files.text}</p>
+        <h2>{t.account.title}</h2>
+        <p>{t.account.text}</p>
       </aside>
     </div>
   </section>
@@ -597,6 +610,64 @@ const FORMS = [
     return strFromU8(report);
   };
 
+  // An image as the API takes it: a JPEG, at most 1920 px a side. Drawing it
+  // again also drops what cameras hide in a photo, like its place.
+  const redraw = async (file: File) => {
+    const image = await createImageBitmap(file);
+    const scale = Math.min(1, 1920 / Math.max(image.width, image.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext("2d")!;
+    // A JPEG has no transparency: it would turn black
+    context.fillStyle = "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    image.close();
+    return new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error())),
+        "image/jpeg",
+        0.9,
+      );
+    });
+  };
+
+  // Up to 3 images and a video of 50 MB, the API's limits
+  const VIDEOS = ["mp4", "mov", "webm", "mkv"];
+  const readMedia = async (picked: FileList | null) => {
+    const files = await Promise.all(
+      [...(picked ?? [])].map(async (file) => {
+        const kind = file.name.split(".").pop()!.toLowerCase();
+        if (!VIDEOS.includes(kind)) {
+          return { kind: "jpg", blob: await redraw(file) };
+        }
+        if (file.size > 50 * 1024 * 1024) throw new Error();
+        return { kind, blob: file };
+      }),
+    );
+    const images = files.filter(({ kind }) => kind === "jpg").length;
+    if (images > 3 || files.length - images > 1) throw new Error();
+    return files;
+  };
+
+  // fetch can't say how much it has sent, and a video takes a while
+  const post = (url: string, body: Blob, onSent: (share: number) => void) =>
+    new Promise<{ ok: boolean; answer: Record<string, string> }>(
+      (resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.open("POST", url);
+        request.responseType = "json";
+        request.timeout = 15 * 60_000;
+        request.upload.onprogress = ({ loaded, total }) =>
+          onSent(loaded / total);
+        request.onload = () =>
+          resolve({ ok: request.status === 201, answer: request.response });
+        request.onerror = request.ontimeout = () => reject(new Error());
+        request.send(body);
+      },
+    );
+
   let script: Promise<Turnstile> | undefined;
   // Cloudflare's script, only once someone uses the form
   const turnstile = () =>
@@ -642,18 +713,27 @@ const FORMS = [
         }))
       );
     };
-    const zip = form.querySelector<HTMLInputElement>("[type=file]");
-    zip?.addEventListener("change", async () => {
-      const [file] = zip.files ?? [];
-      const good =
-        !file ||
-        (await readLogs(file).then(
-          () => true,
-          () => false,
-        ));
-      zip.setCustomValidity(good ? "" : zip.dataset.bad!);
-      if (!good) zip.reportValidity();
-    });
+    // Says so when what was picked can't be read, before it's sent
+    const checked = (
+      input: HTMLInputElement | null,
+      read: (files: FileList) => Promise<unknown>,
+    ) => {
+      input?.addEventListener("change", async () => {
+        const good =
+          !input.files?.length ||
+          (await read(input.files).then(
+            () => true,
+            () => false,
+          ));
+        input.setCustomValidity(good ? "" : input.dataset.bad!);
+        if (!good) input.reportValidity();
+      });
+      return input;
+    };
+    const zip = checked(form.querySelector('[accept=".zip"]'), ([file]) =>
+      readLogs(file),
+    );
+    const media = checked(form.querySelector("[multiple]"), readMedia);
 
     form.addEventListener("focusin", () => void start().catch(() => {}), {
       once: true,
@@ -686,26 +766,36 @@ const FORMS = [
       busy(true);
       let code = "failed";
       try {
-        const checked = await token().catch(() => {
+        const passed = await token().catch(() => {
           code = "check_failed";
           throw new Error();
         });
-        const res = await fetch(api, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({
-            kind: form.dataset.kind,
-            ...Object.fromEntries(
-              fields.map((field) => [field.dataset.field, field.value]),
-            ),
-            ...(zip?.files?.[0] && { logs: await readLogs(zip.files[0]) }),
-            token: checked,
-          }),
-          signal: AbortSignal.timeout(30_000),
-        });
-        const answer = await res.json();
-        if (!res.ok) {
-          code = answer.error;
+        const files = await readMedia(media!.files);
+        const report = {
+          kind: form.dataset.kind,
+          ...Object.fromEntries(
+            fields.map((field) => [field.dataset.field, field.value]),
+          ),
+          ...(zip?.files?.[0] && { logs: await readLogs(zip.files[0]) }),
+          files: files.map(({ kind, blob }) => ({ kind, size: blob.size })),
+          token: passed,
+        };
+        const { ok, answer } = await post(
+          api,
+          // The report on one line, then the files' bytes
+          new Blob([
+            JSON.stringify(report),
+            "\n",
+            ...files.map(({ blob }) => blob),
+          ]),
+          (share) => {
+            if (files.length > 0) {
+              send.textContent = `${send.dataset.sending} ${Math.round(share * 100)}%`;
+            }
+          },
+        );
+        if (!ok) {
+          code = answer?.error;
           throw new Error();
         }
         const link = sent.querySelector<HTMLAnchorElement>(".issue")!;

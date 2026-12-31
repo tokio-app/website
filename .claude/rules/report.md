@@ -12,7 +12,7 @@ paths:
 - Cloudflare's Turnstile script loads on the form's first focus, never on arrival, as the About page's privacy text says. Its site key is public and only works on the site's own hostname; `yarn dev` uses Cloudflare's test key, which always passes.
 - `yarn dev` sends to `http://localhost:8787`, tokio-api's `yarn dev`.
 - The logs go in the public issue, as text (the user's call: no storage of our own). The page reads only `report.txt` from the .zip of Tokio's **Export logs**, which has no names. Older versions' exports have names and no such file, so it refuses them: never fall back to their other files.
-- Pictures can't go through: GitHub's API takes no attachments. **Continue on GitHub** is the way.
+- Images and a video go to a private repository, never to the issue (the user's call): nobody can clean a name out of a screenshot, and a stranger's picture would show under Tokio's name. The page draws each one again as a JPEG, which drops a photo's hidden data. The API's limits are repeated in `readMedia`.
 - The versions listed are the 10 newest releases, read at build time: each release builds the site again. "Older" and "I don't know" go to the issue in English.
 - The dropdowns are plain `<select>`s styled with `appearance: base-select`, so they need no script. Firefox opens its own list.
 - A token works once, so every try resets the widget.
