@@ -1,0 +1,544 @@
+---
+import { langOf, textOf } from "../i18n";
+import Base from "../layouts/Base.astro";
+import { REPO_URL } from "../lib/release";
+import { REPORT_API, TURNSTILE_KEY } from "../lib/report";
+
+// Also /es/report/ and the other languages' (src/pages/<code>/report.astro).
+// The API's limits are in tokio-api's API.md. A field with a `github` name is
+// that field's id in the repository's issue form, so "Continue on GitHub", a
+// plain form submit, opens the form with what was typed.
+const lang = langOf(Astro.currentLocale);
+const t = textOf(lang).report;
+const NEW_ISSUE = `${REPO_URL}/issues/new`;
+const SYSTEMS = ["Windows", "macOS", "Linux"];
+
+const FORMS = [
+  { kind: "bug", template: "bug_report.yml", text: "what-happened", t: t.bug },
+  {
+    kind: "feature",
+    template: "feature_request.yml",
+    text: "question-2",
+    t: t.feature,
+  },
+] as const;
+---
+
+<Base title={t.title} description={t.description}>
+  <section class="section">
+    <div class="container layout">
+      <div class="section-head">
+        <h1>{t.heading}</h1>
+        <p>{t.intro}</p>
+      </div>
+
+      <div
+        class="report"
+        id="report"
+        data-api={REPORT_API}
+        data-key={TURNSTILE_KEY}
+        data-lang={lang}
+      >
+        <fieldset class="kinds">
+          <legend class="sr-only">{t.kind}</legend>
+          {FORMS.map(({ kind, t: words }) => (
+            <label>
+              <input
+                type="radio"
+                name="kind"
+                value={kind}
+                checked={kind === "bug"}
+              />
+              <span>{words.kind}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        {FORMS.map(({ kind, template, text, t: words }) => (
+          <form action={NEW_ISSUE} target="_blank" data-kind={kind}>
+            <input type="hidden" name="template" value={template} />
+
+            <label class="field">
+              <span>{t.summary}</span>
+              <input
+                name="title"
+                data-field="title"
+                required
+                maxlength="100"
+                autocomplete="off"
+                placeholder={words.summaryExample}
+              />
+            </label>
+
+            <label class="field">
+              <span>{words.text}</span>
+              <textarea
+                name={text}
+                data-field="text"
+                required
+                maxlength="5000"
+                rows="7"
+                aria-describedby={"hint" in words ? `${kind}-hint` : undefined}
+              />
+              {"hint" in words && (
+                <small id={`${kind}-hint`}>{words.hint}</small>
+              )}
+            </label>
+
+            {kind === "bug" ? (
+              <div class="pair">
+                <label class="field">
+                  <span>{t.bug.system}</span>
+                  <select name="os" data-field="system" required>
+                    <option value="">{t.bug.pick}</option>
+                    {SYSTEMS.map((system) => (
+                      <option>{system}</option>
+                    ))}
+                  </select>
+                </label>
+                <label class="field">
+                  <span>{t.bug.version}</span>
+                  <input
+                    name="version"
+                    data-field="version"
+                    maxlength="40"
+                    autocomplete="off"
+                    aria-describedby="version-hint"
+                  />
+                  <small id="version-hint">{t.bug.versionHint}</small>
+                </label>
+              </div>
+            ) : (
+              <label class="field">
+                <span>{t.feature.why}</span>
+                <textarea
+                  name="question-1"
+                  data-field="why"
+                  maxlength="2000"
+                  rows="3"
+                />
+              </label>
+            )}
+
+            <div>
+              <div class="check" />
+              <p class="public">{t.public}</p>
+            </div>
+            <div class="actions">
+              <button
+                class="btn btn-primary btn-lg send"
+                data-sending={t.sending}
+              >
+                {t.send}
+              </button>
+              <button class="btn btn-lg github" formnovalidate>
+                {t.github}
+              </button>
+            </div>
+            <noscript>
+              <p class="public">{t.noScript}</p>
+            </noscript>
+            <div class="failure" role="alert">
+              <p data-error="rate_limited" hidden>
+                {t.errors.limited}
+              </p>
+              <p data-error="check_failed" hidden>
+                {t.errors.check}
+              </p>
+              <p data-error="failed" hidden>
+                {t.errors.failed}
+              </p>
+            </div>
+          </form>
+        ))}
+
+        <div class="sent" hidden>
+          <h2 tabindex="-1">{t.sent.title}</h2>
+          <p>
+            {t.sent.text} <a class="issue" href={`${REPO_URL}/issues`} />
+          </p>
+          <button class="btn again" type="button">
+            {t.sent.again}
+          </button>
+        </div>
+      </div>
+
+      <aside class="aside">
+        <h2>{t.next.title}</h2>
+        <p>{t.next.text}</p>
+        <h2>{t.files.title}</h2>
+        <p>{t.files.text}</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: var(--font-display);
+  }
+
+  .layout {
+    display: grid;
+    gap: 0 var(--space-16);
+  }
+
+  .aside {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    margin-top: var(--space-12);
+    color: var(--font-secondary);
+    font-size: var(--font-md);
+  }
+
+  .aside h2 {
+    color: var(--font-primary);
+    font-size: var(--font-lg);
+    letter-spacing: 0;
+  }
+
+  .aside p + h2 {
+    margin-top: var(--space-6);
+  }
+
+  /* The form's text width, and what happens with it beside it */
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+
+    .layout .section-head {
+      grid-column: 1 / -1;
+    }
+
+    .aside {
+      margin-top: 0;
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .kinds {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    border: 0;
+  }
+
+  @media (min-width: 560px) {
+    .kinds,
+    .pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .kinds label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background-tertiary);
+    color: var(--font-secondary);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .kinds label:hover,
+  .kinds label:has(:checked) {
+    color: var(--font-primary);
+  }
+
+  .kinds label:has(:checked) {
+    background: var(--accent-soft);
+  }
+
+  .kinds label:has(:focus-visible) {
+    outline: 2px solid var(--accent-primary-hover);
+    outline-offset: 2px;
+  }
+
+  .kinds input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    outline: none;
+    accent-color: var(--accent-primary);
+  }
+
+  /* One form at a time, with or without JavaScript */
+  .report:has([value="bug"]:checked) [data-kind="feature"],
+  .report:has([value="feature"]:checked) [data-kind="bug"] {
+    display: none;
+  }
+
+  form,
+  .field {
+    display: grid;
+  }
+
+  form {
+    gap: var(--space-6);
+  }
+
+  .field {
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .field span {
+    font-weight: 500;
+  }
+
+  .field small {
+    color: var(--font-secondary);
+    font-size: var(--font-md);
+  }
+
+  .pair {
+    display: grid;
+    gap: var(--space-6) var(--space-4);
+  }
+
+  /* 16 px: a smaller field makes iOS zoom in */
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    min-height: var(--control-height-lg);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background-secondary);
+    color: var(--font-primary);
+    font: inherit;
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field ::placeholder {
+    color: var(--font-secondary);
+    opacity: 0.8;
+  }
+
+  .field :is(input, textarea, select):focus-visible {
+    outline-offset: -1px;
+  }
+
+  /* The rules above would show what's hidden */
+  .report [hidden] {
+    display: none;
+  }
+
+  .failure:not(:has(p:not([hidden]))) {
+    display: none;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .btn[aria-disabled="true"] {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  /* Without JavaScript only GitHub's button works */
+  @media (scripting: none) {
+    .send {
+      display: none;
+    }
+  }
+
+  .failure p::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--danger);
+  }
+
+  .sent {
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .sent:not([hidden]) {
+    display: grid;
+  }
+
+  .sent h2 {
+    font-size: var(--font-title);
+    outline: none;
+  }
+
+  .sent p {
+    color: var(--font-secondary);
+  }
+</style>
+
+<script>
+  interface Turnstile {
+    render(
+      at: Element,
+      options: Record<string, string | ((token: string) => void)>,
+    ): string;
+    getResponse(id: string): string | undefined;
+    reset(id: string): void;
+  }
+  declare global {
+    interface Window {
+      turnstile?: Turnstile;
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>("#report")!;
+  const kinds = root.querySelector<HTMLElement>(".kinds")!;
+  const sent = root.querySelector<HTMLElement>(".sent")!;
+  const forms = [...root.querySelectorAll("form")];
+  const { api = "", key = "", lang = "en" } = root.dataset;
+
+  let script: Promise<Turnstile> | undefined;
+  // Cloudflare's script, only once someone uses the form
+  const turnstile = () =>
+    (script ??= new Promise<Turnstile>((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src =
+        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      tag.onload = () =>
+        window.turnstile ? resolve(window.turnstile) : reject(new Error());
+      tag.onerror = () => {
+        // The next try asks for it again
+        script = undefined;
+        reject(new Error());
+      };
+      document.head.append(tag);
+    }));
+
+  for (const form of forms) {
+    const send = form.querySelector<HTMLButtonElement>(".send")!;
+    const label = send.textContent!;
+    let widget: string | undefined;
+    // What waits for the check's next answer
+    let settle:
+      { resolve: (t: string) => void; reject: () => void } | undefined;
+
+    const start = async () => {
+      const checks = await turnstile();
+      widget ??= checks.render(form.querySelector(".check")!, {
+        sitekey: key,
+        theme: "dark",
+        language: lang,
+        // Seen only when Cloudflare needs a click
+        appearance: "interaction-only",
+        callback: (token) => settle?.resolve(token),
+        "error-callback": () => settle?.reject(),
+      });
+      return { checks, id: widget };
+    };
+    const token = async () => {
+      const { checks, id } = await start();
+      return (
+        checks.getResponse(id) ||
+        (await new Promise<string>((resolve, reject) => {
+          settle = { resolve, reject: () => reject(new Error()) };
+        }))
+      );
+    };
+    form.addEventListener("focusin", () => void start().catch(() => {}), {
+      once: true,
+    });
+
+    const fail = (code?: string) => {
+      for (const line of form.querySelectorAll<HTMLElement>("[data-error]")) {
+        line.hidden = line.dataset.error !== code;
+      }
+    };
+
+    const busy = (on: boolean) => {
+      send.setAttribute("aria-disabled", String(on));
+      send.textContent = on ? send.dataset.sending! : label;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      if (event.submitter?.classList.contains("github")) return;
+      event.preventDefault();
+      if (send.getAttribute("aria-disabled") === "true") return;
+      const fields = [
+        ...form.querySelectorAll<HTMLInputElement>("[data-field]"),
+      ];
+      // Spaces alone pass the browser's check, not the API's
+      for (const field of fields) {
+        if (!field.value.trim()) field.value = "";
+      }
+      if (!form.reportValidity()) return;
+      fail();
+      busy(true);
+      let code = "failed";
+      try {
+        const checked = await token().catch(() => {
+          code = "check_failed";
+          throw new Error();
+        });
+        const res = await fetch(api, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            kind: form.dataset.kind,
+            ...Object.fromEntries(
+              fields.map((field) => [field.dataset.field, field.value]),
+            ),
+            token: checked,
+          }),
+          signal: AbortSignal.timeout(30_000),
+        });
+        const answer = await res.json();
+        if (!res.ok) {
+          code = answer.error;
+          throw new Error();
+        }
+        const link = sent.querySelector<HTMLAnchorElement>(".issue")!;
+        link.href = answer.url;
+        link.textContent = `#${answer.number}`;
+        form.reset();
+        kinds.hidden = true;
+        for (const other of forms) other.hidden = true;
+        sent.hidden = false;
+        sent.querySelector("h2")!.focus();
+      } catch {
+        fail(["rate_limited", "check_failed"].includes(code) ? code : "failed");
+      } finally {
+        busy(false);
+        // A token works once
+        if (widget) window.turnstile?.reset(widget);
+      }
+    });
+  }
+
+  sent.querySelector(".again")!.addEventListener("click", () => {
+    sent.hidden = true;
+    kinds.hidden = false;
+    for (const form of forms) form.hidden = false;
+    kinds.querySelector<HTMLInputElement>(":checked")!.focus();
+  });
+</script>

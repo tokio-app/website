@@ -27,7 +27,7 @@
     "buildingAnOverlay": "Building an overlay",
     "project": "Project",
     "github": "GitHub",
-    "reportBug": "Report a bug",
+    "reportBug": "Problems and requests",
     "about": "About and license",
     "copyright": "© 2026 Italo Alfaro and contributors"
   },
@@ -289,6 +289,53 @@
     "seeOnGitHub": "See them on GitHub",
     "byHand": "Prefer to do it by hand? Extract a zip and import the folder with <strong>Overlays → Import overlay</strong> in Tokio. Imported overlays don't get updates. The overlays are open source, in <a href=\"{repo}\">tokio-app/overlays</a>."
   },
+  "report": {
+    "title": "Report a problem or request a feature",
+    "description": "Tell us what isn't working in Tokio or what you'd like it to do. You don't need an account.",
+    "heading": "What should we fix or add?",
+    "intro": "Tell us what isn't working in Tokio or what you'd like it to do. You don't need an account.",
+    "kind": "What it's about",
+    "summary": "Sum it up in a few words",
+    "bug": {
+      "kind": "Something isn't working",
+      "summaryExample": "Alerts have no sound in OBS",
+      "text": "What happened?",
+      "hint": "Add what you expected, and the steps to see it again if you know them.",
+      "system": "Your system",
+      "pick": "Pick one",
+      "version": "Tokio version (optional)",
+      "versionHint": "It's on Tokio's About page."
+    },
+    "feature": {
+      "kind": "I'd like a new feature",
+      "summaryExample": "Pause the timer with a gift",
+      "text": "What would you like Tokio to do?",
+      "why": "What would you use it for? (optional)"
+    },
+    "public": "This will be public on GitHub. Leave out passwords, keys and personal details.",
+    "send": "Send",
+    "sending": "Sending…",
+    "github": "Continue on GitHub",
+    "noScript": "Sending from this page needs JavaScript. You can still continue on GitHub.",
+    "errors": {
+      "limited": "Too many reports came in. Try again in an hour, or continue on GitHub.",
+      "check": "The check that you're not a bot didn't work. Try again, or continue on GitHub.",
+      "failed": "It wasn't sent. What you wrote is still here: try again, or continue on GitHub."
+    },
+    "sent": {
+      "title": "Thank you, we got it",
+      "text": "Answers will show up on its page, so keep the link:",
+      "again": "Send another"
+    },
+    "next": {
+      "title": "What happens next",
+      "text": "Your message is posted on Tokio's GitHub page, where the app is made. You get its link, to follow it and read the answers."
+    },
+    "files": {
+      "title": "Screenshots and logs",
+      "text": "To attach them, continue on GitHub. You need an account there, and it tells you when someone answers."
+    }
+  },
   "about": {
     "title": "About and license",
     "description": "Who makes Tokio, how it's licensed, the online services it uses and how your data is handled.",
@@ -393,7 +440,8 @@
       "A camera you add in Overlay Studio goes only to the overlays Tokio serves, at an address that changes each time the overlay server starts. Tokio doesn't save its video.",
       "Tokio keeps logs on your computer to help find problems. With Detailed logs on, they also note who sent each LIVE event and which gifts, but never what anyone writes in chat. They leave your computer only when you export them.",
       "Tokio sends requests only to the services listed above, when you use the features that need them, and checks GitHub for new versions of itself, of the official overlays and of the game mods.",
-      "This website is static and hosted on GitHub Pages. It sets no cookies and uses no analytics; it only remembers the language you pick, in your browser. GitHub may log technical data such as your IP address when you visit or download a file; see GitHub's privacy statement."
+      "This website is static and hosted on GitHub Pages. It sets no cookies and uses no analytics; it only remembers the language you pick, in your browser. GitHub may log technical data such as your IP address when you visit or download a file; see GitHub's privacy statement.",
+      "What you send from the report page is posted on GitHub, where anyone can read it. It goes through Tokio's own server, which doesn't keep it. To limit how many one person can send, that server keeps a scrambled form of your IP address for a while. The page uses Cloudflare Turnstile to check that you're not a bot, which loads when you start writing."
     ],
     "trademarksTitle": "Trademarks",
     "trademarks": "Tokio is not affiliated with or endorsed by TikTok, ByteDance, Twitch, YouTube, Google, Kick or the makers of the games it connects to. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean and How to Fish are trademarks of their respective owners.",
