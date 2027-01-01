@@ -1,0 +1,92 @@
+---
+title: Contagem regressiva
+description: Uma contagem regressiva na sua transmissão em que os espectadores colocam mais tempo com presentes, curtidas, novos seguidores, inscrições, Bits, Kicks, Super Chats e mensagens no chat.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Uma contagem regressiva no estilo subathon na sua transmissão, em que os espectadores colocam mais tempo.
+
+<Screenshot
+  name="timer-preview"
+  alt="A prévia da contagem regressiva: o título Subathon acima de um relógio"
+/>
+
+<Steps>
+
+1. Em **Ferramentas**, abra **Contagem regressiva** e defina o **Tempo inicial**.
+2. Em **Tempo somado**, defina quanto cada evento soma.
+3. Adicione o overlay da contagem regressiva ao seu app de transmissão (veja [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/timer/
+   ```
+
+4. Clique em **Iniciar**.
+
+</Steps>
+
+## Controles
+
+<Screenshot
+  name="timer-controls"
+  alt="Os controles da contagem regressiva, o tempo inicial e a URL do overlay"
+/>
+
+| Botão                      | O que faz                                                                                                                                                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Iniciar**                | Roda o relógio a partir do **Tempo inicial**, ou continua de onde parou.                                                                                                                                                   |
+| **Pausar**                 | Segura o relógio, mas os eventos continuam somando tempo.                                                                                                                                                                  |
+| **Parar**                  | Segura o relógio, e os eventos não somam nada até você clicar em **Iniciar** de novo.                                                                                                                                      |
+| **Redefinir**              | Volta ao tempo inicial. O tempo somado até ali se perde.                                                                                                                                                                   |
+| **Adicionar**, **Remover** | Mudam o relógio na quantidade de minutos que você digitar, por exemplo por uma doação feita em outro lugar. A mudança aparece depois que você clica em **Iniciar**, ignora o **Multiplicador** e para no **Tempo máximo**. |
+
+Em 0, **Iniciar** só funciona depois que você usar **Adicionar** ou **Redefinir**. O relógio continua rodando quando você sai da página dele e pausa quando a LIVE termina ou o Tokio se desconecta, a não ser que você desmarque **Pausar quando a LIVE terminar ou desconectar**.
+
+## Tempo somado
+
+<Screenshot
+  name="timer-time-added"
+  alt="Tempo somado: o multiplicador, o tempo máximo e os segundos que cada evento soma"
+/>
+
+Os eventos só somam tempo depois que você clica em **Iniciar**. Por padrão:
+
+| Evento                     | Soma                                         | De                               |
+| -------------------------- | -------------------------------------------- | -------------------------------- |
+| **Moedas**                 | 1 segundo por moeda                          | TikTok                           |
+| **Curtidas**               | 10 segundos a cada 100 curtidas              | TikTok                           |
+| **Novos seguidores**       | 30 segundos cada                             | TikTok, Twitch                   |
+| **Compartilhamentos**      | 10 segundos cada                             | TikTok                           |
+| **Novos Superfãs**         | 300 segundos cada                            | TikTok                           |
+| **Mensagens do chat**      | 0, uma vez por espectador a cada 30 segundos | Todas                            |
+| **Novas inscrições**       | 300 segundos cada, renovações também         | Twitch, Kick, membros do YouTube |
+| **Inscrições de presente** | 300 segundos por inscrição de presente       | Twitch, Kick, membros do YouTube |
+| **Bits**                   | 1 segundo por Bit                            | Twitch                           |
+| **Kicks**                  | 1 segundo por Kick                           | Kick                             |
+| **Super Chats**            | 300 segundos cada, não importa o valor       | YouTube                          |
+
+Você só vê as linhas das [plataformas](/pt/docs/connect/#várias-plataformas-juntas) do seu perfil.
+
+- Com 0 segundos, o evento fica de fora. O **Multiplicador** multiplica todos os eventos: 2 é tempo em dobro.
+- Com um **Tempo máximo**, o relógio para de ganhar tempo quando chega a ele. 0 é sem limite.
+- As mensagens do chat só contam com a palavra-chave que você digitar depois de **só mensagens com**, comparada como a de um [alerta de chat](/pt/docs/features/alerts/#alertas-de-chat-emotes-e-entradas). Deixe vazio para contar qualquer mensagem.
+
+## Na transmissão
+
+O overlay mostra o relógio, um **Título** opcional e quanto cada leva de eventos soma, como **+1:30**. O resto se ajusta em **Aparência**.
+
+<Screenshot
+  name="timer-look"
+  alt="Aparência: as cores, o título, o aviso, as fontes e os nomes dos gatilhos da contagem regressiva"
+/>
+
+- **Aviso** deixa o relógio na cor de aviso quando falta essa quantidade de minutos para o fim. 0 desativa.
+- **Fonte do relógio** e **Fonte do título** listam as fontes do seu computador. Se o app de transmissão fica em outro computador, veja [Fontes e som](/pt/docs/guides/adding-an-overlay/#fontes-e-som).
+- **Mostrar o multiplicador** mostra o multiplicador, como **×2**, quando ele não é 1.
+- **Mostrar os gatilhos, um por vez** mostra o que cada evento soma, como **Seguir +30s**, com os nomes que você digitar.
+
+## Perfis e reinícios
+
+Cada perfil tem a própria contagem regressiva, e trocar de perfil pausa a contagem. Se o Tokio fechar com ela rodando, ela volta pausada, com mais ou menos o tempo que tinha.

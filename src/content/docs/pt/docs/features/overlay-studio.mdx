@@ -1,0 +1,310 @@
+---
+title: Overlay Studio
+description: Crie seus próprios overlays com texto, imagens, suas câmeras e os overlays que você já tem, com elementos que reagem à sua LIVE.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Crie seus próprios overlays com texto, imagens, câmeras, presentes e os overlays que você já tem. Cada um é uma única fonte de navegador.
+
+<Steps>
+
+1. Abra o **Overlay Studio** na barra lateral e clique em **Novo overlay**. Ele abre no editor.
+2. Clique em **+** em **Elementos** e escolha o que mostrar. Arraste o elemento até o lugar dele na tela do editor.
+3. Clique em **Copiar URL do overlay** e adicione a URL ao seu app de transmissão (veja [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/studio/<overlay-id>/
+   ```
+
+</Steps>
+
+Cada mudança é salva e chega à transmissão na hora. Todos os perfis compartilham os mesmos overlays, mas os alertas, a contagem regressiva, as enquetes e os jogos que você [coloca dentro deles](#overlays-dentro-de-outro) seguem o perfil ativo.
+
+Os overlays novos começam na **Vertical**, com 1080 × 1920. Para usar **Horizontal** ou [**Ambas**](#vertical-e-horizontal), clique em um espaço vazio e mude a **Tela** em **Configurações do overlay**. A tela se ajusta ao tamanho da sua fonte de navegador.
+
+<Screenshot
+  name="studio-editor"
+  alt="O editor do Overlay Studio: a lista Elementos, a tela com uma faixa de curtidas e uma mensagem de novo seguidor, e as configurações da estrela selecionada"
+/>
+
+**Duplicar overlay**, na linha de um overlay, faz uma cópia com URL própria.
+
+## Elementos
+
+Um overlay é feito de elementos:
+
+| Elemento                                 | O que mostra                                                                                                                     |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [**Texto**](#texto)                      | Seu texto, com números ao vivo e os valores do evento.                                                                           |
+| **Imagem ou vídeo**                      | Um arquivo da [Biblioteca](/pt/docs/features/alerts/#biblioteca) que os alertas usam. Um vídeo toca com o som dele.              |
+| [**Câmera**](#câmeras)                   | Uma câmera deste computador, ao vivo.                                                                                            |
+| [**Som**](#sons)                         | Nada: ele toca um som ou uma mensagem falada.                                                                                    |
+| **Presente**                             | A imagem do presente que o espectador envia, ou um presente do TikTok à sua escolha. Só TikTok e YouTube.                        |
+| **Emote**                                | O emote que o espectador envia no chat, ou um que você escolhe entre os que seus espectadores já usaram.                         |
+| **Forma**                                | Retângulo, elipse, polígono, estrela, seta, coração ou balão de fala.                                                            |
+| **Foto do espectador**                   | A foto de perfil do espectador que disparou o elemento, ou a inicial dele.                                                       |
+| [**Barra de meta**](#barras-de-meta)     | Uma barra que enche conforme um número da LIVE ou um [contador](#contadores) chega à meta.                                       |
+| [**Lista**](#listas)                     | O top de presenteadores ou de inscrições de presente desta LIVE, ou os seguidores, presentes ou mensagens do chat mais recentes. |
+| [**Overlay**](#overlays-dentro-de-outro) | Outro overlay: um instalado, o de um jogo, a contagem regressiva, as enquetes ou o de um alerta.                                 |
+| [**Página da web**](#páginas-da-web)     | Uma página da internet, ao vivo.                                                                                                 |
+
+Os elementos podem ficar em grupos, que se movem e reagem como um só. A página [Editor do Overlay Studio](/pt/docs/features/overlay-studio-editor/) explica os grupos, o posicionamento, o recorte, os atalhos de teclado e os [limites](/pt/docs/features/overlay-studio-editor/#limites).
+
+Todo elemento, menos o **Som**, também tem **Sombra** e **Desfoque**. Com **X** e **Y** em 0, a sombra vira um brilho. Se uma fonte não aparecer na transmissão, veja [Fontes e som](/pt/docs/guides/adding-an-overlay/#fontes-e-som).
+
+## Quando
+
+O campo **Quando** de cada elemento e grupo define como ele reage:
+
+| Quando                    | O que faz                                                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Sempre na tela**        | Fica na tela.                                                                                                              |
+| **Aparece com um evento** | Fica oculto até o **Gatilho**, entra com a **Entrada**, fica pelos **Segundos na tela**, de 1 a 60, e sai com a **Saída**. |
+| **Move-se com um evento** | Fica na tela e faz a **Animação** cada vez que o **Gatilho** dispara.                                                      |
+| **Move-se o tempo todo**  | Fica na tela e repete a **Animação** sem parar.                                                                            |
+
+<Screenshot
+  name="studio-when"
+  alt="O campo Quando da mensagem de novo seguidor: Aparece com um evento, em Seguir, com a entrada, a saída e 5 segundos na tela"
+/>
+
+Os elementos de um grupo mantêm o próprio **Quando**: um pode quicar a cada presente enquanto o grupo flutua. Em um grupo que aparece com um evento, um elemento que espera outro evento nunca aparece na transmissão.
+
+Os gatilhos funcionam como os dos [alertas](/pt/docs/features/alerts/#gatilhos), com os mesmos eventos, filtros e [mínimos](/pt/docs/features/alerts/#mínimos), e até cinco com **Adicionar gatilho**, mas sem **De quem**. Em **Curtida**, o elemento reage cada vez que os espectadores enviam mais 100 curtidas no total, um número que você pode mudar.
+
+**Meta atingida** reage uma vez por LIVE, na primeira vez que um [número da LIVE](#texto), como `{likes}`, ou um dos [contadores](#contadores) do overlay chega à meta.
+
+**Atraso (s)** faz um elemento ou grupo que aparece ou se move com um evento esperar até 10 segundos depois do gatilho, por exemplo até um alerta terminar.
+
+O que um evento mostra entra junto, com os sons, e o próximo evento espera a vez até tudo sair.
+
+O **Tamanho máximo da fila** descarta o que passar dele. Em 0, o padrão, só são descartadas as curtidas que passarem de 10 na fila.
+
+## Texto
+
+Um elemento de texto pode mostrar números ao vivo da sua LIVE, escritos entre chaves:
+
+| Variável       | Nesta LIVE                                  |
+| -------------- | ------------------------------------------- |
+| `{likes}`      | Curtidas                                    |
+| `{viewers}`    | Espectadores assistindo agora               |
+| `{followers}`  | Novos seguidores                            |
+| `{shares}`     | Compartilhamentos                           |
+| `{coins}`      | Moedas do TikTok recebidas                  |
+| `{kicks}`      | Kicks recebidos                             |
+| `{bits}`       | Bits recebidos                              |
+| `{superchats}` | Super Chats recebidos, em dólares           |
+| `{gifts}`      | Presentes recebidos                         |
+| `{giftsubs}`   | Inscrições de presente                      |
+| `{uptime}`     | Tempo desde a conexão, por exemplo 01:02:03 |
+
+Eles aparecem abreviados, como 12,8K, e ficam em 0 enquanto você não está em LIVE. Um texto também mostra os [contadores](#contadores) do overlay, como `{rosas}`.
+
+Um texto que reage a um evento também pode usar os valores dele, como `Valeu, {username}!`: os mesmos da [mensagem de um alerta](/pt/docs/features/alerts/#mensagens-faladas), mas nenhum em **Curtida**. Clique em uma variável abaixo de **Texto** para adicioná-la.
+
+<Screenshot
+  name="studio-text"
+  alt="As configurações de um texto, com os números da LIVE e os valores do evento listados abaixo dele"
+/>
+
+Um elemento mantém os valores do último evento até o Tokio fechar ou você trocar de perfil. Assim, `Último seguidor: {username}` continua aparecendo depois que você recarrega a fonte de navegador. Os elementos ocultos também continuam reagindo.
+
+<details>
+<summary>Estilos de texto</summary>
+
+Um **Degradê** em 90 vai da esquerda para a direita, e em 180, de cima para baixo. **Espaço entre letras** e **Entrelinha** são porcentagens do tamanho do texto. Um **Contorno** grosso pode passar da caixa do texto.
+
+</details>
+
+## Contadores
+
+Um contador conta um evento em cada LIVE, como rosas ou novos seguidores. Sem nada selecionado, clique em **Adicionar contador**, em **Configurações do overlay**. Dê um nome, como `rosas`, e escolha o que ele conta, com os mesmos filtros de um gatilho.
+
+Um texto o mostra como `{rosas}`, e **Meta atingida** pode esperar por ele. Quanto cada evento soma:
+
+- Um **Presente** soma os presentes enviados: com **No fim do combo**, o combo inteiro quando ele termina; com **A cada presente**, cada um conforme chega.
+- Uma **Curtida** soma as curtidas que traz.
+- Qualquer outro evento soma 1.
+
+Os contadores começam em 0 quando você se conecta, continuam contando quando o Tokio recupera uma conexão que caiu e ficam em 0 enquanto você não está em LIVE.
+
+O nome aceita letras sem acento, números e `_`. Se você renomear um, os textos e as metas que o usam acompanham.
+
+## Barras de meta
+
+O **Número** de uma **Barra de meta** é um [número da LIVE](#texto) ou um dos [contadores](#contadores) do overlay. A barra continua cheia depois de passar da **Meta** e fica vazia enquanto você não está em LIVE.
+
+Ela não mostra palavras: coloque um texto em cima ou ao lado, como `{rosas} / 10 rosas`.
+
+## Listas
+
+Uma **Lista** tem uma linha por espectador ou evento, com o maior ou o mais novo no topo. No **Chat**, o mais novo fica embaixo.
+
+| Mostrar                                | As linhas                                                                                                              |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Top presenteadores da LIVE**         | Quem mais enviou na **Plataforma** dela, no dinheiro dessa plataforma: moedas, Bits, Kicks ou Super Chats (em dólares) |
+| **Top inscrições de presente da LIVE** | Quem mais deu inscrições de presente, na Twitch, no YouTube ou na Kick                                                 |
+| **Novos seguidores**                   | Os seguidores mais recentes. Quem segue de novo sobe                                                                   |
+| **Últimos presentes**                  | Os presentes mais recentes, com a quantidade. Um combo aparece quando termina                                          |
+| **Chat**                               | As mensagens mais recentes, menos as que são só de emotes                                                              |
+
+As listas ficam vazias enquanto você não está em LIVE e recomeçam quando você se conecta.
+
+<details>
+<summary>O que uma lista deixa de fora</summary>
+
+- Os presentes do YouTube não têm preço, então nunca colocam quem os envia em um top.
+- O que não cabe na caixa é cortado na borda; no chat, as mensagens mais antigas, no topo.
+
+</details>
+
+## Sons
+
+Um elemento **Som** toca no overlay e não mostra nada na transmissão. Na tela do editor, ele aparece como um alto-falante tracejado.
+
+Escolha **Som ou mensagem**. O som vem dos mesmos lugares que o [de um alerta](/pt/docs/features/alerts/#sons) e tem o **Trecho**, o **Repetir** e o **Volume** de [um vídeo](/pt/docs/features/overlay-studio-editor/#vídeos). A mensagem é configurada como a [de um alerta](/pt/docs/features/alerts/#mensagens-faladas) e só toca com o próprio evento.
+
+| Quando                 | O que faz                                                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sempre toca**        | Toca enquanto o overlay está aberto. Com **Repetir**, vira música de fundo. Em um grupo que aparece com um evento, toca cada vez que o grupo entra. |
+| **Toca com um evento** | Toca quando o **Gatilho** dispara, depois do **Atraso (s)**.                                                                                        |
+
+Se duas fontes de navegador mostram o mesmo overlay, as duas tocam os sons dele. Se uma mostra a versão vertical e a outra, a horizontal, [escolha qual delas toca](#vertical-e-horizontal). Senão, silencie uma no seu app de transmissão. Para ter um controle de volume no OBS, ou se não sair som em uma aba do navegador, veja [Fontes e som](/pt/docs/guides/adding-an-overlay/#fontes-e-som).
+
+## Câmeras
+
+Escolha a câmera em **Câmera**. A **Qualidade** pode ser **720p**, de sobra para um cantinho da transmissão, ou **1080p**, mais nítida, porém mais pesada para o computador.
+
+[Recorte a imagem](/pt/docs/features/overlay-studio-editor/#recorte) e arredonde os cantos, até formar um círculo para uma câmera redonda, e use **Espelhar** para invertê-la. Para mostrar uma câmera sozinha, faça um overlay com um único elemento **Câmera** que ocupe o overlay inteiro.
+
+<Screenshot
+  name="studio-camera"
+  alt="Uma câmera recortada em círculo na tela do editor, com as configurações dela"
+/>
+
+O Tokio só liga uma câmera enquanto o editor ou um overlay que a mostra está aberto, e a desliga alguns segundos depois que o último fecha. Ocultar o elemento também desliga a câmera dele.
+
+:::note
+Depois que uma câmera é ligada, o Tokio usa cerca de 100 MB a mais de memória até você sair dele.
+:::
+
+:::tip
+Se os lábios parecerem fora de sincronia, atrase um pouco o microfone no seu app de transmissão (no OBS, **Atraso na sincronização** em **Propriedades de áudio avançadas**).
+:::
+
+<details>
+<summary>Se a câmera não aparecer</summary>
+
+Se uma câmera não ligar, o Tokio tenta de novo a cada 5 segundos e avisa o motivo quando a transmissão usa a câmera:
+
+- Outro app pode estar usando a câmera, como o **Dispositivo de captura de vídeo** do próprio OBS. Use a câmera em um app de cada vez.
+- No Windows, ative **Permitir que aplicativos da área de trabalho acessem sua câmera** em **Configurações → Privacidade e segurança → Câmera**.
+- No macOS, permita o acesso quando o Tokio pedir, ou depois em **Ajustes do Sistema → Privacidade e Segurança → Câmera**.
+
+O editor mostra a câmera mesmo com o servidor de overlays desativado, mas a transmissão precisa dele ativado.
+
+Os outros computadores da sua rede não conseguem abrir sua câmera: só os overlays que o Tokio serve recebem o endereço dela, que muda cada vez que o servidor de overlays inicia.
+
+</details>
+
+## Overlays dentro de outro
+
+Um elemento **Overlay** mostra outro overlay dentro deste. Ao adicioná-lo, você escolhe qual: um overlay instalado, o [de um jogo](/pt/docs/features/games/#mostre-suas-ações-na-transmissão), a **Contagem regressiva**, **Enquetes e sorteios** ou um alerta do perfil ativo que mostre uma imagem ou um vídeo.
+
+Para trocá-lo por outro depois, clique no nome dele em **Overlay**.
+
+Recorte-o, arredonde os cantos e redimensione-o como uma imagem. Se uma parte ficar cortada, diminua o **Zoom (%)** nas configurações para caber mais na mesma caixa. Os overlays que se ajustam a qualquer caixa, como os potes, a contagem regressiva, as enquetes e os overlays de jogos, não têm zoom.
+
+Se o overlay de um jogo tem mais de uma coluna, escolha uma em **Coluna** (**Linha** quando é horizontal) para posicionar cada uma separadamente.
+
+Um alerta dentro de um overlay mostra a imagem ou o vídeo cada vez que toca, use você ou não o overlay do próprio alerta. O som ou a mensagem dele toca como sempre, não por este overlay; para tocar sons por ele, adicione um elemento [**Som**](#sons).
+
+É o alerta que decide quando aparece e por quanto tempo, então o elemento não tem gatilho nem atraso, e o **Quando** dele é um destes dois:
+
+- **Sempre na tela**: a imagem ou o vídeo aparece e some dentro de uma caixa que não sai do lugar.
+- **Aparece com o alerta**: a caixa entra com a **Entrada** quando a imagem ou o vídeo aparece e sai com a **Saída** quando termina.
+
+Os alertas são do perfil, então cada perfil escolhe o seu para a caixa. Em um perfil sem nenhum, a caixa não mostra nada na transmissão e o editor diz **Sem alerta neste perfil**: clique nisso em **Overlay** para escolher um. A posição, o tamanho e as animações da caixa são iguais em todos os perfis.
+
+## Páginas da web
+
+Um elemento **Página da web** mostra uma página da internet ao vivo no seu overlay, como um widget de outro serviço. Digite o endereço dela em **URL da página**.
+
+A página pode executar os próprios scripts e tocar som. Ela não pode abrir janelas, sair do seu overlay, enviar formulários, baixar arquivos, usar sua câmera ou microfone, nem acessar o Tokio.
+
+Redimensionar o elemento também muda o zoom da página. Se a página foi feita para um tamanho fixo, como 1920 × 1080, diminua o **Zoom (%)** até ela aparecer inteira.
+
+Ela carrega junto com o overlay, então o som toca mesmo com o elemento oculto.
+
+Muitos sites não deixam outras páginas mostrá-los. Nesse caso, aparece **Este site não deixa outras páginas mostrá-lo.** abaixo de **URL da página**, e a página fica em branco, na transmissão também: em vez disso, adicione o site ao seu app de transmissão como uma fonte de navegador própria.
+
+## Vertical e horizontal
+
+Com a **Tela** em **Ambas**, um overlay tem uma versão vertical (1080 × 1920) e uma horizontal (1920 × 1080). Em cada versão, um elemento ou grupo tem posição, tamanho, rotação e espelhamento próprios, e pode ficar oculto só nela. O resto é compartilhado: os elementos, os gatilhos, os contadores e os sons.
+
+A segunda versão começa organizada a partir da primeira: os elementos mantêm o tamanho, se couberem, e ficam perto da mesma borda ou do meio.
+
+Cada fonte de navegador escolhe a versão dela com `?view=portrait` ou `?view=landscape` depois da URL do overlay:
+
+```
+http://tokio-app.local:37891/studio/<overlay-id>/?view=landscape
+```
+
+A URL sem esse final mostra a primeira versão, então as fontes de navegador que você já tem não mudam. **Configurações do overlay** tem a URL de cada versão, e a linha do overlay, um botão de copiar para cada uma. Para editar cada versão, veja [o editor](/pt/docs/features/overlay-studio-editor/#vertical-e-horizontal).
+
+Se a sua transmissão mostra as duas versões, escolha qual delas toca os sons, os vídeos e as mensagens do overlay: em **Configurações do overlay**, defina **O som toca em** como **Vertical**, **Horizontal** ou **Ambas**. O som e o TTS de um alerta vêm do próprio Tokio, então você os ouve uma vez só de qualquer jeito.
+
+Uma página da web, ou um overlay importado com som próprio, toca nas duas versões. Nesses casos, silencie a fonte de navegador da outra versão no seu app de transmissão.
+
+:::note
+Um Tokio mais antigo mostra a primeira versão e, na próxima vez que salvar o overlay, descarta a segunda.
+:::
+
+## Teste
+
+O botão da estrela cadente, **Testar os elementos e grupos que reagem a eventos**, testa cada um deles uma vez, com valores de exemplo, no editor e na transmissão. Ele também mostra a imagem ou o vídeo de cada alerta que está dentro do overlay, só neste overlay e sem o som do alerta.
+
+**Testar**, nas configurações de um elemento ou grupo, testa só aquele, depois do **Atraso (s)** dele. Um grupo é testado junto com os elementos dele que reagem, e um elemento de um grupo que aparece com um evento é testado com a entrada do grupo.
+
+Os exemplos vêm das plataformas do perfil ativo.
+
+Os overlays que estão dentro do seu também são testados: um instalado recebe os mesmos eventos de exemplo do **Testar** da página **Overlays**, e o de um jogo acende a próxima ação. O botão do topo só os testa no editor, para que testar um texto não deixe presentes falsos no pote da sua transmissão. Para ver um deles na transmissão, clique em **Testar** nas configurações dele ou do grupo dele. A contagem regressiva, as enquetes e as páginas da web não têm teste.
+
+## Observações
+
+<details>
+<summary>Outros perfis e plataformas</summary>
+
+O editor só oferece o que as plataformas do perfil ativo enviam: os gatilhos, os números e as metas da LIVE, as listas e os emotes. O que um overlay já tem de outra plataforma continua lá até você mudar.
+
+</details>
+
+<details>
+<summary>Quando uma reação espera ou recomeça</summary>
+
+- Cada evento espera o próprio **Atraso (s)**. Em um grupo que aparece com o mesmo evento, o atraso de um elemento começa depois do atraso do grupo.
+- Em **Curtida**, a contagem recomeça quando você se desconecta.
+- Se você mudar a meta de **Meta atingida**, ela pode reagir de novo na mesma LIVE.
+
+</details>
+
+<details>
+<summary>O que o editor mostra</summary>
+
+- Os números da LIVE, contadores, listas, barras de meta e overlays instalados mostram dados de exemplo.
+- Um overlay instalado roda por alguns segundos e depois só enquanto o mouse está sobre ele, e você só ouve o som dele com **Som na tela** ativado. Na transmissão, ele sempre roda.
+- A contagem regressiva e o overlay de um jogo são aproximados, não exatos: confira-os no seu app de transmissão.
+- **Enquetes e sorteios** mostra um exemplo da enquete que você montou, desenhada como na transmissão.
+- O overlay de um alerta é uma caixa com o nome do alerta. Com **Testar**, ela mostra a imagem ou o vídeo, e o vídeo só é ouvido com **Som na tela** ativado.
+- Uma página da web aparece ao vivo, sem login em nenhum site, e só é ouvida com **Som na tela** ativado.
+
+</details>
+
+<details>
+<summary>Um overlay usado duas vezes tem as mesmas configurações</summary>
+
+Ele tem um único conjunto de configurações, não importa em quantos overlays você o coloque, como quando você o adiciona duas vezes como fonte de navegador.
+
+</details>

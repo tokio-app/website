@@ -1,6 +1,6 @@
 ---
 import Icon from "../components/Icon.astro";
-import { DEFAULT_LANG, fill, langOf, textOf } from "../i18n";
+import { DEFAULT_LANG, fill, langOf, NUMBERS, textOf } from "../i18n";
 import Base from "../layouts/Base.astro";
 import {
   FALLBACK_DOWNLOADS,
@@ -58,7 +58,8 @@ const OS_ICONS: Record<OS, "windows" | "apple" | "linux"> = {
               <h2>{download.label}</h2>
               <p class="muted">
                 {download.arch}
-                {download.size && `, ${formatSize(download.size)}`}
+                {download.size &&
+                  `, ${formatSize(download.size, NUMBERS[lang])}`}
               </p>
             </div>
             <span class="recommended">{t.yourSystem}</span>

@@ -1,0 +1,73 @@
+---
+title: Overlays
+description: Instale os overlays oficiais ou importe os seus, configure, adicione ao seu app de transmissão e remova.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Overlays são páginas da web na sua transmissão que reagem à sua LIVE, como um pote de presentes ou um ranking de curtidas.
+
+<Screenshot
+  name="overlays-gallery"
+  alt="Dois overlays instalados na página Overlays, Gift Jar e Top Likes"
+/>
+
+Cada prévia roda por alguns segundos e depois só enquanto o mouse está sobre o cartão. Só nesse caso você ouve o som do próprio overlay.
+
+## Instale um overlay oficial
+
+Em **Overlays**, clique em **Overlays oficiais** e depois em **Instalar** no que você quiser. Ele aparece na galeria, marcado como **Verificado**.
+
+<Screenshot
+  name="overlays-official"
+  alt="O cartão de um overlay oficial em Overlays oficiais, com a prévia e o botão Instalar"
+/>
+
+**Overlays oficiais** lista os overlays que funcionam nas plataformas do perfil ativo e todos os que você instalou.
+
+O Tokio atualiza os overlays oficiais sozinho: busca versões novas quando abre e a cada poucas horas, e mantém suas configurações quando elas ainda servem. Depois de uma atualização, recarregue a fonte de navegador do overlay no seu app de transmissão para usar a versão nova.
+
+Uma versão que muda o funcionamento de um overlay, como a 2.0 depois da 1.4, espera por você. O Tokio avisa, e um ponto aparece em **Overlays oficiais**: clique em **Atualizar** lá e confirme. Para atualizar os overlays só manualmente, desmarque **Atualizar os overlays oficiais automaticamente** em **Configurações → Atualizações**.
+
+O endereço de um overlay oficial termina no nome dele, como `/gift-jar/`, então continua o mesmo se você remover o overlay e instalar de novo.
+
+## Importe o seu
+
+Em **Overlays**, clique em **+** (**Importar overlay**) e escolha a pasta de um overlay. [Criar um overlay](/pt/docs/developers/building-an-overlay/) explica o que a pasta precisa ter.
+
+<Screenshot
+  name="overlays-import"
+  alt="A busca e os botões Overlays oficiais e Importar overlay na página Overlays"
+/>
+
+O overlay aparece marcado como **Externo** e não recebe atualizações. O Tokio fica com uma cópia, então o que você mudar depois na pasta não chega a ele.
+
+Importar a pasta de novo cria um segundo overlay, com outro endereço e as configurações padrão.
+
+## Configure
+
+Clique em **Personalizar**, nos overlays com configurações, para mudar coisas como cores, textos ou presentes. **Salvar** envia as mudanças para a sua transmissão.
+
+O **Testar** de **Personalizar** fica só na prévia. As configurações aparecem no idioma do Tokio quando o overlay tem traduções; o que ele mostra na transmissão não muda com o idioma.
+
+<Screenshot
+  name="overlays-customize"
+  alt="As configurações do Gift Jar, com a prévia ao lado"
+/>
+
+## Adicione à sua transmissão
+
+Copie o endereço no cartão do overlay. O **Testar** dele envia eventos de exemplo das plataformas do perfil ativo à prévia e ao overlay na sua transmissão. Veja o resto em [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/).
+
+<Screenshot
+  name="overlays-card"
+  alt="O cartão de um overlay instalado na galeria, com a prévia e a URL"
+/>
+
+## Remova um overlay
+
+Use o botão da lixeira no cartão, na galeria ou em **Overlays oficiais**. As configurações do overlay também são excluídas.
+
+## Crie o seu
+
+Monte um dentro do app com o [Overlay Studio](/pt/docs/features/overlay-studio/), com texto, imagens e os overlays que você já tem; os que você monta ficam lá. Ou escreva um à mão ou com qualquer framework: veja [Criar um overlay](/pt/docs/developers/building-an-overlay/).

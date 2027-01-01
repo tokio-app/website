@@ -1,0 +1,170 @@
+---
+title: Conecte-se à sua LIVE
+description: Deixe o Tokio pronto antes de entrar ao vivo e depois conecte-o à sua LIVE no TikTok, na Twitch, no YouTube ou na Kick.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../components/Screenshot.astro";
+
+Configure tudo antes de entrar ao vivo. O Tokio só consegue se conectar ao TikTok e ao YouTube depois que a LIVE começa.
+
+<Steps>
+
+1. **Instale o Tokio**
+
+   Veja [Instalação](/pt/docs/install/).
+
+2. **Configure**
+
+   No **Início**, o **+** depois das abas adiciona uma plataforma. Para o TikTok, cole sua chave de API grátis da [Euler Stream](https://www.eulerstream.com/register) em **Configurações → TikTok LIVE**, uma única vez. Para a Twitch, [entre na sua conta](#entre-na-twitch) em **Configurações → Twitch**. O YouTube e a Kick não precisam de nada disso. Depois, configure a [voz](/pt/docs/features/text-to-speech/), a [música](/pt/docs/features/music-requests/), os [alertas](/pt/docs/features/alerts/) e os [overlays](/pt/docs/features/overlays/).
+
+   <Screenshot
+     name="settings-tiktok-live"
+     alt="O campo da chave de API da Euler Stream em Configurações → TikTok LIVE"
+   />
+
+3. **Prepare sua transmissão**
+
+   No **Início**, em **Recursos ativos**, ative o que precisar. Tudo fica como você deixar. [Adicione seus overlays](/pt/docs/guides/adding-an-overlay/) ao seu app de transmissão.
+
+   <Screenshot
+     name="home-features"
+     alt="Recursos ativos na página Início, com TTS, Alertas e Overlays ativados"
+   />
+
+   Para a música, clique em **Conectar**, em **Música**, sempre que abrir o Tokio. Para os [jogos](/pt/docs/features/games/), ative o jogo em **Jogos**. No Minecraft, cole também o comando dele no chat do seu mundo.
+
+4. **Entre ao vivo e conecte**
+
+   Comece sua LIVE. No **Início**, na aba da plataforma, digite seu `@usuário` do TikTok, o `@usuário` ou o link da LIVE do [YouTube](#conecte-se-ao-youtube) ou seu canal da [Kick](#conecte-se-à-kick) e clique em **Conectar**. A Twitch usa a conta em que você entrou.
+
+   <Screenshot
+     name="home-connect"
+     alt="O Início antes de conectar, com um nome de usuário digitado na aba do TikTok"
+   />
+
+</Steps>
+
+## Entre na Twitch
+
+O Tokio se conecta ao seu próprio canal da Twitch, então você entra na sua conta uma única vez.
+
+<Steps>
+
+1. Em **Configurações → Twitch** (a seção aparece quando a Twitch tem uma aba no **Início**), clique em **Entrar com a Twitch**. O Tokio abre a Twitch no seu navegador com um código já preenchido.
+2. Clique em **Ativar** lá para concluir. O Tokio então mostra **Você entrou como @seu-canal**.
+
+</Steps>
+
+Não deixe o código aparecer na transmissão: quem o digitar conecta o Tokio à própria conta.
+
+## Conecte-se ao YouTube
+
+Na aba do YouTube no **Início**, digite o `@usuário` do seu canal ou cole um link da LIVE, do chat dela ou do seu canal. A LIVE precisa ter começado, com o chat ativado.
+
+<details>
+<summary>O que o YouTube envia, e os limites</summary>
+
+O link da LIVE pode ser do tipo watch, youtu.be ou /live/, do chat em janela separada ou do YouTube Studio.
+
+O Tokio lê o chat no site público do YouTube, sem uma API oficial. Se o site mudar, isso pode parar de funcionar até uma atualização do Tokio resolver.
+
+No YouTube, as assinaturas de membros contam como inscrições, as assinaturas de presente contam como inscrições de presente (um evento para o presente inteiro) e os presentes comprados com Joias contam como presentes. Super Chats e Super Stickers têm um evento próprio, **Super Chat**. O YouTube não envia novos seguidores (os novos inscritos do canal), curtidas, compartilhamentos nem o total de visualizações.
+
+Os selos do chat mostram quem modera e quem é membro, e há quantos meses, quando o selo informa.
+
+</details>
+
+## Conecte-se à Kick
+
+Na aba da Kick no **Início**, digite o nome do seu canal ou cole o link dele no kick.com. O Tokio se conecta mesmo antes de você entrar ao vivo e se desconecta quando a transmissão termina.
+
+<details>
+<summary>O que a Kick envia, e os limites</summary>
+
+O Tokio também aceita o link do chat em janela separada do seu canal.
+
+O Tokio lê o site e o feed de chat da Kick, sem uma API oficial. Se algo mudar na Kick, isso pode parar de funcionar até uma atualização do Tokio resolver.
+
+Os Kicks, o dinheiro da Kick, têm um evento próprio, **Kicks**, com quantos o espectador enviou e a mensagem que ele fixou, se houver. As inscrições vêm com os meses, e as inscrições de presente, em um evento para o presente inteiro. Os hosts contam como raids, com os espectadores que trazem; as recompensas do canal, como pontos do canal; e os emotes da Kick, como emotes do chat. A Kick não envia presentes, novos seguidores, curtidas, compartilhamentos nem o total de visualizações.
+
+Os selos do chat mostram quem modera, quem é VIP e quem é inscrito, e há quantos meses, quando o selo informa.
+
+</details>
+
+## Várias plataformas juntas
+
+Cada plataforma tem a própria aba no **Início**. O **+** adiciona uma, mesmo durante a LIVE, e o × de uma aba a remove quando a plataforma está desconectada. Arraste uma aba para mudar a ordem.
+
+Com duas ou mais, **Conectar todas** conecta todas as plataformas que estão prontas, e o **Conectar** de cada aba vale só para a plataforma dela. Se uma falhar ou a LIVE dela terminar, o Tokio continua nas outras.
+
+| Eventos                                | Vêm de                         |
+| -------------------------------------- | ------------------------------ |
+| Chat                                   | TikTok, Twitch, YouTube e Kick |
+| Novos seguidores                       | TikTok e Twitch                |
+| Presentes                              | TikTok e YouTube               |
+| Inscrições e inscrições de presente    | Twitch, YouTube e Kick         |
+| Raids e pontos do canal                | Twitch e Kick                  |
+| Curtidas, compartilhamentos e Superfãs | TikTok                         |
+| Bits                                   | Twitch                         |
+| Super Chats                            | YouTube                        |
+| Kicks                                  | Kick                           |
+
+O dinheiro de cada plataforma é contado à parte, nunca somado ao de outra: veja o [Histórico de LIVEs](/pt/docs/features/coin-stats/).
+
+## Durante a LIVE
+
+O **Início** mostra há quanto tempo você está em LIVE, seus espectadores minuto a minuto, com o **Pico**, e os números e quem mais enviou na plataforma da aba aberta.
+
+<details>
+<summary>O que cada aba mostra</summary>
+
+Quando você desconecta uma plataforma, os números dela ficam na aba até a LIVE terminar.
+
+| Aba     | Números                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------- |
+| TikTok  | **Curtidas**, **Visualizações**, **Novos seguidores**, **Compartilhamentos**, **Presentes**, **Moedas** |
+| Twitch  | **Novos seguidores**, **Inscrições de presente**, **Bits**                                              |
+| YouTube | **Presentes**, **Inscrições de presente**, **Super Chats**                                              |
+| Kick    | **Inscrições de presente**, **Kicks**                                                                   |
+
+Com duas ou mais plataformas, a aba **Todas** soma os espectadores, os números e as inscrições de presente, com um bloco para o dinheiro de cada plataforma.
+
+O número de espectadores da Twitch e do YouTube é atualizado a cada 30 segundos, e o da Kick, a cada 60.
+
+</details>
+
+<Screenshot
+  name="dashboard"
+  alt="O Início durante uma LIVE, com os números e os maiores presenteadores na aba do TikTok, os recursos e o feed de atividades"
+/>
+
+O feed **Atividades** mostra os últimos 100 eventos de todas as plataformas e os mantém até a sua próxima LIVE. Em **Configurações do feed**, a engrenagem ao lado, você escolhe quais eventos de cada plataforma aparecem. Os eventos ocultos continuam contando nos totais.
+
+<Screenshot
+  name="home-feed-settings"
+  alt="A janela Feed de atividades, com um interruptor para cada tipo de evento"
+/>
+
+Desativar um recurso durante a LIVE descarta o que ele tinha na fila, e qualquer desconexão descarta o que o TTS, os alertas e a música tinham. A música que está tocando continua.
+
+## Quando algo falha
+
+Se o Tokio não conseguir se conectar, ele diz o motivo. Se o problema for a rede, antes ele tenta mais duas vezes, com 3 segundos de intervalo.
+
+Se a conexão cair, o Tokio tenta se reconectar sozinho até ela voltar ou até você clicar em **Desconectar**. Se a LIVE tiver terminado nesse meio-tempo, o **Início** mostra **Aguardando a LIVE…** e o Tokio procura por ela durante 2 minutos.
+
+<details>
+<summary>Por que a conexão falha</summary>
+
+- A LIVE ainda não começou.
+- O nome de usuário ou o canal não foi encontrado.
+- O chat da LIVE está desativado no YouTube. Ative-o no YouTube Studio.
+- Sua chave da Euler Stream está faltando ou não foi aceita, ou você se conectou vezes demais para o seu plano.
+- Seu [plano](https://www.eulerstream.com/pricing) da Euler Stream não inclui a conexão.
+- A Euler Stream não conseguiu assinar a conexão, ou não foi possível acessar o TikTok.
+- Você não entrou na Twitch, ou a Twitch encerrou a sessão do Tokio. Entre de novo em **Configurações → Twitch**.
+- A Twitch, o YouTube ou a Kick está limitando as requisições do Tokio: tente de novo em alguns minutos.
+- A LIVE terminou, ou não voltou nesses 2 minutos. Quando você estiver em LIVE de novo, conecte-se pelo **Início**.
+
+</details>

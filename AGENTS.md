@@ -2,7 +2,7 @@
 
 ## Project
 
-The website for Tokio at `https://tokio.ialfaro.com`: a landing page, a download page, the official overlays, the docs and an about/legal page, in English and Spanish.
+The website for Tokio at `https://tokio.ialfaro.com`: a landing page, a download page, the official overlays, the docs and an about/legal page, in English, Spanish and Brazilian Portuguese.
 
 Tokio itself is an Electron desktop app that connects to TikTok, Twitch, YouTube and Kick LIVEs, any of them at once, and reacts to their events. It lives in `tokio-app/tokio` (locally `../tokio`) and has its own `AGENTS.md`.
 
@@ -28,14 +28,14 @@ Verify a change with `yarn build` and `yarn format:check`, and a layout change a
 
 ## Layout
 
-- `src/pages/`: the pages outside the docs (landing, download, overlays, report, about), and `es/`, their Spanish routes
-- `src/content/docs/`: the docs in `docs/`, the Spanish ones in `es/docs/`, and `404.md`; `src/content/i18n/`: Starlight's Spanish texts the site overrides
-- `src/i18n/`: the languages (`languages.mjs`), the words of the pages outside the docs (`en.json`, `es.json`), their helpers (`index.ts`) and the script that opens the visitor's language (`detect.mjs`)
+- `src/pages/`: the pages outside the docs (landing, download, overlays, report, about), and `es/` and `pt/`, the other languages' routes
+- `src/content/docs/`: the docs in `docs/`, the other languages' in `es/docs/` and `pt/docs/`, and `404.md`; `src/content/i18n/`: Starlight's texts the site overrides
+- `src/i18n/`: the languages (`languages.mjs`), the words of the pages outside the docs (`en.json`, `es.json`, `pt.json`), their helpers (`index.ts`) and the script that opens the visitor's language (`detect.mjs`)
 - `src/layouts/Base.astro`: the layout of the pages outside the docs
 - `src/components/`: the site's parts. For the docs: `Screenshot`, `Flow` (what runs where), `GameShelf` (the games' cards), `ModDownload` (a mod's file), and `DocsHead`, `DocsLinks`, `DarkOnly` in place of Starlight's
 - `src/lib/`: what the build reads from GitHub, Tokio's and the mods' releases (`release.ts`) and the overlays' catalog (`overlays.ts`), and the visitor's system (`os.ts`)
 - `src/styles/`: `tokens.css` (everywhere), `site.css` (the pages outside the docs), `starlight.css` (the docs)
-- `src/assets/`: images Astro processes, with the docs' screenshots in `screenshots/` (Spanish in `screenshots/es/`) and the app's drawings of the games in `games/`
+- `src/assets/`: images Astro processes, with the docs' screenshots in `screenshots/` (the other languages' in `screenshots/es/` and `screenshots/pt/`) and the app's drawings of the games in `games/`
 - `public/`: served as is
 - `astro.config.mjs`: the site's URL, Starlight and the docs' sidebar
 
@@ -49,7 +49,7 @@ Notes for one area live in `.claude/rules/`. Claude Code loads each one when it 
 
 - `docs.md`: where docs pages go, how they're written, their pictures, and the app facts to keep exact
 - `games-pages.md`: the games' pages, what a new one takes, and the anchors the app links to
-- `languages.md`: the site's two languages, and how its Spanish is written
+- `languages.md`: the site's languages, and how the translations are written
 - `landing.md`: the landing page's rows, its hero and its timeline
 - `styling.md`: tokens, type, layout, Starlight's restyled parts, and the look
 - `downloads.md`: the releases the build reads, the download links, and rebuilds
@@ -69,7 +69,7 @@ Skills live in `.claude/skills/<name>/SKILL.md`. Claude Code offers each one as 
 
 ## Conventions
 
-- Every change lands in both languages in the same commit: a docs page and its `es/` copy, `en.json` and `es.json`.
+- Every change lands in every language in the same commit: a docs page and its `es/` and `pt/` copies, `en.json`, `es.json` and `pt.json`.
 - URLs end with a slash (`trailingSlash: "always"`), in internal links too: `/docs/install/`. Keep existing ones stable, since links from elsewhere point at them: a page that joins another leaves its address in `redirects` (`astro.config.mjs`).
 - Pages outside the docs use `Base.astro` and the classes in `site.css`, with page-specific styles in the page's scoped `<style>`.
 - Prettier with `prettier-plugin-astro`: 2-space indent, double quotes, semicolons, trailing commas. Run `yarn format` on files you touch; lint-staged runs Prettier at commit.

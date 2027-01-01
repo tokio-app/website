@@ -1,0 +1,105 @@
+---
+title: Adicionar um overlay
+description: Mostre os overlays do Tokio no OBS Studio, no TikTok LIVE Studio ou em qualquer app de transmissão.
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import Flow from "../../../../../components/Flow.astro";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Os overlays do Tokio são páginas da web que o seu app de transmissão mostra por cima da transmissão.
+
+<Steps>
+
+1. **Ative o servidor de overlays**
+
+   Em **Configurações → Servidor de overlays**, marque **Ativar servidor**, ou ative **Overlays** em **Recursos ativos**, no **Início**. Na primeira vez, aceite a solicitação de administrador (sua senha no macOS e no Linux) para o Tokio adicionar `tokio-app.local` ao seu arquivo hosts.
+
+   <Screenshot
+     name="settings-overlay-server"
+     alt="Configurações → Servidor de overlays, com o servidor ativado e o endereço de rede do computador"
+   />
+
+2. **Copie a URL do overlay no Tokio**
+
+   Toda URL começa com `http://tokio-app.local:37891`.
+
+   | Onde copiar                                                                                                        | URL                     |
+   | ------------------------------------------------------------------------------------------------------------------ | ----------------------- |
+   | O cartão de um [overlay](/pt/docs/features/overlays/) em **Overlays**                                              | `/<overlay-id>/`        |
+   | A aba **Imagem ou vídeo** de um [alerta](/pt/docs/features/alerts/#imagens-e-vídeos)                               | `/alerts/<alert-id>/`   |
+   | A [contagem regressiva](/pt/docs/features/countdown-timer/) em **Ferramentas**                                     | `/timer/`               |
+   | As [enquetes, os sorteios e a roleta](/pt/docs/features/polls/) em **Ferramentas**                                 | `/polls/`               |
+   | Um overlay no [Overlay Studio](/pt/docs/features/overlay-studio/)                                                  | `/studio/<overlay-id>/` |
+   | A página de um jogo em **Jogos**, para o [overlay dele](/pt/docs/features/games/#mostre-suas-ações-na-transmissão) | `/games/<game>/`        |
+   | A mesma página, para a coluna ou linha 2                                                                           | `/games/<game>/2/`      |
+
+3. **Adicione no seu app de transmissão**
+
+   Cole a URL em uma nova fonte de navegador:
+
+</Steps>
+
+<Tabs>
+  <TabItem label="OBS Studio">
+
+1. Em **Fontes**, clique em **+** e escolha **Navegador**.
+2. Cole a URL e defina a largura e a altura com o tamanho da área de edição do OBS.
+
+  </TabItem>
+  <TabItem label="TikTok LIVE Studio">
+
+1. Clique em **Adicionar fonte** e escolha **Link**.
+2. Cole a URL e posicione o overlay na sua cena.
+
+  </TabItem>
+  <TabItem label="Outros apps">
+
+1. Adicione uma fonte de navegador ou da web.
+2. Cole a URL.
+
+  </TabItem>
+</Tabs>
+
+<details>
+<summary>Se o overlay não aparecer</summary>
+
+- O Tokio está fechado, ou **Ativar servidor** está desmarcado.
+- Você abriu o app de transmissão antes do Tokio. Recarregue a fonte de navegador: no OBS, abra as propriedades dela e clique em **Atualizar o cache da página atual**.
+- “Não foi possível configurar o endereço dos overlays. Aceite a solicitação de administrador para adicioná-lo.” Marque **Ativar servidor** de novo e aceite a solicitação.
+- “Não foi possível iniciar o servidor de overlays. A porta 37891 pode estar em uso.” Outro programa está usando a porta: feche-o e ative o servidor de novo.
+- Um overlay foi atualizado e a fonte de navegador ainda mostra o antigo. Recarregue-a também.
+- Você digitou uma URL com `localhost`. O TikTok LIVE Studio não aceita: use `tokio-app.local`.
+- Seu app de transmissão roda em outro computador: veja [Em outro computador](#em-outro-computador).
+
+</details>
+
+## Fontes e som
+
+A fonte que você escolher para qualquer overlay precisa estar instalada no computador que roda o app de transmissão. Se não estiver, o overlay mostra outra: a Archivo, nos overlays do próprio Tokio.
+
+O OBS toca o som dos overlays sozinho. Marque **Controlar áudio via OBS** nas propriedades da fonte de navegador para ela ganhar um controle de volume no **Mixer de áudio** do OBS. Em uma aba do navegador, a página só toca som depois que você clica nela uma vez.
+
+## Em outro computador
+
+Se o seu app de transmissão roda em outro computador da sua rede, faça o `tokio-app.local` de lá apontar para o computador com o Tokio.
+
+<Flow
+  label="Um app de transmissão em outro computador"
+  stops={[
+    {
+      title: "Computador com o Tokio",
+      code: "192.168.1.20",
+      text: "O endereço está em <strong>Configurações → Servidor de overlays</strong>",
+    },
+    {
+      title: "Computador com o app de transmissão",
+      code: "192.168.1.20 tokio-app.local",
+      text: "Uma linha no arquivo hosts dele",
+    },
+  ]}
+/>
+
+Adicione essa linha ao arquivo hosts do outro computador, como administrador: `C:\Windows\System32\drivers\etc\hosts` no Windows, `/etc/hosts` no macOS e no Linux. Ou adicione uma entrada DNS para `tokio-app.local` no seu roteador.
+
+Se o Windows perguntar se o Tokio pode passar pelo firewall, permita, senão o outro computador não consegue se conectar.

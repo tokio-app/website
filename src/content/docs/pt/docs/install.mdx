@@ -1,0 +1,78 @@
+---
+title: Instalação
+description: Baixe e instale o Tokio no Windows, no macOS ou no Linux.
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import DownloadTable from "../../../../components/DownloadTable.astro";
+import Screenshot from "../../../../components/Screenshot.astro";
+
+O Tokio roda no Windows 10 ou mais recente, no macOS 13 ou mais recente e no Linux. Baixe aqui ou na página da [versão mais recente](https://github.com/tokio-app/tokio/releases/latest).
+
+<DownloadTable />
+
+<Tabs>
+  <TabItem label="Windows">
+
+<Steps>
+
+1. Execute o instalador. Ele instala o Tokio para o seu usuário e o abre.
+2. O Tokio ainda não é assinado. Se aparecer **O Windows protegeu o computador**, escolha **Mais informações** e depois **Executar assim mesmo**.
+
+</Steps>
+
+  </TabItem>
+  <TabItem label="macOS">
+
+<Steps>
+
+1. Descompacte o arquivo baixado e mova o **Tokio** para a pasta Aplicativos.
+2. O Tokio ainda não é autenticado pela Apple, então o macOS o bloqueia na primeira vez. Abra-o uma vez, depois vá em **Ajustes do Sistema → Privacidade e Segurança**, clique em **Abrir Mesmo Assim** e confirme.
+
+</Steps>
+
+  </TabItem>
+  <TabItem label="Linux">
+
+<Steps>
+
+1. Torne o AppImage executável com `chmod +x`, ou nas propriedades do arquivo.
+2. Execute-o. Ele precisa do FUSE.
+
+</Steps>
+
+  </TabItem>
+</Tabs>
+
+Duas coisas só funcionam no Windows: as [vozes do Windows](/pt/docs/features/text-to-speech/#vozes) do texto em voz e todos os [jogos](/pt/docs/features/games/), menos o Minecraft.
+
+Na primeira vez que você abre o Tokio, ele ajuda a configurar suas plataformas e depois faz um tour rápido. Para o TikTok, tenha em mãos sua chave de API grátis da [Euler Stream](https://www.eulerstream.com/register). **Pular** deixa as perguntas para depois, e **Fazer o tour**, em **Sobre**, mostra o tour de novo.
+
+<details>
+<summary>Desinstalar</summary>
+
+No Windows, desinstale o Tokio em **Configurações → Aplicativos**. No macOS, mova o Tokio de Aplicativos para o Lixo e, no Linux, exclua o AppImage.
+
+Suas configurações e seus arquivos ficam na pasta `.tokio`, e os logins do YouTube e do Spotify, na pasta de dados do Tokio. Para remover tudo, exclua [as duas pastas](/pt/docs/features/profiles-and-settings/#seus-arquivos). As linhas do Tokio no seu arquivo hosts também ficam, entre `## Tokio App Hostname - Start ##` e `## Tokio App Hostname - End ##`.
+
+</details>
+
+## Atualizações
+
+O Tokio busca atualizações quando abre e a cada 6 horas. No Windows e no Linux, ele baixa as atualizações e as instala quando você sai do Tokio.
+
+Para atualizar agora, clique em **Reiniciar para atualizar** na barra de título. Reiniciar desconecta você da LIVE.
+
+<Screenshot
+  name="update-button"
+  alt="A barra de título com o menu de perfis e o botão Reiniciar para atualizar"
+/>
+
+No macOS, **Baixar atualização** abre a página da versão. Em **Configurações → Atualizações**, você desativa a busca.
+
+<details>
+<summary>Se uma atualização não instalar</summary>
+
+Se o Windows bloquear o instalador, por exemplo, o botão mostra **Baixar atualização** na próxima vez que o Tokio abrir. Clique nele e execute você mesmo o instalador da página da versão.
+
+</details>

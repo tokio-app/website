@@ -3,18 +3,26 @@
 // src/content/docs/docs/, the others in src/content/docs/<code>/docs/.
 import en from "./en.json";
 import es from "./es.json";
+import pt from "./pt.json";
 import { LANGUAGES } from "./languages.mjs";
 
 export type Text = typeof en;
 
 // Every language has every text: a missing one fails astro check
-const TEXT = { en, es } satisfies Record<string, Text>;
+const TEXT = { en, es, pt } satisfies Record<string, Text>;
 
 export type Lang = keyof typeof TEXT;
 
 export const DEFAULT_LANG: Lang = "en";
 
 export const LANGUAGE_NAMES = LANGUAGES as { code: Lang; name: string }[];
+
+/** The locale that writes each language's numbers, as in the app. */
+export const NUMBERS: Record<Lang, string> = {
+  en: "en-US",
+  es: "es-419",
+  pt: "pt-BR",
+};
 
 /** The page's language, from Astro.currentLocale. */
 export function langOf(locale: string | undefined): Lang {

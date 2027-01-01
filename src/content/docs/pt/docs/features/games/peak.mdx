@@ -1,0 +1,146 @@
+---
+title: PEAK
+description: Conecte o PEAK para que presentes, novos seguidores e o chat envenenem seu escoteiro, mandem abelhas e um tornado atrás de você ou entreguem uma mochila a jato.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+No [PEAK](https://store.steampowered.com/app/3527290/), os presentes e o chat envenenam seu escoteiro, mandam abelhas e um tornado atrás de você ou entregam uma mochila a jato no meio da escalada.
+
+<Screenshot
+  name="peak-actions"
+  alt="As ações do PEAK: um novo seguidor que envenena você em 10% da barra de vigor, e uma Galaxy que manda um tornado"
+/>
+
+## Instale e conecte
+
+O PEAK se conecta pelo mod do Tokio, só no Windows. Ele funciona junto com o BepInEx e com qualquer uma das opções de inicialização do jogo.
+
+<Setup game="peak" name="PEAK" exe="PEAK.exe" file="TokioPeak" />
+
+## Ações
+
+<div class="actions">
+
+<Actions />
+
+Só você vê essas mensagens. As porcentagens são de uma barra de vigor cheia.
+
+### Seu escoteiro
+
+| Ação                                                                                                             | O que faz                                               |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| **Tropeçar**                                                                                                     | Você cai por um instante                                |
+| **Lançar pelos ares**                                                                                            | Direto para cima. A queda tira no máximo 30%            |
+| **Balões**                                                                                                       | Até 10, amarrados em você                               |
+| **Mover-se mais rápido**, **Mover-se mais devagar**                                                              | Duas vezes mais rápido, ou com metade da velocidade     |
+| **Teclas invertidas**                                                                                            | Frente vira trás e esquerda vira direita, só no teclado |
+| **Baixa gravidade**, **Tela de cabeça para baixo**, **Visão de túnel**, **Ficar às cegas**, **Sacudir a câmera** | Temporárias                                             |
+| **Virar esqueleto**                                                                                              | Temporária, como faz o Livro dos Ossos                  |
+
+**Sacudir a câmera** não soma o tempo: enviada de novo, ela sacode junto com a que está em andamento.
+
+### Vida e vigor
+
+| Ação                               | O que faz                                                                                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Curar**                          | Tira todos os efeitos, menos **Maldição** e **Virar pedra**, e arranca os espinhos                               |
+| **Vigor extra**                    | Até 100%                                                                                                         |
+| **Vigor infinito**, **Invencível** | Temporárias                                                                                                      |
+| **Vida extra**                     | Finca uma bandeira de posto de controle onde você está. Sua próxima morte leva você de volta a ela               |
+| **Reviver**                        | Acorda você, se tiver desmaiado. Se tiver morrido, traz você de volta, desde que um amigo ainda esteja escalando |
+| **Esgotar o vigor**                | Gasta todo o vigor, inclusive o extra. Se você estiver escalando, se solta                                       |
+| **Desmaiar**                       | Você acorda depois de 3 segundos, a menos que sua barra esteja cheia                                             |
+| **Morrer**                         | Se você está sozinho, encerra a escalada, a menos que tenha uma **Vida extra**                                   |
+| **Voltar ao acampamento**          | Leva você para a última fogueira, ou para a praia                                                                |
+| **Ir até um amigo**                | Leva você até um amigo vivo, escolhido ao acaso                                                                  |
+
+### Efeitos
+
+| Ação                                                                        | O que faz                                                                                       |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Veneno**, **Frio**, **Calor**, **Sono**, **Fome**, **Lesão**, **Esporos** | Cada um enche até 100%. Com a barra cheia, você desmaia                                         |
+| **Maldição**, **Virar pedra**                                               | O mesmo, mas não passam                                                                         |
+| **Espinhos**                                                                | Até 20, que precisam ser arrancados                                                             |
+| **Teia de aranha**                                                          | Você precisa se debater para sair                                                               |
+| **Efeitos aleatórios**                                                      | Limpa os seus e enche cerca de metade da barra com outros ao acaso, como a lancheira de Pandora |
+| **Ocultar a barra de vigor**                                                | Temporária                                                                                      |
+
+### Itens
+
+| Ação                    | O que faz                               |
+| ----------------------- | --------------------------------------- |
+| **Item aleatório**      | Algo que pode sair nas bagagens da ilha |
+| **Comida aleatória**    | Uma que dá para comer sem perigo        |
+| **Cogumelo misterioso** | Venenoso metade das vezes               |
+| **Bagagem**             | Uma fechada, na sua frente              |
+| **Largar tudo**         | Sua mochila também                      |
+
+Também há uma ação **Dar** para cada um destes: uma bebida energética, um pirulitão, um kit de primeiros socorros, um cura-tudo, uma corda, um canhão de corda, um feijão mágico, um escoteiro-bala, uma mochila a jato, um planador, um paraquedas, uma bandeira de posto de controle, um Bing Bong, uma lancheira de Pandora e um crânio amaldiçoado.
+
+O item vai para as suas mãos, ou para o chão quando todos os espaços estão ocupados.
+
+### Criaturas e armadilhas
+
+Quando uma etapa pede um número, o máximo é 10.
+
+| Ação                                | O que faz                                    |
+| ----------------------------------- | -------------------------------------------- |
+| **Enxames de abelhas**              | Vão embora quando perdem todo mundo de vista |
+| **Escorpiões**, **Besouros**        | Vão atrás de você                            |
+| **Zumbis**                          | Vão atrás de você por dois minutos           |
+| **Salsolas rolantes**               | Jogadas em você                              |
+| **Tornado**                         | Segue você por até dois minutos              |
+| **O Chefe Escoteiro persegue você** | Temporária, como quando o cornetim o chama   |
+| **Cascas de banana**                | Bem na sua frente                            |
+| **Dinamite acesa**                  | Em volta de você                             |
+
+Enviada de novo, **O Chefe Escoteiro persegue você** faz o tempo dele recomeçar.
+
+### A ilha
+
+Estas só funcionam quando você é o anfitrião, como acontece quando joga sozinho.
+
+| Ação                          | O que faz                                               |
+| ----------------------------- | ------------------------------------------------------- |
+| **Tempestade**                | A da própria área, temporária                           |
+| **Anoitecer**, **Amanhecer**  | Muda a hora para logo depois do pôr ou do nascer do sol |
+| **A névoa surge**             | Na mesma hora                                           |
+| **Pular para a próxima área** | Leva todo mundo para a próxima fogueira, até o Forno    |
+
+**Tempestade** espera até você estar na parte da área que tem tempestades. Onde não há, ela não faz nada.
+
+</div>
+
+## Com amigos
+
+- O que acontece com o seu escoteiro acontece só com você, não importa quem seja o anfitrião.
+- Criaturas, armadilhas e bagagens existem para todo mundo no lobby.
+- Os desenvolvedores do PEAK não dão suporte a mods em lobbies com jogadores de console.
+
+## Quando você desmaia
+
+Sem mais ninguém de pé, o PEAK dá 10 segundos antes de você morrer. Com o Tokio conectado, você tem 60, para que um **Curar** ou **Reviver** de um espectador chegue a tempo.
+
+Segurar a tecla de interagir ainda faz você desistir na hora.
+
+## Quando o jogo está ocupado
+
+As ações [esperam a vez](/pt/docs/features/games/#quando-as-ações-são-executadas) enquanto:
+
+- você está desmaiado. Só **Curar** e **Reviver** chegam até você enquanto isso
+- você está morto, até um amigo reviver você ou a escalada acabar
+- um amigo está carregando você, você está sendo teletransportado ou ainda está acordando na praia
+- o jogo está pausado
+
+Os efeitos, menos **Maldição** e **Virar pedra**, também esperam o **Invencível** acabar. No menu principal, no aeroporto e na tela final, as ações não são executadas.
+
+## Overlay
+
+Para [mostrar suas ações na transmissão](/pt/docs/features/games/#mostre-suas-ações-na-transmissão), o overlay do PEAK fica em:
+
+```
+http://tokio-app.local:37891/games/peak/
+```
