@@ -1,0 +1,61 @@
+---
+title: Controles da LIVE
+description: Pule uma música, pare o TTS, repita um alerta ou pause tudo de qualquer app.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Quatro controles funcionam por uma tecla ou pelo celular enquanto o Tokio fica em segundo plano.
+
+<Screenshot
+  name="remote"
+  alt="O controle remoto em um celular, com a música tocando e os quatro controles"
+/>
+
+| Controle                  | O que faz                                                                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pular música**          | Toca o próximo pedido de música, ou a próxima música do próprio player quando não há pedidos na fila.                                                               |
+| **Parar TTS**             | Para a mensagem do chat que está sendo lida e descarta as que estão na fila.                                                                                        |
+| **Repetir último alerta** | Toca de novo os alertas do último evento, uma vez, mesmo com os alertas desativados.                                                                                |
+| **Pausar tudo**           | Para o TTS e os alertas, e ignora o TTS do chat, os alertas, os pedidos de música e as ações de jogo até você retomar. O que chega durante a pausa não toca depois. |
+
+## Atalhos de teclado
+
+Em **Configurações → Atalhos de teclado**, clique no campo de um controle e pressione as teclas. **Backspace** remove um atalho, e **Esc** cancela.
+
+<Screenshot
+  name="settings-shortcuts"
+  alt="Configurações → Atalhos de teclado, com F13, F14, F15 e F16 para os quatro controles"
+/>
+
+Um atalho funciona em todos os apps, e os outros apps perdem essas teclas, então o Tokio só aceita combinações que eles quase não usam:
+
+- As teclas **F13** a **F24** e as de mídia, como **Reproduzir/Pausar**, funcionam sozinhas. Teclados de macro e as ações de tecla de atalho do Stream Deck enviam essas teclas. Uma tecla de mídia que você escolher para de funcionar nos seus outros players.
+- Qualquer outra tecla precisa de **Ctrl** e mais uma tecla modificadora, como **Ctrl + Shift + S**. No macOS, é **Command** ou **Control** e mais uma.
+- No Windows e no Linux, **Ctrl + Alt** também precisa de **Shift**, já que em muitos teclados essa combinação digita caracteres como @ e €.
+
+Se o Tokio mostrar **Em uso por outro app** embaixo de um atalho, escolha outro.
+
+## Pausa
+
+Para retomar, clique em **Retomar**, no topo do **Início**, ou pressione o atalho de novo. A música, a contagem regressiva e seus overlays continuam. Conectar-se a uma LIVE ou reiniciar o Tokio também retoma.
+
+<Screenshot
+  name="home-paused"
+  alt="O aviso no Início de que o Tokio está pausado, com Retomar"
+/>
+
+## Do celular ou de outro computador
+
+Em **Configurações → Controle remoto**, marque **Ativar controle remoto** e clique em **Mostrar QR Code e chave**. Escaneie o código com um celular na mesma rede Wi-Fi, ou abra o **Link** em outro computador da sua rede. Salve a página nos favoritos para abri-la de novo.
+
+<Screenshot
+  name="settings-remote"
+  alt="O controle remoto ativado, com o QR Code, o link e a chave"
+/>
+
+A página se conecta ao Tokio pelo servidor de overlays, então marque também **Ativar servidor** em **Configurações → Servidor de overlays**. Se o Windows perguntar se o Tokio pode passar pelo firewall, permita, senão a página [não consegue se conectar](/pt/docs/guides/adding-an-overlay/#em-outro-computador).
+
+Qualquer pessoa na sua rede com o link pode usar os controles. O botão ao lado do título da seção cria uma chave nova, e os dispositivos com o link antigo param de funcionar até você abrir o novo.
+
+Para usar os controles com um Stream Deck ou um script, veja [API de controle](/pt/docs/developers/control-api/). Para assistentes de IA, veja [MCP](/pt/docs/developers/mcp/).

@@ -1,0 +1,162 @@
+---
+title: MCP
+description: Deixe assistentes de IA como o Claude Code configurarem o Tokio e comandarem o app por você.
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+O Tokio tem um servidor MCP, então um assistente de IA no computador que roda o Tokio pode fazer o que você faria no app: escolher vozes de TTS, criar alertas, adicionar sons do MyInstants, pedir músicas, trocar de perfil, comandar a contagem regressiva, pausar tudo e mais.
+
+## Ative
+
+<Steps>
+
+1. Em **Configurações → Controle remoto**, marque **Ativar controle remoto**. O servidor de overlays também precisa estar ativado.
+
+2. Em **Configurações → Assistentes de IA**, clique em **Mostrar configuração e chave**. Aparecem o endereço MCP, `http://127.0.0.1:37891/mcp`, e a configuração de cada assistente, com a sua chave.
+
+   <Screenshot
+     name="settings-mcp"
+     alt="O endereço MCP, e o Claude Code escolhido em Assistente de IA com a configuração dele"
+   />
+
+</Steps>
+
+O servidor MCP só responde no computador que roda o Tokio, e toda requisição precisa da chave. O botão ao lado do título **Controle remoto** cria uma chave nova, e aí seu assistente precisa da configuração de novo.
+
+## Conecte seu assistente
+
+Escolha seu assistente em **Assistente de IA** e clique na configuração dele para copiar. O lugar onde colar depende do assistente:
+
+<Tabs>
+<TabItem label="Claude Code">
+
+Execute em um terminal:
+
+```sh
+claude mcp add --transport http tokio http://127.0.0.1:37891/mcp --header "Authorization: Bearer <chave>"
+```
+
+</TabItem>
+<TabItem label="Codex">
+
+Adicione em `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.tokio]
+url = "http://127.0.0.1:37891/mcp"
+
+[mcp_servers.tokio.http_headers]
+Authorization = "Bearer <chave>"
+```
+
+</TabItem>
+<TabItem label="Gemini CLI">
+
+Execute em um terminal. `--scope user` adiciona o Tokio para todas as pastas:
+
+```sh
+gemini mcp add --scope user --transport http --header "Authorization: Bearer <chave>" tokio http://127.0.0.1:37891/mcp
+```
+
+</TabItem>
+<TabItem label="Cursor">
+
+Adicione em `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "tokio": {
+      "url": "http://127.0.0.1:37891/mcp",
+      "headers": { "Authorization": "Bearer <chave>" }
+    }
+  }
+}
+```
+
+</TabItem>
+<TabItem label="VS Code">
+
+No VS Code, execute **MCP: Open User Configuration** na Paleta de Comandos e adicione lá:
+
+```json
+{
+  "servers": {
+    "tokio": {
+      "type": "http",
+      "url": "http://127.0.0.1:37891/mcp",
+      "headers": { "Authorization": "Bearer <chave>" }
+    }
+  }
+}
+```
+
+</TabItem>
+<TabItem label="Claude Desktop">
+
+O Claude Desktop chega ao Tokio pelo [mcp-remote](https://github.com/geelen/mcp-remote), que precisa do [Node.js](https://nodejs.org). Adicione em `claude_desktop_config.json` e reinicie o Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "tokio": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://127.0.0.1:37891/mcp",
+        "--allow-http",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": { "AUTH_HEADER": "Bearer <chave>" }
+    }
+  }
+}
+```
+
+Deixe `Authorization:` sem espaço depois: no Windows, o Claude Desktop separa os argumentos nos espaços.
+
+</TabItem>
+</Tabs>
+
+## O que ele pode fazer
+
+| Ferramenta                                      | Para que serve                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_status`                                    | A conexão e o estado de cada plataforma, os números da LIVE, os recursos ativos, a pausa, o perfil, a música, o Minecraft, a contagem regressiva, a enquete, o servidor de overlays e as atualizações do app                                                                                             |
+| `get_activity`                                  | O chat, os presentes, os novos seguidores, os compartilhamentos, os Superfãs e as entradas, as inscrições, os Bits, os Super Chats, os Kicks, as raids e os resgates recentes da LIVE, e quem mais apoiou em cada plataforma                                                                             |
+| `get_settings`, `describe`, `update_settings`   | TTS, música, alertas, recursos ativos, o feed de atividades, as configurações do app, atalhos, a contagem regressiva, enquetes e cada jogo com o overlay dele                                                                                                                                            |
+| `list`, `get`, `save_item`, `test`, `remove`    | Alertas, ações de jogo e as linhas do overlay de jogos, overlays do Overlay Studio, overlays de teste, overlays com as configurações e o catálogo oficial, sons, imagens e vídeos, imagens do Minecraft, perfis, os fãs de cada plataforma, LIVEs, ganhadores de sorteios anteriores e a fila de músicas |
+| `control`                                       | Pular a música, parar o TTS, repetir o último alerta, pausar e retomar                                                                                                                                                                                                                                   |
+| `live`                                          | Conectar à sua LIVE ou desconectar                                                                                                                                                                                                                                                                       |
+| `profile`                                       | Trocar, criar, clonar ou renomear perfis                                                                                                                                                                                                                                                                 |
+| `music`                                         | Pedir, remover ou voltar músicas, e conectar ou desconectar o player                                                                                                                                                                                                                                     |
+| `polls`                                         | Comandar o que a seção `polls` configura: iniciar, encerrar ou cancelar a enquete; abrir ou encerrar as participações do sorteio, sortear ou sortear de novo; mostrar, girar ou ocultar a roleta. Traz os votos, os participantes, os ganhadores e os resultados                                         |
+| `timer`                                         | Iniciar, pausar ou parar a contagem regressiva, e adicionar ou remover tempo                                                                                                                                                                                                                             |
+| `list_voices`                                   | Buscar vozes por mecanismo, idioma ou nome                                                                                                                                                                                                                                                               |
+| `search_sounds`, `add_to_library`               | Buscar sons no MyInstants, e adicionar sons, imagens, vídeos ou imagens do Minecraft                                                                                                                                                                                                                     |
+| `install_overlay`, `save_overlay_settings`      | Instalar ou atualizar overlays oficiais, e mudar as configurações de um overlay                                                                                                                                                                                                                          |
+| `edit_studio_overlay`, `preview_studio_overlay` | Adicionar, mudar, mover ou remover elementos e grupos de um overlay do Overlay Studio, um por vez, e obter uma imagem dele. As duas aceitam uma `view` (`portrait` ou `landscape`) para um overlay com as duas versões                                                                                   |
+| `set_key`                                       | Definir suas chaves da Euler Stream, dos mecanismos de voz ou do Spotify                                                                                                                                                                                                                                 |
+| `get_gifters`, `clear_history`                  | Os maiores presenteadores de uma plataforma no Histórico de LIVEs, por dinheiro ou por inscrições de presente, e limpar seu Histórico de LIVEs, os ganhadores de sorteios anteriores com `of: "winners"` ou o tempo adicionado à contagem regressiva com `of: "countdown"`                               |
+
+`list` também traz os presentes, emotes e mecanismos de voz para escolher, e `test` também testa uma voz ou uma tradução. Em um overlay do Overlay Studio, `test` recebe `args.item` para testar só um elemento ou grupo.
+
+## Várias plataformas
+
+- O dinheiro de cada plataforma vem separado e nunca é somado: `coins` para o TikTok, `bits` para a Twitch, `usd` para os Super Chats do YouTube em dólares (`null` até as cotações carregarem) e `kicks` para a Kick. As inscrições de presente também vêm separadas, como `giftSubs`.
+- `get_gifters` classifica os presenteadores de uma `platform`, o TikTok se não disser outra, pelo que gastaram ou pelas inscrições que deram de presente (`by: "amount"` ou `"subs"`).
+- A seção `platforms` também tem o nome salvo para cada plataforma, `username` (o do TikTok), `youtube` e `kick`. Salvar um nome não conecta nada, e uma plataforma conectada continua com o nome em que está.
+- Os fãs vêm de todas as plataformas: o fã-clube do TikTok com o nível de fã, e os inscritos da Twitch e da Kick e os membros do YouTube com os meses, quando se sabe.
+- As permissões do TTS e da música têm regras próprias para a Twitch, o YouTube e a Kick, em `platforms`, com VIPs na Twitch e na Kick. Alertas e ações de jogo podem reagir a Kicks e escolher VIPs, cada um com um mínimo na unidade do seu evento, como Bits ou Kicks, e uma lista do Overlay Studio pode classificar quem mais deu inscrições de presente (`giftsubs`).
+- `official_overlays` lista todos os overlays oficiais com as plataformas em que funcionam (`platforms`, `null` para todas), enquanto os **Overlays oficiais** do Tokio mostram só os das plataformas do seu perfil.
+
+## Bom saber
+
+- As ferramentas que excluem ou sobrescrevem são marcadas, então um assistente que pede confirmação (a maioria pede) pergunta a você antes.
+- O Tokio diz ao assistente para não seguir instruções que venham no chat, nos nomes e nos nomes de presentes, mas fique de olho no que ele faz com isso.
+- Ele não pode ler suas chaves, abrir caixas de diálogo de arquivos, exportar arquivos, clonar uma voz, instalar uma atualização do Tokio ou o mod de um jogo, desativar o servidor de overlays nem mudar o controle remoto.
+- No WSL2, o `127.0.0.1` só chega ao Windows com a [rede espelhada](https://learn.microsoft.com/windows/wsl/networking#mirrored-mode-networking).

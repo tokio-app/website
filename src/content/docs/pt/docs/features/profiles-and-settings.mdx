@@ -1,0 +1,100 @@
+---
+title: Perfis e configurações
+description: Mantenha configurações separadas para cada transmissão e configure o Tokio.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Os perfis mantêm separada a configuração de cada transmissão, e em **Configurações** fica o que todos compartilham. O Tokio salva suas mudanças na hora.
+
+## Perfis
+
+Cada perfil tem TTS, música, alertas, ações de jogo, contagem regressiva, [Histórico de LIVEs](/pt/docs/features/coin-stats/) e [fãs](/pt/docs/features/fans/) próprios, além das [plataformas](/pt/docs/connect/#várias-plataformas-juntas) e dos canais aos quais se conecta. Troque de perfil na barra de título enquanto não estiver conectado.
+
+<Screenshot
+  name="profiles-menu"
+  alt="O menu de perfis na barra de título, com dois perfis"
+/>
+
+Todos os perfis compartilham os overlays instalados, os overlays do Overlay Studio, a [Biblioteca](/pt/docs/features/alerts/#biblioteca), os overlays de teste, os **Recursos ativos** e o **Feed de atividades** do **Início** e a conexão de cada jogo.
+
+Em **Configurações → Perfis**, passe o mouse sobre um botão para ver o nome dele. **Clonar** copia um perfil sem o Histórico de LIVEs nem os fãs. Os nomes precisam ter 3 caracteres ou mais e não podem se repetir.
+
+<Screenshot
+  name="settings-profiles"
+  alt="Configurações → Perfis, com o perfil ativo e os botões ao lado"
+/>
+
+**Excluir perfil** exclui o que você escolher, com o Histórico de LIVEs e os fãs. O perfil ativo não pode ser excluído, então troque primeiro.
+
+**Exportar** salva as configurações do perfil ativo em um arquivo, e **Importar** adiciona um arquivo como um novo perfil. O arquivo não leva sons, imagens, vídeos, imagens de jogos, Histórico de LIVEs nem fãs. Por isso, em outro computador, escolha de novo os sons dos alertas.
+
+## Configurações
+
+**TikTok LIVE** e **Tradução do chat** só aparecem em um perfil com TikTok, e **Twitch**, em um com Twitch.
+
+| Seção                    | Para que serve                                                                                                                                                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **TikTok LIVE**          | Sua chave de API da [Euler Stream](https://www.eulerstream.com), de que o Tokio precisa para se conectar. [Crie sua conta](https://www.eulerstream.com/register) de graça.                                                                       |
+| **Twitch**               | [Entre na Twitch](/pt/docs/connect/#entre-na-twitch), uma única vez para todos os perfis.                                                                                                                                                        |
+| **Perfis**               | Onde você gerencia [seus perfis](#perfis).                                                                                                                                                                                                       |
+| **Mecanismos de voz**    | Seu ID de sessão do TikTok e suas chaves de [outras vozes](/pt/docs/features/text-to-speech/#vozes). Se você remover uma chave, a voz padrão volta onde as vozes daquele serviço estavam escolhidas.                                             |
+| **Servidor de overlays** | O servidor dos overlays e seu endereço de rede, para um app de transmissão em [outro computador](/pt/docs/guides/adding-an-overlay/#em-outro-computador).                                                                                        |
+| **Controle remoto**      | Os [controles da LIVE](/pt/docs/features/live-controls/#do-celular-ou-de-outro-computador) no seu celular, e a chave da [API de controle](/pt/docs/developers/control-api/).                                                                     |
+| **Assistentes de IA**    | A configuração para [conectar um assistente de IA](/pt/docs/developers/mcp/). Usa a mesma chave do **Controle remoto** e é ativada junto com ele.                                                                                                |
+| **Atalhos de teclado**   | Teclas para os [controles da LIVE](/pt/docs/features/live-controls/#atalhos-de-teclado), em qualquer app.                                                                                                                                        |
+| **Tradução do chat**     | [Traduz o chat](/pt/docs/features/chat-translation/) para o seu idioma.                                                                                                                                                                          |
+| **Idioma**               | Inglês, espanhol ou português do Brasil para o Tokio e os textos que ele escreve nos overlays. **Idioma do sistema** segue o do seu computador. As vozes não mudam.                                                                              |
+| **Atualizações**         | Busca [novas versões do Tokio](/pt/docs/install/#atualizações) e atualiza os [overlays oficiais](/pt/docs/features/overlays/#instale-um-overlay-oficial) e os [mods de jogos](/pt/docs/features/games/). Desmarque qualquer um para desativá-lo. |
+| **Bandeja do sistema**   | Mantém o Tokio na bandeja do sistema (a barra de menus no macOS) quando você fecha a janela. Clique no ícone para trazê-lo de volta.                                                                                                             |
+| **Registros**            | **Exportar registros** para um [relato de erro](#problemas-e-ideias). **Registros detalhados** também grava neles cada evento da LIVE: desmarque depois de enviar.                                                                               |
+
+<Screenshot
+  name="settings"
+  alt="A página Configurações, de TikTok LIVE até Controle remoto"
+/>
+
+**Sobre**, na barra lateral, tem a versão do Tokio, as licenças, **Buscar atualizações** e **Fazer o tour**.
+
+<details>
+<summary>A bandeja do sistema no Linux</summary>
+
+Na primeira vez que você fecha o Tokio depois de abri-lo, uma notificação avisa que ele continua aberto: clique nela para trazer o Tokio de volta.
+
+</details>
+
+## Notificações
+
+Quando algo falha, como uma voz que não pode ser gerada ou um som que está faltando, o Tokio diz o que deu errado. O sino na barra de título mostra as últimas 50 da sessão.
+
+<Screenshot
+  name="notifications"
+  alt="O menu de notificações, listando o que aconteceu nesta sessão"
+/>
+
+## Problemas e ideias
+
+Clique em **Problemas e ideias** na barra lateral para contar o que quebrou, ou o que o Tokio deveria fazer. Não precisa de conta, e dá para adicionar imagens e um vídeo. **Adicionar**, ao lado de **Registros**, envia também os registros do Tokio, que muitas vezes mostram a causa.
+
+Qualquer pessoa pode ler seu texto e os registros no GitHub, mas as imagens e os vídeos ficam privados. O Tokio deixa os nomes fora dos registros: os dos seus canais, dos seus espectadores e da sua conta no computador.
+
+Você também pode usar a [página de relatos](/pt/report/) no navegador, com o .zip que **Exportar registros** salva em **Configurações → Registros**. Ela não aceita o de uma versão antiga, cujos registros têm nomes: atualize o Tokio e exporte de novo.
+
+## Seus arquivos
+
+O Tokio salva suas configurações e seus arquivos na pasta `.tokio`, dentro da sua pasta de usuário: `C:\Users\<você>\.tokio` no Windows, `~/.tokio` no macOS e no Linux.
+
+| Pasta             | O que tem nela                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `settings`        | As configurações e o que todos os perfis compartilham                                                                                 |
+| `profiles`        | As configurações de cada perfil                                                                                                       |
+| `sounds`, `media` | Os sons, as imagens e os vídeos da Biblioteca                                                                                         |
+| `overlays`        | Os overlays que você instalou ou importou                                                                                             |
+| `games/minecraft` | As imagens dos overlays de jogos                                                                                                      |
+| `fans`            | Os fãs de cada perfil                                                                                                                 |
+| `history`         | As LIVEs anteriores de cada perfil, para o Histórico de LIVEs                                                                         |
+| `winners`         | Os ganhadores anteriores dos sorteios de cada perfil                                                                                  |
+| `extra`           | A lista de presentes do TikTok, os presentes enviados por espectadores que não estão nela e as listas de filtros de Bloquear anúncios |
+| `logs`            | O que o Tokio fez, para relatos de erro                                                                                               |
+
+Seus logins do YouTube e do Spotify ficam na pasta de dados do Tokio: `%APPDATA%\tokio` no Windows, `~/Library/Application Support/tokio` no macOS e `~/.config/tokio` no Linux.

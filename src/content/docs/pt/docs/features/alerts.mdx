@@ -1,0 +1,217 @@
+---
+title: Alertas
+description: Toque um som ou uma mensagem, ou mostre uma imagem ou um vídeo, quando chegarem novos seguidores, presentes, mensagens no chat e outros eventos da LIVE.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Os alertas tocam um som ou uma mensagem, ou mostram uma imagem ou um vídeo, quando algo acontece na sua LIVE.
+
+<Screenshot
+  name="alerts"
+  alt="A página Alertas com cinco alertas, cada um com nome, gatilho, som e imagem ou vídeo"
+/>
+
+Os alertas são do perfil; os sons, as imagens e os vídeos, na [Biblioteca](#biblioteca), são compartilhados entre todos os perfis.
+
+## Crie um alerta
+
+<Steps>
+
+1. Na página **Alertas**, clique em **Adicionar alerta**, abra o alerta novo e digite um **Nome**.
+2. Na aba **Gatilho**, escolha o evento.
+
+   <Screenshot
+     name="alerts-trigger"
+     alt="A aba Gatilho, configurada para qualquer presente que valha pelo menos 100 moedas, de moderadores"
+   />
+
+3. Na aba **Som**, clique em **Escolher som...** e escolha um som.
+
+   <Screenshot
+     name="alerts-sounds"
+     alt="O seletor de sons: as abas dos seus sons, do MyInstants e de texto em voz, e Escolher arquivo"
+   />
+
+4. Na aba **Imagem ou vídeo**, adicione uma imagem ou um vídeo, se quiser.
+5. Ative os **Alertas** no **Início** e teste o alerta com o botão de play dele.
+
+</Steps>
+
+## Gatilhos
+
+Para um alerta tocar com mais de um **Evento**, clique em **Adicionar gatilho**: até cinco, cada um com os próprios filtros.
+
+| Plataforma  | Eventos                                                                                                                        | **De quem**                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| **TikTok**  | Chat, Emote, Seguir, Compartilhar, Curtida, Presente, Baú, Superfã, Baú de Superfã, Entrada de Superfã e Entrada de espectador | **Seguidores**, **Moderadores**, **Superfãs** |
+| **Twitch**  | Chat, Emote, Seguir, Inscrição, Inscrições de presente, Bits, Raid e Pontos do canal                                           | **Moderadores**, **Inscritos**, **VIPs**      |
+| **YouTube** | Chat, Emote, Presente, Inscrição, Inscrições de presente e Super Chat                                                          | **Moderadores**, **Membros**                  |
+| **Kick**    | Chat, Emote, Kicks, Inscrição, Inscrições de presente, Raid e Pontos do canal                                                  | **Moderadores**, **Inscritos**, **VIPs**      |
+
+**Troca de música** vem do próprio Tokio, a cada música nova dos [pedidos de música](/pt/docs/features/music-requests/). Um alerta de Curtida toca a cada lote de curtidas que o TikTok envia.
+
+| Gatilho                    | Toca com                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Inscrição**              | Uma inscrição nova ou renovada ou, no YouTube, uma nova assinatura de membro ou um marco          |
+| **Inscrições de presente** | Inscrições ou assinaturas de presente, uma vez para o presente inteiro                            |
+| **Super Chat**             | Um Super Chat ou um Super Sticker                                                                 |
+| **Raid**                   | Uma raid, ou um host na Kick                                                                      |
+| **Pontos do canal**        | Uma recompensa resgatada. Digite o título para tocar só com ela, ou deixe **Qualquer recompensa** |
+
+A Twitch só tem Bits e pontos do canal em canais de Afiliados e Parceiros.
+
+**De quem** limita o Chat, o Emote e os presentes do TikTok aos espectadores que você marcar. **Moderadores** inclui você, e **Inscritos** inclui os fundadores.
+
+### Plataformas
+
+Com [duas ou mais plataformas](/pt/docs/connect/#várias-plataformas-juntas), cada gatilho começa com **Qualquer plataforma** ou uma das suas. Um gatilho só oferece o que as plataformas dele enviam: os eventos, os emotes, as funções e as variáveis delas. **Troca de música** só toca em **Qualquer plataforma**, e ali **Seguidores** só deixa passar espectadores do TikTok.
+
+### Mínimos
+
+Bits, Kicks, Super Chats, inscrições de presente e presentes em **Qualquer presente** aceitam um mínimo: **Valor mínimo**, ou **No mínimo** para inscrições de presente. Com 0, qualquer quantidade toca o alerta.
+
+| Gatilho                    | Contado em                                                                                            |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Presente**               | Moedas do TikTok: o valor do combo, quando ele termina, ou o de cada presente, em **A cada presente** |
+| **Bits**, **Kicks**        | Bits ou Kicks                                                                                         |
+| **Super Chat**             | Dólares (USD). Se o Tokio não tem a cotação da moeda, o alerta sempre toca                            |
+| **Inscrições de presente** | Inscrições dadas de uma vez                                                                           |
+
+## Alertas de presentes
+
+Na aba **Gatilho**, clique em **Qualquer presente** para escolher presentes do TikTok. **Selecionar os visíveis** marca todos os presentes que os filtros deixam na lista.
+
+<Screenshot
+  name="alerts-gifts"
+  alt="A lista de presentes filtrada para presentes de pelo menos 1.000 moedas, com Galaxy marcado"
+/>
+
+Depois escolha quando o alerta toca:
+
+- **No fim do combo**: uma vez por combo. É o padrão.
+- **A cada presente**: uma vez por presente, até o tamanho da fila.
+
+<details>
+<summary>Presentes do YouTube e presentes que faltam na lista</summary>
+
+O YouTube envia um combo de presentes como um único evento e não diz quanto eles custam, então um gatilho do YouTube não permite escolher quando toca nem definir um mínimo. Eles não estão na lista de presentes, então tocam em **Qualquer presente**. Em **Qualquer plataforma**, eles valem 0 moedas e só tocam com **Valor mínimo** em 0.
+
+Faltam alguns presentes na lista do TikTok, como os de outras regiões. O Tokio adiciona os que os espectadores enviam.
+
+</details>
+
+## Alertas de chat, emotes e entradas
+
+- **Chat**: digite uma palavra-chave ou frase para tocar só com mensagens em que ela aparece como palavra inteira. **oi** toca com “Oi, tudo bem?” e “oi❤️gente”, mas não com “boi”.
+- **Emote**: clique em **Qualquer emote** para escolher emotes. A lista vai se enchendo conforme os espectadores usam emotes e mantém os 300 mais recentes de cada plataforma e os que você escolheu.
+- **Entrada de espectador** e **Entrada de Superfã**: digite um @usuário ou nome para dar um som de entrada a um espectador.
+
+## Sons
+
+Escolha um dos seus sons, busque no [MyInstants](https://www.myinstants.com) ou use **Escolher arquivo...** para um mp3, wav ou ogg de até 8 MB.
+
+## Escolher um trecho do som
+
+Arraste as alças da forma de onda para cortar o começo ou o fim, ou digite os segundos em **Início** e **Fim**.
+
+<Screenshot
+  name="alerts-cut"
+  alt="A aba Som: uma forma de onda com o trecho de 0,2 a 1,3 segundo de um som de 2 segundos"
+/>
+
+<details>
+<summary>Mais sobre trechos</summary>
+
+- Com uma alça em foco, as setas do teclado a movem um décimo de segundo, ou um segundo com Shift.
+- O arquivo continua inteiro, então outros alertas podem usar outro trecho dele.
+
+</details>
+
+## Mensagens faladas
+
+Na aba **Texto em voz** do seletor de sons, digite uma mensagem, escolha uma voz e clique em **Usar texto em voz**. A **Velocidade** e o **Tom** começam com os valores da página TTS.
+
+<Screenshot
+  name="alerts-tts"
+  alt="A aba Texto em voz do seletor de sons, com uma mensagem que agradece ao espectador por seguir"
+/>
+
+Clique em uma variável para adicionar os detalhes do evento:
+
+| Variável                 | Gatilhos                                                                                                                                                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `{username}`, `{handle}` | Todos, menos Baú, Baú de Superfã e Troca de música                                                                                                                                                                                                   |
+| `{comment}`              | Chat e Emote; Inscrição (menos na Kick), Bits, Kicks e Super Chat (o que o espectador escreveu); Pontos do canal (o que ele digitou)                                                                                                                 |
+| `{translation}`          | Chat e Emote: a [tradução](/pt/docs/features/chat-translation/) da mensagem, ou a mensagem como foi digitada                                                                                                                                         |
+| `{gift}`                 | Presente                                                                                                                                                                                                                                             |
+| `{count}`                | Presente (o tamanho do combo, menos em **A cada presente**), Curtida (as curtidas enviadas), Inscrição (os meses até agora), Inscrições de presente (as inscrições dadas), Bits e Kicks (a quantidade enviada) e Raid (os espectadores que ela traz) |
+| `{reward}`               | Pontos do canal (o título da recompensa)                                                                                                                                                                                                             |
+| `{amount}`               | Super Chat (quanto custou, como o YouTube mostra, por exemplo $4.99)                                                                                                                                                                                 |
+| `{song}`                 | Troca de música                                                                                                                                                                                                                                      |
+
+As substituições, **Remover emojis**, as palavras proibidas e o tempo de espera da [página TTS](/pt/docs/features/text-to-speech/) também valem aqui, assim como o **Tamanho máximo da mensagem** para `{comment}` e `{translation}`. Se houver uma palavra proibida em um nome ou comentário, o alerta inteiro é ignorado, inclusive a imagem ou o vídeo. Para um espectador na lista de bloqueados, só a mensagem fica de fora.
+
+Se a voz falhar, a imagem ou o vídeo ainda aparece.
+
+## Imagens e vídeos
+
+Clique em **Escolher arquivo...** para um png, jpg, gif, webp, mp4 ou webm de até 50 MB, ou primeiro adicione uma imagem ou um vídeo por link na [Biblioteca](#biblioteca). Uma imagem fica visível pela **Duração** definida, até 60 segundos, ou mais, se o som for mais longo.
+
+<Screenshot
+  name="alerts-media"
+  alt="A aba Imagem ou vídeo: a imagem do alerta, a duração e a URL do overlay do alerta"
+/>
+
+Cada alerta mostra a imagem ou o vídeo em um overlay próprio:
+
+```
+http://tokio-app.local:37891/alerts/<alert-id>/
+```
+
+Copie a URL na linha do alerta, [adicione-a ao seu app de transmissão](/pt/docs/guides/adding-an-overlay/) e clique no botão de play do alerta para conferir.
+
+<details>
+<summary>Vídeos</summary>
+
+- Um vídeo fica visível enquanto toca, até 60 segundos.
+- **Trecho** mantém só uma parte dele, como o trecho de um som.
+- Não dá para escolher um trecho de um vídeo que não informa a duração: em vez disso, defina a **Duração** dele.
+- Muitos celulares gravam em HEVC (H.265), e alguns apps de transmissão só reproduzem o som desses vídeos. O Tokio avisa quando você adiciona um: salve-o como .mp4 em H.264.
+- Um vídeo toca com o próprio som, no **Volume** dele.
+- Para ouvir um em uma aba do navegador, veja [Fontes e som](/pt/docs/guides/adding-an-overlay/#fontes-e-som).
+
+</details>
+
+## Biblioteca
+
+A **Biblioteca**, no cabeçalho da página **Alertas**, reúne seus sons, imagens e vídeos. Clique em **+** para adicionar vários de uma vez.
+
+<Screenshot
+  name="alerts-library"
+  alt="A aba Sons da Biblioteca com quatro sons e suas durações, ao lado da aba Imagens e vídeos"
+/>
+
+Em **Imagens e vídeos**, o botão de link, **Adicionar por URL**, baixa uma imagem ou um vídeo de um link, nos mesmos formatos e com o mesmo limite de tamanho de [um arquivo](#imagens-e-vídeos). O Tokio confere o conteúdo do arquivo, então recusa qualquer outra coisa, como uma foto AVIF ou HEIC ou um M4A, e qualquer link para o servidor do próprio Tokio.
+
+Excluir um arquivo o tira de todos os alertas, em todos os perfis, e deixa vazios os elementos do Overlay Studio que o usavam.
+
+## Fila
+
+Cada alerta tem a própria fila, então alertas diferentes podem se sobrepor. Desative **Reproduzir alertas ao mesmo tempo** para tocar um de cada vez, na ordem em que chegam.
+
+<Screenshot
+  name="alerts-queue"
+  alt="O cabeçalho da página Alertas, com Reproduzir alertas ao mesmo tempo e Tamanho máximo da fila"
+/>
+
+Um alerta que demora mais que o intervalo entre os eventos dele vai ficando para trás, então deixe-o curto para curtidas e mensagens do chat. O Tokio avisa quando ele está um minuto atrasado, e o **Tamanho máximo da fila** descarta o que passar do limite.
+
+Os alertas param quando você se desconecta. Desativar ou excluir um alerta descarta o que ele ainda tem na fila, a não ser que ele esteja em um grupo ou que **Reproduzir alertas ao mesmo tempo** esteja desativado.
+
+### Grupos
+
+Coloque alertas em um grupo para que eles se revezem enquanto os outros continuam se sobrepondo. Isso ajuda com alertas que aparecem no mesmo lugar da transmissão. Abra cada um e escolha um **Grupo** ao lado do nome, ou **Novo grupo...** para dar nome a um novo. Para renomear um grupo, clique no nome dele na página **Alertas**.
+
+Os alertas de um grupo tocam um de cada vez, na ordem em que chegam, e o **Tamanho máximo da fila** vale para o grupo inteiro. Um alerta em **A cada presente** segura o grupo a cada presente de um combo, então dê a ele um clipe curto ou deixe-o de fora.

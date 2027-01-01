@@ -30,7 +30,7 @@ Fixes # (issue)
 
 ## Checklist
 
-- [ ] The change is in English and Spanish: a docs page and its copy in `es/`, `en.json` and `es.json`.
+- [ ] The change is in every language: a docs page and its copies in `es/` and `pt/`, `en.json`, `es.json` and `pt.json`.
 - [ ] Every address still works. A page that moved leaves a redirect in `astro.config.mjs`.
 - [ ] I looked at the pages it changes, on a phone's width too.
 - [ ] `yarn format:check` and `yarn build` pass.

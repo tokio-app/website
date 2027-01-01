@@ -1,0 +1,124 @@
+---
+title: Enquetes
+description: Enquetes na sua transmissão em que os espectadores votam digitando o número de uma opção, ou com presentes, Bits, Super Chats e Kicks.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Uma enquete na sua transmissão: os espectadores votam digitando o número de uma opção, ou enviando presentes, Bits, Super Chats ou Kicks. A mesma ferramenta faz [sorteios](/pt/docs/features/giveaways/) e uma [roleta](/pt/docs/features/wheel/), no mesmo overlay.
+
+<Screenshot
+  name="polls-running"
+  alt="Uma enquete em andamento em Ferramentas → Enquetes e sorteios, com os votos, o tempo restante e os controles"
+/>
+
+<Steps>
+
+1. Em **Ferramentas**, abra **Enquetes e sorteios**.
+2. Em **Configuração**, escreva a **Pergunta** e as **Opções**.
+3. Em **Como os espectadores votam**, escolha como os espectadores de cada plataforma votam.
+4. Adicione o overlay de enquetes ao seu app de transmissão (veja [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Clique em **Iniciar enquete**.
+
+</Steps>
+
+## Controles
+
+| Botão               | O que faz                                                                    |
+| ------------------- | ---------------------------------------------------------------------------- |
+| **Iniciar enquete** | Começa a enquete montada em **Configuração**, no lugar da que estiver no ar. |
+| **Encerrar agora**  | Encerra antes da hora e mostra o resultado.                                  |
+| **Cancelar**        | Tira a enquete na hora. Depois que ela termina, o botão vira **Ocultar**.    |
+
+A enquete continua quando você sai da página dela.
+
+## Configuração
+
+<Screenshot
+  name="polls-setup"
+  alt="A Configuração da enquete: opções, cores, duração e resultado"
+/>
+
+- **Opções** vão de 2 a 6, e uma em branco fica de fora quando a enquete começa.
+- **Uma cor por opção** combina com disputas entre times. **Mais votada no topo** reordena as opções conforme os votos chegam, e cada uma mantém o número.
+- **Duração** é quanto tempo a enquete fica aberta, e **Resultado**, quanto tempo o resultado fica na transmissão, a não ser que você marque **Até eu encerrar** ou **Até eu ocultar**.
+- **Instruções** explica aos espectadores como votar. Deixe vazio para usar o texto do próprio Tokio, ou marque **Ocultar**.
+
+## Como votam
+
+Cada [plataforma](/pt/docs/connect/#várias-plataformas-juntas) do seu perfil tem uma aba, com a própria forma de votar:
+
+| Forma                    | O que conta                                                                                           | Plataformas |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- | ----------- |
+| **Digitando o número**   | Uma mensagem só com o número de uma opção, como `2` ou `２`. Um voto por espectador, e vale o último. | Todas       |
+| **Digitando e enviando** | Digitar, mais o que os espectadores enviam, que dá mais votos à opção que digitaram                   | Todas       |
+| **Só enviando**          | Os presentes de cada opção, que votam nela, não importa o que foi digitado. Digitar não conta.        | TikTok      |
+
+<Screenshot
+  name="polls-twitch"
+  alt="Como os espectadores votam na Twitch: Digitando e enviando, cada 100 Bits valendo 1 voto"
+/>
+
+Com **Digitando e enviando**, uma taxa define quanto vale um pagamento, como **Cada 100 Bits valem 1 voto**. Cada uma começa em cerca de um centavo de dólar por voto:
+
+| Plataforma | O que os espectadores enviam | Começa em           |
+| ---------- | ---------------------------- | ------------------- |
+| TikTok     | Moedas                       | 1 voto por moeda    |
+| Twitch     | Bits                         | 1 voto por Bit      |
+| YouTube    | Super Chats                  | 100 votos por dólar |
+| Kick       | Kicks                        | 1 voto por Kick     |
+
+- Um cheer, Super Chat ou envio de Kicks vota no primeiro número de opção da mensagem, então `go 2!` vota na opção 2. Sem número, vota na opção que o espectador digitou e, sem isso, em nenhuma.
+- Os pagamentos podem somar frações de voto, e o total aparece inteiro. Um Super Chat cujo valor o Tokio não consegue ler não soma nada.
+
+### Presentes do TikTok
+
+Em **Digitando e enviando**, **O que conta** escolhe quais presentes dão votos ao número que o espectador digitou:
+
+- **Moedas**: qualquer presente, pelas moedas dele, na taxa definida.
+- **Presentes escolhidos**: só os presentes que você escolher, cada um valendo os votos que você definir, que começam em 1.
+
+Em **Só enviando**, cada opção precisa de um ou mais presentes, cada um valendo os votos que você definir. Um presente não pode estar em duas opções.
+
+<Screenshot
+  name="polls-tiktok"
+  alt="Como os espectadores votam no TikTok: Só enviando, com os presentes de cada opção e seus votos"
+/>
+
+Todos os presentes de um combo contam.
+
+## Na transmissão
+
+O overlay mostra a enquete enquanto ela está aberta e o resultado dela, com o [sorteio](/pt/docs/features/giveaways/) e a [roleta](/pt/docs/features/wheel/) logo abaixo quando estão no ar. Os presentes de uma opção aparecem um de cada vez, e quando só presentes contam (só TikTok, em **Só enviando**), eles ficam no lugar do número dela.
+
+Para mostrá-la dentro de um overlay seu, escolha **Enquetes e sorteios** em um [elemento Overlay](/pt/docs/features/overlay-studio/#overlays-dentro-de-outro) do Overlay Studio.
+
+**Aparência** define o visual da enquete, do sorteio e da roleta juntos, com uma prévia de cada um:
+
+<Screenshot
+  name="polls-look"
+  alt="Aparência: a prévia da enquete acima das cores"
+/>
+
+| Opção                    | O que muda                                                                                                                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cores**                | Cartão, texto, destaque, barras, fundo das barras e borda. Cada uma pode ser transparente.                                                           |
+| **Arredondamento**       | Os cantos: 0 é reto, 50 é como o Tokio desenha e 100 é duas vezes mais redondo.                                                                      |
+| **Espessura da borda**   | 0 para nenhuma, até 10.                                                                                                                              |
+| **Espessura das barras** | A altura das barras da enquete, de 50 a 300%.                                                                                                        |
+| **Espaçamento**          | Linhas em **Compacto**, **Normal** ou **Amplo**.                                                                                                     |
+| **Mostrar**              | Os títulos dos cartões, o tempo restante e os votos e participantes.                                                                                 |
+| **Cada opção mostra**    | Em uma enquete: **Porcentagem**, **Votos** ou **Os dois**.                                                                                           |
+| **Tamanho**              | O tamanho dos cartões, de 50 a 200%.                                                                                                                 |
+| **Fonte**                | Uma fonte do seu computador. Se o app de transmissão fica em outro computador, veja [Fontes e som](/pt/docs/guides/adding-an-overlay/#fontes-e-som). |
+| **Os cartões crescem**   | **De cima para baixo** ou **De baixo para cima** na fonte de navegador.                                                                              |
+
+## Perfis e reinícios
+
+Cada perfil tem a própria configuração e aparência. Trocar de perfil ou fechar o Tokio encerra a enquete em andamento sem resultado. **Pausar tudo** não para a enquete.

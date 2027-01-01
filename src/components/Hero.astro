@@ -7,7 +7,7 @@
 // viewers' bars rise one after the other, up to the bright one that's now. The
 // picture goes through the tabs once on its own, unless the visitor picks one.
 import DownloadButton from "./DownloadButton.astro";
-import { fill, langOf, localize, textOf } from "../i18n";
+import { fill, langOf, localize, NUMBERS, textOf } from "../i18n";
 import { getLatestRelease } from "../lib/release";
 
 const lang = langOf(Astro.currentLocale);
@@ -27,14 +27,20 @@ interface Event {
 const EVENTS = w.events as Event[];
 
 // Numbers as the app writes them in each language (formatStat, formatMoney)
-const locale = lang === "es" ? "es-419" : "en-US";
+const locale = NUMBERS[lang];
 const compact = new Intl.NumberFormat(locale, {
   notation: "compact",
   maximumFractionDigits: 1,
 });
-// Spanish reads "1.2 K" throughout, as in the app: es-419 writes "52.4 k"
-// from ten thousand up
-const short = { format: (n: number) => compact.format(n).replace(/k$/, "K") };
+// The app's letters: Spanish "1.2 K" throughout, where es-419 writes "52.4 k"
+// from ten thousand up, and Portuguese "1,2K", where pt-BR writes "1,2 mil"
+const short = {
+  format: (n: number) =>
+    compact
+      .format(n)
+      .replace(/k$/, "K")
+      .replace(/\smil$/, "K"),
+};
 const full = new Intl.NumberFormat(locale);
 const money = new Intl.NumberFormat(locale, {
   style: "currency",

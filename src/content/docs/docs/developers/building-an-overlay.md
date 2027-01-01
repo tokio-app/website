@@ -327,7 +327,7 @@ fields:
 ```
 
 - The `translations` of a section, a field or a table column translate its `name`. An option's translate its `label`, and the ones in an `input`'s `attributes` translate its `placeholder`.
-- Use the language's code: `es` covers Spanish. Tokio looks for its exact language first (`es-419`), then for the code before the `-`. A text without a translation shows as you wrote it.
+- Use the language's code: `es` covers Spanish, and `pt` Portuguese. Tokio looks for its exact language first (`es-419`), then for the code before the `-`. A text without a translation shows as you wrote it.
 - Only the **Customize** window changes. Values, like `Up next` above, stay as you wrote them, and your overlay doesn't get Tokio's language.
 
 Older Tokio versions ignore `when` and `translations`: they show every field, as you wrote it.

@@ -1,0 +1,54 @@
+---
+title: Tradução do chat
+description: As mensagens dos espectadores no seu idioma, no Início, no TTS, nos alertas e nos overlays.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+O Tokio traduz para o seu idioma as mensagens em outros idiomas assim que elas chegam, em todos os recursos que mostram ou leem o chat.
+
+## Ative
+
+Em **Configurações → Tradução do chat**, escolha seu idioma em **Traduzir para**. Ela vem desativada.
+
+Cada mensagem a traduzir é enviada ao Google, de graça e sem conta.
+
+Só o chat do TikTok é traduzido, então a seção só aparece em perfis com TikTok, assim como **Ler traduções** e `{translation}`, no TTS.
+
+Para experimentar, digite uma mensagem em outro idioma ao lado de **Testar**.
+
+<Screenshot
+  name="settings-translation"
+  alt="Tradução do chat para o português, com uma mensagem em inglês e a tradução"
+/>
+
+<details>
+<summary>Velocidade e limites</summary>
+
+- Uma mensagem traduzida chega a todos os recursos um instante depois, geralmente em menos de meio segundo.
+- O Google limita a velocidade das respostas, então o Tokio envia uma mensagem por segundo, depois de uma rajada de até 10. Quando chegam mais mensagens ao mesmo tempo, as que teriam de esperar mais de 2 segundos ficam sem tradução.
+- Quando o Google não responde, o chat fica sem tradução por um minuto e depois o Tokio tenta de novo.
+- O serviço do Google não é uma API pública oficial, então pode ficar lento em LIVEs muito movimentadas ou parar de funcionar.
+
+</details>
+
+## O que é traduzido
+
+O TikTok marca cada mensagem com o idioma dela. O Tokio traduz as marcadas com um idioma diferente do seu e deixa estas como foram digitadas:
+
+- mensagens que o TikTok não marcou, como as que só têm emotes
+- comandos de música como `!play <música>`, incluindo o nome da música
+- mensagens com uma palavra-chave à qual seus alertas, ações de jogo, elementos do Overlay Studio ou a contagem regressiva reagem
+- o comando de chat de um overlay, como `!socials` no Social Links
+- a palavra-chave do sorteio aberto e o comando da roleta que está na transmissão, como `!join` e `!spin`
+
+Com um [comando de TTS](/pt/docs/features/text-to-speech/#formato) como `!tts`, o comando fica como foi digitado e o resto é traduzido. As @menções também ficam como foram digitadas. Os comandos e as palavras-chave sempre leem o que o espectador digitou.
+
+## Onde aparece
+
+| Onde                                    | O que você vê                                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Início**                              | A tradução embaixo da mensagem, no feed **Atividades**                                                                        |
+| **TTS**                                 | Com **Ler traduções** marcado em [Formato](/pt/docs/features/text-to-speech/#formato), a tradução é lida no lugar da mensagem |
+| Alertas, ações de jogo e Overlay Studio | `{translation}` em uma mensagem ou texto: a tradução, ou a mensagem como foi digitada, quando não há uma                      |
+| Overlays                                | O `translation` do evento de chat, para overlays que o mostram. Veja [Eventos](/pt/docs/developers/events/#dados)             |

@@ -1,0 +1,130 @@
+---
+title: Playrooms
+description: Conecte o Playrooms para que presentes, novos seguidores e o chat derrubem bolinhas no seu turno, mexam no relógio e joguem a criatura para cima de você.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+No [Playrooms](https://store.steampowered.com/app/5037510/), os presentes e o chat derrubam bolinhas no seu turno, mexem no relógio e jogam a criatura para cima de você.
+
+<Screenshot
+  name="playrooms-actions"
+  alt="As ações do Playrooms: um novo seguidor que faz chover 50 bolinhas, e uma Galaxy que dispara o susto da criatura"
+/>
+
+## Instale e conecte
+
+O Playrooms se conecta pelo mod do Tokio, só no Windows.
+
+<Setup
+  game="playrooms"
+  name="Playrooms"
+  exe="Playrooms.exe"
+  file="TokioPlayrooms"
+/>
+
+## Ações
+
+<div class="actions">
+
+<Actions />
+
+Elas são executadas durante um turno, não no menu principal.
+
+### Bolinhas
+
+| Ação                                                       | O que faz                                                |
+| ---------------------------------------------------------- | -------------------------------------------------------- |
+| **Chuva de bolinhas**                                      | Onde você está olhando                                   |
+| **Chuva de bolinhas por todo lado**                        | Em volta de você, por todo lado                          |
+| **Chuva de bolinhas arco-íris**                            | Igual à **Chuva de bolinhas**, com as cores do arco-íris |
+| **Explosão de bolinhas**                                   | Elas saem voando de você para todos os lados             |
+| **Recolher bolinhas**, **Recolher bolinhas por todo lado** | Manda as bolinhas para as piscinas                       |
+
+Uma chuva derruba 200 bolinhas por segundo, até 200.000, e uma explosão tem até 1.000. A chuva acaba antes se você morrer.
+
+As bolinhas ficam no chão até você pegá-las, sem limite. Quando elas chegam à altura do seu peito, a chuva espera você abrir espaço ou ir para outro lugar. Dezenas de milhares delas podem deixar o jogo lento. O número no topo conta todas as que você ainda tem para pegar.
+
+### Ferramentas
+
+Os espectadores podem dar uma ferramenta que você ainda não comprou, ou tirar uma:
+
+| Até o fim do turno                              | Por alguns segundos                                |
+| ----------------------------------------------- | -------------------------------------------------- |
+| **Ativar a vassoura**, **Desativar a vassoura** | **Emprestar a vassoura**, **Confiscar a vassoura** |
+
+O aspirador de mão, a lanterna e o scanner têm as mesmas quatro ações. Depois, você fica com o que comprou.
+
+| Ação                      | O que faz                                       |
+| ------------------------- | ----------------------------------------------- |
+| **Travar as ferramentas** | Você não consegue pegar nada                    |
+| **Só com as mãos**        | Tira suas ferramentas e devolve no final        |
+| **Ferramenta aleatória**  | Coloca outra das suas ferramentas nas suas mãos |
+
+**Travar as ferramentas** e **Só com as mãos** são temporárias.
+
+### O relógio
+
+| Ação                | O que faz                                                          |
+| ------------------- | ------------------------------------------------------------------ |
+| **Adicionar tempo** | Soma até 100.000 segundos ao dia ou à noite                        |
+| **Remover tempo**   | Tira até 100.000 segundos, mas nunca deixa o dia com menos de 10 s |
+| **Amanhecer**       | Encerra a noite                                                    |
+| **Apagão**          | Apaga as luzes                                                     |
+| **Reiniciar o dia** | Começa o dia de novo, ou um novo se for noite                      |
+
+### A criatura
+
+| Ação                             | O que faz                                                                        |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| **Criatura fica inofensiva**     | Até **Criatura fica perigosa** ou o fim do turno                                 |
+| **Criatura fica perigosa**       | Encerra **Criatura fica inofensiva**                                             |
+| **Criatura some por esta noite** | Ela para de caçar você                                                           |
+| **Susto da criatura**            | O susto da criatura sem a morte, uns 5 segundos                                  |
+| **Criatura mata você**           | A morte de verdade do jogo. No Hardcore, encerra a partida e exclui o jogo salvo |
+
+### Comidas
+
+| Ação                                                              | O que faz                  |
+| ----------------------------------------------------------------- | -------------------------- |
+| **Beber café**                                                    | O bônus da cafeteira, 60 s |
+| **Comer maçã**, **Comer banana**, **Comer limão**, **Comer pera** | O bônus de uma fruta, 90 s |
+
+A mesma comida de novo faz o bônus recomeçar.
+
+### Os efeitos do próprio jogo
+
+O Playrooms criou estes para a integração dele com a Twitch. O jogo limita as quantidades:
+
+| Ação                                 | Quantidade                                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| **Dar dinheiro**, **Tirar dinheiro** | Até 100.000 €                                                                                                |
+| **Robôs aspiradores**                | Até 3, com o nome do espectador. Precisam de uma estação de recarga já colocada, ou aparecem e ficam parados |
+| **Greve de robôs**                   | Até 120 segundos                                                                                             |
+| **Furo no bolso**                    | Até 100%                                                                                                     |
+| **Luzes apagadas**                   | Até 60 segundos                                                                                              |
+| **Susto no duto**                    | Nenhuma                                                                                                      |
+
+Alguns só funcionam durante o evento de Natal do jogo, e o seletor de etapas os marca com **(evento de Natal)**: **Chuva de bolinhas douradas**, **Bolinhas ficam douradas**, **Falso fechamento**, **Barulho**, **Jaula**, **Enxame de gengibre**, **Soltar presente**, **Elfos** e **Elfos do susto**.
+
+</div>
+
+## Quando o jogo está ocupado
+
+As ações [esperam a vez](/pt/docs/features/games/#quando-as-ações-são-executadas) enquanto:
+
+- você está morrendo
+- o próximo turno está carregando
+- o aviso do dia está na tela ou o dia está mudando
+
+Uma chuva também espera enquanto ainda há 200.000 bolinhas para cair, e um susto ou uma morte esperam o susto em andamento acabar.
+
+## Overlay
+
+Para [mostrar suas ações na transmissão](/pt/docs/features/games/#mostre-suas-ações-na-transmissão), o overlay do Playrooms fica em:
+
+```
+http://tokio-app.local:37891/games/playrooms/
+```

@@ -1,0 +1,100 @@
+---
+title: Ball Picker
+description: Conecte o Ball Picker para que presentes, novos seguidores e o chat encham seu campo de bolas, encolham sua bolsa e joguem você para fora do carrinho.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+No [BALL PICKER - Clean Up the Golf Yard](https://store.steampowered.com/app/5035380/), os presentes e o chat enchem seu campo de bolas, encolhem sua bolsa e jogam você para fora do carrinho.
+
+<Screenshot
+  name="ballpicker-actions"
+  alt="As ações do Ball Picker: um novo seguidor que sacode a câmera por 10 segundos, e uma Rose que faz chover 1.000 bolas"
+/>
+
+## Instale e conecte
+
+O Ball Picker se conecta pelo mod do Tokio, só no Windows.
+
+<Setup
+  game="ballpicker"
+  name="Ball Picker"
+  exe="BallPicker.exe"
+  file="TokioBallPicker"
+/>
+
+## Ações
+
+<div class="actions">
+
+<Actions />
+
+A linha de uma chuva conta as bolas que ainda vão cair, do total que os espectadores enviaram.
+
+### Bolas e dinheiro
+
+| Ação                                 | O que faz                                                          |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| **Chuva de bolas**                   | Derruba bolas em volta de você, para você pegar e receber por elas |
+| **Esvaziar a bolsa**                 | Você perde as bolas da bolsa, sem receber                          |
+| **Supercoleta**                      | Você pega mais bolas, mais rápido e de mais longe                  |
+| **Bolsa minúscula**                  | Só cabe um décimo na sua bolsa                                     |
+| **Dar dinheiro**, **Tirar dinheiro** | Em dólares. **Tirar dinheiro** para em $0                          |
+
+**Supercoleta** e **Bolsa minúscula** são temporárias.
+
+### Ferramentas
+
+Os espectadores podem dar uma ferramenta que você ainda não comprou, ou tirar uma:
+
+| Até seu jogo salvo carregar de novo           | Por alguns segundos                              |
+| --------------------------------------------- | ------------------------------------------------ |
+| **Ativar o sweeper**, **Desativar o sweeper** | **Emprestar o sweeper**, **Confiscar o sweeper** |
+
+O picker, o aspirador e o carrinho têm as mesmas quatro ações. Depois, você fica com o que comprou.
+
+| Ação                      | O que faz                                       |
+| ------------------------- | ----------------------------------------------- |
+| **Travar as ferramentas** | Você não consegue pegar nada                    |
+| **Só com as mãos**        | Tira suas ferramentas e devolve no final        |
+| **Ferramenta aleatória**  | Coloca outra das suas ferramentas nas suas mãos |
+
+**Travar as ferramentas** e **Só com as mãos** são temporárias.
+
+### Você e o carrinho
+
+| Ação                                          | O que faz                                          |
+| --------------------------------------------- | -------------------------------------------------- |
+| **Sacudir a câmera**                          | Temporária                                         |
+| **Girar**                                     | Uma volta completa                                 |
+| **Voar**                                      | Atravessando paredes também                        |
+| **Andar mais rápido**, **Andar mais devagar** | Duas vezes mais rápido, ou a 40% da sua velocidade |
+| **Voltar ao início**                          | Leva o carrinho junto                              |
+| **Sair do carrinho**                          | Funciona enquanto você está dirigindo              |
+| **Mandar o carrinho de volta**                | Para onde ele começa, enquanto você está fora dele |
+
+**Andar mais rápido** e **Andar mais devagar** substituem uma à outra. **Sair do carrinho** e **Mandar o carrinho de volta** precisam do carrinho, que você ganha limpando o campo ou de um espectador.
+
+</div>
+
+## De onde vêm as bolas
+
+A **Chuva de bolas** move bolas de verdade dos seus campos mais distantes. Quando elas acabam, traz de volta bolas que você já pegou, e elas pagam de novo.
+
+- Elas ficam no seu jogo salvo. O campo onde caem demora mais para limpar, mas um campo que você terminou continua terminado.
+- Bolas douradas, bolas com musgo e montes de areia não se movem.
+- O máximo que pode cair é o campo inteiro, cerca de 246.000. Alguns milhares de uma vez rodam bem, mas todas juntas deixam o jogo se arrastando em uma placa de vídeo modesta.
+
+## Quando o jogo está ocupado
+
+As ações [esperam a vez](/pt/docs/features/games/#quando-as-ações-são-executadas) enquanto o jogo está pausado ou mostrando o final. As de dinheiro não esperam.
+
+## Overlay
+
+Para [mostrar suas ações na transmissão](/pt/docs/features/games/#mostre-suas-ações-na-transmissão), o overlay do Ball Picker fica em:
+
+```
+http://tokio-app.local:37891/games/ballpicker/
+```

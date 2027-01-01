@@ -1,0 +1,108 @@
+---
+title: Música
+description: Deixe os espectadores pedirem músicas pelo chat, tocadas no YouTube ou no Spotify.
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Os espectadores pedem músicas pelo chat. As do YouTube tocam na janela do player do próprio Tokio, e as do Spotify, no seu app do Spotify.
+
+<Screenshot
+  name="music-provider"
+  alt="A seção Provedor com o YouTube escolhido e Bloquear anúncios"
+/>
+
+## Provedores
+
+Escolha um em **Provedor**, na página **Música**, e depois ative **Música** em **Recursos ativos**, no **Início**. A música não se reconecta quando o Tokio abre, então clique em **Conectar** cada vez que abrir o app.
+
+<Tabs>
+<TabItem label="YouTube">
+
+Você não precisa de uma conta do Google, mas, sem o Premium, os anúncios podem atrasar ou cortar as músicas. Com o **YouTube Premium** ou o **YouTube Music Premium**, eles são pulados depois que você entra com essa conta na janela do player.
+
+**Bloquear anúncios** acaba com eles sem o Premium, usando as listas de filtros do uBlock Origin. Marque essa opção antes de conectar.
+
+:::caution
+Segundo o YouTube, bloquear os anúncios viola os Termos de Serviço, e ele pode parar de reproduzir vídeos para você.
+:::
+
+<Steps>
+
+1. Escolha **YouTube** e clique em **Conectar**.
+2. O YouTube Music abre em uma janela própria. Para usar sua conta, entre nela ali pelo botão **Fazer login**. O Tokio se lembra do login.
+
+</Steps>
+
+Deixe a janela do player aberta enquanto transmite: se você a fechar, a música se desconecta.
+
+</TabItem>
+<TabItem label="Spotify">
+
+Você precisa do **Spotify Premium**. O Tokio se conecta por um app seu, que você cria uma única vez no painel do Spotify.
+
+<Steps>
+
+1. Entre no [Spotify Developer Dashboard](https://developer.spotify.com/dashboard).
+2. Crie um app, com qualquer nome.
+3. Adicione esta Redirect URI, exatamente assim: `http://127.0.0.1:5173/callback`
+4. Se perguntar quais APIs você vai usar, marque **Web API**.
+5. Aceite os termos e salve.
+6. Em **Settings**, no app, copie o **Client ID**. Você não precisa do secret.
+
+</Steps>
+
+Depois, na página **Música** do Tokio:
+
+<Steps>
+
+1. Escolha **Spotify** e cole o ID em **Client ID do Spotify**.
+2. Clique em **Conectar**, entre na sua conta e deixe o Tokio controlar a reprodução.
+
+</Steps>
+
+<Screenshot
+  name="music-spotify"
+  alt="A seção Provedor com o Spotify escolhido e o campo do Client ID"
+/>
+
+Antes da LIVE, abra o Spotify e toque uma música, para o Tokio ter um dispositivo onde tocar. Conecte-se com a conta que criou o app, ou primeiro adicione outras aos usuários dele no painel, até cinco.
+
+</TabItem>
+</Tabs>
+
+## Comandos de chat
+
+| Comando   | Ação                                 |
+| --------- | ------------------------------------ |
+| `!play`   | Pedir uma música                     |
+| `!next`   | Tocar o próximo pedido da fila       |
+| `!last`   | Voltar para a música anterior        |
+| `!revoke` | Remover uma música da fila pelo nome |
+
+<Screenshot
+  name="music-commands"
+  alt="A seção Controles, com um campo para cada comando de chat"
+/>
+
+Renomeie ou desative cada um em **Controles**, onde `!last` é **Anterior**. Os espectadores podem digitá-los em maiúsculas ou minúsculas.
+
+`!play One More Time` adiciona essa música, e `!revoke` aceita o nome dela como foi digitado ou como aparece na fila. Não dá para remover uma música que está tocando ou que já tocou.
+
+Um pedido espera a música que está tocando acabar. Se você pular essa música na janela do player ou no Spotify, o próximo pedido começa em até um minuto. Um pedido sem nome de música, que não encontra nada ou que passa do **Tamanho máximo da fila** é ignorado, e `!next` não faz nada sem pedidos na fila.
+
+**Limitar Próxima, Anterior e Remover**, marcado por padrão, deixa `!next`, `!last` e a remoção das músicas de outros espectadores só para você e seus moderadores, mas cada espectador ainda pode pular a própria música enquanto ela toca. Desmarque para liberar isso a todos que as **Permissões** deixarem.
+
+## Quem pode pedir
+
+A música tem **Permissões** e **Proteção** próprias, configuradas como as do [texto em voz](/pt/docs/features/text-to-speech/#permissões). O tempo de espera vale para o chat inteiro: um comando enviado antes de ele passar é descartado.
+
+<Screenshot
+  name="music-protection"
+  alt="A seção Proteção na página Música, com Um pedido por espectador marcado"
+/>
+
+**Um pedido por espectador** deixa cada espectador com uma só música na fila e descarta uma música que já está tocando ou na fila.
+
+As trocas de música também são um evento da LIVE, então podem acionar um [alerta](/pt/docs/features/alerts/) ou atualizar um [overlay](/pt/docs/features/overlays/).

@@ -1,0 +1,79 @@
+---
+title: Histórico de LIVEs
+description: Cada LIVE, o que os espectadores enviaram em cada plataforma e quem enviou mais.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+O **Histórico de LIVEs**, em **Ferramentas**, salva toda LIVE em que você conecta o Tokio: o que os espectadores enviaram em cada plataforma e quem enviou mais.
+
+<Screenshot
+  name="coin-stats"
+  alt="Histórico de LIVEs em Todo o período: os totais, os maiores presenteadores e a lista de LIVEs"
+/>
+
+## Plataformas
+
+Com duas ou mais plataformas no histórico, cada uma tem uma aba, e depois vem **Todas**. Cada aba conta no dinheiro da própria plataforma, que nunca é somado ao de outra:
+
+| Aba         | Conta                                                                  | Tops                                                 |
+| ----------- | ---------------------------------------------------------------------- | ---------------------------------------------------- |
+| **TikTok**  | **Moedas**, o preço dos presentes, e **Presentes**                     | **Top presenteadores**                               |
+| **Twitch**  | **Bits** e **Inscrições de presente**                                  | **Top Bits** e **Top inscrições de presente**        |
+| **YouTube** | **Super Chats** em dólares, **Presentes** e **Inscrições de presente** | **Top Super Chats** e **Top inscrições de presente** |
+| **Kick**    | **Kicks** e **Inscrições de presente**                                 | **Top Kicks** e **Top inscrições de presente**       |
+
+Uma aba lista só as LIVEs que estiveram na plataforma dela. **Todas** mostra o dinheiro de cada plataforma lado a lado, sem top nem busca.
+
+<details>
+<summary>O que não conta</summary>
+
+- Baús e inscrições, incluindo as de Superfã. Já as inscrições de presente contam.
+- O YouTube não informa quanto custam os presentes dele, então eles contam como presentes, mas não como dinheiro. Quem os envia só entra em um top com Super Chats ou inscrições de presente.
+- Os Super Chats são somados em dólares pelas cotações do dia do Frankfurter. Até as cotações carregarem, **Super Chats**, no **Início**, mostra um traço, e o Histórico de LIVEs conta esses valores depois que elas carregam.
+- Um Super Chat em uma moeda para a qual o Tokio não tem cotação conta como 0 dólares.
+
+</details>
+
+## Cada LIVE
+
+Uma LIVE entra na lista quando termina. Selecione uma para ver os totais e o top dela, contados desde que o Tokio se conectou.
+
+## Tops
+
+Na Twitch, no YouTube e na Kick, **Classificar por** alterna o top entre o dinheiro da plataforma e as **Inscrições de presente**. O **Top presenteadores** do TikTok classifica por moedas.
+
+**Todo o período** soma todas as LIVEs, com os tops. Mantém até 10.000 presenteadores por plataforma, deixando de fora os que enviaram menos.
+
+O top lista os primeiros 100. A busca dele encontra qualquer pessoa pelo nome ou @usuário, com a posição.
+
+Os overlays podem mostrar o top 10 de presenteadores do TikTok da LIVE e de todo o período: veja [Presenteadores](/pt/docs/developers/events/#presenteadores) para criar um.
+
+## Filtrar por data
+
+Acima da lista, escolha **Últimas 24 horas**, **Últimos 7 dias**, **Últimos 30 dias** ou **Últimos 12 meses**. A primeira linha soma o que foi enviado nesse período, com os tops.
+
+Uma LIVE que passa do começo ou do fim do período conta só o que foi enviado dentro das datas, com precisão de minuto.
+
+<details>
+<summary>Datas personalizadas</summary>
+
+Escolha **No dia**, **Depois de**, **Antes de** ou **Entre** e os dias. Cada dia pode ter um horário, com precisão de minuto, menos em **No dia**. Um dia sem horário conta inteiro: **Depois de** e **Antes de** deixam o dia de fora, e **Entre** o inclui.
+
+</details>
+
+## Excluir
+
+- Para excluir uma LIVE, selecione-a e clique no botão da lixeira ao lado da data. O que ela contou também sai de **Todo o período**.
+- Para limpar o histórico, selecione **Todo o período** e clique no botão da lixeira ao lado do título. Uma LIVE em que você está conectado continua contando.
+
+<details>
+<summary>Como as LIVEs são salvas</summary>
+
+Cada perfil salva as últimas 1.500 LIVEs no seu computador. Passando disso, a mais antiga sai e também deixa de contar em **Todo o período**.
+
+Se o Tokio travar, ou se você o fechar antes de a LIVE terminar, no máximo os últimos 30 segundos dela se perdem.
+
+Se a conexão cair de vez e você se conectar de novo, a LIVE aparece como duas.
+
+</details>

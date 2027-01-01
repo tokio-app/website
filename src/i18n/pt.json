@@ -1,0 +1,454 @@
+{
+  "meta": {
+    "title": "Tokio: faça sua LIVE reagir",
+    "description": "Faça sua LIVE reagir aos espectadores: texto em voz, pedidos de música, alertas, overlays, ações no Minecraft e em outros jogos, enquetes, sorteios e contagem regressiva."
+  },
+  "header": {
+    "nav": "Principal",
+    "skip": "Pular para o conteúdo",
+    "features": "Recursos",
+    "docs": "Docs",
+    "overlays": "Overlays",
+    "download": "Baixar",
+    "about": "Sobre",
+    "github": "Tokio no GitHub",
+    "language": "Idioma"
+  },
+  "footer": {
+    "intro": "Gratuito e de código aberto. O Tokio não é afiliado a TikTok, ByteDance, Twitch, YouTube, Google ou\u00a0Kick, nem endossado por eles.",
+    "product": "Produto",
+    "features": "Recursos",
+    "overlays": "Overlays",
+    "download": "Baixar",
+    "releases": "Versões",
+    "docs": "Docs",
+    "install": "Instalação",
+    "addingAnOverlay": "Adicionar um overlay",
+    "buildingAnOverlay": "Criar um overlay",
+    "project": "Projeto",
+    "github": "GitHub",
+    "reportBug": "Problemas e pedidos",
+    "about": "Sobre e licença",
+    "copyright": "© 2026 Italo Alfaro e colaboradores"
+  },
+  "downloadButton": {
+    "label": "Baixar",
+    "labelFor": "Baixar para {os}"
+  },
+  "downloadTable": {
+    "system": "Sistema",
+    "download": "Download",
+    "latestRelease": "Última versão"
+  },
+  "modDownload": {
+    "label": "o mod do Tokio"
+  },
+  "games": {
+    "minecraft": "Criaturas, itens e perigos no seu próprio mundo.",
+    "playrooms": "Chuva de bolinhas, apagões e a criatura no seu turno.",
+    "ballpicker": "Chuva de bolas, câmera tremida e bolsa minúscula no seu campo.",
+    "peak": "Veneno, abelhas e um tornado na sua escalada.",
+    "onemillioncoins": "Moedas, roubos e terremotos no seu cofre.",
+    "shredabillion": "Chuva de dinheiro, roubos e triturador travado no seu cofre.",
+    "quadrillioncarrots": "Chuva de cenouras, mandrágoras e ataques aéreos no seu campo.",
+    "drinktheocean": "Ajudantes emprestados, ondas e um kraken na sua praia.",
+    "howtofish": "Chefes, armas emprestadas e uma chuva de peixes na sua ilha."
+  },
+  "hero": {
+    "label": "Exemplo: a página Início do Tokio durante uma LIVE em quatro plataformas, com os espectadores, os números e as atividades de cada uma",
+    "platforms": "Plataformas",
+    "all": "Todas",
+    "viewers": "Espectadores",
+    "peak": "Pico",
+    "stats": {
+      "likes": "Curtidas",
+      "views": "Visualizações",
+      "followers": "Novos seguidores",
+      "shares": "Compartilha\u00admentos",
+      "gifts": "Presentes",
+      "giftSubs": "Inscrições de presente",
+      "coins": "Moedas",
+      "kicks": "Kicks",
+      "bits": "Bits",
+      "superChats": "Super Chats"
+    },
+    "tops": {
+      "coins": "Top presenteadores",
+      "bits": "Top Bits",
+      "superChats": "Top Super Chats",
+      "kicks": "Top Kicks",
+      "subs": "Top inscrições de presente"
+    },
+    "coins": "{count} moedas",
+    "activity": "Atividades",
+    "events": [
+      {
+        "name": "Maya",
+        "message": "essa música é boa demais"
+      },
+      {
+        "name": "Leo",
+        "action": "enviou Galaxy",
+        "amount": "1.000 moedas"
+      },
+      {
+        "name": "Kai",
+        "action": "enviou 500 Bits"
+      },
+      {
+        "name": "Sunny Fox",
+        "action": "seguiu você"
+      },
+      {
+        "name": "Pixel Panda",
+        "message": "!play Blinding Lights"
+      },
+      {
+        "name": "Noor",
+        "action": "enviou um Super Chat de US$ 5,00"
+      },
+      {
+        "name": "Theo",
+        "action": "enviou 100 Kicks"
+      },
+      {
+        "name": "Ana",
+        "action": "enviou Rose ×5",
+        "amount": "5 moedas"
+      }
+    ],
+    "playing": "Tocando agora"
+  },
+  "home": {
+    "title": "Faça sua LIVE reagir.",
+    "lead": "O Tokio transforma o que seus espectadores fazem em vozes, músicas, alertas, overlays e muito mais.",
+    "readDocs": "Ler a documentação",
+    "meta": "Gratuito e de código aberto, para Windows, macOS e Linux.",
+    "version": "Versão {version}.",
+    "featuresTitle": "O que o Tokio faz",
+    "features": {
+      "tts": {
+        "title": "Texto em voz",
+        "text": "O chat lido em voz alta com as vozes do TikTok, do Edge ou do Windows, ou com a sua própria voz clonada.",
+        "example": [
+          { "code": "{username} {comment}" },
+          { "text": "“Maya essa música é boa demais”" }
+        ]
+      },
+      "music": {
+        "title": "Música",
+        "text": "Os espectadores pedem músicas pelo chat, e elas tocam no YouTube ou no Spotify.",
+        "example": [{ "code": "!play Blinding Lights\n!next  !last  !revoke" }]
+      },
+      "alerts": {
+        "title": "Alertas",
+        "text": "Um som, uma mensagem falada, uma imagem ou um vídeo para qualquer evento da sua LIVE.",
+        "example": [
+          { "name": "Seguir", "value": "sino", "sound": true },
+          {
+            "name": "Presente de 100+ moedas",
+            "value": "buzina",
+            "sound": true
+          },
+          {
+            "name": "Super Chat de US$ 5+",
+            "value": "caixa registradora",
+            "sound": true
+          }
+        ]
+      },
+      "games": {
+        "title": "Jogos",
+        "text": "Sua LIVE faz surgir criaturas no Minecraft, dá sustos no Playrooms e manda um tornado atrás de você no PEAK.",
+        "example": [
+          { "name": "Seguir", "value": "Zombie no Minecraft" },
+          { "name": "Uma Galaxy", "value": "Tornado no PEAK" },
+          {
+            "name": "Uma Rose",
+            "value": "Chuva de dinheiro no Shred a Billion"
+          }
+        ]
+      },
+      "overlays": {
+        "title": "Overlays",
+        "text": "Instale os overlays oficiais, como o Gift Jar, ou importe os seus.",
+        "example": [
+          { "name": "Gift Jar", "value": "Verificado", "verified": true },
+          { "name": "Now Playing", "value": "Verificado", "verified": true },
+          { "name": "Meu chat", "value": "Externo" }
+        ]
+      }
+    },
+    "more": {
+      "title": "E muito mais",
+      "features": {
+        "countdown": {
+          "title": "Contagem regressiva",
+          "text": "Um relógio em que os espectadores colocam mais tempo: 1 segundo por moeda, Bit ou Kick."
+        },
+        "polls": {
+          "title": "Enquetes e sorteios",
+          "text": "Os espectadores votam, participam de sorteios pelo chat e giram uma roleta, digitando ou com presentes."
+        },
+        "studio": {
+          "title": "Overlay Studio",
+          "text": "Seus próprios overlays, com texto, imagens, sons, câmeras, páginas da web e outros overlays."
+        },
+        "history": {
+          "title": "Histórico de LIVEs",
+          "text": "Todas as LIVEs, e quem mais enviou em cada plataforma."
+        },
+        "fans": {
+          "title": "Fãs",
+          "text": "Seu fã-clube do TikTok, seus inscritos na Twitch e na Kick e seus membros do YouTube."
+        },
+        "translation": {
+          "title": "Tradução do chat",
+          "text": "O chat do TikTok, traduzido para o seu idioma."
+        },
+        "controls": {
+          "title": "Controles da LIVE",
+          "text": "Pule uma música, pare o TTS, repita um alerta ou pause tudo, com um atalho ou pelo celular."
+        },
+        "profiles": {
+          "title": "Perfis",
+          "text": "Configurações separadas para cada transmissão."
+        },
+        "mcp": {
+          "title": "Servidor MCP",
+          "text": "Assistentes de IA como o Claude Code configuram e controlam o Tokio para você."
+        }
+      }
+    },
+    "stepsTitle": "Sua LIVE em quatro passos",
+    "steps": [
+      {
+        "title": "Instale o Tokio",
+        "text": "Para Windows, macOS ou Linux. Ele busca atualizações sozinho.",
+        "link": "Baixar"
+      },
+      {
+        "title": "Configure",
+        "text": "Adicione suas plataformas, vozes, músicas, alertas e overlays.",
+        "link": "Recursos"
+      },
+      {
+        "title": "Prepare a transmissão",
+        "text": "Ative os recursos que quiser e adicione overlays ao seu app de transmissão.",
+        "link": "Adicionar um overlay"
+      },
+      {
+        "title": "Entre ao vivo e conecte",
+        "text": "Comece sua LIVE e depois conecte suas plataformas no Início.",
+        "link": "Como conectar"
+      }
+    ],
+    "docsFeaturesAnchor": "recursos",
+    "ctaTitle": "Tudo pronto para a próxima LIVE?",
+    "ctaText": "O Tokio é gratuito, de código aberto e roda no seu próprio computador.",
+    "viewOnGitHub": "Ver no GitHub"
+  },
+  "download": {
+    "title": "Baixar",
+    "description": "Baixe o Tokio para Windows, macOS e Linux.",
+    "heading": "Baixe o Tokio",
+    "intro": "Um instalador no Windows, um zip no macOS e um AppImage no Linux. O Tokio busca atualizações sozinho.",
+    "released": "Versão {version}, lançada em {date}.",
+    "releaseNotes": "Notas da versão",
+    "allReleases": "Ver todas as versões",
+    "yourSystem": "Seu sistema",
+    "download": "Baixar",
+    "downloadFor": "Baixar para {system}",
+    "readMore": "Ler mais",
+    "showLess": "Mostrar menos",
+    "windows": "Execute o instalador: ele instala o Tokio para o seu usuário e o abre. Na primeira vez, o Windows pode mostrar <strong>O Windows protegeu o computador</strong>, porque o Tokio ainda não é assinado.",
+    "windowsMore": "Para executar mesmo assim, escolha <strong>Mais informações</strong> e depois <strong>Executar assim mesmo</strong>.",
+    "linux": "Torne o AppImage executável com <code>chmod +x</code> (ou nas propriedades do arquivo) e execute-o. Os AppImages precisam do FUSE.",
+    "mac": "Descompacte e mova o <strong>Tokio</strong> para a pasta Aplicativos. Na primeira vez, o macOS pode bloqueá-lo, porque o Tokio ainda não é autenticado pela Apple.",
+    "macMore": [
+      "Para abrir mesmo assim, vá em <strong>Ajustes do Sistema → Privacidade e Segurança</strong>, clique em <strong>Abrir Mesmo Assim</strong> e confirme.",
+      "Quando sai uma atualização, <strong>Baixar atualização</strong> na barra de título abre a página da versão, onde você baixa o zip novo.",
+      "Não sabe qual é o seu Mac? Menu Apple → <strong>Sobre Este Mac</strong>: chips \"Apple M…\" são Apple Silicon, e os \"Intel\" são Intel."
+    ]
+  },
+  "overlays": {
+    "title": "Overlays",
+    "description": "Os overlays oficiais do Tokio, com uma prévia de cada um. Instale pelo Tokio e adicione ao OBS ou ao TikTok LIVE Studio.",
+    "heading": "Overlays",
+    "intro": "Instale pela página <strong>Overlays</strong> do Tokio e depois adicione a URL de cada um ao OBS ou ao TikTok LIVE Studio. As atualizações mantêm suas configurações.",
+    "howTheyWork": "Como os overlays funcionam",
+    "makeYourOwn": "Crie o seu",
+    "previewOf": "Prévia de {name}",
+    "noPreview": "Ainda sem prévia",
+    "worksOn": "Funciona com {platforms}.",
+    "and": "e",
+    "version": "Versão {version}.",
+    "downloadZip": "Baixar o zip",
+    "loadFailed": "Não foi possível carregar a lista de overlays.",
+    "seeOnGitHub": "Ver no GitHub",
+    "byHand": "Prefere fazer à mão? Extraia um zip e importe a pasta com <strong>Overlays → Importar overlay</strong> no Tokio. Overlays importados não recebem atualizações. Os overlays são de código aberto e ficam em <a href=\"{repo}\">tokio-app/overlays</a>."
+  },
+  "report": {
+    "title": "Relate um problema ou conte uma ideia",
+    "description": "Conte o que deu errado no Tokio ou o que ele deveria fazer. Não precisa de conta.",
+    "bug": {
+      "kind": "Algo deu errado",
+      "summary": "Qual é o problema?",
+      "text": "O que você estava fazendo quando aconteceu?",
+      "public": "Qualquer pessoa pode ler seu texto e seus registros no GitHub. Imagens e vídeos ficam privados."
+    },
+    "feature": {
+      "kind": "Tenho uma ideia",
+      "summary": "O que o Tokio deveria fazer?",
+      "text": "Como funcionaria? Quando você usaria?",
+      "public": "Qualquer pessoa pode ler sua ideia no GitHub. Imagens e vídeos ficam privados."
+    },
+    "system": "Sistema",
+    "version": "Versão",
+    "pick": "Escolher",
+    "latest": "{version} (mais recente)",
+    "older": "Mais antiga",
+    "unknown": "Não sei",
+    "add": "Adicionar",
+    "remove": "Remover",
+    "media": {
+      "label": "Imagem ou vídeo",
+      "bad": "Até 3 imagens e um vídeo de 50 MB."
+    },
+    "logs": {
+      "label": "Registros exportados",
+      "app": "Registros",
+      "bad": "Atualize o Tokio e use Exportar registros em Configurações → Registros."
+    },
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "github": "Continuar no GitHub",
+    "browser": "Abrir no navegador",
+    "errors": {
+      "limited": "Há relatos demais agora. Tente de novo em uma hora.",
+      "check": "A verificação contra bots falhou. Tente de novo.",
+      "failed": "Não foi enviado. Tente de novo, seu texto continua aqui."
+    },
+    "sent": {
+      "title": "Recebido, obrigado",
+      "text": "As respostas vão aparecer lá.",
+      "again": "Enviar outro"
+    }
+  },
+  "about": {
+    "title": "Sobre e licença",
+    "description": "Quem faz o Tokio, como ele é licenciado, os serviços online que usa e como seus dados são tratados.",
+    "heading": "Sobre o Tokio",
+    "intro": "O Tokio é um app para computador, gratuito e de código aberto, que se conecta à sua LIVE e reage a ela com texto em voz, pedidos de música, alertas, ações no Minecraft e em outros jogos, contagem regressiva, enquetes, sorteios e overlays, incluindo os que você mesmo cria. Ele é feito por Italo Alfaro e colaboradores e desenvolvido abertamente no <a href=\"{repo}\">GitHub</a>.",
+    "copyright": "© 2026 Italo Alfaro e colaboradores.",
+    "licenseTitle": "Licença",
+    "license": [
+      "O código-fonte do Tokio é licenciado sob a <a href=\"{files}/LICENSE\">licença MIT</a>. Um arquivo é exceção: <code>src/main/services/tts/providers/edge/common/drm-v2.ts</code> é derivado do <a href=\"https://github.com/rany2/edge-tts\">edge-tts</a> e é licenciado sob a <a href=\"{files}/LICENSES/LGPL-3.0.txt\">GNU LGPL v3.0</a>.",
+      "O app distribuído está sob as mesmas licenças. Ele se conecta à TikTok LIVE pelo <a href=\"https://github.com/tokio-app/connector\">@tokioapp/connector</a>, que também tem licença MIT, e os outros componentes que ele inclui mantêm suas próprias licenças.",
+      "Os avisos completos de cada componente estão em <a href=\"{files}/THIRD_PARTY_NOTICES.md\">THIRD_PARTY_NOTICES.md</a>. A página <strong>Sobre</strong> dentro do app mostra os mesmos avisos e as licenças de cada pacote que ele distribui."
+    ],
+    "sourceTitle": "Código-fonte",
+    "source": "O código-fonte completo de cada versão está disponível em <a href=\"{repo}\">github.com/tokio-app/tokio</a>. Cada versão é marcada com o seu número, então você pode obter o código-fonte exato da que instalou. Você pode modificar o Tokio e compartilhar suas alterações nos termos das licenças dele.",
+    "warrantyTitle": "Sem garantia",
+    "warranty": "O Tokio é fornecido \"no estado em que se encontra\", sem garantia de qualquer tipo, expressa ou implícita, incluindo, entre outras, as garantias de comercialização, adequação a um fim específico e não violação. Consulte as licenças para ver os termos completos.",
+    "servicesTitle": "Serviços online",
+    "servicesText": "O Tokio se comunica com estes serviços online. Nenhum deles é coberto pela licença do Tokio. Cada um está sujeito aos termos de quem o opera e pode parar de funcionar a qualquer momento.",
+    "services": [
+      {
+        "name": "TikTok",
+        "note": "TikTok LIVE, pelo @tokioapp/connector, e o texto em voz do TikTok (as vozes do TikTok), quando o usuário adicionou um ID de sessão do TikTok. Nenhum dos dois é uma API pública oficial."
+      },
+      {
+        "name": "Proxy do TTS do TikTok",
+        "note": "As vozes do TikTok quando nenhum ID de sessão está definido (ottsy.weilbyte.dev). Ele recebe o texto de cada mensagem a ser lida e a voz dela. É operado por um terceiro, não pelo TikTok nem pelo Tokio."
+      },
+      {
+        "name": "Euler Stream",
+        "note": "Assina a conexão com a TikTok LIVE, com a chave de API de cada usuário."
+      },
+      {
+        "name": "Twitch",
+        "note": "A API oficial da Twitch (id.twitch.tv, api.twitch.tv e eventsub.wss.twitch.tv), com a conta da Twitch de cada usuário: o login, o chat e os eventos do canal (EventSub), e se ele está ao vivo e seus espectadores."
+      },
+      {
+        "name": "Microsoft",
+        "note": "O serviço Ler em Voz Alta do Edge (as vozes do Edge), que não é uma API pública oficial."
+      },
+      {
+        "name": "ElevenLabs",
+        "note": "As vozes da ElevenLabs e a clonagem de voz (api.elevenlabs.io), com a chave de API de cada usuário. Ela recebe o texto de cada mensagem a ser lida e as amostras de uma voz a ser clonada."
+      },
+      {
+        "name": "Fish Audio",
+        "note": "As vozes da Fish Audio e a clonagem de voz (api.fish.audio), com a chave de API de cada usuário. Ela recebe o texto de cada mensagem a ser lida e as amostras de uma voz a ser clonada."
+      },
+      {
+        "name": "Cartesia",
+        "note": "As vozes da Cartesia e a clonagem de voz (api.cartesia.ai), com a chave de API de cada usuário. Ela recebe o texto de cada mensagem a ser lida e as amostras de uma voz a ser clonada."
+      },
+      {
+        "name": "Inworld",
+        "note": "As vozes da Inworld e a clonagem de voz (api.inworld.ai), com a chave de API de cada usuário. Ela recebe o texto de cada mensagem a ser lida e as amostras de uma voz a ser clonada."
+      },
+      {
+        "name": "Google",
+        "note": "Tradução do chat, pelo serviço web do Google Tradutor (translate.googleapis.com), que não é uma API pública oficial. Ele recebe o texto de cada mensagem a ser traduzida."
+      },
+      {
+        "name": "Kick",
+        "note": "O chat, as inscrições, os Kicks, os hosts e o número de espectadores de um canal (kick.com, web.kick.com e realtime.*.platform.kick.com), lidos do site da Kick e do feed de chat dele do mesmo jeito que a página do kick.com faz, o que não é uma API oficial."
+      },
+      { "name": "Spotify", "note": "Pedidos de música." },
+      {
+        "name": "YouTube",
+        "note": "Pedidos de música, e o chat, os Super Chats, as assinaturas de membros, os presentes e o número de espectadores de uma LIVE (www.youtube.com), lidos das páginas públicas do YouTube do mesmo jeito que o youtube.com faz, o que não é uma API oficial."
+      },
+      {
+        "name": "Frankfurter",
+        "note": "As taxas de câmbio do dólar americano (api.frankfurter.dev), para somar em dólares os Super Chats do YouTube de uma LIVE, buscadas no máximo uma vez por dia enquanto o YouTube faz parte de uma LIVE. São as taxas de referência públicas de bancos centrais; o serviço é gratuito, de código aberto (MIT) e não precisa de chave."
+      },
+      {
+        "name": "Listas de filtros do uBlock Origin",
+        "note": "O bloqueador de anúncios do player do YouTube, quando Bloquear anúncios está ativado (ublockorigin.github.io, depois seus espelhos ublockorigin.pages.dev e cdn.jsdelivr.net). As listas do próprio uBlock Origin e as cópias dele da EasyList e da EasyPrivacy pertencem aos seus autores, estão sob a GPL-3.0 ou a CC BY-SA 3.0 e não são cobertas pela licença do Tokio. O Tokio as baixa no computador do usuário e não as distribui."
+      },
+      {
+        "name": "Public Suffix List",
+        "note": "O mesmo bloqueador de anúncios, para distinguir um site dos seus subdomínios (publicsuffix.org). A lista da Mozilla está sob a MPL-2.0, e o Tokio a baixa em vez de distribuí-la."
+      },
+      {
+        "name": "GitHub",
+        "note": "Busca e download de atualizações, das versões do Tokio, e os overlays oficiais (a lista, as prévias e os downloads), das versões de tokio-app/overlays, e os mods dos jogos (a lista e os downloads), das versões de tokio-app/game-mods. Ele também hospeda este site, cuja página de relatos o Tokio abre, e mantém os relatos."
+      },
+      {
+        "name": "Cloudflare",
+        "note": "Relatos, com a verificação de que quem envia não é um bot (Turnstile, challenges.cloudflare.com), e o servidor do próprio Tokio, que os publica no GitHub (api.tokio.ialfaro.com)."
+      },
+      {
+        "name": "MyInstants",
+        "note": "Busca e download de sons para os alertas, lidos do site público e não de uma API oficial. Os sons são enviados pelos usuários de lá e não são cobertos pela licença do Tokio."
+      },
+      {
+        "name": "Lorem Picsum",
+        "note": "Imagens de exemplo (fotos de perfil, emotes, capas de músicas) nos testes e nas prévias dos overlays."
+      }
+    ],
+    "privacyTitle": "Privacidade",
+    "privacy": [
+      "O Tokio roda no seu computador e não tem conta. Suas configurações, perfis, sons, imagens e vídeos são salvos nele.",
+      "Também ficam salvos nele os fãs que o Tokio vê nas suas LIVEs (o fã-clube do TikTok, os inscritos da Twitch e da Kick e os membros do YouTube): o nome, o @usuário e o ID na plataforma, o nível de fã ou os meses de inscrição, se é Superfã e quando o Tokio viu cada um pela última vez.",
+      "Cada perfil também salva o que os espectadores enviaram em cada LIVE (moedas, Bits, Kicks, Super Chats, presentes e inscrições de presente) e quem enviou: o nome, o @usuário e o ID na plataforma, um link para a foto de perfil e quando.",
+      "Para se conectar à TikTok LIVE, você precisa da sua própria conta na Euler Stream. O Tokio salva a chave de API dela no seu computador, criptografada quando o seu sistema permite, e a envia somente à Euler Stream. Um ID de sessão do TikTok, se você adicionar um, é salvo do mesmo jeito e enviado somente ao TikTok, e uma chave de API da ElevenLabs, Fish Audio, Cartesia ou Inworld, somente a esse serviço. As amostras de uma voz que você clona vão somente para o serviço que a clona, e o Tokio não as salva.",
+      "Para se conectar à Twitch, você entra na sua própria conta. O Tokio salva esse login no seu computador, criptografado quando o seu sistema permite, e o envia somente à Twitch.",
+      "O Spotify e o YouTube tocam na janela de música do Tokio como os próprios sites deles. Se você entrar na sua conta por lá, o login fica no seu computador, como em um navegador, e vai somente para eles.",
+      "Uma câmera que você adiciona no Overlay Studio vai somente para os overlays que o Tokio serve, em um endereço que muda toda vez que o servidor de overlays é iniciado. O Tokio não salva o vídeo dela.",
+      "O Tokio mantém registros no seu computador para ajudar a encontrar problemas. Eles deixam de fora os nomes dos seus canais e dos seus espectadores. Com Registros detalhados ativado, eles também anotam cada evento da LIVE e quais presentes, mas nunca quem os enviou nem o que alguém escreve no chat. Eles só saem do seu computador quando você os exporta ou os adiciona a um relato.",
+      "O Tokio envia solicitações somente aos serviços listados acima, quando você usa os recursos que precisam deles, e busca no GitHub novas versões dele mesmo, dos overlays oficiais e dos mods dos jogos.",
+      "Este site é estático e está hospedado no GitHub Pages. Ele não usa cookies nem ferramentas de análise; só lembra, no seu navegador, o idioma que você escolhe. O GitHub pode registrar dados técnicos, como o seu endereço IP, quando você visita o site ou baixa um arquivo; consulte a declaração de privacidade do GitHub.",
+      "O que você escreve na página de relatos ou na janela Problemas e ideias do Tokio, e os registros que você adiciona, são publicados no GitHub, onde qualquer pessoa pode lê-los. Imagens e vídeos vão para um repositório privado do GitHub que só os mantenedores do Tokio podem abrir. Tudo passa pelo servidor do próprio Tokio, que não salva nada disso. Para limitar quantos uma pessoa pode enviar, esse servidor mantém por um tempo uma forma embaralhada do seu endereço IP. Os dois usam o Cloudflare Turnstile para verificar que você não é um bot, e ele é carregado quando você começa a escrever."
+    ],
+    "trademarksTitle": "Marcas registradas",
+    "trademarks": "O Tokio não é afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick nem aos criadores dos jogos aos quais se conecta, nem endossado por eles. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean e How to Fish são marcas registradas dos seus respectivos donos.",
+    "websiteTitle": "Este site",
+    "website": "O código-fonte deste site tem licença MIT e está disponível em <a href=\"https://github.com/tokio-app/website\">github.com/tokio-app/website</a>. A fonte tipográfica é a <a href=\"https://github.com/Omnibus-Type/Archivo\">Archivo</a>, dos Archivo Project Authors, sob a <a href=\"https://openfontlicense.org\">SIL Open Font License 1.1</a>. Os logotipos das plataformas na página inicial são os mesmos que o app usa: os do TikTok, da Twitch e do YouTube vêm do <a href=\"https://fontawesome.com\">Font Awesome Free</a>, sob a <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, e o da Kick vem do <a href=\"https://simpleicons.org\">Simple Icons</a>, sob a CC0. Cada logotipo é marca registrada do seu dono."
+  }
+}

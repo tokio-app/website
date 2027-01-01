@@ -1,0 +1,183 @@
+---
+title: How to Fish
+description: Conecte o How to Fish para que presentes, novos seguidores e o chat soltem chefes na sua ilha, façam chover peixes para vender e entreguem armas.
+---
+
+import Screenshot from "../../../../../../components/Screenshot.astro";
+import Actions from "./_actions.mdx";
+import Setup from "./_setup.mdx";
+
+No [How to Fish](https://store.steampowered.com/app/4001890/), os presentes e o chat soltam chefes na sua ilha, fazem chover peixes para vender e entregam armas, para sempre ou emprestadas.
+
+<Screenshot
+  name="howtofish-actions"
+  alt="As ações do How to Fish: um novo seguidor que faz chover 20 peixes, e uma Galaxy que solta o Lúcio ancião"
+/>
+
+## Instale e conecte
+
+O How to Fish se conecta pelo mod do Tokio, só no Windows.
+
+<Setup
+  game="howtofish"
+  name="How to Fish"
+  exe="How to Fish.exe"
+  file="TokioHowToFish"
+/>
+
+Se você instalar manualmente, procure uma pasta mais para dentro: a pasta `How to Fish` da Steam tem outra dentro, com o mesmo nome, e é nela que fica o `How to Fish.exe`.
+
+:::note[Com amigos]
+Seja o anfitrião do jogo, ou jogue sozinho: como convidado, só funciona o que acontece com os seus movimentos, a sua visão e o que você segura. O dinheiro, o barco e a ilha são de todo mundo, então seus amigos também sentem o que acontece com eles.
+:::
+
+O que os espectadores mandam conta como seu: os chefes que você derrota deixam os troféus, os peixes novos vão para o seu diário e as conquistas são desbloqueadas.
+
+## Ações
+
+<div class="actions">
+
+<Actions />
+
+### Pesca
+
+As ações sobre o que morde a isca e sobre o molinete são temporárias.
+
+| Ação                                                   | O que faz                                                                                                   |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| **Chuva de peixes**                                    | A quantidade de peixes mortos que você definir cai à sua volta, [prontos para vender](#uma-chuva-de-peixes) |
+| **Mordidas rápidas**, **Nada morde a isca**            | Algo morde meio segundo depois que a isca afunda, ou nada morde                                             |
+| **Só criaturas na estica**                             | Tudo o que morde está na estica                                                                             |
+| **Peixes mais pesados**                                | O que morde pesa, e paga, quatro vezes mais                                                                 |
+| **Molinete mais rápido**, **Molinete mais lento**      | Três vezes mais rápido, ou com um terço da velocidade                                                       |
+| **O peixe escapa**                                     | O que estiver preso na sua linha                                                                            |
+| **Dar iscas**, **Roubar iscas**                        | Mais ou menos da isca na sua linha. Se você estiver com a comum, ganha uma isca artificial aleatória        |
+| **Assar o peixe em mãos**, **Queimar o peixe em mãos** | O peixe nas suas mãos, no ponto em que vale mais, ou queimado                                               |
+
+### Dinheiro
+
+| Ação                                          | O que faz                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Dar dinheiro**, **Roubar dinheiro**         | Quantos dólares você definir                                                                      |
+| **Dar dinheiro (%)**, **Roubar dinheiro (%)** | Uma porcentagem do que você tem                                                                   |
+| **Dar euros**, **Roubar euros**               | O dinheiro da ilha que usa euros                                                                  |
+| **Ganhar o dobro**, **Ganhar a metade**       | O que você vende paga o dobro, ou a metade, por um tempo. O dinheiro que os espectadores dão, não |
+
+### Armas e o que você segura
+
+Os espectadores podem dar ou emprestar uma pistola, uma espingarda, uma submetralhadora, um fuzil de assalto, um fuzil de precisão, um arco, uma faca, um soco-inglês ou uma vara de pesca. Também podem dar uma cerveja ou dinamite.
+
+| Ação                                                     | O que faz                                                                |
+| -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Dar uma pistola**, e outras assim                      | É sua, nas suas mãos                                                     |
+| **Emprestar uma pistola**, e outras assim                | [Sua por um tempo](#emprestado)                                          |
+| **Item aleatório**                                       | Qualquer um desses, para você                                            |
+| **Ferramenta aleatória**                                 | Outra coisa tirada dos seus bolsos                                       |
+| **Visual aleatório**                                     | Outro visual para o que você segura                                      |
+| **Encher o carregador**, **Esvaziar o carregador**       | Da arma nas suas mãos                                                    |
+| **Golpes mais fortes**                                   | Tiros, lâminas e socos causam o triplo de dano, por um tempo             |
+| **Mira firme**, **Mira ruim**                            | Seus tiros saem retos e sem recuo, ou saem tortos, por um tempo          |
+| **Recuo forte**                                          | Cada tiro joga você para trás, por um tempo                              |
+| **Soltar o item em mãos**, **Arremessar o item em mãos** | Ele cai aos seus pés, ou voa longe                                       |
+| **Soltar tudo**                                          | Tudo o que você carrega cai à sua volta                                  |
+| **Travar as ferramentas**                                | Seu clique não faz nada: nem tiro, nem golpe, nem molinete, por um tempo |
+| **Só com as mãos**                                       | Tudo fica nos bolsos por um tempo                                        |
+
+### Vida e fome
+
+| Ação                        | O que faz                                              |
+| --------------------------- | ------------------------------------------------------ |
+| **Curar**, **Ferir**        | Uma porcentagem da sua vida. **Ferir** pode matar você |
+| **Alimentar**, **Dar fome** | Uma porcentagem do seu estômago                        |
+| **Veneno**, **Pegar fogo**  | Os do próprio jogo, que passam sozinhos                |
+| **Remover veneno e fogo**   | Os dois de uma vez                                     |
+| **Invencível**              | Nada machuca você por um tempo                         |
+| **Morrer**                  | A morte de verdade do jogo                             |
+| **Reviver**                 | Você levanta bem onde caiu, com tudo o que carregava   |
+
+### Criaturas e chefes
+
+| Ação                                                      | O que faz                                                                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Piranhas**, **Caranguejos**, **Enguias**, **Estilosos** | Quantos você definir, vivos e atrás de você                                                      |
+| **Peixes furiosos**                                       | Qualquer um de dez tipos que mordem                                                              |
+| **Peixes gigantes**, **Peixes minúsculos**                | Peixes furiosos com o triplo do tamanho, mais resistentes e valiosos, ou com um terço do tamanho |
+| **Gaivotas**                                              | Elas roubam os peixes caídos à sua volta                                                         |
+| **Dinamite acesa**                                        | Quantas bananas de dinamite você definir, à sua volta                                            |
+| **Chefe: Lúcio ancião**, e outros assim                   | [Um cai do céu](#chefes) no ponto para onde você está olhando                                    |
+| **Curar o chefe**, **Ferir o chefe**                      | Uma porcentagem de toda a vida que ele tinha                                                     |
+
+### Você, o barco e a tela
+
+Todas são temporárias, menos as que movem algo na hora.
+
+| Ação                                                                          | O que faz                                                                                     |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Andar mais rápido**, **Andar mais devagar**                                 | A 2,5 vezes a sua velocidade, ou a 40% dela                                                   |
+| **Pular mais alto**, **Baixa gravidade**                                      | Você pula cinco vezes mais alto, ou sobe e desce devagar                                      |
+| **Controles invertidos**, **Câmera invertida**                                | Você anda, ou olha, para o lado contrário                                                     |
+| **Congelar**, **Chão escorregadio**, **Pular sem parar**, **Ficar agachado**  | Você não consegue andar nem pular, escorrega como no gelo, não para de pular ou fica abaixado |
+| **Lançar pelos ares**, **Empurrar**, **Girar**                                | Para cima, para um lado aleatório, ou uma volta                                               |
+| **Teletransportar**, **Voltar ao início**                                     | Para outro lugar da ilha, ou para onde você apareceu nela pela primeira vez                   |
+| **Barco pelos ares**, **Empurrar o barco**, **Girar o barco**                 | Com você em cima: 8 metros para o alto, para a frente, ou duas voltas                         |
+| **Motor desligado**                                                           | O barco para                                                                                  |
+| **Tela de cabeça para baixo**, **Visão de túnel**, **Tontura**, **Terremoto** | Viram, estreitam, balançam ou sacodem o que você vê                                           |
+| **Apagão**, **Névoa**                                                         | Você não vê nada a poucos metros, ou a alguns metros a mais                                   |
+| **Pôr do sol**                                                                | O do próprio jogo, do final dele                                                              |
+| **Câmera lenta**, **Câmera acelerada**                                        | O jogo inteiro, a 40% da velocidade ou a quase o dobro                                        |
+| **Ocultar o HUD**                                                             | Sem dinheiro, bolsos nem corações na tela. O que os espectadores fazem continua aparecendo    |
+
+### As ilhas
+
+| Ação                                                           | O que faz                                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Erupção do vulcão**                                          | Um estrondo, depois pedras e brasas. Só na ilha do vulcão                       |
+| **Pular para a próxima ilha**, **Voltar para a ilha anterior** | Todo mundo vai para lá, com tudo o que carrega. Depois da última vem a primeira |
+
+</div>
+
+## Uma chuva de peixes
+
+Os peixes são dos tipos que a sua isca pega, e um em cada dez está na estica.
+
+Um número no topo diz quantos falta vender, contando os que ainda estão no ar. Ficam até 80 no chão de uma vez: se houver mais que isso, o resto cai conforme você vende.
+
+## Emprestado
+
+O que os espectadores emprestam vai para as suas mãos, e o que você segurava vai para um bolso, ou para o chão se todos estiverem cheios.
+
+- Quando o tempo acaba, o item some, esteja onde estiver.
+- Você não pode vendê-lo.
+- Se você o soltar, ele fica onde caiu. Outro presente soma segundos, mas não o traz de volta.
+
+## Criaturas
+
+Até 40 ficam vivas ao mesmo tempo, e o resto chega conforme você dá conta delas. As últimas 40 que você derrotar ficam para você vender.
+
+## Chefes
+
+São doze: Lúcio ancião, Peixe-lua, Tubarão-azul, Atum, Tubarão-duende, Baleia-groenlandesa, Arraia, Albatroz, Piranha gigante, Baiacu, Caranguejo-aranha e Baleia-groenlandesa mutante. Eles lutam em qualquer ilha.
+
+O jogo tem um por vez, então o próximo espera até você derrotar o atual, ou até ele ir embora sozinho depois de alguns minutos.
+
+## Quando o jogo está ocupado
+
+As ações [esperam a vez](/pt/docs/features/games/#quando-as-ações-são-executadas) enquanto:
+
+- você está morto, todas menos **Reviver**
+- o jogo está pausado, há um menu aberto ou uma ilha está carregando
+- já há outro chefe, para um chefe
+- você não está no barco, para as do barco
+- você não segura nada que sirva para elas, ou não há nada preso na sua linha
+
+No menu principal e durante o final, as ações não são executadas. O mesmo vale para um vulcão em outra ilha e para **Curar o chefe** sem um chefe.
+
+O jogo não pausa quando você sai da janela dele.
+
+## Overlay
+
+Para [mostrar suas ações na transmissão](/pt/docs/features/games/#mostre-suas-ações-na-transmissão), o overlay do How to Fish fica em:
+
+```
+http://tokio-app.local:37891/games/howtofish/
+```

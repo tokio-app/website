@@ -1,0 +1,44 @@
+---
+title: Fãs
+description: Seu fã-clube do TikTok e seus inscritos e membros em outras plataformas.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+**Fãs**, em **Ferramentas**, lista os fãs que o Tokio viu nas suas LIVEs: seu fã-clube do TikTok, seus inscritos da Twitch e da Kick e seus membros do YouTube.
+
+<Screenshot
+  name="fans"
+  alt="Ferramentas → Fãs: o selo e o nível de cada fã, o nome e quando o Tokio viu cada um pela última vez"
+/>
+
+Com duas ou mais plataformas, cada uma tem uma aba, e depois vem **Todas**, que lista todo mundo, começando por quem apareceu mais recentemente.
+
+O botão de busca encontra um fã pelo nome ou @usuário na aba aberta. Não dá para remover fãs.
+
+## TikTok
+
+O maior nível de fã vem primeiro e, no mesmo nível, o fã visto mais recentemente.
+
+Um fã entra na lista na primeira vez que faz algo na sua LIVE, como entrar, escrever no chat ou enviar um presente. O nível é atualizado cada vez que ele volta, e quem saiu do seu fã-clube continua na lista com o último nível.
+
+**Superfã** depois do nome marca um fã que é seu inscrito. Ative **Só Superfãs**, na aba do TikTok, para listar só eles.
+
+## Twitch, YouTube e Kick
+
+Inscritos, incluindo fundadores, e membros do YouTube entram na lista quando escrevem no chat com o selo ou se inscrevem durante uma LIVE.
+
+Quem tem mais meses vem primeiro, depois o fã visto mais recentemente. **Inscrito** (**Membro** no YouTube) no lugar dos meses significa que o Tokio ainda não sabe quantos são. O selo do YouTube só informa o marco, como um ano.
+
+## Overlays
+
+Os overlays podem mostrar seus fãs do TikTok: eles recebem os 100 de maior nível. Inscritos e membros ficam de fora. Veja [Fãs](/pt/docs/developers/events/#fãs) para criar um.
+
+<details>
+<summary>Como os fãs são salvos</summary>
+
+Cada perfil salva os próprios fãs no seu computador, até 5.000 por plataforma. Passando disso, sai o fã que o Tokio não vê há mais tempo.
+
+As exportações não levam os fãs, e um perfil clonado ou importado começa sem nenhum.
+
+</details>

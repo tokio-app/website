@@ -1,0 +1,168 @@
+---
+title: Jogos
+description: Presentes, novos seguidores e o chat fazem coisas acontecerem no Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean ou How to Fish, e você mostra aos espectadores o que cada um faz.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import GameShelf from "../../../../../components/GameShelf.astro";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Os presentes, os novos seguidores e o chat fazem coisas acontecerem no jogo que você está jogando. Escolha o seu para conectá-lo e ver o que os espectadores podem fazer nele:
+
+<GameShelf />
+
+Todos, menos o Minecraft, são só para Windows e se conectam por um mod do Tokio, que o próprio Tokio instala para você. O resto desta página vale para todos os jogos.
+
+## Ações
+
+Uma ação é um gatilho, como um presente ou um novo seguidor, mais as etapas que ela executa no jogo. Cada jogo tem as próprias ações, e cada [perfil](/pt/docs/features/profiles-and-settings/) também.
+
+<Steps>
+
+1. Em **Jogos**, escolha o seu jogo e clique em **Adicionar ação**, em **Ações**.
+2. Escolha uma ação pronta. **Destaques** tem as melhores para começar, e as outras abas têm o resto do que dá para fazer no jogo. Para uma criatura, um item ou um comando do Minecraft, use **Começar do zero**.
+3. Escolha o gatilho e, se quiser, mude a etapa. **Adicionar etapa** inclui mais etapas, e elas são executadas em ordem.
+4. Clique no botão de play para testar a ação.
+
+</Steps>
+
+<Screenshot
+  name="games-ready"
+  alt="Uma ação sendo adicionada no PEAK: as abas e as ações prontas da primeira, como Curar, Balões e Tornado"
+/>
+
+Uma ação pode ter várias etapas:
+
+<Screenshot
+  name="games-action"
+  alt="Uma ação no PEAK: uma Galaxy manda um tornado e depois sacode a câmera por 10 segundos"
+/>
+
+**Remover ação** pede confirmação, mas **Remover etapa** exclui a etapa na hora.
+
+### Gatilhos
+
+Os gatilhos funcionam como os dos [alertas](/pt/docs/features/alerts/#gatilhos), com o que as suas [plataformas](/pt/docs/features/alerts/#plataformas) enviam, mas sem entradas, baús, Caixas de Superfã, troca de música, **Valor mínimo** nem **De quem**.
+
+| Gatilho      | Opções                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Presente** | Os presentes, e **No fim do combo** ou **A cada presente**, como nos [alertas de presentes](/pt/docs/features/alerts/#alertas-de-presentes) |
+| **Chat**     | Uma palavra-chave ou frase que a mensagem precisa ter                                                                                       |
+| **Curtida**  | A cada quantas curtidas. As curtidas de todos os espectadores são somadas, e a contagem recomeça quando você se desconecta.                 |
+
+### Quando as ações são executadas
+
+As ações são executadas enquanto o jogo delas está ativado em **Jogos** e conectado, e o Tokio não está em [pausa](/pt/docs/features/live-controls/#pausa), não importa o que esteja ativado no **Início**. O interruptor de um jogo vale para todos os perfis.
+
+Quando o jogo ainda não pode receber uma ação, ela espera a vez, pelo tempo que for preciso. A página de cada jogo diz quando isso acontece.
+
+<details>
+<summary>Como as ações esperam</summary>
+
+- Cada ação tem a própria fila, e as execuções dela saem uma de cada vez. Assim, uma enxurrada de um presente não segura a ação de outro presente.
+- Todas as execuções de uma ação de **Presente** ou **Curtida** são enviadas, não importa quantas cheguem de uma vez.
+- As ações de outros eventos mantêm no máximo 100 execuções na fila. As que passarem disso são ignoradas até o jogo dar conta.
+- Desativar uma ação ou o jogo dela, remover a ação, trocar de perfil, pausar o Tokio ou fechar o jogo descarta as execuções que estão na fila. Desconectar-se da LIVE, não.
+- Nos jogos com um mod do Tokio, tudo isso, e também fechar o Tokio, encerra o que ainda está acontecendo no jogo, como o resto de uma chuva de bolas.
+
+</details>
+
+<details>
+<summary>Avisos</summary>
+
+- **O … não está conectado, então a ação “…” não foi executada.** O gatilho dela disparou sem o jogo conectado.
+- **Uma etapa da ação “…” falhou no …:** (um comando, no Minecraft), seguido da resposta do jogo.
+- **A ação “…” tem 100 execuções na fila, então as novas são ignoradas até o … dar conta.**
+- **Não foi possível abrir a conexão com o …. A porta … pode estar em uso.** Outro programa estava usando a porta quando o Tokio abriu: a 37892, do Minecraft, ou a 37893, dos outros jogos.
+
+O primeiro aparece no máximo uma vez por minuto, e os dois seguintes no máximo uma vez a cada 30 segundos por ação.
+
+</details>
+
+### Teste
+
+Com o jogo conectado, o botão de play executa a ação uma vez com valores de exemplo. As respostas do jogo aparecem embaixo:
+
+<Screenshot
+  name="games-test"
+  alt="Uma ação no Minecraft depois de um teste: 1 de 3 comandos falhou, o da bigorna em vermelho"
+/>
+
+Nos jogos com um mod do Tokio, o teste espera até 30 segundos se o jogo estiver pausado ou ocupado: volte ao jogo para executá-lo.
+
+## Mostre suas ações na transmissão
+
+Um overlay mostra aos espectadores o que cada evento faz, com uma imagem e um nome que você escolhe:
+
+<Screenshot
+  name="games-preview"
+  alt="O overlay de jogos: um novo seguidor traz um zumbi, e uma Rose traz TNT"
+/>
+
+<Steps>
+
+1. Ative o servidor de overlays em **Configurações → Servidor de overlays**.
+2. Na página do seu jogo, copie o endereço em **URL do overlay**.
+3. Adicione-o ao seu app de transmissão, como em [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/).
+
+</Steps>
+
+Para configurar o overlay, clique em **Editar overlay** na mesma página:
+
+<Screenshot
+  name="games-overlay"
+  alt="O editor do overlay do Minecraft: as ações à esquerda, o overlay no meio e a imagem e o nome da ação escolhida à direita"
+/>
+
+Para colocá-lo ao lado de outros overlays, adicione-o no [Overlay Studio](/pt/docs/features/overlay-studio/#overlays-dentro-de-outro) como um elemento **Overlay**.
+
+### Editar uma ação
+
+Clique em uma ação, na lista ou no overlay, para escolher a imagem dela e digitar por cima dos textos. Deixe um texto vazio para voltar ao do Tokio.
+
+- **Mostrar no overlay**, ou o olho na lista, coloca a ação no overlay. Ela precisa estar ativada e ter uma imagem ou um nome.
+- Arraste a ação pelos pontinhos para mudar a ordem.
+
+### Colunas
+
+Divida o overlay em até 4 **Colunas**, ou **Linhas** quando ele é horizontal, para espalhá-lo pela transmissão. Cada uma tem o próprio endereço na página do jogo, como `http://tokio-app.local:37891/games/minecraft/2/`, e preenche a própria fonte de navegador, encolhendo para caber.
+
+Para mover uma ação para outra coluna, arraste-a até lá ou mude a **Coluna** dela (**Linha** quando é horizontal).
+
+### Imagens
+
+As ações prontas já vêm com uma imagem. Para trocá-la, ou para dar uma a outra ação, clique na **Imagem** da ação. As imagens do Tokio para o jogo aparecem primeiro, e **Escolher arquivos...** adiciona as suas: png, jpg, gif ou webp, de até 50 MB. **Limpar** tira a imagem e deixa o texto.
+
+Todos os jogos e perfis compartilham as imagens que você adiciona, na pasta `games/minecraft`, dentro da [pasta `.tokio`](/pt/docs/features/profiles-and-settings/#seus-arquivos), na sua pasta de usuário. No seletor, o botão de excluir de uma imagem a tira de todas as ações e exclui o arquivo.
+
+### Aparência
+
+Sem nenhuma ação escolhida, o lado direito mostra a aparência. **Fechar**, em uma ação, volta para ela.
+
+Em **Formato**, escolha **Seta**, como na primeira imagem, ou **Adesivo**:
+
+<Screenshot
+  name="games-preview-sticker"
+  alt="O formato Adesivo: o ícone do evento fica no canto de cada imagem"
+/>
+
+**Horizontal** coloca as ações lado a lado, em uma faixa no topo ou na parte de baixo da transmissão:
+
+<Screenshot
+  name="games-preview-horizontal"
+  alt="O layout Horizontal: as mesmas duas ações em uma linha"
+/>
+
+| Opção           | O que faz                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Layout**      | **Vertical**, **Horizontal** ou **Uma por vez**, que troca a cada 3 segundos                                                                            |
+| **Texto**       | **Ao lado** das imagens, **Abaixo** delas ou **Só imagens**, que mantém o texto onde não há imagem                                                      |
+| **Quantidades** | O tamanho dos números no canto das imagens: a quantidade de uma ação e a de curtidas. A partir de 10.000, eles aparecem abreviados, como 12,5K ou 100K  |
+| **Fonte**       | Uma fonte do seu computador; a Archivo é a padrão. [Instale também onde o seu app de transmissão roda](/pt/docs/guides/adding-an-overlay/#fontes-e-som) |
+| **Cores**       | **Texto**, **Destaque** para a ação acesa e **Seta**                                                                                                    |
+
+### Quando a ação acende
+
+Quando uma ação é executada no jogo, ela acende no overlay com a cor de destaque. Em uma sequência, ela fica acesa até 1,5 segundo depois da última execução.
+
+**Acender a próxima ação** mostra como fica, na prévia e na transmissão. No editor, o **Testar** de uma ação acende só aquela.

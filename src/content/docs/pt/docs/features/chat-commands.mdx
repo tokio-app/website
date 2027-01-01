@@ -1,0 +1,64 @@
+---
+title: Comandos de chat
+description: O que os espectadores podem digitar no chat, recurso por recurso.
+---
+
+Os espectadores digitam estes comandos no chat da sua LIVE. Cada um só funciona enquanto o recurso dele está ativo, e a página do recurso tem os detalhes. Todos, menos os comandos dos próprios overlays, também funcionam em caracteres de largura total, como `！play` ou `２`, do jeito que os teclados japoneses e chineses digitam.
+
+## Música
+
+| Comando            | O que faz                           |
+| ------------------ | ----------------------------------- |
+| `!play <música>`   | Pede uma música                     |
+| `!next`            | Toca o próximo pedido da fila       |
+| `!last`            | Volta para a música anterior        |
+| `!revoke <música>` | Remove uma música da fila pelo nome |
+
+Os espectadores podem digitá-los em maiúsculas ou minúsculas. Veja [como renomear os comandos e quem pode pular ou remover](/pt/docs/features/music-requests/#comandos-de-chat) e [quem pode pedir](/pt/docs/features/music-requests/#quem-pode-pedir).
+
+Eles funcionam enquanto **Música** está ativada em **Recursos ativos** e conectada em **Música**.
+
+## Texto em voz
+
+Em **Formato**, na página **TTS**, escolha quais mensagens são lidas em voz alta:
+
+| Formato                                   | O que os espectadores digitam                 |
+| ----------------------------------------- | --------------------------------------------- |
+| **Todas as mensagens**                    | Qualquer mensagem                             |
+| **Mensagens que começam com ponto ( . )** | `.oi, pessoal`                                |
+| **Mensagens que começam com barra ( / )** | `/oi, pessoal`                                |
+| **Comando personalizado**                 | Seu comando primeiro, como `!tts oi, pessoal` |
+
+O chat é lido enquanto **TTS** está ativado em **Recursos ativos**. Veja [Formato](/pt/docs/features/text-to-speech/#formato).
+
+## Enquetes
+
+| O que os espectadores digitam      | O que faz                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| Só o número de uma opção, como `2` | Vota nessa opção. Cada espectador tem um voto, e o último é o que vale. |
+
+Funciona enquanto uma [enquete](/pt/docs/features/polls/) está em andamento, nas plataformas que votam digitando. Um número em uma mensagem de cheer, Super Chat ou Kicks também pode contar: veja [Como votam](/pt/docs/features/polls/#como-votam).
+
+## Sorteios e roleta
+
+| O que os espectadores digitam               | O que faz                                                                  |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| Só a palavra-chave do sorteio, como `!join` | Participa do [sorteio](/pt/docs/features/giveaways/), uma vez.             |
+| Só o comando da roleta, como `!spin`        | Gira a [roleta](/pt/docs/features/wheel/), uma vez a cada tempo de espera. |
+
+A palavra-chave funciona enquanto um sorteio aceita participantes, e o comando, enquanto a roleta está na transmissão com **Girar com um comando de chat** marcado. Os dois valem em maiúsculas ou minúsculas, e você escolhe cada um na configuração dele.
+
+## Palavras-chave que você escolhe
+
+Alguns recursos reagem a uma palavra-chave que você escolhe. Ela vale como palavra inteira, em maiúsculas ou minúsculas e com ou sem acentos, e uma em branco vale para qualquer mensagem.
+
+| Onde você define                                                                    | O que faz                                                                 | Funciona enquanto                                                   |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [Alertas de chat](/pt/docs/features/alerts/#alertas-de-chat-emotes-e-entradas)      | Toca o alerta                                                             | **Alertas** está ativado em **Recursos ativos**, e o alerta também  |
+| [Ações de jogo](/pt/docs/features/games/#ações) em **Chat**                         | Executa a ação no jogo                                                    | O jogo está ativado em **Jogos** e conectado, e a ação está ativada |
+| [Contagem regressiva](/pt/docs/features/countdown-timer/#tempo-somado)              | Soma os segundos definidos, uma vez por espectador a cada tempo de espera | A contagem está rodando ou pausada                                  |
+| [Elementos do Overlay Studio](/pt/docs/features/overlay-studio/#quando) em **Chat** | Mostra ou move o elemento                                                 | O overlay dele está aberto no seu app de transmissão                |
+
+## Overlays
+
+Alguns overlays respondem a um comando próprio, definido nas configurações deles, como `!socials` no Social Links. Ele funciona enquanto o overlay está aberto no seu app de transmissão.

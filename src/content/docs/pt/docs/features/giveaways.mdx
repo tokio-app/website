@@ -1,0 +1,86 @@
+---
+title: Sorteios
+description: Sorteios na sua transmissão em que os espectadores participam digitando uma palavra-chave no chat, com nomes passando, roleta ou eliminações.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Um sorteio na sua transmissão: os espectadores participam digitando uma palavra-chave no chat, e o Tokio sorteia os ganhadores no overlay.
+
+<Screenshot
+  name="giveaways-running"
+  alt="A animação de um sorteio em Ferramentas → Enquetes e sorteios, com os controles e dois ganhadores"
+/>
+
+<Steps>
+
+1. Em **Ferramentas**, abra **Enquetes e sorteios** e depois **Sorteio**.
+2. Em **Configuração**, escreva o **Prêmio**. Os espectadores participam digitando a **Palavra-chave para participar**, que é `!join` se você não mudar.
+3. Em **Animação do sorteio**, escolha como os ganhadores são sorteados na transmissão.
+4. Adicione o overlay de enquetes ao seu app de transmissão, se ele ainda não estiver lá (veja [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Clique em **Abrir participações** e depois em **Sortear ganhadores** quando quiser.
+
+</Steps>
+
+Participar é sempre de graça: presentes e pagamentos nunca dão mais chances, já que uma chance paga de ganhar um prêmio conta como loteria.
+
+## Controles
+
+| Botão                      | O que faz                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Abrir participações**    | Abre o sorteio montado em **Configuração**, no lugar do que estiver no ar.                                             |
+| **Encerrar participações** | Para de aceitar participantes.                                                                                         |
+| **Sortear ganhadores**     | Encerra as participações se ainda estiverem abertas, escolhe os ganhadores ao acaso e mostra o sorteio na transmissão. |
+| **Cancelar**               | Tira o sorteio do ar. Depois de sorteado, o botão vira **Ocultar**.                                                    |
+| **Sortear de novo**        | Ao lado de cada ganhador sorteado: troca por alguém que não ganhou neste sorteio, também na transmissão.               |
+
+Para participar, a mensagem precisa ter só a palavra-chave, em maiúsculas ou minúsculas, mesmo em caracteres de largura total, e cada espectador conta uma vez só. Com menos participantes que ganhadores, todos os que participaram ganham.
+
+## Configuração
+
+<Screenshot
+  name="giveaways-setup"
+  alt="A Configuração do sorteio: prêmio, palavra-chave, quem pode participar, tempo para participar e ganhadores"
+/>
+
+- **Quem pode participar** limita o sorteio às funções que você marcar. Sem nenhuma marcada, qualquer pessoa pode participar.
+- **Ganhadores anteriores não participam** deixa de fora todos que estão em [Ganhadores anteriores](#ganhadores-anteriores).
+- **Tempo para participar** é quanto tempo as participações ficam abertas, ou marque **Até eu encerrar**. Com **Sortear quando o tempo acabar**, o sorteio acontece sozinho no fim desse tempo.
+- **Ganhadores** vai de 1 a 10.
+- **Instruções** aparece ao lado da palavra-chave. Deixe vazio para mostrar “para participar”, ou marque **Ocultar**.
+- **Mostrar quem participa** mostra os três participantes mais recentes embaixo da palavra-chave, para os espectadores verem que a participação contou. O Tokio não consegue responder no chat.
+
+## Animação do sorteio
+
+<Screenshot
+  name="giveaways-draw"
+  alt="A animação do sorteio: os três estilos, a duração da animação e o resultado"
+/>
+
+| Estilo                          | O que os espectadores veem                                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nomes passando**              | Os nomes passam no lugar de cada ganhador e param em quem ganhou.                                                                       |
+| **Roleta com os participantes** | Uma roleta com os participantes gira e para em um ganhador, e depois todos os ganhadores aparecem.                                      |
+| **Eliminações**                 | Os participantes são riscados um a um até sobrarem só os ganhadores. Os nomes riscados ficam no lugar, para cada um conseguir se achar. |
+
+- O sorteio mostra até 24 participantes. Quando há mais gente, a eliminação começa mostrando quantos restam, em contagem regressiva até 24.
+- **Duração da animação** é quanto tempo o sorteio dura, de 3 a 60 segundos.
+- **Resultado** é quanto tempo os ganhadores ficam na transmissão, ou marque **Até eu ocultar**.
+
+## Ganhadores anteriores
+
+Todo ganhador fica salvo em **Ganhadores anteriores**, com o prêmio e quando ganhou, do mais recente ao mais antigo, até 500 por perfil. Quando você sorteia de novo, o novo ganhador também toma o lugar do antigo ali. O botão da lixeira, **Limpar lista**, exclui todos.
+
+## Na transmissão
+
+O cartão do sorteio mostra o prêmio, a palavra-chave, o tempo que resta para participar e quantos participaram; depois, a animação e quem ganhou. Ele usa o mesmo overlay e a mesma **Aparência** das enquetes e da roleta: veja [Na transmissão](/pt/docs/features/polls/#na-transmissão) em Enquetes.
+
+## Perfis e reinícios
+
+Cada perfil tem a própria configuração e os próprios ganhadores anteriores. Trocar de perfil ou fechar o Tokio tira do ar o sorteio em andamento, e os ganhadores já sorteados continuam em **Ganhadores anteriores**. **Pausar tudo** não para o sorteio.

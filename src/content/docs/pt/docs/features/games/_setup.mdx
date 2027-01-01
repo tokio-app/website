@@ -1,0 +1,49 @@
+{/* Como cada jogo com um mod do Tokio se conecta, na página de cada um. `file` é o nome dos arquivos do próprio mod. */}
+
+import { Steps } from "@astrojs/starlight/components";
+import ModDownload from "../../../../../../components/ModDownload.astro";
+import Screenshot from "../../../../../../components/Screenshot.astro";
+
+<Steps>
+
+1. Feche o jogo.
+2. Em **Jogos**, escolha **{props.name}** e clique em **Instalar**. O Tokio encontra a pasta do jogo pela Steam. Se não encontrar, clique em **Escolher pasta** e escolha a que tem o <code>{props.exe}</code>.
+3. Ative o interruptor. O status ao lado mostra **Aguardando o {props.name}**.
+4. Abra o jogo. O mod se conecta sozinho.
+
+</Steps>
+
+<Screenshot
+  name={`${props.game}-setup`}
+  alt={`A página do ${props.name}, com o botão Instalar ao lado do interruptor`}
+/>
+
+O Tokio atualiza o mod sozinho enquanto o jogo está fechado, a menos que você desative isso em **Configurações → Atualizações**. Para desinstalar, clique em **Remover o mod**.
+
+Para instalar manualmente, baixe <ModDownload game={props.game} />, extraia o `version.dll` e coloque-o ao lado do <code>{props.exe}</code>. Na Steam, clique com o botão direito no jogo e depois em **Gerenciar → Explorar arquivos locais**.
+
+<details>
+<summary>Se não conectar</summary>
+
+- O mod procura o Tokio a cada 5 segundos: espere um pouco depois de abrir qualquer um dos dois.
+- **A porta 37893 está em uso**: outro programa está usando a porta. Feche-o e depois desative e ative o interruptor.
+- **Nesta pasta há um version.dll de outro mod**: clique em **Substituir** para usar o do Tokio. O outro mod para de carregar.
+- O mod anota o que faz no <code>{props.file}.log</code>, ao lado do <code>{props.exe}</code>.
+
+</details>
+
+<details>
+<summary>Tokio em outro computador</summary>
+
+Abra o <code>{props.file}.ini</code>, que fica ao lado do <code>{props.exe}</code>, coloque em `Address` o endereço IP do computador com o Tokio e reinicie o jogo:
+
+```ini
+[Tokio]
+Address=192.168.1.20
+```
+
+O arquivo aparece depois que você abre o jogo pela primeira vez com o mod.
+
+</details>
+
+O mod não tem nada do código do jogo. Os desenvolvedores do jogo não o criaram, não o aprovaram nem dão suporte a ele.

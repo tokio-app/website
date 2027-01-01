@@ -1,0 +1,157 @@
+---
+title: Editor do Overlay Studio
+description: Posicione, agrupe e recorte os elementos dos seus overlays do Overlay Studio e escolha trechos de vídeos.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+O editor abre quando você clica em um overlay no [Overlay Studio](/pt/docs/features/overlay-studio/).
+
+## Elementos e grupos
+
+A lista **Elementos** mostra todos os elementos, com o da frente no topo.
+
+<Screenshot
+  name="studio-elements"
+  alt="A lista Elementos: um logo sozinho e dois grupos com seus elementos"
+/>
+
+**Novo grupo**, o último item do menu **+**, adiciona um grupo na frente de tudo.
+
+Um elemento novo vai para o grupo selecionado, ou para o grupo do elemento selecionado, e o menu diz qual: **Adicionar a Grupo 1**. Se não houver grupo, ele fica na frente de tudo, sozinho.
+
+Arraste a alça de uma linha para mudar a ordem. Solte um elemento na linha de um grupo para colocá-lo no grupo, ou abaixo da lista ou em um espaço entre as linhas para tirá-lo. Perto da borda de cima da linha de um grupo, ele fica na frente do grupo, sozinho.
+
+**Bloquear** impede que um grupo ou elemento seja selecionado ou movido na tela do editor; você ainda pode mudá-lo pela lista. **Ocultar** o tira da tela e da transmissão. Os dois botões aparecem quando o mouse está sobre uma linha.
+
+O botão da lixeira, ao lado do **+**, exclui a seleção; um grupo é excluído com os elementos dele.
+
+## Na tela
+
+Clique em um elemento para selecioná-lo, arraste-o para movê-lo e puxe um dos cantos para redimensioná-lo. Para girá-lo, arraste a alça redonda acima dele.
+
+Um elemento ou grupo que aparece com um evento fica na tela com um contorno tracejado, para você poder posicioná-lo.
+
+A caixa de um texto não pode ficar mais estreita que a palavra mais longa, nem mais baixa que as palavras. Ela cresce para caber quando você muda o texto, a fonte, o tamanho ou o negrito.
+
+As configurações de um elemento também o posicionam por números. Para mudar um número, digite-o, ou segure o campo e arraste para a esquerda ou para a direita. **Manter proporção**, o botão entre **Largura** e **Altura**, mantém as proporções nos campos e quando você arrasta um canto.
+
+Selecione um grupo para mover, redimensionar ou girar todos os elementos dele de uma vez; a **Opacidade** dele deixa o grupo inteiro mais transparente. Clique em um espaço vazio para tirar a seleção.
+
+## Selecionar vários
+
+Clique nos elementos segurando Shift, ou arraste uma caixa a partir de um espaço vazio, para selecionar vários. Arraste qualquer um deles para mover todos; os bloqueados ficam onde estão.
+
+Depois, **Alinhar entre si**, **Distribuir por igual** (3 ou mais) e **Colocar em um novo grupo** valem para todos, e cada um conta como um único passo de **Desfazer**. Não dá para redimensionar nem girar vários elementos juntos.
+
+## Encaixe
+
+Quando você arrasta um elemento, um grupo ou um canto, ele se encaixa nas bordas e no meio da tela, nas bordas e nos meios dos outros elementos e, enquanto as réguas estão visíveis, nas guias. Uma linha mostra com o que ele está alinhado.
+
+As setas do teclado, os campos, **Alinhar à tela** e a rotação nunca usam o encaixe.
+
+## Recorte
+
+Você pode recortar uma imagem, um vídeo, uma câmera, um presente, um emote, um overlay ou uma página da web. A imagem inteira aparece enquanto você recorta, com as partes cortadas escurecidas.
+
+<Steps>
+
+1. Dê um clique duplo no elemento, ou clique em **Recortar na tela** nas configurações dele.
+2. Arraste os lados ou os cantos da moldura para recortar, ou arraste dentro dela para mover a imagem.
+3. Pressione Enter ou clique fora para manter o recorte, ou pressione Esc para cancelar.
+
+</Steps>
+
+<Screenshot
+  name="studio-crop"
+  alt="O logo sendo recortado na tela, com as partes cortadas escurecidas em volta da moldura"
+/>
+
+A caixa do elemento encolhe até a parte que você manteve. **Cantos arredondados** chega a formar um círculo, em uma imagem quadrada.
+
+A foto de um espectador só é recortada por **Recorte (%)**, nas configurações dela, que escolhe a parte que preenche o círculo.
+
+## Vídeos
+
+**Trecho** mantém só uma parte do vídeo, como o [trecho de um alerta](/pt/docs/features/alerts/#escolher-um-trecho-do-som). A tela mostra o quadro em que você está e depois toca o trecho de novo.
+
+Com **Repetir** desmarcado, o vídeo toca uma vez, e um elemento que aparece com um evento sai quando o vídeo acaba, em vez de esperar os **Segundos na tela**. Um elemento que se move com um evento toca o vídeo de novo a cada vez.
+
+A tela fica sem som enquanto você edita: clique em **Som na tela**, o alto-falante abaixo dela, para ouvir os vídeos, os sons, as páginas da web e os overlays instalados.
+
+## Testar um elemento
+
+**Testar**, na linha do título das configurações de um elemento ou grupo, testa [só aquele](/pt/docs/features/overlay-studio/#teste).
+
+## Vertical e horizontal
+
+Com a **Tela** em **Ambas**, os dois ícones na barra da tela trocam de versão. Posicionar, redimensionar, girar, espelhar e ocultar mudam só a versão em que você está. O resto e as URLs estão em [Vertical e horizontal](/pt/docs/features/overlay-studio/#vertical-e-horizontal).
+
+## Copiar, colar e desfazer
+
+Copiar, recortar e colar funcionam com a seleção. A cópia dura até você sair do Tokio, então dá para colar em outro overlay.
+
+**Desfazer** e **Refazer** percorrem suas mudanças enquanto o editor está aberto.
+
+## Zoom, réguas e guias
+
+Dê zoom pela barra abaixo da tela. **Réguas e guias**, o botão ao lado do zoom, mostra réguas nas bordas de cima e da esquerda da tela, em pixels.
+
+<Screenshot
+  name="studio-guides"
+  alt="A tela com réguas nas bordas de cima e da esquerda e duas guias que se cruzam no meio"
+/>
+
+Segure Ctrl e arraste a partir da régua de cima para criar uma guia horizontal, ou a partir da régua da esquerda para criar uma vertical.
+
+Com as réguas visíveis e nada selecionado, **Configurações do overlay** lista as **Guias**, para você digitar as posições, bloqueá-las ou removê-las. As guias nunca aparecem na transmissão.
+
+## Atalhos de teclado
+
+No Mac, Ctrl é Cmd e Alt é Option. Enquanto você digita em um campo, as teclas agem no texto dele.
+
+| Teclas                                | O que fazem                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Delete ou Backspace                   | Exclui a seleção. Na tela, o que está bloqueado fica                                             |
+| Esc                                   | Tira a seleção, ou cancela um recorte                                                            |
+| Enter                                 | Mantém o recorte                                                                                 |
+| Setas                                 | Movem a seleção 1 px, ou 10 px com Shift. Na alça de uma linha da lista, movem a linha           |
+| Shift+clique                          | Adiciona à seleção, ou tira dela. Na lista, Ctrl+clique também                                   |
+| Arrastar de um espaço vazio           | Seleciona o que a caixa tocar, somando à seleção com Shift                                       |
+| Shift ao girar                        | Gira de 15° em 15°                                                                               |
+| Shift ao arrastar um campo            | Muda o número de 10 em 10                                                                        |
+| Ctrl+C, Ctrl+X, Ctrl+V                | Copiam, recortam e colam                                                                         |
+| Ctrl+Z                                | Desfaz                                                                                           |
+| Ctrl+Y ou Ctrl+Shift+Z                | Refaz                                                                                            |
+| Ctrl+roda do mouse, ou gesto de pinça | Dá zoom onde o mouse está                                                                        |
+| Ctrl++ e Ctrl+-                       | Aumentam e diminuem o zoom                                                                       |
+| Ctrl+0                                | Ajusta à janela                                                                                  |
+| Espaço+arrastar                       | Percorre a tela                                                                                  |
+| Ctrl+R                                | Mostra ou oculta as réguas e as guias                                                            |
+| Ctrl+arrastar de uma régua            | Adiciona uma guia                                                                                |
+| Ctrl+arrastar uma guia                | Move a guia, ou a remove se você a soltar em uma régua                                           |
+| Alt ao arrastar                       | Posiciona sem encaixar. No Linux, pressione Alt depois de começar a arrastar                     |
+| Clique duplo                          | Recorta uma imagem, um vídeo, uma câmera, um presente, um emote, um overlay ou uma página da web |
+
+## Limites
+
+<details>
+<summary>Quanto cabe em um overlay</summary>
+
+| O quê                           | Até                           |
+| ------------------------------- | ----------------------------- |
+| Elementos                       | 100 por overlay               |
+| Grupos                          | 100 por overlay               |
+| Um texto ou uma mensagem falada | 500 caracteres                |
+| Um nome                         | 60 caracteres                 |
+| O **Tamanho** de um texto       | 400                           |
+| Gatilhos                        | 5 por elemento ou grupo       |
+| Contadores                      | 10 por overlay                |
+| O nome de um contador           | 24 caracteres                 |
+| As **Linhas** de uma lista      | 10                            |
+| Guias                           | 50 horizontais e 50 verticais |
+| O zoom da tela                  | 10 a 400%                     |
+| **Desfazer**                    | 100 passos                    |
+
+</details>

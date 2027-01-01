@@ -1,0 +1,165 @@
+---
+title: Texto em voz
+description: Leia as mensagens do chat em voz alta com as vozes do TikTok, do Edge ou do Windows, ou com vozes da ElevenLabs, da Fish Audio, da Cartesia ou da Inworld, incluindo a sua própria voz clonada.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+O Tokio lê as mensagens do chat em voz alta assim que elas chegam.
+
+<Screenshot
+  name="tts-voices"
+  alt="A lista de vozes, com a busca, os filtros de mecanismo e idioma e um botão de play em cada voz"
+/>
+
+<Steps>
+
+1. Na página **TTS**, clique na voz e escolha uma na lista.
+2. Ajuste a velocidade, o tom e o volume, digite uma mensagem e clique em **Testar voz**.
+
+   <Screenshot
+     name="tts-voice"
+     alt="A voz, a velocidade, o tom e o volume, e Testar voz com uma mensagem"
+   />
+
+3. No **Início**, ative **TTS** em **Recursos ativos**.
+
+</Steps>
+
+**Testar voz** usa as suas substituições, **Remover emojis** e as palavras proibidas, mas não o formato, o limite de tamanho nem as permissões.
+
+## Vozes
+
+| Mecanismo      | Vozes                                                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TikTok**     | As vozes do TikTok. Sem o seu ID de sessão do TikTok em **Configurações → Mecanismos de voz**, elas passam por `ottsy.weilbyte.dev`, um proxy de terceiros. |
+| **Edge**       | As vozes do Microsoft Edge.                                                                                                                                 |
+| **Windows**    | As vozes instaladas no Windows, SAPI e OneCore, incluindo as de 32 bits. Só no Windows.                                                                     |
+| **ElevenLabs** | As vozes da sua conta, incluindo clones, em todos os idiomas da ElevenLabs.                                                                                 |
+| **Fish Audio** | As vozes da sua conta, incluindo clones, e as vozes da biblioteca que a Fish Audio licenciou dos donos, em todos os idiomas dela.                           |
+| **Cartesia**   | As vozes da Cartesia e seus clones, cada uma no idioma para o qual foi feita.                                                                               |
+| **Inworld**    | As vozes da Inworld e seus clones. A chave é o valor Base64 do Portal da Inworld.                                                                           |
+
+ElevenLabs, Fish Audio, Cartesia e Inworld precisam da sua própria chave de API, adicionada com o **+** em **Configurações → Mecanismos de voz**. Cada mensagem que elas leem é cobrada na sua conta, e o serviço recebe o texto da mensagem, assim como o proxy do TikTok.
+
+## Clone sua voz
+
+<Steps>
+
+1. Crie uma chave de API na ElevenLabs, na Fish Audio, na Cartesia ou na Inworld e adicione-a com o **+** em **Configurações → Mecanismos de voz**. A tabela abaixo diz do que cada uma precisa.
+
+   <Screenshot
+     name="settings-voice-engines"
+     alt="Configurações → Mecanismos de voz, com o menu do + e os serviços que você pode adicionar"
+   />
+
+2. Na página **TTS**, clique em **Clonar uma voz**, o microfone ao lado de **Voz**. Ele aparece quando há uma chave configurada. Com mais de uma, primeiro escolha o **Mecanismo**. Dê um nome à voz e adicione arquivos de áudio, ou grave com **Gravar**.
+
+   <Screenshot
+     name="tts-clone"
+     alt="Clonar uma voz com a ElevenLabs: o nome da voz, uma amostra e a permissão marcada"
+   />
+
+3. Marque que a voz é sua ou que você tem a permissão de quem fala, e clique em **Clonar voz**.
+4. Dê a voz nova a um [usuário especial](#usuários-especiais) e deixe uma voz grátis para o resto do chat, já que você paga por cada mensagem que a voz nova lê.
+
+</Steps>
+
+| Mecanismo      | Para clonar, você precisa de                                                                  | Melhores amostras |
+| -------------- | --------------------------------------------------------------------------------------------- | ----------------- |
+| **ElevenLabs** | Um plano pago e uma chave com acesso a Text to Speech e acesso de leitura e gravação a Voices | 1 a 2 minutos     |
+| **Fish Audio** | Saldo na sua conta: você paga conforme o uso                                                  | 10 a 60 segundos  |
+| **Cartesia**   | O plano Pro ou um superior                                                                    | 10 a 60 segundos  |
+| **Inworld**    | Uma chave com acesso de gravação                                                              | 10 a 30 segundos  |
+
+As amostras funcionam melhor com uma só pessoa falando com clareza, sem música nem ruído de fundo.
+
+<details>
+<summary>Custos, limites e como excluir uma voz</summary>
+
+Em uma LIVE movimentada, ler o chat inteiro com a ElevenLabs pode gastar 30.000 créditos em uma hora ou menos, mas com as mensagens de um só usuário especial eles duram muitas LIVEs. Para limitar o que uma LIVE pode gastar lá, defina um limite de créditos na chave de API, no site da ElevenLabs. Quando seus créditos ou seu saldo acabam, o Tokio avisa, e a voz fica muda até você adicionar mais ou escolher outra. O Tokio tenta usar o serviço de novo uma vez por minuto, ou assim que você troca a chave dele.
+
+Uma voz aceita até 10 amostras de até 25 MB cada: arquivos MP3, WAV, M4A, OGG, FLAC ou WebM. O Tokio só as envia ao serviço em que você clona a voz e não salva nenhuma. Para renomear ou excluir uma voz clonada, use o site do serviço.
+
+A gravação para na duração máxima da tabela. Para a Cartesia e a Inworld, o Tokio junta suas amostras em um só áudio, até essa duração.
+
+</details>
+
+## Usuários especiais
+
+Em **Usuários especiais**, adicione o @usuário de um espectador e escolha uma voz para ele. Só a voz muda: todas as outras configurações continuam valendo.
+
+<Screenshot
+  name="tts-special-users"
+  alt="Dois usuários especiais: @lucia.lima é lida com Dalia, e @marco_gamer com Jessie"
+/>
+
+## Formato
+
+Escolha quais mensagens são lidas: **Todas as mensagens**, **Mensagens que começam com ponto ( . )**, **Mensagens que começam com barra ( / )** ou um **Comando personalizado** seu, como `!tts`. O ponto, a barra e o comando não são lidos. Um comando personalizado vale em maiúsculas ou minúsculas, e um em branco não lê nada.
+
+<Screenshot name="tts-format" alt="A seção Formato, com o modelo da mensagem" />
+
+O **Modelo da mensagem** define o que é lido:
+
+| Variável        | Substituído por                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `{username}`    | O nome de exibição do espectador                                                                                  |
+| `{handle}`      | O @usuário do espectador, sem o `@`                                                                               |
+| `{comment}`     | A mensagem do chat                                                                                                |
+| `{translation}` | A [tradução](/pt/docs/features/chat-translation/) da mensagem, ou a mensagem como foi digitada, quando não há uma |
+
+`{username} {comment}` lê “Lucia oi de Salvador!”. **Remover emojis** deixa os emojis de fora e ignora mensagens que só têm emojis.
+
+**Ler traduções** lê a [tradução](/pt/docs/features/chat-translation/#ative) no lugar de `{comment}`.
+
+## Substituições
+
+Ensine a voz a falar siglas, gírias e nomes. Cada substituição troca uma palavra inteira, em maiúsculas ou minúsculas, antes de os emojis serem removidos, então ❤️ pode virar “amor”.
+
+<Screenshot
+  name="tts-replacements"
+  alt="Duas substituições: vc é lido como você, e gg como bom jogo"
+/>
+
+## Permissões
+
+Desmarque **Permitir a todos** e marque quem pode falar. Basta ter uma das funções marcadas e, sem nenhuma marcada, todos podem. Cada plataforma tem a própria aba:
+
+| Plataforma           | Regras                                                                 |
+| -------------------- | ---------------------------------------------------------------------- |
+| **TikTok**           | **Seguidores**, **Superfãs**, **Moderadores** e **Nível mínimo de fã** |
+| **Twitch**, **Kick** | **Inscritos**, **Moderadores** e **VIPs**                              |
+| **YouTube**          | **Membros** e **Moderadores**                                          |
+
+**Moderadores** inclui você, e **Inscritos** inclui os fundadores.
+
+Com **Usar listas de permitidos e bloqueados**, uma lista de permitidos com nomes deixa só essas pessoas falarem, e os @usuários da lista de bloqueados nunca são lidos. As duas listas valem em todas as plataformas. Na Kick, adicione um espectador pelo nome que aparece no link dele no kick.com: `shark-34` para Shark_34.
+
+<Screenshot
+  name="tts-permissions"
+  alt="A seção Permissões com as listas de permitidos e bloqueados ativadas e um @usuário na lista de bloqueados"
+/>
+
+## Proteção
+
+O **Tempo de espera** é o intervalo entre duas mensagens, em segundos, para o chat inteiro. Mensagens que chegam quando a fila já está no **Tamanho máximo da fila** são descartadas.
+
+Mensagens acima do **Tamanho máximo da mensagem**, ou com uma palavra proibida no comentário, no nome ou no @usuário, são ignoradas, mesmo com letras parecidas. As **Palavras proibidas** também valem dentro de outras palavras: proibir “cola” também ignora “chocolate”.
+
+<Screenshot
+  name="tts-protection"
+  alt="A seção Proteção, com os limites e as palavras proibidas"
+/>
+
+<details>
+<summary>Mensagens ignoradas</summary>
+
+- Uma mensagem cujo modelo preenchido não tem letra, número nem emoji, como `{comment}` só com “?”.
+- Uma mensagem cuja [tradução](/pt/docs/features/chat-translation/) passa do **Tamanho máximo da mensagem**.
+- Uma mensagem com uma palavra proibida escrita com caracteres invisíveis no meio.
+
+</details>
+
+As substituições, **Remover emojis**, a lista de bloqueados e a **Proteção** também valem para os [alertas que falam](/pt/docs/features/alerts/#mensagens-faladas). A [música](/pt/docs/features/music-requests/#quem-pode-pedir) tem permissões e proteção próprias.

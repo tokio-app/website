@@ -96,7 +96,7 @@ export default defineConfig({
       sidebar: [
         {
           label: "Getting started",
-          translations: { es: "Primeros pasos" },
+          translations: { es: "Primeros pasos", pt: "Primeiros passos" },
           items: [
             "docs",
             "docs/install",
@@ -107,7 +107,7 @@ export default defineConfig({
         },
         {
           label: "Features",
-          translations: { es: "Funciones" },
+          translations: { es: "Funciones", pt: "Recursos" },
           items: [
             "docs/features/overlays",
             "docs/features/overlay-studio",
@@ -142,7 +142,7 @@ export default defineConfig({
         },
         {
           label: "Tools",
-          translations: { es: "Herramientas" },
+          translations: { es: "Herramientas", pt: "Ferramentas" },
           items: [
             "docs/features/countdown-timer",
             "docs/features/polls",
@@ -154,7 +154,7 @@ export default defineConfig({
         },
         {
           label: "Developers",
-          translations: { es: "Desarrollo" },
+          translations: { es: "Desarrollo", pt: "Desenvolvimento" },
           items: [
             "docs/developers/building-an-overlay",
             "docs/developers/events",
@@ -165,21 +165,24 @@ export default defineConfig({
         },
         {
           label: "More",
-          translations: { es: "Más" },
+          translations: { es: "Más", pt: "Mais" },
           items: [
             {
               label: "Overlays",
-              translations: { es: "Overlays" },
+              translations: { es: "Overlays", pt: "Overlays" },
               link: "/overlays/",
             },
             {
               label: "Download",
-              translations: { es: "Descargar" },
+              translations: { es: "Descargar", pt: "Baixar" },
               link: "/download/",
             },
             {
               label: "About and license",
-              translations: { es: "Acerca de y licencia" },
+              translations: {
+                es: "Acerca de y licencia",
+                pt: "Sobre e licença",
+              },
               link: "/about/",
             },
           ],

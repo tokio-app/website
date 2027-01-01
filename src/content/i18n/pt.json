@@ -1,0 +1,11 @@
+{
+  "sidebarNav.accessibleLabel": "Principal",
+  "tableOfContents.overview": "Introdução",
+  "page.editLink": "Editar página",
+  "page.previousLink": "Anterior",
+  "page.nextLink": "Próxima",
+  "pagefind.zero_results": "Nenhum resultado para [SEARCH_TERM]",
+  "pagefind.alt_search": "Nenhum resultado para [SEARCH_TERM]. Estes são os de [DIFFERENT_TERM]",
+  "pagefind.search_suggestion": "Nenhum resultado para [SEARCH_TERM]. Tente uma destas buscas:",
+  "heading.anchorLabel": "Seção “{{title}}”"
+}

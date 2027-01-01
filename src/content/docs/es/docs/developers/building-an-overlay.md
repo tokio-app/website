@@ -327,7 +327,7 @@ fields:
 ```
 
 - Las `translations` de una sección, un campo o una columna de tabla traducen su `name`. Las de una opción traducen su `label`, y las que van en los `attributes` de un `input` traducen su `placeholder`.
-- Usa el código del idioma: `es` cubre el español. Tokio busca primero su idioma exacto (`es-419`) y después el código antes del `-`. Un texto sin traducción se muestra como lo escribiste.
+- Usa el código del idioma: `es` cubre el español y `pt`, el portugués. Tokio busca primero su idioma exacto (`es-419`) y después el código antes del `-`. Un texto sin traducción se muestra como lo escribiste.
 - Solo cambia la ventana **Personalizar**. Los valores, como `Up next` arriba, quedan como los escribiste, y tu overlay no recibe el idioma de Tokio.
 
 Las versiones anteriores de Tokio ignoran `when` y `translations`: muestran todos los campos, como los escribiste.

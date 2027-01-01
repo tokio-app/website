@@ -1,6 +1,6 @@
 ---
 import { getImage } from "astro:assets";
-import { fill, langOf, localize, textOf } from "../i18n";
+import { fill, langOf, localize, NUMBERS, textOf } from "../i18n";
 import Base from "../layouts/Base.astro";
 import {
   getOverlays,
@@ -107,7 +107,7 @@ const items = await Promise.all(
                 <p class="meta">
                   {fill(t.version, { version: overlay.version })}{" "}
                   <a href={overlay.url}>{t.downloadZip}</a>{" "}
-                  {`(${formatSize(overlay.size)})`}
+                  {`(${formatSize(overlay.size, NUMBERS[lang])})`}
                 </p>
               </div>
             </li>

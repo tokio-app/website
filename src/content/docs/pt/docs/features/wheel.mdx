@@ -1,0 +1,82 @@
+---
+title: Roleta
+description: Uma roleta na sua transmissão que você e seus espectadores giram, com um comando de chat, presentes, Bits, Super Chats, Kicks ou pontos do canal.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Screenshot from "../../../../../components/Screenshot.astro";
+
+Uma roleta na sua transmissão, para desafios, recompensas ou para escolher quem é o próximo. Você gira pelo Tokio, e os espectadores também podem: com um comando de chat, presentes, Bits, Super Chats, Kicks ou uma recompensa de pontos do canal da Twitch.
+
+<Screenshot
+  name="wheel-running"
+  alt="A roleta em Ferramentas → Enquetes e sorteios, com o resultado, os giros na fila e os últimos resultados"
+/>
+
+<Steps>
+
+1. Em **Ferramentas**, abra **Enquetes e sorteios** e depois **Roleta**.
+2. Em **Fatias**, escreva onde ela pode parar.
+3. Em **Giros**, escolha o que mais faz a roleta girar além do botão **Girar**.
+4. Adicione o overlay de enquetes ao seu app de transmissão, se ele ainda não estiver lá (veja [Adicionar um overlay](/pt/docs/guides/adding-an-overlay/)):
+
+   ```
+   http://tokio-app.local:37891/polls/
+   ```
+
+5. Clique em **Mostrar roleta**.
+
+</Steps>
+
+## Controles
+
+| Botão              | O que faz                                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Mostrar roleta** | Coloca na transmissão a roleta montada abaixo, no lugar da que estiver aparecendo. Os giros só contam enquanto ela está no ar. |
+| **Girar**          | Gira uma vez.                                                                                                                  |
+| **Ocultar**        | Tira a roleta do ar, junto com os giros que estavam na fila.                                                                   |
+
+Até 50 giros esperam a vez. **Últimos resultados** lista os 20 mais recentes desde que você mostrou a roleta, com quem girou e como.
+
+## Configuração
+
+- **Duração do giro** é quanto tempo um giro leva, de 3 a 30 segundos. **Resultado** é quanto tempo o resultado aparece antes do próximo giro, de 1 a 60 segundos.
+- **Instruções** explica como girar. Deixe vazio para usar o texto do próprio Tokio, que cita as formas que você ativou, ou marque **Ocultar**.
+- **Mostrar só enquanto gira** tira a roleta do overlay entre um giro e outro.
+
+## Fatias
+
+<Screenshot
+  name="wheel-segments"
+  alt="Fatias: seis desafios, cada um com sua chance e cor"
+/>
+
+- Uma roleta tem de 2 a 24 fatias. Uma fatia em branco mostra o número dela, como “Fatia 2”.
+- Uma fatia com **chance** 2 sai o dobro de vezes de uma com 1, e o tamanho de cada fatia na roleta segue a chance dela.
+- **Remover a fatia sorteada** tira cada fatia da roleta quando um giro para nela, então cada uma sai uma vez só. A última sempre fica, e **Mostrar roleta** traz todas de volta.
+
+## Giros
+
+<Screenshot
+  name="wheel-spins"
+  alt="Giros: o comando de chat, os presentes do TikTok e a recompensa de pontos do canal da Twitch"
+/>
+
+| O que faz girar               | Como                                                                                                                                                                                                                                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Um comando de chat**        | Marque **Girar com um comando de chat**. Os espectadores digitam só o **Comando**, `!spin` se você não mudar, em maiúsculas ou minúsculas, mesmo em caracteres de largura total. **Tempo de espera por espectador** é quanto tempo o mesmo espectador espera para usar o comando de novo, e **Quem pode girar** o limita a algumas funções. |
+| **Presentes do TikTok**       | Em **O que os espectadores enviam**, escolha os presentes e quantos giros cada um vale.                                                                                                                                                                                                                                                     |
+| **Bits, Super Chats e Kicks** | Na aba da plataforma, marque a opção e defina uma taxa, como **A cada 100 Bits, a roleta gira 1 vez**. A sobra fica para o próximo pagamento do espectador.                                                                                                                                                                                 |
+| **Pontos do canal**           | Em um perfil com Twitch, escreva o título de uma recompensa em **Pontos do canal da Twitch**: cada vez que um espectador a resgata, a roleta gira uma vez.                                                                                                                                                                                  |
+
+:::caution
+Quando presentes ou pagamentos giram a roleta, deixe nas fatias só desafios e brincadeiras, nada de prêmios: um prêmio ganho em um giro pago conta como loteria.
+:::
+
+## Na transmissão
+
+Depois de um giro, o resultado aparece embaixo da roleta com quem girou, e o número de giros na fila aparece ao lado das instruções. A roleta usa o mesmo overlay e a mesma **Aparência** das enquetes e dos sorteios: veja [Na transmissão](/pt/docs/features/polls/#na-transmissão) em Enquetes.
+
+## Perfis e reinícios
+
+Cada perfil tem a própria configuração. Trocar de perfil ou fechar o Tokio tira a roleta do ar e limpa os últimos resultados. **Pausar tudo** não para a roleta.
