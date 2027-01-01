@@ -47,7 +47,7 @@ En **Configuración → Perfiles**, pasa el puntero sobre un botón para ver su 
 | **Idioma**               | Inglés o español para Tokio y el texto que escribe en los overlays. **Idioma del sistema** sigue el de tu computadora. Las voces no cambian.                                                                                                                |
 | **Actualizaciones**      | Busca [versiones nuevas de Tokio](/es/docs/install/#actualizaciones), y actualiza los [overlays oficiales](/es/docs/features/overlays/#instala-un-overlay-oficial) y los [mods de juegos](/es/docs/features/games/). Desmarca cualquiera para desactivarla. |
 | **Bandeja del sistema**  | Deja Tokio en la bandeja del sistema (la barra de menús en macOS) cuando lo cierras. Haz clic en su ícono para volver a abrirlo.                                                                                                                            |
-| **Registros**            | **Exportar registros** para un [reporte de error](#tus-archivos). **Registros detallados** también les agrega cada evento del LIVE: desactívalo cuando ya los hayas enviado.                                                                                |
+| **Registros**            | **Exportar registros** para un [reporte de error](#problemas-e-ideas). **Registros detallados** también les agrega cada evento del LIVE: desactívalo cuando ya los hayas enviado.                                                                           |
 
 <Screenshot
   name="settings"
@@ -72,6 +72,14 @@ Cuando algo falla, como una voz que no se pudo generar o un sonido que falta, To
   alt="El menú de notificaciones, con lo que pasó en esta sesión"
 />
 
+## Problemas e ideas
+
+Haz clic en **Problemas e ideas** en la barra lateral para contarnos qué falla o qué debería hacer Tokio. No necesitas una cuenta, y puedes agregar imágenes y un video. **Agregar**, junto a **Registros**, también envía los registros de Tokio, que muchas veces muestran la causa.
+
+Cualquiera puede leer tu texto y tus registros en GitHub, pero las imágenes y los videos son privados. Tokio no incluye nombres en los registros: ni los de tus canales, ni los de tus espectadores, ni el de tu cuenta en la computadora.
+
+También puedes usar la [página de reportes](/es/report/) en tu navegador, con el .zip que guarda **Exportar registros** en **Configuración → Registros**. No acepta uno de una versión anterior, cuyos registros tienen nombres: actualiza Tokio y vuelve a exportarlo.
+
 ## Tus archivos
 
 Tokio guarda tu configuración y tus archivos en la carpeta `.tokio` de tu carpeta de usuario: `C:\Users\<tú>\.tokio` en Windows, `~/.tokio` en macOS y Linux.
@@ -90,5 +98,3 @@ Tokio guarda tu configuración y tus archivos en la carpeta `.tokio` de tu carpe
 | `logs`            | Lo que hizo Tokio, para reportar errores                                                                                                  |
 
 Tus sesiones de YouTube y Spotify se guardan aparte, en la carpeta de datos de Tokio: `%APPDATA%\tokio` en Windows, `~/Library/Application Support/tokio` en macOS y `~/.config/tokio` en Linux.
-
-Para reportar un error, usa la [página de reportes](/es/report/) y agrega el .zip que guarda **Exportar registros** en **Configuración → Registros**. Tokio no incluye nombres en los registros: ni los de tus canales, ni los de tus espectadores, ni el de tu cuenta en la computadora. Un archivo de una versión anterior sí los tiene, así que la página de reportes no lo acepta: actualiza Tokio y vuelve a exportarlo.

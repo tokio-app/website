@@ -1,6 +1,8 @@
 ---
 paths:
+  - "src/components/ReportForm.astro"
   - "src/pages/report.astro"
+  - "src/pages/report/app.astro"
   - "src/lib/report.ts"
 ---
 
@@ -17,3 +19,5 @@ paths:
 - The versions listed are the 10 newest releases, read at build time: each release builds the site again. "Older" and "I don't know" go to the issue in English.
 - The dropdowns are plain `<select>`s styled with `appearance: base-select`, so they need no script. Firefox opens its own list.
 - A token works once, so every try resets the widget.
+- **`/report/app/` is the form alone** (the user's call), which Tokio opens in a window of its own (`../tokio`'s `.claude/rules/report.md`), so reports from the app pass the same check and limits. Tokio says its version in `?version` and gives the page `window.tokio`, whose `logs()` are read as the report is sent. Released Tokios keep opening the newest page: never move it, nor take these away.
+  - It has no **Continue on GitHub**: Windows opens no address over 2,081 characters from an app, and the text makes it longer. **Open in your browser** goes to `/report/`, the way out when Cloudflare's check doesn't pass in Tokio's window.

@@ -1,0 +1,27 @@
+---
+// The report form and nothing else, which Tokio opens in a window of its own
+// (src/main/helper/reportWindow.ts there). Released Tokios keep opening it:
+// never move it. Also /es/report/app/.
+import "@fontsource-variable/archivo/wdth.css";
+import "../../styles/tokens.css";
+import "../../styles/site.css";
+import ReportForm from "../../components/ReportForm.astro";
+import { langOf, textOf } from "../../i18n";
+
+const lang = langOf(Astro.currentLocale);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{textOf(lang).report.title}</title>
+    {/* Search finds /report/ */}
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main>
+      <ReportForm app />
+    </main>
+  </body>
+</html>
