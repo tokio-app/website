@@ -80,10 +80,6 @@
       "subs": "Quienes más suscripciones regalaron"
     },
     "coins": "{count} monedas",
-    "bits": "{count} Bits",
-    "kicks": "{count} Kicks",
-    "giftSub": "{count} suscripción regalada",
-    "giftSubs": "{count} suscripciones regaladas",
     "activity": "Actividad",
     "events": [
       {

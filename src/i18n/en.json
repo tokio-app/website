@@ -80,10 +80,6 @@
       "subs": "Top gifted subs"
     },
     "coins": "{count} coins",
-    "bits": "{count} Bits",
-    "kicks": "{count} Kicks",
-    "giftSub": "{count} gifted sub",
-    "giftSubs": "{count} gifted subs",
     "activity": "Activity",
     "events": [
       {
