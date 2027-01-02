@@ -215,6 +215,10 @@
           "title": "Perfis",
           "text": "Configurações separadas para cada transmissão."
         },
+        "languages": {
+          "title": "Idiomas",
+          "text": "O Tokio está em português, inglês e espanhol."
+        },
         "mcp": {
           "title": "Servidor MCP",
           "text": "Assistentes de IA como o Claude Code configuram e controlam o Tokio para você."
