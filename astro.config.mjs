@@ -131,6 +131,7 @@ export default defineConfig({
               "quadrillion-carrots",
               "drink-the-ocean",
               "how-to-fish",
+              "gta-san-andreas",
             ].map((game) => ({
               slug: `docs/features/games/${game}`,
               attrs: { class: "child" },

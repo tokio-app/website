@@ -53,7 +53,8 @@
     "shredabillion": "Chuva de dinheiro, roubos e triturador travado no seu cofre.",
     "quadrillioncarrots": "Chuva de cenouras, mandrágoras e ataques aéreos no seu campo.",
     "drinktheocean": "Ajudantes emprestados, ondas e um kraken na sua praia.",
-    "howtofish": "Chefes, armas emprestadas e uma chuva de peixes na sua ilha."
+    "howtofish": "Chefes, armas emprestadas e uma chuva de peixes na sua ilha.",
+    "sanandreas": "Tanques, gangues e caos total na The Definitive Edition."
   },
   "hero": {
     "label": "Exemplo: a página Início do Tokio durante uma LIVE em quatro plataformas, com os espectadores, os números e as atividades de cada uma",
@@ -422,7 +423,7 @@
       },
       {
         "name": "GitHub",
-        "note": "Busca e download de atualizações, das versões do Tokio, e os overlays oficiais (a lista, as prévias e os downloads), das versões de tokio-app/overlays, e os mods dos jogos (a lista e os downloads), das versões de tokio-app/game-mods. Ele também hospeda este site, cuja página de relatos o Tokio abre, e mantém os relatos."
+        "note": "Busca e download de atualizações, das versões do Tokio, e os overlays oficiais (a lista, as prévias e os downloads), das versões de tokio-app/overlays, e os mods dos jogos (as listas e os downloads), das versões de tokio-app/game-mods e tokio-app/gta-mods. Ele também hospeda este site, cuja página de relatos o Tokio abre, e mantém os relatos."
       },
       {
         "name": "Cloudflare",
@@ -452,7 +453,7 @@
       "O que você escreve na página de relatos ou na janela Problemas e ideias do Tokio, e os registros que você adiciona, são publicados no GitHub, onde qualquer pessoa pode lê-los. Imagens e vídeos vão para um repositório privado do GitHub que só os mantenedores do Tokio podem abrir. Tudo passa pelo servidor do próprio Tokio, que não salva nada disso. Para limitar quantos uma pessoa pode enviar, esse servidor mantém por um tempo uma forma embaralhada do seu endereço IP. Os dois usam o Cloudflare Turnstile para verificar que você não é um bot, e ele é carregado quando você começa a escrever."
     ],
     "trademarksTitle": "Marcas registradas",
-    "trademarks": "O Tokio não é afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick nem aos criadores dos jogos aos quais se conecta, nem endossado por eles. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean e How to Fish são marcas registradas dos seus respectivos donos.",
+    "trademarks": "O Tokio não é afiliado a TikTok, ByteDance, Twitch, YouTube, Google, Kick nem aos criadores dos jogos aos quais se conecta, nem endossado por eles. TikTok, TikTok LIVE Studio, Twitch, Spotify, YouTube, Kick, OBS Studio, Microsoft Edge, ElevenLabs, Fish Audio, Cartesia, Inworld, Minecraft, Playrooms, Ball Picker, PEAK, One Million Coins, Shred a Billion, Quadrillion Carrots, Drink the Ocean, How to Fish e Grand Theft Auto são marcas registradas dos seus respectivos donos.",
     "websiteTitle": "Este site",
     "website": "O código-fonte deste site tem licença MIT e está disponível em <a href=\"https://github.com/tokio-app/website\">github.com/tokio-app/website</a>. A fonte tipográfica é a <a href=\"https://github.com/Omnibus-Type/Archivo\">Archivo</a>, dos Archivo Project Authors, sob a <a href=\"https://openfontlicense.org\">SIL Open Font License 1.1</a>. Os logotipos das plataformas na página inicial são os mesmos que o app usa: os do TikTok, da Twitch e do YouTube vêm do <a href=\"https://fontawesome.com\">Font Awesome Free</a>, sob a <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, e o da Kick vem do <a href=\"https://simpleicons.org\">Simple Icons</a>, sob a CC0. Cada logotipo é marca registrada do seu dono."
   }
