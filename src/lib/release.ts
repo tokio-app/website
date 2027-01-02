@@ -6,8 +6,9 @@ export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_RELEASE_URL = `${RELEASES_URL}/latest`;
 
 // Tokio's game mods: Minecraft's jar and each mod game's zip, each game
-// released on its own as <game>-v<version>
-const MODS_REPO = "tokio-app/game-mods";
+// released on its own as <game>-v<version>. GTA's are in a repo of their own
+const modsRepo = (game: ModGame) =>
+  game === "sanandreas" ? "tokio-app/gta-mods" : "tokio-app/game-mods";
 
 export type ModGame =
   | "minecraft"
@@ -18,7 +19,8 @@ export type ModGame =
   | "shredabillion"
   | "quadrillioncarrots"
   | "drinktheocean"
-  | "howtofish";
+  | "howtofish"
+  | "sanandreas";
 
 export type OS = "windows" | "mac" | "linux";
 
@@ -127,7 +129,7 @@ export interface ModDownload {
   url: string;
 }
 
-let modReleases: Promise<GitHubRelease[]> | undefined;
+const modReleases = new Map<string, Promise<GitHubRelease[]>>();
 const cachedMods = new Map<ModGame, Promise<ModDownload>>();
 
 // The game's file in a release: Minecraft's jar (not the -sources one), or
@@ -147,6 +149,21 @@ const newer = (a: string, b: string) => {
   }
   return false;
 };
+
+/** A mods repo's releases, none when GitHub can't be reached. */
+function releasesOf(repo: string): Promise<GitHubRelease[]> {
+  let releases = modReleases.get(repo);
+  if (!releases) {
+    releases = fetchGitHub<GitHubRelease[]>(
+      `${repo}/releases?per_page=100`,
+    ).catch((error: Error) => {
+      console.warn(`[release] No releases from ${repo}: ${error.message}`);
+      return [];
+    });
+    modReleases.set(repo, releases);
+  }
+  return releases;
+}
 
 // The game's newest published release: GitHub's "latest" is the whole
 // repo's, whichever game released last
@@ -178,21 +195,17 @@ export function getModDownload(
 ): Promise<ModDownload> {
   let mod = cachedMods.get(game);
   if (!mod) {
-    mod = (modReleases ??= fetchGitHub<GitHubRelease[]>(
-      `${MODS_REPO}/releases?per_page=100`,
-    ).catch((error: Error) => {
-      console.warn(`[release] No releases from ${MODS_REPO}: ${error.message}`);
-      return [];
-    }))
+    const repo = modsRepo(game);
+    mod = releasesOf(repo)
       .then((releases) => {
         const file = modFile(game, newestOf(releases, game));
-        if (!file) throw new Error(`no ${game} file in ${MODS_REPO}`);
+        if (!file) throw new Error(`no ${game} file in ${repo}`);
         return { file: file.name, url: file.browser_download_url };
       })
       .catch((error: Error) => {
         console.warn(`[release] Linking ${game}'s releases: ${error.message}`);
         return {
-          url: `https://github.com/${MODS_REPO}/releases?q=${game}&expanded=true`,
+          url: `https://github.com/${repo}/releases?q=${game}&expanded=true`,
         };
       });
     cachedMods.set(game, mod);

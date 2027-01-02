@@ -1,4 +1,4 @@
-{/* Cómo se conecta cada juego con un mod de Tokio, en la página de cada uno. `file` es el nombre de los archivos propios del mod. */}
+{/* Cómo se conecta cada juego con un mod de Tokio, en la página de cada uno. `file` es el nombre de los archivos propios del mod, y `several` es para el que tiene más que version.dll. */}
 
 import { Steps } from "@astrojs/starlight/components";
 import ModDownload from "../../../../../../components/ModDownload.astro";
@@ -20,7 +20,7 @@ import Screenshot from "../../../../../../components/Screenshot.astro";
 
 Tokio actualiza el mod solo mientras el juego está cerrado, a menos que lo desactives en **Configuración → Actualizaciones**. Para desinstalarlo, selecciona **Quitar el mod**.
 
-Para instalarlo a mano, descarga <ModDownload game={props.game} />, descomprime `version.dll` y ponlo junto a <code>{props.exe}</code>. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
+Para instalarlo a mano, descarga <ModDownload game={props.game} />, {props.several ? "descomprime todo" : <>descomprime <code>version.dll</code> y ponlo</>} junto a <code>{props.exe}</code>. En Steam, haz clic derecho en el juego y abre sus archivos locales desde **Administrar**.
 
 <details>
 <summary>Si no se conecta</summary>
@@ -28,7 +28,7 @@ Para instalarlo a mano, descarga <ModDownload game={props.game} />, descomprime 
 - El mod busca a Tokio cada 5 segundos: dale un momento después de abrir cualquiera de los dos.
 - **El puerto 37893 está en uso**: otro programa ocupa el puerto. Ciérralo y luego apaga y vuelve a encender el interruptor.
 - **En esta carpeta hay un version.dll de otro mod**: selecciona **Reemplazar** para usar el de Tokio. El otro mod deja de cargarse.
-- El mod anota lo que hace en <code>{props.file}.log</code>, junto a <code>{props.exe}</code>.
+- El mod anota lo que hace en <code>{props.file}.log</code>, junto a <code>{props.exe}</code>{props.several && <>, y CLEO Redux en <code>cleo_redux.log</code></>}.
 
 </details>
 
