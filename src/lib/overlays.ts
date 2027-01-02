@@ -22,7 +22,10 @@ export interface Overlay {
   id: string;
   name: string;
   version: string;
+  /** In English. */
   description: string;
+  /** The description in the other languages, by language code. */
+  translations: Record<string, string>;
   /** The zip and its size in bytes. */
   url: string;
   size: number;
@@ -59,6 +62,8 @@ async function fetchOverlays(): Promise<Overlay[] | null> {
       name: overlay.name,
       version: overlay.version,
       description: overlay.description,
+      // Catalogs published before them have none
+      translations: overlay.translations ?? {},
       url: overlay.url,
       size: overlay.size,
       preview: isRelease(overlay.preview) ? overlay.preview : null,
@@ -83,6 +88,11 @@ function isOverlay(value: unknown): value is Overlay {
     typeof value.name === "string" &&
     typeof value.version === "string" &&
     typeof value.description === "string" &&
+    (value.translations === undefined ||
+      (isRecord(value.translations) &&
+        Object.values(value.translations).every(
+          (text) => typeof text === "string",
+        ))) &&
     typeof value.size === "number" &&
     isRelease(value.url) &&
     (value.preview === null || typeof value.preview === "string") &&
