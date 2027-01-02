@@ -215,6 +215,10 @@
           "title": "Perfiles",
           "text": "Una configuración distinta para cada stream."
         },
+        "languages": {
+          "title": "Idiomas",
+          "text": "Tokio está en español, inglés y portugués de Brasil."
+        },
         "mcp": {
           "title": "Servidor MCP",
           "text": "Asistentes de IA como Claude Code configuran y manejan Tokio por ti."

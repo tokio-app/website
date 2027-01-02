@@ -212,6 +212,10 @@
           "title": "Profiles",
           "text": "Separate settings for each stream."
         },
+        "languages": {
+          "title": "Languages",
+          "text": "Tokio is in English, Spanish and Brazilian Portuguese."
+        },
         "mcp": {
           "title": "MCP server",
           "text": "AI assistants like Claude Code set up and run Tokio for you."

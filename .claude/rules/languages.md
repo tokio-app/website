@@ -16,7 +16,7 @@ English is at the root URLs, Spanish under `/es/` and Brazilian Portuguese under
 
 ## The translations
 
-- Neutral Latin American Spanish with `tú` and Brazilian Portuguese with "você", their glossaries in `../tokio/.claude/rules/i18n.md`, and the app's `humanizer` skill (`../tokio/.claude/skills/humanizer/SKILL.md`) on every sentence.
+- Neutral Latin American Spanish with `tú` and Brazilian Portuguese with "você", their words in `../tokio/.claude/rules/i18n-words.md`, and the app's `humanizer` skill (`../tokio/.claude/skills/humanizer/SKILL.md`) on every sentence.
 - UI names in bold are the app's own, looked up by key: `en.json` → key → `es-419.json` or `pt-BR.json`, in `../tokio/src/common/i18n/locales/`.
 - Internal links start with `/es/` or `/pt/`, and anchors follow the page's own headings' slugs, accents kept.
 - A translated page keeps its English page's sections, components and screenshots.
